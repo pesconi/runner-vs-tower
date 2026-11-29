@@ -29,6 +29,9 @@ namespace Claybreak.Editor
         public static string BodyPath(string id) => $"{Folder}/{id}-body.png";
         public static string DetailPath(string id) => $"{Folder}/{id}-detail.png";
 
+        /// <summary>D39: the parts layer (white shading of the accent parts; the shop tints it with the paint's second color).</summary>
+        public static string PartsPath(string id) => $"{Folder}/{id}-parts.png";
+
         /// <summary>Writes (when changed) and imports the two figure sprites of every catalog shape.</summary>
         public static void Build()
         {
@@ -49,22 +52,54 @@ namespace Claybreak.Editor
                     atlas = BibopziFaceArt.ReadPixels(out atlasWidth, out atlasHeight);
                 }
 
-                Render(mesh, Size, out Color32[] body, out Color32[] detail, atlas, atlasWidth, atlasHeight);
+                Render(mesh, Size, out Color32[] body, out Color32[] detail, out Color32[] parts, atlas, atlasWidth, atlasHeight);
                 Write(BodyPath(shape.Id), body);
                 Write(DetailPath(shape.Id), detail);
+                Write(PartsPath(shape.Id), parts);
             }
         }
 
         public static Sprite LoadBody(string id) => AssetDatabase.LoadAssetAtPath<Sprite>(BodyPath(id));
         public static Sprite LoadDetail(string id) => AssetDatabase.LoadAssetAtPath<Sprite>(DetailPath(id));
+        public static Sprite LoadParts(string id) => AssetDatabase.LoadAssetAtPath<Sprite>(PartsPath(id));
 
-        /// <summary>
-        /// Draws <paramref name="mesh"/> into two <paramref name="size"/>² layers (row 0 at the bottom, like a texture):
-        /// body pixels (vertex alpha 255) as white shading, every other part and the outline in its own color.
-        /// </summary>
+        /// <summary>The own color of a mesh's accent parts (the first vertex with UV3.x = 1), or clear when it has none.</summary>
+        public static Color OwnPartsColor(Mesh mesh)
+        {
+            var accent = new System.Collections.Generic.List<Vector2>();
+            mesh.GetUVs(JungleDegree.StudioKit.Toon.ToonVinylAccent.UvChannel, accent);
+            Color32[] colors = mesh.colors32;
+            for (int i = 0; i < accent.Count && i < colors.Length; i++)
+            {
+                if (accent[i].x >= 0.5f)
+                {
+                    Color32 c = colors[i];
+                    return new Color32(c.r, c.g, c.b, 255);
+                }
+            }
+
+            return Color.clear;
+        }
+
+        /// <summary>The two layers without the parts one (the accent parts stay in the detail layer in their own color).</summary>
         public static void Render(Mesh mesh, int size, out Color32[] body, out Color32[] detail, Color32[] faceAtlas = null,
             int atlasWidth = 0, int atlasHeight = 0, FaceExpression face = FaceExpression.Neutral)
         {
+            Render(mesh, size, out body, out detail, out _, faceAtlas, atlasWidth, atlasHeight, face, false);
+        }
+
+        /// <summary>
+        /// Draws <paramref name="mesh"/> into three <paramref name="size"/>² layers (row 0 at the bottom, like a texture):
+        /// body pixels (vertex alpha 255) as white shading, the accent parts (UV3.x = 1, D39) as white shading in
+        /// <paramref name="parts"/> when <paramref name="splitParts"/> (else in the detail layer in their own color), every
+        /// other part and the outline in its own color.
+        /// </summary>
+        public static void Render(Mesh mesh, int size, out Color32[] body, out Color32[] detail, out Color32[] parts,
+            Color32[] faceAtlas = null, int atlasWidth = 0, int atlasHeight = 0, FaceExpression face = FaceExpression.Neutral,
+            bool splitParts = true)
+        {
+            var accent = new System.Collections.Generic.List<Vector2>();
+            mesh.GetUVs(JungleDegree.StudioKit.Toon.ToonVinylAccent.UvChannel, accent);
             int big = size * Supersample;
             Vector3[] source = mesh.vertices;
             Color32[] colors = mesh.colors32;
@@ -119,6 +154,7 @@ namespace Claybreak.Editor
             int triangleCount = triangles.Length / 3;
             var shade = new float[triangleCount];
             var isBody = new bool[triangleCount];
+            var isPart = new bool[triangleCount];
             var tone = new Color32[triangleCount];
             for (int f = 0; f < triangleCount; f++)
             {
@@ -134,18 +170,21 @@ namespace Claybreak.Editor
                 shade[f] = lit > 0.55f ? 1f : lit > 0.15f ? 0.86f : 0.72f;
                 Color32 c = colors[triangles[f * 3]];
                 isBody[f] = c.a == 255;
+                isPart[f] = splitParts && !isBody[f] && accent.Count == source.Length && accent[triangles[f * 3]].x >= 0.5f;
                 tone[f] = c;
             }
 
             int outline = 2 * Supersample;
             body = new Color32[size * size];
             detail = new Color32[size * size];
+            parts = new Color32[size * size];
             for (int y = 0; y < size; y++)
             {
                 for (int x = 0; x < size; x++)
                 {
                     Vector4 bodySum = Vector4.zero;
                     Vector4 detailSum = Vector4.zero;
+                    Vector4 partsSum = Vector4.zero;
                     for (int sy = 0; sy < Supersample; sy++)
                     {
                         for (int sx = 0; sx < Supersample; sx++)
@@ -169,6 +208,10 @@ namespace Claybreak.Editor
                                 {
                                     bodySum += new Vector4(s, s, s, 1f);
                                 }
+                                else if (isPart[f])
+                                {
+                                    partsSum += new Vector4(s, s, s, 1f);
+                                }
                                 else
                                 {
                                     detailSum += new Vector4(tone[f].r / 255f * s, tone[f].g / 255f * s, tone[f].b / 255f * s, 1f);
@@ -184,6 +227,7 @@ namespace Claybreak.Editor
                     float samples = Supersample * Supersample;
                     body[y * size + x] = Straight(bodySum, samples);
                     detail[y * size + x] = Straight(detailSum, samples);
+                    parts[y * size + x] = Straight(partsSum, samples);
                 }
             }
         }

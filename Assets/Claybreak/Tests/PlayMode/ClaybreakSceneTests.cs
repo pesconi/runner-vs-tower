@@ -247,15 +247,18 @@ namespace Claybreak.Tests
             Assert.AreEqual(ShopTab.Units, flow.Screens.Tab);
             Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/Action");
             Assert.IsTrue(flow.Progress.IsUnitEquipped(1), "the Sprinter was not bought into the loadout");
-            Press("/Ui/Screens/Shop/Safe/TabSKINS");
+            Press("/Ui/Screens/Shop/Safe/TabPAINTS");
             Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/Action");
-            Assert.AreEqual("ember", flow.Progress.Skin.id, "the skin was not bought and worn");
+            Assert.AreEqual("mint-chip", flow.Progress.Skin.id, "the paint was not bought and worn");
+            Assert.IsTrue(GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/FigureParts").activeSelf, "no parts layer on the paint row");
             Assert.Less(flow.Progress.Save.coins, 5000);
 
             Press("/Ui/Screens/Shop/Safe/Back");
             Assert.IsTrue(GameObject.Find("Home") != null, "BACK did not return home");
             Assert.AreEqual(flow.ActiveLevel.StartCount + flow.ActiveLoadout.StartingArmy, crowd.Army);
             Assert.AreEqual(flow.Progress.Skin.color, crowd.Swarm.Tint, "the crowd does not wear the new skin");
+            Vector4 accent = Shader.GetGlobalVector(JungleDegree.StudioKit.Toon.ToonShaderIds.VinylAccent);
+            Assert.AreEqual(1f, accent.w, "the paint's second color is not on the parts (D39)");
             Assert.AreEqual(5, flow.ActiveLoadout.StartingArmy);
             Assert.AreEqual(1, flow.LoadoutCount);
 
@@ -267,7 +270,7 @@ namespace Claybreak.Tests
             yield return null;
         }
 
-        // RT-6t.20 (D31 A, D32 A): the home screen has no shape button any more; the shop's SHAPES tab sells the shapes. A
+        // RT-6t.20 (D31 A, D32 A), D39 = B: the home screen has no shape button; the shop's HATS tab sells the accessories. A
         // purchase charges the price and is worn at once: the crowd behind the menu, the assault and the next run change shape
         // and hop; an owned shape is worn again for free.
         [UnityTest]
@@ -277,37 +280,37 @@ namespace Claybreak.Tests
             var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
             RunCrowd crowd = flow.Crowd;
             ClaybreakCatalog catalog = flow.Progress.Catalog;
-            Assert.AreEqual(6, catalog.Shapes.Count, "BIBOPZI, BALL, CHICK, BUNNY, FROGGY, PENGUIN");
+            Assert.AreEqual(4, catalog.Shapes.Count, "BIBOPZI, CHEF BOP, HELI BOP, FIREBOP");
             Assert.IsNull(GameObject.Find("/Ui/Screens/Home/Safe/ShapeButton"), "the shape button left the home screen");
             Assert.AreEqual(catalog.Shapes[0].mesh, crowd.Swarm.UnitMesh, "a fresh save starts with the default shape");
             flow.Progress.Save.coins = 1500;
 
             Press("/Ui/Screens/Home/Safe/ShopButton");
-            Press("/Ui/Screens/Shop/Safe/TabSHAPES");
+            Press("/Ui/Screens/Shop/Safe/TabHATS");
             Assert.AreEqual(ShopTab.Shapes, flow.Screens.Tab);
-            var price = GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row4/Action").GetComponentInChildren<TMPro.TMP_Text>();
-            StringAssert.Contains("1000", price.text, "the bunny row shows its price");
-            Assert.IsTrue(GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row4/FigureBody").activeSelf, "no figure on the row");
+            var price = GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/Action").GetComponentInChildren<TMPro.TMP_Text>();
+            StringAssert.Contains("1000", price.text, "the propeller row shows its price");
+            Assert.IsTrue(GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/FigureBody").activeSelf, "no figure on the row");
 
-            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row4/Action");
-            Assert.AreEqual("bunny", flow.Progress.Save.shape, "the bunny was not bought and worn");
-            Assert.AreEqual(500, flow.Progress.Save.coins, "the bunny costs 1000");
-            Assert.AreEqual(catalog.Shapes[3].mesh, crowd.Swarm.UnitMesh, "the crowd behind the menu did not change shape");
-            Assert.AreEqual(catalog.Shapes[3].mesh, flow.Field.Flyers.UnitMesh, "the assault is not drawn with the bought shape");
-            Assert.AreEqual(catalog.Shapes[3].motion.HopHeight, SwarmMotionBridge.Read(crowd.Swarm).HopHeight, "the crowd does not hop like a bunny");
-            Assert.AreEqual(catalog.Shapes[3].motion.HopHeight, crowd.Leader.Motion.HopHeight, "the leader does not hop like its crowd");
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/Action");
+            Assert.AreEqual("heli", flow.Progress.Save.shape, "the propeller hat was not bought and worn");
+            Assert.AreEqual(500, flow.Progress.Save.coins, "the propeller hat costs 1000");
+            Assert.AreEqual(catalog.Shapes[2].mesh, crowd.Swarm.UnitMesh, "the crowd behind the menu did not change shape");
+            Assert.AreEqual(catalog.Shapes[2].mesh, flow.Field.Flyers.UnitMesh, "the assault is not drawn with the bought shape");
+            Assert.AreEqual(catalog.Shapes[2].motion.HopHeight, SwarmMotionBridge.Read(crowd.Swarm).HopHeight, "the crowd does not hop like its shape");
+            Assert.AreEqual(catalog.Shapes[2].motion.HopHeight, crowd.Leader.Motion.HopHeight, "the leader does not hop like its crowd");
 
             Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row1/Action");
             Assert.AreEqual("bibopzi", flow.Progress.Save.shape, "the free default (Bibopzi) was not worn again");
             Assert.AreEqual(500, flow.Progress.Save.coins, "wearing an owned shape is free");
-            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row4/Action");
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/Action");
             Assert.AreEqual(500, flow.Progress.Save.coins);
 
             Press("/Ui/Screens/Shop/Safe/Back");
             Press("/Ui/Screens/Home/Safe/Play");
             Assert.AreEqual(FlowState.Run, flow.State);
             yield return null;
-            Assert.AreEqual(catalog.Shapes[3].mesh, crowd.Swarm.UnitMesh, "the run is not drawn with the bought shape");
+            Assert.AreEqual(catalog.Shapes[2].mesh, crowd.Swarm.UnitMesh, "the run is not drawn with the bought shape");
         }
 
         // RT-8: SETTINGS opens the settings page; its switches drive the kit's preferences and come back as they

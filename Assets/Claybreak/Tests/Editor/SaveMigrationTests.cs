@@ -12,7 +12,8 @@ namespace Claybreak.Tests
     /// validator and survive a write and a read. Also the world list rules (more than one world) and the crowd shape of
     /// version 4 (RT-6t.6b: older saves get the shape they were drawn with; an unknown shape falls back to the default) and
     /// the shapes bought in the shop of version 5 (RT-6t.20, D31 A: a version-4 save owns the free Bolinha and the shape it
-    /// wore when that was on offer then, so a Pintinho player keeps it without paying; nothing else comes for free).
+    /// wore when that was on offer then, so a Pintinho player keeps it without paying; nothing else comes for free). Since
+    /// version 7 (D39 = B) the old skins and shapes are retired: each one owned comes back as its price in coins.
     /// </summary>
     public sealed class SaveMigrationTests
     {
@@ -112,8 +113,9 @@ namespace Claybreak.Tests
             Assert.AreEqual(5, progression.UpgradeLevel(1), "damage clamped to its last step");
             CollectionAssert.AreEqual(new[] { "brute" }, progression.Save.units);
             CollectionAssert.AreEqual(new[] { "brute" }, progression.Save.loadout);
-            CollectionAssert.AreEquivalent(new[] { "clay", "ember" }, progression.Save.skins, "the free skin is always owned");
-            Assert.AreEqual("ember", progression.Skin.id);
+            CollectionAssert.AreEqual(new[] { "clay" }, progression.Save.skins, "the free skin is always owned; the retired one is paid back");
+            Assert.AreEqual("clay", progression.Skin.id);
+            Assert.AreEqual(120 + 150, progression.Save.coins, "the retired Coral comes back as coins (D39)");
         }
 
         [TestCase("damaged-truncated.json")]
@@ -214,62 +216,103 @@ namespace Claybreak.Tests
         }
 
         [Test]
-        public void VersionThreeSaveMigratesWearingBibopzi()
+        public void VersionThreeSaveMigratesWearingBibopziWithTheRetiredSkinsPaidBack()
         {
             Assert.IsTrue(Fixture("v3-four-worlds.json").Contains("\"version\":3"), "the fixture stands for a version-3 save");
             Assert.IsFalse(Fixture("v3-four-worlds.json").Contains("\"shape\""));
             Progression progression = Load("v3-four-worlds.json", out int version);
             Assert.AreEqual(3, version);
-            Assert.AreEqual(6, SaveData.CurrentVersion);
+            Assert.AreEqual(7, SaveData.CurrentVersion);
             Assert.AreEqual(SaveData.CurrentVersion, progression.Save.version);
-            Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape, "the old default (Bolinha) became Bibopzi");
+            Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
             Assert.AreEqual(0, progression.ShapeIndex, "Bibopzi is the catalog default");
-            Assert.AreEqual(4200, progression.Save.coins, "nothing else changes");
+            Assert.AreEqual(4200 + 150 + 300 + 1500, progression.Save.coins, "Coral, Mango and Lagoon come back as coins");
+            Assert.AreEqual("clay", progression.Save.skin, "the worn Lagoon is retired: the world color");
+            CollectionAssert.AreEqual(new[] { "clay" }, progression.Save.skins);
+            CollectionAssert.AreEqual(new[] { "bibopzi" }, progression.Save.ownedShapes, "the Bolinha is retired (it was free)");
             StringAssert.Contains("\"shape\":\"bibopzi\"", SaveStore.Serialize(progression.Save));
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball" }, progression.Save.ownedShapes, "the Bolinha stays owned");
         }
 
-        [TestCase("v1-mid-world.json", 1)]
-        [TestCase("v2-world1-at-boss.json", 2)]
-        public void OlderSavesWearBibopziToo(string name, int expectedVersion)
+        [TestCase("v1-mid-world.json", 1, 315)]
+        [TestCase("v2-world1-at-boss.json", 2, 900 + 150)]
+        public void OlderSavesWearBibopziToo(string name, int expectedVersion, int coins)
         {
             Progression progression = Load(name, out int version);
             Assert.AreEqual(expectedVersion, version);
             Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball" }, progression.Save.ownedShapes);
+            CollectionAssert.AreEqual(new[] { "bibopzi" }, progression.Save.ownedShapes);
+            Assert.AreEqual(coins, progression.Save.coins);
         }
 
-        [Test]
-        public void VersionFourSaveKeepsItsShape()
-        {
-            Progression progression = Load("v4-chick-bubblegum.json", out int version);
-            Assert.AreEqual(4, version);
-            Assert.AreEqual("chick", progression.Save.shape);
-            Assert.AreEqual(2, progression.ShapeIndex);
-            Assert.AreEqual("chick", progression.Shape.id);
-            Assert.IsTrue(progression.IsShapeOwned(2), "a version-4 Pintinho player keeps it without paying (D31 A)");
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball", "chick" }, progression.Save.ownedShapes);
-            Assert.AreEqual(9800, progression.Save.coins, "nothing is charged");
-        }
-
-        // RT-6t.20 acceptance fixtures: version 4 with the Bolinha, with the Pintinho, without a shape, and a hand edit. Since
-        // save version 6 the Bolinha (the old default) becomes Bibopzi; a picked shape stays.
-        [TestCase("v4-ball.json", "bibopzi", new[] { "bibopzi", "ball" }, 640)]
-        [TestCase("v4-chick-bubblegum.json", "chick", new[] { "bibopzi", "ball", "chick" }, 9800)]
-        [TestCase("v4-no-shape.json", "bibopzi", new[] { "bibopzi", "ball" }, 1180)]
-        [TestCase("v4-hand-edited-shapes.json", "bibopzi", new[] { "bibopzi", "ball" }, 75)]
-        public void VersionFourSavesMigrateOwningTheirShape(string name, string worn, string[] owned, int coins)
+        // RT-6t.20 acceptance fixtures (version 4 with the Bolinha, with the Pintinho, without a shape, a hand edit), through
+        // every later step: since version 7 each retired look owned comes back as its price; a hand-edited list gives nothing.
+        [TestCase("v4-ball.json", 640 + 150)]
+        [TestCase("v4-chick-bubblegum.json", 9800 + 150 + 800 + 2500 + 300)]
+        [TestCase("v4-no-shape.json", 1180 + 300)]
+        [TestCase("v4-hand-edited-shapes.json", 75)]
+        [TestCase("v5-ball.json", 530 + 150 + 500)]
+        [TestCase("v5-bunny.json", 2210 + 150 + 500 + 300 + 1000)]
+        [TestCase("v6-ball-picked.json", 1310 + 150 + 500 + 300)]
+        [TestCase("v6-retired-looks.json", 1310 + 150 + 500 + 300 + 1000)]
+        public void RetiredLooksComeBackAsCoins(string name, int coins)
         {
             Progression progression = Load(name, out int version);
-            Assert.AreEqual(4, version);
+            Assert.Less(version, SaveData.CurrentVersion);
             Assert.AreEqual(SaveData.CurrentVersion, progression.Save.version);
-            Assert.AreEqual(worn, progression.Save.shape);
-            CollectionAssert.AreEqual(owned, progression.Save.ownedShapes);
-            Assert.AreEqual(coins, progression.Save.coins, "nothing else changes");
-            StringAssert.Contains("\"ownedShapes\"", SaveStore.Serialize(progression.Save));
+            Assert.AreEqual(coins, progression.Save.coins);
+            Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape, "every worn animal shape was retired");
+            CollectionAssert.AreEqual(new[] { "bibopzi" }, progression.Save.ownedShapes);
+            Assert.AreEqual("clay", progression.Save.skin, "every worn color skin was retired");
+            CollectionAssert.AreEqual(new[] { "clay" }, progression.Save.skins);
+            Assert.AreEqual(Vector4.zero, (Vector4)progression.PartsColor, "the world color keeps the parts' own color");
         }
 
-        // Versions 1 to 3 never had a shape: a crafted one is replaced by the Bolinha (save review, RT-6t.20).
+        // The version-7 step alone: each retired id owned is paid once (repeats in the list count once), dropped, and a worn
+        // one becomes the free default; new ids are untouched.
+        [Test]
+        public void RetireOldLooksPaysEachRetiredIdOnce()
+        {
+            var save = new SaveData
+            {
+                coins = 10,
+                skins = new[] { "clay", "frost", "frost", "mint-chip" },
+                skin = "frost",
+                ownedShapes = new[] { "bibopzi", "penguin", "chef", "penguin", "ball" },
+                shape = "penguin"
+            };
+            Assert.AreEqual(2500 + 2400, SaveMigration.RetireOldLooks(save));
+            Assert.AreEqual(10 + 2500 + 2400, save.coins);
+            CollectionAssert.AreEqual(new[] { "clay", "mint-chip" }, save.skins);
+            CollectionAssert.AreEqual(new[] { "bibopzi", "chef" }, save.ownedShapes);
+            Assert.AreEqual(string.Empty, save.skin);
+            Assert.AreEqual(SaveMigration.DefaultShape, save.shape);
+
+            var worn = new SaveData { skins = new[] { "mint-chip" }, skin = "mint-chip", ownedShapes = new[] { "chef" }, shape = "chef" };
+            Assert.AreEqual(0, SaveMigration.RetireOldLooks(worn));
+            Assert.AreEqual("mint-chip", worn.skin, "a look of the new shop stays worn");
+            Assert.AreEqual("chef", worn.shape);
+
+            var rich = new SaveData { coins = int.MaxValue - 5, skins = new[] { "ember" } };
+            SaveMigration.RetireOldLooks(rich);
+            Assert.AreEqual(int.MaxValue, rich.coins, "never overflows");
+            Assert.AreEqual(0, SaveMigration.RetireOldLooks(null));
+        }
+
+        // Once on version 7 the step never runs again: a crafted version-7 list with retired ids is dropped, not paid.
+        [Test]
+        public void VersionSevenNeverPaysForRetiredIds()
+        {
+            Assert.IsTrue(SaveStore.TryDeserialize(
+                "{\"version\":7,\"coins\":5,\"skins\":[\"clay\",\"frost\"],\"skin\":\"frost\",\"shape\":\"bunny\",\"ownedShapes\":[\"bunny\"]}",
+                out SaveData read, out int version));
+            Assert.AreEqual(7, version);
+            var progression = new Progression(content.Catalog, read);
+            Assert.AreEqual(5, progression.Save.coins);
+            Assert.AreEqual("clay", progression.Save.skin);
+            Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
+        }
+
+        // Versions 1 to 3 never had a shape: a crafted one is replaced (save review, RT-6t.20) and never paid back.
         [TestCase("{\"version\":3,\"shape\":\"chick\",\"ownedShapes\":[\"chick\",\"bunny\"]}")]
         [TestCase("{\"version\":2,\"shape\":\"chick\"}")]
         public void OlderVersionsNeverKeepACraftedShape(string json)
@@ -277,7 +320,8 @@ namespace Claybreak.Tests
             Assert.IsTrue(SaveStore.TryDeserialize(json, out SaveData read));
             var progression = new Progression(content.Catalog, read);
             Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
-            CollectionAssert.AreEqual(new[] { SaveMigration.DefaultShape, SaveMigration.ShapeBeforeV4 }, progression.Save.ownedShapes);
+            CollectionAssert.AreEqual(new[] { SaveMigration.DefaultShape }, progression.Save.ownedShapes);
+            Assert.AreEqual(0, progression.Save.coins, "the Bolinha was free: nothing to pay back");
         }
 
         // A save that cannot be read is kept once before the fresh save replaces it (save review, RT-6t.20).
@@ -303,7 +347,7 @@ namespace Claybreak.Tests
             }
         }
 
-        // A hand-edited version-4 save can never get a shape sold since version 5 for free.
+        // A hand-edited version-4 save can never get a shape sold since version 5 for free (nor its price back).
         [Test]
         public void MigrationNeverGrantsAShapeSoldSinceVersionFive()
         {
@@ -313,45 +357,7 @@ namespace Claybreak.Tests
             Assert.IsTrue(SaveStore.TryDeserialize("{\"version\":4,\"shape\":\"bunny\",\"ownedShapes\":[\"bunny\"]}", out SaveData read));
             var progression = new Progression(content.Catalog, read);
             Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
-            Assert.IsFalse(progression.IsShapeOwned(3));
-        }
-
-        [Test]
-        public void VersionFiveSaveKeepsItsBoughtShapes()
-        {
-            Progression progression = Load("v5-bunny.json", out int version);
-            Assert.AreEqual(5, version);
-            Assert.AreEqual("bunny", progression.Save.shape);
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball", "chick", "bunny" }, progression.Save.ownedShapes);
-            Assert.AreEqual(2210, progression.Save.coins, "nothing else changes");
-        }
-
-        // Save version 6 (2026-11-25, user's decision): a version-5 player on the Bolinha (the default then) now wears Bibopzi,
-        // keeps the Bolinha owned and pays nothing.
-        [Test]
-        public void VersionFiveBallSaveWearsBibopzi()
-        {
-            Progression progression = Load("v5-ball.json", out int version);
-            Assert.AreEqual(5, version);
-            Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
-            Assert.AreEqual(0, progression.ShapeIndex);
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball" }, progression.Save.ownedShapes);
-            Assert.AreEqual(530, progression.Save.coins, "nothing is charged");
-            Assert.IsTrue(progression.TryWearShape(1), "going back to the Bolinha is free");
-            Assert.AreEqual(530, progression.Save.coins);
-        }
-
-        // Once on version 6, the Bolinha is a pick like any other: it is never swapped for Bibopzi again.
-        [Test]
-        public void VersionSixKeepsAPickedBall()
-        {
-            Progression progression = Load("v6-ball-picked.json", out int version);
-            Assert.AreEqual(6, version);
-            Assert.AreEqual("ball", progression.Save.shape);
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball", "chick" }, progression.Save.ownedShapes);
-            Assert.IsTrue(SaveStore.TryDeserialize(SaveStore.Serialize(progression.Save), out SaveData again, out int againVersion));
-            Assert.AreEqual(6, againVersion);
-            Assert.AreEqual("ball", new Progression(content.Catalog, again).Save.shape, "the round trip keeps the pick");
+            Assert.AreEqual(0, progression.Save.coins);
         }
 
         // The version-6 step alone: only the old default (or no shape) changes; ownership of the rest is untouched.
@@ -367,15 +373,14 @@ namespace Claybreak.Tests
             CollectionAssert.AreEqual(ownedAfter, save.ownedShapes);
         }
 
-        // Version 5: a worn shape that is not owned falls back to the default; unknown and repeated ids are dropped and the
-        // free shapes (Bibopzi, the Bolinha) are always owned, in catalog order.
-        [TestCase("{\"version\":5,\"shape\":\"bunny\",\"ownedShapes\":[\"chick\"]}", "bibopzi", new[] { "bibopzi", "ball", "chick" })]
-        [TestCase("{\"version\":5,\"shape\":\"chick\",\"ownedShapes\":[\"dragon\",\"chick\",\"chick\"]}", "chick", new[] { "bibopzi", "ball", "chick" })]
-        [TestCase("{\"version\":5,\"shape\":\"bunny\",\"ownedShapes\":null}", "bibopzi", new[] { "bibopzi", "ball" })]
-        [TestCase("{\"version\":5}", "bibopzi", new[] { "bibopzi", "ball" })]
-        [TestCase("{\"version\":6,\"shape\":\"ball\",\"ownedShapes\":[\"chick\",\"ball\"]}", "ball", new[] { "bibopzi", "ball", "chick" })]
-        [TestCase("{\"version\":6,\"shape\":\"bunny\",\"ownedShapes\":[]}", "bibopzi", new[] { "bibopzi", "ball" })]
-        public void VersionFiveIsNormalized(string json, string worn, string[] owned)
+        // Version 7: a worn shape that is not owned falls back to the default; unknown and repeated ids are dropped and the
+        // free shape (Bibopzi) is always owned, in catalog order.
+        [TestCase("{\"version\":7,\"shape\":\"heli\",\"ownedShapes\":[\"chef\"]}", "bibopzi", new[] { "bibopzi", "chef" })]
+        [TestCase("{\"version\":7,\"shape\":\"chef\",\"ownedShapes\":[\"dragon\",\"chef\",\"chef\"]}", "chef", new[] { "bibopzi", "chef" })]
+        [TestCase("{\"version\":7,\"shape\":\"heli\",\"ownedShapes\":null}", "bibopzi", new[] { "bibopzi" })]
+        [TestCase("{\"version\":7}", "bibopzi", new[] { "bibopzi" })]
+        [TestCase("{\"version\":7,\"shape\":\"heli\",\"ownedShapes\":[\"heli\",\"chef\"]}", "heli", new[] { "bibopzi", "chef", "heli" })]
+        public void VersionSevenIsNormalized(string json, string worn, string[] owned)
         {
             Assert.IsTrue(SaveStore.TryDeserialize(json, out SaveData read));
             var progression = new Progression(content.Catalog, read);
@@ -398,52 +403,62 @@ namespace Claybreak.Tests
             Assert.IsTrue(SaveValidator.Validate(progression.Save, content.Catalog, problems), string.Join("; ", problems));
         }
 
-        // RT-6t.20 (D31 A): a shape is bought once with coins and worn at once; an owned shape is worn again for free.
+        // RT-6t.20 (D31 A), D39 = B: an accessory is bought once with coins and worn at once; an owned one is worn again for free.
         [Test]
         public void ShapesAreBoughtWornAndRoundTrip()
         {
             var progression = new Progression(content.Catalog, new SaveData { coins = 1200 });
             Assert.AreEqual(0, progression.ShapeIndex);
             Assert.IsTrue(progression.IsShapeOwned(0), "the free shape");
-            Assert.IsTrue(progression.IsShapeOwned(1), "the Bolinha is free too");
             Assert.IsFalse(progression.TryWearShape(0), "already worn");
-            Assert.IsFalse(progression.TryWearShape(2), "not owned");
+            Assert.IsFalse(progression.TryWearShape(1), "not owned");
             Assert.IsFalse(progression.TryBuyShape(-1));
             Assert.IsFalse(progression.TryBuyShape(content.Catalog.Shapes.Count));
             Assert.IsFalse(progression.TryBuyShape(0), "the free shape is not sold");
-            Assert.IsFalse(progression.TryBuyShape(1), "the free Bolinha is not sold either");
             Assert.IsTrue(progression.CanBuyAnything);
 
-            Assert.IsTrue(progression.TryBuyShape(2));
-            Assert.AreEqual(900, progression.Save.coins, "the chick costs 300");
-            Assert.AreEqual("chick", progression.Save.shape, "a bought shape is worn at once");
-            Assert.IsFalse(progression.TryBuyShape(2), "bought only once");
-            Assert.IsFalse(progression.TryBuyShape(3), "900 coins do not buy the bunny (1000)");
+            Assert.IsTrue(progression.TryBuyShape(1));
+            Assert.AreEqual(900, progression.Save.coins, "the chef hat costs 300");
+            Assert.AreEqual("chef", progression.Save.shape, "a bought shape is worn at once");
+            Assert.IsFalse(progression.TryBuyShape(1), "bought only once");
+            Assert.IsFalse(progression.TryBuyShape(2), "900 coins do not buy the propeller (1000)");
             Assert.IsTrue(progression.TryWearShape(0));
             Assert.AreEqual(900, progression.Save.coins, "wearing an owned shape is free");
             Assert.IsTrue(progression.TryWearShape(1));
-            Assert.IsTrue(progression.TryWearShape(2));
 
             string written = SaveStore.Serialize(progression.Save);
             Assert.IsTrue(SaveStore.TryDeserialize(written, out SaveData read, out int version));
             Assert.AreEqual(SaveData.CurrentVersion, version);
             var again = new Progression(content.Catalog, read);
-            Assert.AreEqual("chick", again.Save.shape);
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball", "chick" }, again.Save.ownedShapes);
+            Assert.AreEqual("chef", again.Save.shape);
+            CollectionAssert.AreEqual(new[] { "bibopzi", "chef" }, again.Save.ownedShapes);
+        }
+
+        // D39 = B: a paint has a second color for the parts; the free world color has none.
+        [Test]
+        public void APaintColorsThePartsAndTheWorldColorDoesNot()
+        {
+            var progression = new Progression(content.Catalog, new SaveData { coins = 200 });
+            Assert.AreEqual(0f, progression.PartsColor.a);
+            Assert.IsTrue(progression.TryBuySkin(1));
+            Assert.AreEqual(content.Catalog.Skins[1].partsColor, progression.PartsColor);
+            Assert.Greater(progression.PartsColor.a, 0f);
+            Assert.IsTrue(progression.TryWearSkin(0));
+            Assert.AreEqual(0f, progression.PartsColor.a);
         }
 
         [Test]
         public void ValidatorRefusesAWornShapeThatIsNotOwned()
         {
             var progression = new Progression(content.Catalog, new SaveData());
-            progression.Save.shape = "bunny";
+            progression.Save.shape = "heli";
             var problems = new List<string>();
             Assert.IsFalse(SaveValidator.Validate(progression.Save, content.Catalog, problems));
             StringAssert.Contains("not owned", string.Join("; ", problems));
 
             problems.Clear();
-            progression.Save.shape = "chick";
-            progression.Save.ownedShapes = new[] { "chick" };
+            progression.Save.shape = "chef";
+            progression.Save.ownedShapes = new[] { "chef" };
             Assert.IsFalse(SaveValidator.Validate(progression.Save, content.Catalog, problems));
             StringAssert.Contains("free crowd shape", string.Join("; ", problems));
         }
@@ -462,7 +477,7 @@ namespace Claybreak.Tests
         public void DeviceGateWearsTheHeaviestShape()
         {
             SaveData gate = Progression.MaximumLoadout(content.Catalog);
-            Assert.AreEqual("chick", gate.shape, "the test chick has the most triangles");
+            Assert.AreEqual("chef", gate.shape, "the test chef hat has the most triangles");
             Assert.AreEqual(content.Catalog.Shapes.Count, gate.ownedShapes.Length, "the gate loadout owns every shape");
 
             // The heaviest shape first: the pick is by triangles, not by position.

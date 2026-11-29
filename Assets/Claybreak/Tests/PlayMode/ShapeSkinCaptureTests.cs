@@ -10,9 +10,9 @@ namespace Claybreak.Tests
     /// <summary>
     /// RT-6t.6b record, on the OPPO CPH2791 screen shape (1080×2354, at half or quarter size):
     /// <list type="bullet">
-    /// <item><c>formas-mundos.png</c>: every crowd shape (rows; five since RT-6t.20) in the four worlds (columns), wearing the default skin (each
+    /// <item><c>formas-mundos.png</c>: every crowd shape (rows; the Bibopzi and its accessories since D39 = B) in the four worlds (columns), wearing the default skin (each
     /// world's color), in the world's device-gate run (the crowd at its cap).</item>
-    /// <item><c>skins-mundos.png</c>: the default skin and the 8 paid skins (columns) in the four worlds (rows), the eye check
+    /// <item><c>skins-mundos.png</c>: the default skin and the paid paints (columns; 6 two-color paints since D39 = B) in the four worlds (rows), the eye check
     /// behind the validator's contrast warning (D26 A).</item>
     /// </list>
     /// Runs only when asked and with a GPU (batchmode without -nographics):
@@ -53,6 +53,7 @@ namespace Claybreak.Tests
                 // The gate loadout wears the dearest skin: put the default one back, so the crowd takes the world's color.
                 Assert.IsTrue(flow.Progress.TryWearSkin(0));
                 flow.Crowd.Wear(flow.Progress.CrowdColorIn(world - 1));
+                JungleDegree.StudioKit.Toon.ToonVinylAccent.Clear(); // D39 = B: the parts in their own color
                 for (int shape = 0; shape < shapes; shape++)
                 {
                     flow.Crowd.UseShape(catalog.Shapes[shape]);
@@ -85,6 +86,17 @@ namespace Claybreak.Tests
                 {
                     Assert.IsTrue(flow.Progress.TryWearSkin(skin), "the gate loadout owns every skin");
                     flow.Crowd.Wear(flow.Progress.CrowdColorIn(world - 1));
+                    // D39 = B: a paint's second color on the parts, as the flow dresses the army.
+                    Color parts = flow.Progress.PartsColor;
+                    if (parts.a > 0f)
+                    {
+                        JungleDegree.StudioKit.Toon.ToonVinylAccent.Wear(parts);
+                    }
+                    else
+                    {
+                        JungleDegree.StudioKit.Toon.ToonVinylAccent.Clear();
+                    }
+
                     yield return new WaitForSeconds(skin == 0 ? 1.5f : 0.1f);
                     yield return shot.Take();
                     sheet.Put(skin, world - 1, shot.Panel);

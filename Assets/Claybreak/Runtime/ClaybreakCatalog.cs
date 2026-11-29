@@ -67,7 +67,10 @@ namespace Claybreak
         public bool UnlocksByLevel => !string.IsNullOrEmpty(unlockWorld);
     }
 
-    /// <summary>A crowd skin: a clay color drawn by code (no texture, no paid art).</summary>
+    /// <summary>
+    /// A crowd skin, shown as a PAINT since D39 = B (2026-11-29): the body color (the units' tint) and the parts' color (the
+    /// crowd material's accent: spring or accessory, hands, feet, gear), drawn by code (no texture, no paid art).
+    /// </summary>
     [Serializable]
     public sealed class CrowdSkin
     {
@@ -75,6 +78,8 @@ namespace Claybreak
         public string id = "skin";
         public string title = "SKIN";
         public Color color = Color.white;
+        [Tooltip("The parts' color (D39); alpha 0 = the parts keep their own colors.")]
+        public Color partsColor = Color.clear;
         [Tooltip("Price in coins; the first skin must be free (the default look).")]
         [Min(0)] public int price;
     }
@@ -104,6 +109,10 @@ namespace Claybreak
         public Sprite figureBody;
         [Tooltip("Shop figure, detail layer: the fixed colors and the outline, drawn over the body layer untinted.")]
         public Sprite figureDetail;
+        [Tooltip("Shop figure, parts layer (D39): white shading of the accent parts, tinted with the paint's second color.")]
+        public Sprite figureParts;
+        [Tooltip("The accent parts' own color (D39): what the parts layer wears when the paint has no second color (generated).")]
+        public Color partsOwnColor = Color.white;
     }
 
     /// <summary>A world in the world list and what opens it.</summary>

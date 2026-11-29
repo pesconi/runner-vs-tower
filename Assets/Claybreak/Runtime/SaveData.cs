@@ -33,7 +33,7 @@ namespace Claybreak
 
     /// <summary>
     /// The player's progress, versioned JSON (RT-5; version 4 since RT-6t.6b, 5 since RT-6t.20, 6 since Bibopzi became the
-    /// default crowd shape on 2026-11-25). Content is referenced by stable ids from
+    /// default crowd shape on 2026-11-25, 7 since the shop sells only the Bibopzi's paints and accessories, D39 = B). Content is referenced by stable ids from
     /// <see cref="ClaybreakCatalog"/>, so adding worlds, upgrades, units or skins never breaks a save, and a
     /// removed id is dropped when the save is normalized. Preferences (sound, music, vibration) are not here:
     /// they stay in the kit's own PlayerPrefs keys, so a broken save never resets them and vice versa.
@@ -42,7 +42,7 @@ namespace Claybreak
     [Serializable]
     public sealed class SaveData
     {
-        public const int CurrentVersion = 6;
+        public const int CurrentVersion = 7;
 
         public int version = CurrentVersion;
         public int coins;
@@ -181,6 +181,102 @@ namespace Claybreak
                 Array.Copy(owned, 0, withDefault, 1, owned.Length);
                 save.ownedShapes = withDefault;
             }
+        }
+
+        /// <summary>A look the shop sold up to save version 6 and the coins it cost. Part of the save format.</summary>
+        public readonly struct RetiredLook
+        {
+            public RetiredLook(string id, int price)
+            {
+                Id = id;
+                Price = price;
+            }
+
+            public string Id { get; }
+            public int Price { get; }
+        }
+
+        /// <summary>
+        /// The one-color skins sold up to save version 6 (D26 A, retired by D39 = B on 2026-11-29), with their prices. Part of
+        /// the save format: never change an entry.
+        /// </summary>
+        public static readonly RetiredLook[] SkinsBeforeV7 =
+        {
+            new RetiredLook("ember", 150), new RetiredLook("moss", 300), new RetiredLook("slate", 500), new RetiredLook("bone", 800),
+            new RetiredLook("ink", 1200), new RetiredLook("mire", 1500), new RetiredLook("cinder", 2000), new RetiredLook("frost", 2500),
+        };
+
+        /// <summary>
+        /// The animal shapes sold up to save version 6 (D31 A / D32 A, retired by D39 = B on 2026-11-29), with their prices (the
+        /// Bolinha was free). Part of the save format: never change an entry.
+        /// </summary>
+        public static readonly RetiredLook[] ShapesBeforeV7 =
+        {
+            new RetiredLook(ShapeBeforeV4, 0), new RetiredLook("chick", 300), new RetiredLook("bunny", 1000),
+            new RetiredLook("froggy", 1600), new RetiredLook("penguin", 2400),
+        };
+
+        /// <summary>
+        /// Versions 1 to 6 to 7 (D39 = B, 2026-11-29: the shop sells only the Bibopzi's paints and accessories): every retired
+        /// skin and shape the save owns is given back at its price (once each, whatever the list holds) and dropped; one that
+        /// was worn is replaced by the free default (the world color, Bibopzi). Returns the coins given back. A Pintinho that a
+        /// version-4 save kept for free (D31 A) is paid back too: the game was only in testing, and the rule stays simple.
+        /// </summary>
+        public static int RetireOldLooks(SaveData save)
+        {
+            if (save == null)
+            {
+                return 0;
+            }
+
+            long refund = 0;
+            save.skins = Retire(save.skins, SkinsBeforeV7, ref refund);
+            save.ownedShapes = Retire(save.ownedShapes, ShapesBeforeV7, ref refund);
+            if (IsRetired(save.skin, SkinsBeforeV7))
+            {
+                save.skin = string.Empty; // the free default, set by the catalog when the save is normalized
+            }
+
+            if (IsRetired(save.shape, ShapesBeforeV7))
+            {
+                save.shape = DefaultShape;
+            }
+
+            int given = (int)Math.Min(refund, int.MaxValue);
+            save.coins = (int)Math.Min((long)Math.Max(0, save.coins) + given, int.MaxValue);
+            return given;
+        }
+
+        private static string[] Retire(string[] owned, RetiredLook[] retired, ref long refund)
+        {
+            if (owned == null)
+            {
+                return new string[0];
+            }
+
+            var kept = new System.Collections.Generic.List<string>(owned.Length);
+            foreach (RetiredLook look in retired)
+            {
+                if (Array.IndexOf(owned, look.Id) >= 0)
+                {
+                    refund += look.Price;
+                }
+            }
+
+            foreach (string id in owned)
+            {
+                if (!IsRetired(id, retired))
+                {
+                    kept.Add(id);
+                }
+            }
+
+            return kept.ToArray();
+        }
+
+        private static bool IsRetired(string id, RetiredLook[] retired)
+        {
+            return !string.IsNullOrEmpty(id) && Array.Exists(retired, look => look.Id == id);
         }
 
         /// <summary>
@@ -332,6 +428,7 @@ namespace Claybreak
                         SaveMigration.AddOwnedShapes(parsed);
                         break;
                     case 5:
+                    case 6:
                     case SaveData.CurrentVersion:
                         parsed = JsonUtility.FromJson<SaveData>(json);
                         break;
@@ -348,6 +445,12 @@ namespace Claybreak
                 if (probe.version < 6)
                 {
                     SaveMigration.DefaultToBibopzi(parsed);
+                }
+
+                // Every version before 7 could own the retired skins and shapes: their coins come back (D39 = B, 2026-11-29).
+                if (probe.version < 7)
+                {
+                    SaveMigration.RetireOldLooks(parsed);
                 }
 
                 fromVersion = probe.version;

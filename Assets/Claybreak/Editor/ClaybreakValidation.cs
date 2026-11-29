@@ -935,35 +935,37 @@ namespace Claybreak.Editor
                 }
             }
 
-            // Every save before version 5 migrates to these ids: they must stay on offer, or those players silently lose their
-            // shape (the Pintinho a version-4 player wore is kept without paying, D31 A).
-            foreach (string id in SaveMigration.ShapesBeforeV5)
+            // D39 = B (save version 7): the retired skins and shapes are paid back when a save migrates, so none may be on offer
+            // again under its old id (a player would be paid for it and then own it for nothing).
+            foreach (SaveMigration.RetiredLook look in SaveMigration.SkinsBeforeV7)
             {
-                if (catalog.ShapeIndexOf(id) < 0)
+                if (catalog.SkinIndexOf(look.Id) >= 0)
                 {
-                    failures.Add($"the catalog must keep the shape '{id}' older saves migrate to");
+                    failures.Add($"the retired skin '{look.Id}' is paid back by the save migration: give a new look a new id");
                 }
             }
 
-            // Save version 6 (2026-11-25): Bibopzi is the free default every new and migrated save wears; the Bolinha, the old
-            // default, stays free (older saves own it and may go back to it).
+            foreach (SaveMigration.RetiredLook look in SaveMigration.ShapesBeforeV7)
+            {
+                if (catalog.ShapeIndexOf(look.Id) >= 0)
+                {
+                    failures.Add($"the retired shape '{look.Id}' is paid back by the save migration: give a new look a new id");
+                }
+            }
+
+            // Save version 6 (2026-11-25): Bibopzi is the free default every new and migrated save wears.
             if (catalog.Shapes[0].id != SaveMigration.DefaultShape || catalog.Shapes[0].price != 0)
             {
                 failures.Add($"the first crowd shape must be the free default '{SaveMigration.DefaultShape}'");
             }
 
-            int oldDefault = catalog.ShapeIndexOf(SaveMigration.ShapeBeforeV4);
-            if (oldDefault >= 0 && catalog.Shapes[oldDefault].price != 0)
-            {
-                failures.Add($"the old default shape '{SaveMigration.ShapeBeforeV4}' must stay free (older saves wore it without buying it)");
-            }
-
-            // RT-6t.20: every shape has its two shop figure layers, generated from its own mesh.
+            // RT-6t.20: every shape has its shop figure layers, generated from its own mesh (D39: and the parts layer).
             foreach (CrowdShapeOption shape in catalog.Shapes)
             {
-                if (shape.figureBody == null || shape.figureDetail == null
+                if (shape.figureBody == null || shape.figureDetail == null || shape.figureParts == null
                     || AssetDatabase.GetAssetPath(shape.figureBody) != ShapeFigures.BodyPath(shape.id)
-                    || AssetDatabase.GetAssetPath(shape.figureDetail) != ShapeFigures.DetailPath(shape.id))
+                    || AssetDatabase.GetAssetPath(shape.figureDetail) != ShapeFigures.DetailPath(shape.id)
+                    || AssetDatabase.GetAssetPath(shape.figureParts) != ShapeFigures.PartsPath(shape.id))
                 {
                     failures.Add($"crowd shape '{shape.id}' needs its generated shop figures ({ShapeFigures.Folder})");
                 }

@@ -54,8 +54,8 @@ namespace Claybreak.Tests
             Assert.AreEqual(expected, Triangles(Keep(UnitShapeRecipes.Pinguim(eyes))));
         }
 
-        // No shape sold passes its level's budget, and the heaviest one is the v3 crowd Bibopzi (RT-6v3.4a: 800-1200, what the
-        // 3x device gate measured with 300 units; before, the Pintinho's 492): a heavier shape needs a new gate.
+        // No shape sold passes its level's budget, and the heaviest one is the chef hat (D39 = B: 1144 of 1200, what the 3x device
+        // gate of 2026-11-29 measured with 300 units; before, the crowd Bibopzi's 1028): a heavier shape needs a new gate.
         [Test]
         public void NoShapeOnOfferPassesItsBudgetAndTheGatedOneIsTheHeaviest()
         {
@@ -72,62 +72,73 @@ namespace Claybreak.Tests
                 }
             }
 
-            Assert.AreEqual(SaveMigration.DefaultShape, heaviestId, "the gated shape is the heaviest on offer");
+            Assert.AreEqual("chef", heaviestId, "the gated shape is the heaviest on offer");
             Assert.LessOrEqual(heaviest, UnitShapeAssets.Budget(UnitShapeAssets.ShapeLevel.Crowd).y);
         }
 
-        // The user's criterion (D31 A): each shape reads from afar. At crowd distance mostly the outline is left, so every pair
-        // of shapes must differ in height, width or height-to-width by at least 15%.
+        // The user's criterion (D31 A), for the accessories of D39 = B: the body is the same robot, so the piece on the head must
+        // read from afar. Above the head line every pair of shapes differs in width, height or height-to-width by 15% or more.
+        public const float HeadPieceFrom = 0.6f;
+
         [Test]
-        public void EveryPairOfShapesHasADifferentOutline()
+        public void EveryPairOfShapesHasADifferentHeadPiece()
         {
-            var sizes = new List<(string id, Vector3 size)>();
+            var sizes = new List<(string id, Vector2 size)>();
             foreach (WorldContent.ShapeDefinition shape in WorldContent.Shapes)
             {
-                sizes.Add((shape.Id, Keep(shape.Asset.Build()).bounds.size));
+                Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
+                Vector2 max = new Vector2(float.MinValue, HeadPieceFrom);
+                foreach (Vector3 v in Keep(shape.Asset.Build()).vertices)
+                {
+                    if (v.y > HeadPieceFrom)
+                    {
+                        min = Vector2.Min(min, new Vector2(v.x, v.y));
+                        max = Vector2.Max(max, new Vector2(v.x, v.y));
+                    }
+                }
+
+                sizes.Add((shape.Id, new Vector2(max.x - min.x, max.y - HeadPieceFrom)));
             }
 
             for (int a = 0; a < sizes.Count; a++)
             {
                 for (int b = a + 1; b < sizes.Count; b++)
                 {
-                    float height = Ratio(sizes[a].size.y, sizes[b].size.y);
                     float width = Ratio(sizes[a].size.x, sizes[b].size.x);
+                    float height = Ratio(sizes[a].size.y, sizes[b].size.y);
                     float aspect = Ratio(sizes[a].size.y / sizes[a].size.x, sizes[b].size.y / sizes[b].size.x);
                     float best = Mathf.Max(height, Mathf.Max(width, aspect));
-                    Debug.Log($"[ShapeOutline] {sizes[a].id} vs {sizes[b].id}: height x{height:0.00}, width x{width:0.00}, aspect x{aspect:0.00}");
-                    Assert.GreaterOrEqual(best, 1.15f, $"{sizes[a].id} and {sizes[b].id} have the same outline ({sizes[a].size} vs {sizes[b].size})");
+                    Debug.Log($"[ShapeOutline] {sizes[a].id} vs {sizes[b].id}: head width x{width:0.00}, height x{height:0.00}, aspect x{aspect:0.00}");
+                    Assert.GreaterOrEqual(best, 1.15f, $"{sizes[a].id} and {sizes[b].id} wear the same outline on the head ({sizes[a].size} vs {sizes[b].size})");
                 }
             }
         }
 
         private static float Ratio(float a, float b) => Mathf.Max(a, b) / Mathf.Max(1e-4f, Mathf.Min(a, b));
 
-        // Each shape hops its own way (D31 A): no two shapes share the same hop speed and height.
+        // D39 = B: the accessories are the Bibopzi, so they hop like it (the ficha says the animals' own hops are lost).
         [Test]
-        public void EveryShapeHopsItsOwnWay()
+        public void EveryAccessoryHopsLikeTheBibopzi()
         {
-            WorldContent.ShapeDefinition[] shapes = WorldContent.Shapes;
-            for (int a = 0; a < shapes.Length; a++)
+            SwarmMotionSettings bibopzi = WorldContent.Shapes[0].Motion;
+            foreach (WorldContent.ShapeDefinition shape in WorldContent.Shapes)
             {
-                for (int b = a + 1; b < shapes.Length; b++)
-                {
-                    SwarmMotionSettings x = shapes[a].Motion;
-                    SwarmMotionSettings y = shapes[b].Motion;
-                    bool same = Mathf.Approximately(x.Frequency, y.Frequency) || Mathf.Approximately(x.HopHeight, y.HopHeight);
-                    Assert.IsFalse(same, $"{shapes[a].Id} and {shapes[b].Id} hop alike");
-                }
+                Assert.AreEqual(bibopzi.Frequency, shape.Motion.Frequency, shape.Id);
+                Assert.AreEqual(bibopzi.HopHeight, shape.Motion.HopHeight, shape.Id);
+                Assert.AreEqual(bibopzi.LandSquash, shape.Motion.LandSquash, shape.Id);
             }
         }
 
-        // D32 A: BALL free, CHICK 300, BUNNY 1000, FROGGY 1600, PENGUIN 2400 (total 5300), in that order. 2026-11-25 (user):
-        // BIBOPZI replaces BALL as the default, first and free; BALL stays on offer, still free.
+        // D39 = B (2026-11-29): BIBOPZI free and first, then CHEF BOP 300, HELI BOP 1000, FIREBOP 1600 (the first three old
+        // shape prices); the paints at the first six old skin prices.
         [Test]
         public void PricesAreTheUsersDecision()
         {
-            CollectionAssert.AreEqual(new[] { "bibopzi", "ball", "chick", "bunny", "froggy", "penguin" },
-                System.Array.ConvertAll(WorldContent.Shapes, s => s.Id));
-            CollectionAssert.AreEqual(new[] { 0, 0, 300, 1000, 1600, 2400 }, System.Array.ConvertAll(WorldContent.Shapes, s => s.Price));
+            CollectionAssert.AreEqual(new[] { "bibopzi", "chef", "heli", "fire" }, System.Array.ConvertAll(WorldContent.Shapes, s => s.Id));
+            CollectionAssert.AreEqual(new[] { 0, 300, 1000, 1600 }, System.Array.ConvertAll(WorldContent.Shapes, s => s.Price));
+            CollectionAssert.AreEqual(new[] { "mint-chip", "blueprint", "grape", "sorbet", "banana", "bubble-pop" },
+                System.Array.ConvertAll(WorldContent.Skins, s => s.Id));
+            CollectionAssert.AreEqual(new[] { 150, 300, 500, 800, 1200, 1600 }, System.Array.ConvertAll(WorldContent.Skins, s => s.Price));
             Assert.AreEqual(SaveMigration.DefaultShape, WorldContent.Shapes[0].Id);
         }
 

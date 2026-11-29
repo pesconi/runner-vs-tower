@@ -150,12 +150,12 @@ namespace Claybreak.Tests
                     Press("Ui/Screens/Shop/Safe/TabELITES");
                     break;
                 case "loja-skins":
-                    Press("Ui/Screens/Shop/Safe/TabSKINS");
+                    Press("Ui/Screens/Shop/Safe/TabPAINTS");
                     break;
                 case "loja-formas":
                     // RT-6t.20: the SHAPES tab with one shape bought (BIBOPZI and BALL free, CHICK worn, the rest at their price).
                     progress.TryBuyShape(2);
-                    Press("Ui/Screens/Shop/Safe/TabSHAPES");
+                    Press("Ui/Screens/Shop/Safe/TabHATS");
                     break;
                 case "mundos":
                     screens.ShowWorlds(progress);

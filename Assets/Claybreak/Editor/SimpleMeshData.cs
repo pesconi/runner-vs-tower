@@ -30,6 +30,8 @@ namespace Claybreak.Editor
             public string srgb;
             public float[] linear;
             public bool tint;
+            [Tooltip("Takes the paint's second color (the kit's vinyl accent, UV3.x = 1; D39, universo-bibopzi).")]
+            public bool accent;
         }
 
         [Serializable]
@@ -206,7 +208,10 @@ namespace Claybreak.Editor
             return problems;
         }
 
-        /// <summary>The mesh: one submesh, 16-bit indices, vertex colors with the tint mask in alpha, UV and the UV2 marks.</summary>
+        /// <summary>
+        /// The mesh: one submesh, 16-bit indices, vertex colors with the tint mask in alpha, UV, the UV2 marks and UV3.x the
+        /// accent weight (1 on the palette's accent colors: the paint's second color, <c>ToonVinylAccent</c>).
+        /// </summary>
         public Mesh ToMesh()
         {
             int n = raw.vertexCount;
@@ -215,6 +220,7 @@ namespace Claybreak.Editor
             var uv = new Vector2[n];
             var marks = new List<Vector4>(n);
             var colors = new Color32[n];
+            var accent = new List<Vector2>(n);
             var palette = Array.ConvertAll(raw.palette, ToColor32);
             for (int i = 0; i < n; i++)
             {
@@ -223,6 +229,7 @@ namespace Claybreak.Editor
                 uv[i] = new Vector2(raw.uv[2 * i], raw.uv[2 * i + 1]);
                 marks.Add(new Vector4(raw.uv2[4 * i], raw.uv2[4 * i + 1], raw.uv2[4 * i + 2], raw.uv2[4 * i + 3]));
                 colors[i] = palette[raw.colors[i]];
+                accent.Add(new Vector2(raw.palette[raw.colors[i]].accent ? 1f : 0f, 0f));
             }
 
             var mesh = new Mesh { name = raw.name, indexFormat = IndexFormat.UInt16 };
@@ -230,6 +237,7 @@ namespace Claybreak.Editor
             mesh.normals = normals;
             mesh.uv = uv;
             mesh.SetUVs(1, marks);
+            mesh.SetUVs(JungleDegree.StudioKit.Toon.ToonVinylAccent.UvChannel, accent);
             mesh.colors32 = colors;
             mesh.SetTriangles(raw.indices, 0, true);
             return mesh;

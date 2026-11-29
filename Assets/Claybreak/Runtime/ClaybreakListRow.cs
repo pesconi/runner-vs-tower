@@ -7,7 +7,8 @@ namespace Claybreak
 {
     /// <summary>
     /// One row of a menu list (shop item, world): a light card with a title, a detail, an optional color swatch or shape
-    /// figure (RT-6t.20: two layers, the body tinted with the army's color and the fixed details over it) and one
+    /// figure (RT-6t.20: the body tinted with the army's color, D39: the parts tinted with the paint's second color, and the
+    /// fixed details over them) and one
     /// button (price, action or a seal when owned). Built by the scene builder, one per catalog entry, so the lists grow
     /// with the data. RT-6t.17: TextMeshPro labels; the button's slab follows its color.
     /// </summary>
@@ -18,11 +19,12 @@ namespace Claybreak
         [SerializeField] private Image swatch;
         [SerializeField] private Image figureBody;
         [SerializeField] private Image figureDetail;
+        [SerializeField] private Image figureParts;
         [SerializeField] private Button button;
         [SerializeField] private TMP_Text buttonLabel;
 
         public bool HasParts => title != null && detail != null && swatch != null && figureBody != null && figureDetail != null
-            && button != null && buttonLabel != null;
+            && figureParts != null && button != null && buttonLabel != null;
         public Button Button => button;
         public TMP_Text ButtonLabel => buttonLabel;
 
@@ -43,6 +45,7 @@ namespace Claybreak
             swatch.gameObject.SetActive(false);
             figureBody.gameObject.SetActive(false);
             figureDetail.gameObject.SetActive(false);
+            figureParts.gameObject.SetActive(false);
         }
 
         public void ShowSwatch(Color color)
@@ -51,13 +54,19 @@ namespace Claybreak
             swatch.gameObject.SetActive(true);
         }
 
-        /// <summary>Shows a shape figure: the body layer in <paramref name="tint"/>, the detail layer over it as drawn.</summary>
-        public void ShowFigure(Sprite body, Sprite details, Color tint)
+        /// <summary>
+        /// Shows a shape figure: the body layer in <paramref name="tint"/>, the parts layer in <paramref name="partsTint"/> (D39),
+        /// the detail layer over them as drawn.
+        /// </summary>
+        public void ShowFigure(Sprite body, Sprite parts, Sprite details, Color tint, Color partsTint)
         {
             figureBody.sprite = body;
             figureBody.color = tint;
+            figureParts.sprite = parts;
+            figureParts.color = partsTint;
             figureDetail.sprite = details;
             figureBody.gameObject.SetActive(body != null);
+            figureParts.gameObject.SetActive(parts != null);
             figureDetail.gameObject.SetActive(details != null);
         }
 

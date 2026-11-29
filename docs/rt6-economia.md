@@ -3,12 +3,12 @@
 Preços e curvas **[P]** do catálogo (`WorldContent.WriteCatalog`), jogados por um jogador simulado com as
 regras reais (`Progression`). Premissas **[I]** (sem analytics ainda, D4):
 
-- corrida = pista até a linha de tiro ÷ velocidade da fase (ritmo x1,3, RT-6t.15; média 12,8 s por fase jogada); depois dela, assalto + resultado em 39 s na vitória e 19 s na derrota;
+- corrida = pista até a linha de tiro ÷ velocidade da fase (ritmo x1,3, RT-6t.15; média 13,0 s por fase jogada); depois dela, assalto + resultado em 39 s na vitória e 19 s na derrota;
 - 80% de vitórias; 60 unidades na linha de tiro, 40% sobrevivem (2 estrelas);
 - compra o mais barato que puder, upgrades antes de elites, skins e formas; joga os 4 mundos em ordem (40 fases)
   e, depois do último, fica nas voltas dele (cada volta 25% mais forte e 25% mais rica).
 
-Média: **425 moedas por minuto** de jogo.
+Média: **368 moedas por minuto** de jogo.
 
 | Mundo | Primeira passada termina em | Fases jogadas | Moedas ganhas até ali |
 |---|---|---|---|
@@ -45,29 +45,26 @@ Média: **425 moedas por minuto** de jogo.
 | 24 | GATE BOOST 6 | 950 | 42 | 33,6 | 0 |
 | 25 | SPRINTER | 600 | 43 | 34,5 | 0 |
 | 26 | WARDEN | 900 | 45 | 36,2 | 0 |
-| 27 | skin CORAL | 150 | 45 | 36,2 | 0 |
-| 28 | skin MANGO | 300 | 47 | 37,6 | 0 |
-| 29 | skin SKY | 500 | 48 | 38,5 | 0 |
-| 30 | skin LILAC | 800 | 50 | 40,2 | 1 |
-| 31 | skin INDIGO | 1200 | 52 | 41,5 | 1 |
-| 32 | skin LAGOON | 1500 | 55 | 44,0 | 1 |
-| 33 | skin BERRY | 2000 | 59 | 47,1 | 1 |
-| 34 | skin BUBBLEGUM | 2500 | 63 | 50,3 | 2 |
-| 35 | shape CHICK | 300 | 64 | 51,1 | 2 |
-| 36 | shape BUNNY | 1000 | 66 | 52,4 | 2 |
-| 37 | shape FROGGY | 1600 | 69 | 54,9 | 2 |
-| 38 | shape PENGUIN | 2400 | 73 | 58,1 | 2 |
+| 27 | skin MINT CHIP | 150 | 45 | 36,2 | 0 |
+| 28 | skin BLUEPRINT | 300 | 47 | 37,6 | 0 |
+| 29 | skin GRAPE | 500 | 48 | 38,5 | 0 |
+| 30 | skin SORBET | 800 | 50 | 40,2 | 1 |
+| 31 | skin BANANA | 1200 | 52 | 41,5 | 1 |
+| 32 | skin BUBBLE POP | 1600 | 55 | 44,0 | 1 |
+| 33 | shape CHEF BOP | 300 | 57 | 45,4 | 1 |
+| 34 | shape HELI BOP | 1000 | 58 | 46,2 | 1 |
+| 35 | shape FIREBOP | 1600 | 62 | 49,4 | 1 |
 
-Total: **24680 moedas**, tudo comprado em **58 minutos** (73 fases).
+Total: **17880 moedas**, tudo comprado em **49 minutos** (62 fases).
 
 ## Sensibilidade
 
-- Primeira passada do world1 (10 fases, sem comprar): **1663 moedas** = 7% da loja (24680).
-- Primeira passada do world2 (10 fases, sem comprar): **2607 moedas** = 11% da loja (24680).
-- Primeira passada do world3 (10 fases, sem comprar): **3703 moedas** = 15% da loja (24680).
-- Primeira passada do world4 (10 fases, sem comprar): **5008 moedas** = 20% da loja (24680).
-- Preços x0,75: tudo comprado em **51 minutos** (64 fases, volta 2).
-- Preços x1,5: tudo comprado em **70 minutos** (88 fases, volta 4).
+- Primeira passada do world1 (10 fases, sem comprar): **1663 moedas** = 9% da loja (17880).
+- Primeira passada do world2 (10 fases, sem comprar): **2607 moedas** = 15% da loja (17880).
+- Primeira passada do world3 (10 fases, sem comprar): **3703 moedas** = 21% da loja (17880).
+- Primeira passada do world4 (10 fases, sem comprar): **5008 moedas** = 28% da loja (17880).
+- Preços x0,75: tudo comprado em **42 minutos** (53 fases, volta 1).
+- Preços x1,5: tudo comprado em **59 minutos** (74 fases, volta 2).
 
 Vieses conhecidos: a taxa de vitória e os sobreviventes não mudam com os upgrades nem com as voltas mais
 fortes, e a renda futura de anúncio recompensado e recompensa diária (RT-7) não entra.

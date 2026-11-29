@@ -112,6 +112,17 @@ namespace Claybreak.Editor
             new Entry("Bibopzi", ShapeLevel.Crowd, BibopziData + "crowd.json", UnitShapeRecipes.BibopziOrange),
             new Entry("BibopziDetail", ShapeLevel.Detail, BibopziData + "detail.json", UnitShapeRecipes.BibopziOrange),
             new Entry("BibopziReserve", ShapeLevel.Reserve, BibopziData + "reserve.json", UnitShapeRecipes.BibopziOrange),
+            // D39 = B (2026-11-29): the shop's accessories, the same Bibopzi with a piece in place of the spring, in the same
+            // three levels (Tools/blender/bibopzi.py variants).
+            new Entry("BibopziChef", ShapeLevel.Crowd, BibopziData + "chef_crowd.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziChefDetail", ShapeLevel.Detail, BibopziData + "chef_detail.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziChefReserve", ShapeLevel.Reserve, BibopziData + "chef_reserve.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziHeli", ShapeLevel.Crowd, BibopziData + "heli_crowd.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziHeliDetail", ShapeLevel.Detail, BibopziData + "heli_detail.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziHeliReserve", ShapeLevel.Reserve, BibopziData + "heli_reserve.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziFire", ShapeLevel.Crowd, BibopziData + "fire_crowd.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziFireDetail", ShapeLevel.Detail, BibopziData + "fire_detail.json", UnitShapeRecipes.BibopziOrange),
+            new Entry("BibopziFireReserve", ShapeLevel.Reserve, BibopziData + "fire_reserve.json", UnitShapeRecipes.BibopziOrange),
         };
 
         /// <summary>The generated entry called <paramref name="id"/> (an unknown id is a programming error).</summary>
@@ -154,6 +165,12 @@ namespace Claybreak.Editor
             if (!mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord1))
             {
                 mesh.SetUVs(1, new System.Collections.Generic.List<Vector4>(new Vector4[n]));
+            }
+
+            // D39: the crowd material reads the accent weight (UV3.x); a recipe shape has no accent parts.
+            if (!mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord2))
+            {
+                mesh.SetUVs(JungleDegree.StudioKit.Toon.ToonVinylAccent.UvChannel, new System.Collections.Generic.List<Vector2>(new Vector2[n]));
             }
 
             return mesh;

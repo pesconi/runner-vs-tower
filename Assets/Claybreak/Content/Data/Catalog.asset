@@ -124,39 +124,38 @@ MonoBehaviour:
   - id: clay
     title: WORLD COLOR
     color: {r: 0.95, g: 0.55, b: 0.18, a: 1}
+    partsColor: {r: 0, g: 0, b: 0, a: 0}
     price: 0
-  - id: ember
-    title: CORAL
-    color: {r: 1, g: 0.5411765, b: 0.36078432, a: 1}
+  - id: mint-chip
+    title: MINT CHIP
+    color: {r: 0.56078434, g: 0.8901961, b: 0.8392157, a: 1}
+    partsColor: {r: 0.41960785, g: 0.25882354, b: 0.19607843, a: 1}
     price: 150
-  - id: moss
-    title: MANGO
-    color: {r: 1, g: 0.7882353, b: 0.2901961, a: 1}
+  - id: blueprint
+    title: BLUEPRINT
+    color: {r: 0.29803923, g: 0.47058824, b: 0.9411765, a: 1}
+    partsColor: {r: 1, g: 0.8235294, b: 0.24705882, a: 1}
     price: 300
-  - id: slate
-    title: SKY
-    color: {r: 0.43529412, g: 0.65882355, b: 1, a: 1}
+  - id: grape
+    title: GRAPE
+    color: {r: 0.6117647, g: 0.41960785, b: 1, a: 1}
+    partsColor: {r: 1, g: 0.8235294, b: 0.24705882, a: 1}
     price: 500
-  - id: bone
-    title: LILAC
-    color: {r: 0.7254902, g: 0.54901963, b: 0.9411765, a: 1}
+  - id: sorbet
+    title: SORBET
+    color: {r: 1, g: 0.7058824, b: 0.5411765, a: 1}
+    partsColor: {r: 0.18431373, g: 0.7019608, b: 0.76862746, a: 1}
     price: 800
-  - id: ink
-    title: INDIGO
-    color: {r: 0.23921569, g: 0.22745098, b: 0.4862745, a: 1}
+  - id: banana
+    title: BANANA
+    color: {r: 1, g: 0.84705883, b: 0.2901961, a: 1}
+    partsColor: {r: 0.24705882, g: 0.54901963, b: 1, a: 1}
     price: 1200
-  - id: mire
-    title: LAGOON
-    color: {r: 0.18431373, g: 0.7019608, b: 0.76862746, a: 1}
-    price: 1500
-  - id: cinder
-    title: BERRY
-    color: {r: 0.8784314, g: 0.3372549, b: 0.60784316, a: 1}
-    price: 2000
-  - id: frost
-    title: BUBBLEGUM
-    color: {r: 1, g: 0.61960787, b: 0.8235294, a: 1}
-    price: 2500
+  - id: bubble-pop
+    title: BUBBLE POP
+    color: {r: 0.76862746, g: 0.60784316, b: 1, a: 1}
+    partsColor: {r: 0.49803922, g: 0.8901961, b: 0.72156864, a: 1}
+    price: 1600
   shapes:
   - id: bibopzi
     title: BIBOPZI
@@ -174,86 +173,62 @@ MonoBehaviour:
     leaderOutline: {fileID: 4300000, guid: 18f9a33bc52e84048808d2a5768720ec, type: 2}
     figureBody: {fileID: 21300000, guid: 831ba089a26124448af4937295bb0823, type: 3}
     figureDetail: {fileID: 21300000, guid: ff1c5be5d57117c4992fa820d1081971, type: 3}
-  - id: ball
-    title: BALL
-    mesh: {fileID: 4300000, guid: 3492d2dda05ae874b91f0decb7196476, type: 2}
-    leaderMesh: {fileID: 0}
-    price: 0
-    motion:
-      Frequency: 9.5
-      HopHeight: 0.2
-      SquashBase: 0.8
-      SquashAmount: 0.32
-      ForwardLean: 0.12
-      LandSquash: 0
-      RiseStretch: 0
-    leaderOutline: {fileID: 4300000, guid: 006586ccfedc6c742afbaf9dc95d2e77, type: 2}
-    figureBody: {fileID: 21300000, guid: 8e2e64665a09e44419a0d14d054c9fa9, type: 3}
-    figureDetail: {fileID: 21300000, guid: 478c38073e177f64cbd454b7205387ee, type: 3}
-  - id: chick
-    title: CHICK
-    mesh: {fileID: 4300000, guid: 8cb3313dda0ba81449f15ea8919ed45c, type: 2}
-    leaderMesh: {fileID: 0}
+    figureParts: {fileID: 21300000, guid: 8201f8f2e2992e44dab8b344ac0eb630, type: 3}
+    partsOwnColor: {r: 1, g: 0.5411765, b: 0.23921569, a: 1}
+  - id: chef
+    title: CHEF BOP
+    mesh: {fileID: 4300000, guid: 5eb97db9d9bee224196231a469715de7, type: 2}
+    leaderMesh: {fileID: 4300000, guid: 5e1af4ce630f0a54d9d6c27137bfc917, type: 2}
     price: 300
     motion:
-      Frequency: 11
-      HopHeight: 0.15
-      SquashBase: 0.82
-      SquashAmount: 0.28
-      ForwardLean: 0.2
-      LandSquash: 0
-      RiseStretch: 0
-    leaderOutline: {fileID: 4300000, guid: 39f0d7b6ccfce714fa524db41dd9dda2, type: 2}
-    figureBody: {fileID: 21300000, guid: db0e1c513788fdc448a3a76015cf575c, type: 3}
-    figureDetail: {fileID: 21300000, guid: 6e31634458c2d9d49bf5cd5bfdc917b9, type: 3}
-  - id: bunny
-    title: BUNNY
-    mesh: {fileID: 4300000, guid: d6ee4835431f06645b101b1f0be46dbd, type: 2}
-    leaderMesh: {fileID: 0}
+      Frequency: 8
+      HopHeight: 0.24
+      SquashBase: 0.86
+      SquashAmount: 0.24
+      ForwardLean: 0.06
+      LandSquash: 0.12
+      RiseStretch: 0.1
+    leaderOutline: {fileID: 4300000, guid: 668eaa90b4357d34eab0a3b8d9da8cc8, type: 2}
+    figureBody: {fileID: 21300000, guid: 1a992769ff78d844ea04ccc4d7853747, type: 3}
+    figureDetail: {fileID: 21300000, guid: 7e5ed74ec5259834b9c80b3ba32219e1, type: 3}
+    figureParts: {fileID: 21300000, guid: fd9602c6e97c07c449930bc0cb008871, type: 3}
+    partsOwnColor: {r: 1, g: 0.5411765, b: 0.23921569, a: 1}
+  - id: heli
+    title: HELI BOP
+    mesh: {fileID: 4300000, guid: f6bc549c710fbd849845c1a7cd62b2aa, type: 2}
+    leaderMesh: {fileID: 4300000, guid: 2e8b04a10ff8a70438b2431db8a33f4b, type: 2}
     price: 1000
     motion:
-      Frequency: 6.5
-      HopHeight: 0.42
-      SquashBase: 0.7
-      SquashAmount: 0.5
-      ForwardLean: 0.08
-      LandSquash: 0
-      RiseStretch: 0
-    leaderOutline: {fileID: 4300000, guid: 1e5c74b05b6ede4438ffbd401c2b8e78, type: 2}
-    figureBody: {fileID: 21300000, guid: 2a41ee385cef2b64493fba64df94f767, type: 3}
-    figureDetail: {fileID: 21300000, guid: 4630115ec3020ae418cbf31d205440d2, type: 3}
-  - id: froggy
-    title: FROGGY
-    mesh: {fileID: 4300000, guid: 0bcc3faa76a8a5948b87ec4c3943eca0, type: 2}
-    leaderMesh: {fileID: 0}
+      Frequency: 8
+      HopHeight: 0.24
+      SquashBase: 0.86
+      SquashAmount: 0.24
+      ForwardLean: 0.06
+      LandSquash: 0.12
+      RiseStretch: 0.1
+    leaderOutline: {fileID: 4300000, guid: b04e76b5457c3374fa121e34a7b81d77, type: 2}
+    figureBody: {fileID: 21300000, guid: e35837ffee9568b44b34070b0fdef412, type: 3}
+    figureDetail: {fileID: 21300000, guid: 32ade7a3da68ed5438197b86936f3cea, type: 3}
+    figureParts: {fileID: 21300000, guid: a28061bf4a5077645a4a60541bdff58d, type: 3}
+    partsOwnColor: {r: 1, g: 0.5411765, b: 0.23921569, a: 1}
+  - id: fire
+    title: FIREBOP
+    mesh: {fileID: 4300000, guid: 8e813273686d89e4bb7ad1b1a1518c12, type: 2}
+    leaderMesh: {fileID: 4300000, guid: d2d8d806a01c59f46a98dab08ae33969, type: 2}
     price: 1600
     motion:
-      Frequency: 5.5
-      HopHeight: 0.3
-      SquashBase: 0.6
-      SquashAmount: 0.6
-      ForwardLean: 0.18
-      LandSquash: 0
-      RiseStretch: 0
-    leaderOutline: {fileID: 4300000, guid: 7c3e327b5e01e1b4ab001be8f724998b, type: 2}
-    figureBody: {fileID: 21300000, guid: 2a9e032d59304e34a984c3406b2b8e2b, type: 3}
-    figureDetail: {fileID: 21300000, guid: dca5a3bdca1f6d34ebe975ff2e2cac3c, type: 3}
-  - id: penguin
-    title: PENGUIN
-    mesh: {fileID: 4300000, guid: a1b80d0e1217520449d6309d045b5bbc, type: 2}
-    leaderMesh: {fileID: 0}
-    price: 2400
-    motion:
-      Frequency: 14
-      HopHeight: 0.05
-      SquashBase: 0.94
-      SquashAmount: 0.1
-      ForwardLean: 0
-      LandSquash: 0
-      RiseStretch: 0
-    leaderOutline: {fileID: 4300000, guid: a58aaa5d103cf644cab2cc11926b607f, type: 2}
-    figureBody: {fileID: 21300000, guid: c566c469ed282d848981348bfca409c5, type: 3}
-    figureDetail: {fileID: 21300000, guid: 4617acc69d046a34484e51102f3d7f72, type: 3}
+      Frequency: 8
+      HopHeight: 0.24
+      SquashBase: 0.86
+      SquashAmount: 0.24
+      ForwardLean: 0.06
+      LandSquash: 0.12
+      RiseStretch: 0.1
+    leaderOutline: {fileID: 4300000, guid: 8116dda36625aa74cb1961974846ff3f, type: 2}
+    figureBody: {fileID: 21300000, guid: c11102d27f005d1478961b228f85b35d, type: 3}
+    figureDetail: {fileID: 21300000, guid: 8dea3f5215cdf3247a4a3991d3679025, type: 3}
+    figureParts: {fileID: 21300000, guid: c234063d91ff05a4f8dc047a72085853, type: 3}
+    partsOwnColor: {r: 1, g: 0.5411765, b: 0.23921569, a: 1}
   loadoutSlots: 2
   specialEvery: 3
   worldsFooter: MORE WORLDS SOON

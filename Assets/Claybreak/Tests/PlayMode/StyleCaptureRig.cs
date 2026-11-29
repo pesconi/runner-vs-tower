@@ -198,6 +198,7 @@ namespace Claybreak.Tests
             flow.Crowd.Wear(worldColor);
             var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<ClaybreakCatalog>(CatalogPath);
             flow.Crowd.UseShape(catalog.Shapes[0]);
+            JungleDegree.StudioKit.Toon.ToonVinylAccent.Clear(); // D39 = B: the world color keeps the parts' own color
             Camera view = flow.Crowd.CameraRig.GetComponent<Camera>();
             using var shot = new ShapeSkinCaptureTests.Shot(view, RunWidth, RunHeight);
             yield return Frames(FrameRate * 2);
@@ -240,10 +241,15 @@ namespace Claybreak.Tests
             if (Measure)
             {
                 // RT-6v3.3: the D36 contrast is about the world's own crowd color: the device-gate level wears the dearest skin
-                // (the load is the same), so the measured assault puts the default skin back before the units take off.
+                // and the heaviest shape (the load is the same), so the measured assault puts the default skin back before the
+                // units take off; D39 = B: and the default shape, with the parts in their own color (the chef's white hat
+                // would otherwise be measured as the crowd).
                 Assert.IsTrue(flow.Progress.TryWearSkin(0));
                 flow.Crowd.Wear(flow.Progress.CrowdColorIn(world - 1));
                 flow.Field.Wear(flow.Progress.CrowdColorIn(world - 1));
+                flow.Crowd.UseShape(flow.Progress.Catalog.Shapes[0]);
+                flow.Field.UseShape(flow.Progress.Catalog.Shapes[0]);
+                JungleDegree.StudioKit.Toon.ToonVinylAccent.Clear();
             }
 
             Camera view = flow.Crowd.CameraRig.GetComponent<Camera>();

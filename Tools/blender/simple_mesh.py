@@ -30,10 +30,12 @@ def srgb_to_linear(c):
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
 
-def palette_entry(name, hex_rgb, tint):
-    """A palette color: hex sRGB (the character sheet's value) stored as linear floats; tint = takes the skin."""
+def palette_entry(name, hex_rgb, tint, accent=False):
+    """A palette color: hex sRGB (the character sheet's value) stored as linear floats; tint = takes the skin (the paint's
+    body color); accent = takes the paint's second color (two-color paints). Both keys are always written."""
     r, g, b = (int(hex_rgb[i:i + 2], 16) for i in (1, 3, 5))
-    return {"name": name, "srgb": hex_rgb.upper(), "linear": [round(srgb_to_linear(x), 6) for x in (r, g, b)], "tint": tint}
+    return {"name": name, "srgb": hex_rgb.upper(), "linear": [round(srgb_to_linear(x), 6) for x in (r, g, b)], "tint": tint,
+            "accent": bool(accent)}
 
 
 def source_hash(paths):

@@ -977,7 +977,7 @@ namespace Claybreak.Editor
             RectTransform shopRoot = MenuPage("Shop", screensRect, 0.5f, out RectTransform shopPage);
             TMP_Text shopCoins = Coins(shopRoot, pill);
             Heading(shopRoot, "SHOP");
-            string[] tabNames = { "UPGRADES", "ELITES", "SKINS", "SHAPES" };
+            string[] tabNames = { "UPGRADES", "ELITES", "PAINTS", "HATS" }; // D39 = B: paints and accessories (hats)
             var tabs = new UnityEngine.Object[tabNames.Length];
             for (int i = 0; i < tabNames.Length; i++)
             {
@@ -1241,13 +1241,15 @@ namespace Claybreak.Editor
             Image swatch = Img("Swatch", rect, pill, new Vector2(1f, 1f), new Vector2(-305f, -52f), new Vector2(56f, 56f), Color.white);
             // RT-6t.20: a shape's figure in the same corner, larger (two layers: the tinted body, the details over it).
             Image figureBody = Img("FigureBody", rect, null, new Vector2(1f, 0.5f), new Vector2(-360f, 0f), new Vector2(160f, 160f), Color.white);
+            // D39: the parts layer (tinted with the paint's second color) between the body and the details.
+            Image figureParts = Img("FigureParts", rect, null, new Vector2(1f, 0.5f), new Vector2(-360f, 0f), new Vector2(160f, 160f), Color.white);
             Image figureDetail = Img("FigureDetail", rect, null, new Vector2(1f, 0.5f), new Vector2(-360f, 0f), new Vector2(160f, 160f), Color.white);
-            figureBody.preserveAspect = true;
-            figureDetail.preserveAspect = true;
-            figureBody.raycastTarget = false;
-            figureDetail.raycastTarget = false;
-            figureBody.gameObject.SetActive(false);
-            figureDetail.gameObject.SetActive(false);
+            foreach (Image layer in new[] { figureBody, figureParts, figureDetail })
+            {
+                layer.preserveAspect = true;
+                layer.raycastTarget = false;
+                layer.gameObject.SetActive(false);
+            }
             (Button button, TMP_Text label) = PillButton("Action", rect, pill, new Vector2(1f, 0.5f), new Vector2(-145f, 0f),
                 new Vector2(240f, 120f), UiColors.Primary, "BUY", 42);
             ClaybreakListRow row = card.gameObject.AddComponent<ClaybreakListRow>();
@@ -1256,6 +1258,7 @@ namespace Claybreak.Editor
             SetRef(row, "swatch", swatch);
             SetRef(row, "figureBody", figureBody);
             SetRef(row, "figureDetail", figureDetail);
+            SetRef(row, "figureParts", figureParts);
             SetRef(row, "button", button);
             SetRef(row, "buttonLabel", label);
             return row;

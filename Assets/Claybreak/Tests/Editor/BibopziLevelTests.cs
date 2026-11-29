@@ -291,9 +291,11 @@ namespace Claybreak.Tests
             WorldContent.ShapeDefinition bibopzi = WorldContent.Shapes[0];
             Assert.AreEqual(UnitShapeAssets.ShapeLevel.Crowd, bibopzi.Asset.Level);
             Assert.AreEqual(UnitShapeAssets.ShapeLevel.Detail, bibopzi.LeaderAsset.Level);
-            for (int i = 1; i < WorldContent.Shapes.Length; i++)
+            // D39 = B: every accessory is the same Bibopzi, in the same levels.
+            foreach (WorldContent.ShapeDefinition shape in WorldContent.Shapes)
             {
-                Assert.IsNull(WorldContent.Shapes[i].LeaderAsset, "only the Bibopzi has a detailed level (docs 3.1)");
+                Assert.AreEqual(UnitShapeAssets.ShapeLevel.Crowd, shape.Asset.Level, shape.Id);
+                Assert.AreEqual(UnitShapeAssets.ShapeLevel.Detail, shape.LeaderAsset?.Level, shape.Id);
             }
         }
 

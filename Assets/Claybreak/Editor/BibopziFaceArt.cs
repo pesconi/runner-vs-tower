@@ -69,6 +69,8 @@ namespace Claybreak.Editor
 
             Motion().ApplyTo(crowd);
             Atlas(atlas).ApplyTo(crowd);
+            // D39 = B: the paints color the parts marked in UV3.x (the kit's vinyl accent, a global the flow writes).
+            ToonVinylAccent.EnableOn(crowd);
             // Universo-bibopzi: the leader's outline moves its spring, hands and key with the body (same 80-byte instances).
             Material outline = Load<Material>(LeaderArt.OutlineMaterialPath);
             Motion().ApplyTo(outline);
@@ -166,9 +168,9 @@ namespace Claybreak.Editor
             Material crowd = AssetDatabase.LoadAssetAtPath<Material>(ToonLabBuilder.SwarmMaterialPath);
             Material shadow = AssetDatabase.LoadAssetAtPath<Material>(ToonLabBuilder.ShadowMaterialPath);
             if (crowd == null || !crowd.IsKeywordEnabled(ToonShaderIds.AnimatedKeyword) || !crowd.IsKeywordEnabled(ToonShaderIds.FaceKeyword)
-                || crowd.GetTexture(ToonShaderIds.VinylFaceAtlas) != LoadAtlas())
+                || !crowd.IsKeywordEnabled(ToonShaderIds.AccentKeyword) || crowd.GetTexture(ToonShaderIds.VinylFaceAtlas) != LoadAtlas())
             {
-                problems.Add($"{ToonLabBuilder.SwarmMaterialPath} needs the animated layout and the face atlas (rebuild the scene)");
+                problems.Add($"{ToonLabBuilder.SwarmMaterialPath} needs the animated layout, the face atlas and the accent (rebuild the scene)");
             }
 
             if (shadow == null || !shadow.IsKeywordEnabled(ToonShaderIds.AnimatedKeyword))

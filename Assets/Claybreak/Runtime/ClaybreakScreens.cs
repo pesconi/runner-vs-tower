@@ -513,11 +513,15 @@ namespace Claybreak
             else
             {
                 bool canBuy = progression.CanBuySkin(skin);
-                row.Show(data.title, "One color for the army in every world", UiIcons.Coins(data.price), canBuy, canBuy ? buttonEnabled : buttonDisabled);
+                row.Show(data.title, "Two colors for the army in every world", UiIcons.Coins(data.price), canBuy, canBuy ? buttonEnabled : buttonDisabled);
             }
 
-            // The free default skin has no color of its own (RT-6t.6a): it wears each world's palette color.
-            row.ShowSwatch(skin == 0 ? progression.WorldCrowdColor(progression.WorldIndex) : data.color);
+            // D39 = B: a paint row shows the robot worn (its accessory too) in that paint. The free default skin has no color
+            // of its own (RT-6t.6a): it wears each world's palette color and the parts keep their own.
+            CrowdShapeOption shape = progression.Shape;
+            Color body = skin == 0 ? progression.WorldCrowdColor(progression.WorldIndex) : data.color;
+            Color parts = skin == 0 || data.partsColor.a <= 0f ? shape.partsOwnColor : data.partsColor;
+            row.ShowFigure(shape.figureBody, shape.figureParts, shape.figureDetail, body, parts);
         }
 
         /// <summary>How many rows the shop shows on <paramref name="list"/>.</summary>
@@ -533,11 +537,12 @@ namespace Claybreak
         }
 
         // RT-6t.20 (D31 A): a shape row shows the shape's figure in the army's color of the world shown (the body layer takes
-        // the tint, the eyes, beak and outline keep their own colors), its price, then WEAR / WORN.
+        // the tint, the eyes, beak and outline keep their own colors), its price, then WEAR / WORN. D39 = B: the shapes are the
+        // Bibopzi's accessories, shown in the paint worn (the parts layer takes its second color).
         private void FillShape(ClaybreakListRow row, Progression progression, int shape)
         {
             CrowdShapeOption data = progression.Catalog.Shapes[shape];
-            string line = shape == 0 ? "Free  ·  the classic army" : "A new look for the whole army";
+            string line = shape == 0 ? "Free  ·  the classic Bibopzi" : "A new hat for the whole army";
             if (progression.IsShapeWorn(shape))
             {
                 row.Show(data.title, shape == 0 ? line : "Your army wears it", "WORN", false, buttonOwned);
@@ -552,7 +557,9 @@ namespace Claybreak
                 row.Show(data.title, line, UiIcons.Coins(data.price), canBuy, canBuy ? buttonEnabled : buttonDisabled);
             }
 
-            row.ShowFigure(data.figureBody, data.figureDetail, progression.CrowdColorIn(progression.WorldIndex));
+            Color parts = progression.PartsColor;
+            row.ShowFigure(data.figureBody, data.figureParts, data.figureDetail, progression.CrowdColorIn(progression.WorldIndex),
+                parts.a > 0f ? parts : data.partsOwnColor);
         }
 
         // ---------- worlds ----------

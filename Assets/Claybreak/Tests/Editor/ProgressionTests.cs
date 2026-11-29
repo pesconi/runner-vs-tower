@@ -231,7 +231,7 @@ namespace Claybreak.Tests
             Assert.IsFalse(progression.TryBuySkin(2), "too dear");
             Assert.IsTrue(progression.TryBuySkin(1));
             Assert.AreEqual(50, progression.Save.coins);
-            Assert.AreEqual("ember", progression.Skin.id);
+            Assert.AreEqual("mint-chip", progression.Skin.id);
             Assert.IsTrue(progression.TryWearSkin(0));
             Assert.AreEqual("clay", progression.Skin.id);
             Assert.IsFalse(progression.TryWearSkin(2), "not owned");
@@ -254,7 +254,7 @@ namespace Claybreak.Tests
                 Assert.AreEqual(progression.Skin.color, progression.CrowdColorIn(0));
                 Assert.AreEqual(progression.Skin.color, progression.CrowdColorIn(1));
                 Assert.AreEqual(TestContent.PaletteCrowd(1), progression.WorldCrowdColor(1), "the shop still shows the world color on the default row");
-                Assert.AreEqual("ember", progression.Save.skin, "the save keeps the skin id");
+                Assert.AreEqual("mint-chip", progression.Save.skin, "the save keeps the skin id");
 
                 Assert.IsTrue(progression.TryWearSkin(0));
                 Assert.AreEqual(TestContent.PaletteCrowd(1), progression.CrowdColorIn(1));
@@ -284,7 +284,7 @@ namespace Claybreak.Tests
             }
 
             Assert.AreEqual(catalog.LoadoutSlots, progression.EquippedCount);
-            Assert.AreEqual("ink", progression.Skin.id);
+            Assert.AreEqual("banana", progression.Skin.id);
             Assert.AreEqual(80, progression.Bonus(UpgradeKind.Damage));
             Valid(progression);
         }
@@ -298,7 +298,7 @@ namespace Claybreak.Tests
                 worlds = new[] { new WorldSave { id = SaveMigration.V1WorldId, nextLevel = 99, loop = -2, stars = new[] { 9, -1 } } },
                 upgrades = new[] { new UpgradeSave { id = SaveMigration.V1StartingArmyId, level = 42 } },
                 loadout = new[] { "sprinter" },
-                skin = "ink"
+                skin = "banana"
             };
             var progression = new Progression(catalog, save);
             Assert.AreEqual(Levels - 1, progression.LevelIndex);

@@ -8,10 +8,10 @@ validador confere que o JSON é a saída dos scripts atuais (hash SHA-256 dos sc
 
 | Arquivo | O que é |
 |---|---|
-| `bibopzi.py` | O Bibopzi (D3 "Feijão" + D36) em três níveis: `detail` (3–5 mil tri, líder), `crowd` (800–1.200, as 300 unidades), `reserve` (450–550, reserva do gate) |
+| `bibopzi.py` | O Bibopzi (D3 "Feijão" + D36) em três níveis: `detail` (3–5 mil tri, líder), `crowd` (800–1.200, as 300 unidades), `reserve` (450–550, reserva do gate); e os acessórios (D39 = B) `chef`, `heli`, `fire` nos mesmos três níveis (`out/bibopzi_<acessório>_<nível>.json`), que substituem a mola |
 | `simple_mesh.py` | Exportador compartilhado (formato `jungledegree.simple-mesh/1`), reflexão Blender → Unity e enrolamento invertido |
 | `preview.py` | Prévia rápida (Workbench) de frente, 3/4, costas e câmera da corrida |
-| `run.sh` | Roda o Blender, confere que duas rodadas dão os mesmos bytes; `--preview <png>` faz a prévia |
+| `run.sh` | Roda o Blender, confere que duas rodadas dão os mesmos bytes; `--preview <png>` faz a prévia (a base em `<png>`, cada acessório em `<png>_<acessório>.png`); `preview.py -- --views=34,run ...` escolhe as vistas |
 
 Fluxo ao mudar um modelo: editar o script → `Tools/blender/run.sh --preview /c/temp/prev.png` → olhar a prévia →
 `Tools/rt4-check.sh <out> "scene validate editmode"` → commitar scripts **e** `out/*.json` juntos (o validador recusa um sem o
@@ -21,7 +21,8 @@ outro).
 
 - Referencial: metros, +Y para cima, +Z frente, +X a mão direita **dele**; o Blender é destro com o boneco olhando −Y:
   `unity = (−bx, bz, −by)` (reflexão: o enrolamento dos triângulos é invertido na saída).
-- Cor: paleta por índice; `tint: true` = toma a skin (alfa 255 no jogo), `false` = cor fixa (alfa 0); o `.asset` guarda o
+- Cor: paleta por índice; `tint: true` = toma a skin (alfa 255 no jogo), `false` = cor fixa (alfa 0); `accent: true` = toma a
+  segunda cor da pintura (a entrada "orange": engrenagem, mola, mãos, pés e o boné do heli); o `.asset` guarda o
   sRGB de 8 bits da folha do personagem (o teste confere a volta linear → sRGB).
 - UV2 (layout animado do kit, K.v3b): x peso da mola (0 na cabeça → 1 na ponta), y lado da mão (+1 direita, −1 esquerda),
   z peça que gira (1 = chave de corda; eixo e pivô em `meta.keyAxis`/`meta.keyPivot`), w máscara do rosto (0 até a 6v3.4b).

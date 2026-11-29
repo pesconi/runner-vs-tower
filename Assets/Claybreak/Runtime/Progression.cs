@@ -372,6 +372,12 @@ namespace Claybreak
         public Color CrowdColorIn(int world) => WearsDefaultSkin ? WorldCrowdColor(world) : Skin.color;
 
         /// <summary>
+        /// D39 = B: the second color of the paint worn (the parts: spring or accessory, hands, feet, gear); alpha 0 = the parts
+        /// keep their own colors (the free world color, or a paint of one color).
+        /// </summary>
+        public Color PartsColor => WearsDefaultSkin ? Color.clear : Skin.partsColor;
+
+        /// <summary>
         /// The color the default skin wears in the world at catalog index <paramref name="world"/>: its palette's crowd color
         /// (the default skin's own color when the world or its palette is missing). The shop shows it on the default skin's row.
         /// </summary>

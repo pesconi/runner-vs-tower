@@ -669,7 +669,10 @@ namespace Claybreak.Editor
             };
             foreach (SkinDefinition skin in Skins)
             {
-                skins.Add(new CrowdSkin { id = skin.Id, title = skin.Title, color = Hex(skin.Hex), price = skin.Price });
+                skins.Add(new CrowdSkin
+                {
+                    id = skin.Id, title = skin.Title, color = Hex(skin.Hex), partsColor = Hex(skin.PartsHex), price = skin.Price
+                });
             }
 
             var shapes = new List<CrowdShapeOption>();
@@ -680,7 +683,9 @@ namespace Claybreak.Editor
                     id = shape.Id, title = shape.Title, mesh = UnitShapeAssets.Load(shape.Asset), price = shape.Price, motion = shape.Motion,
                     leaderMesh = shape.LeaderAsset != null ? UnitShapeAssets.Load(shape.LeaderAsset) : null,
                     leaderOutline = AssetDatabase.LoadAssetAtPath<Mesh>(LeaderArt.OutlinePath(shape.LeaderAsset ?? shape.Asset)),
-                    figureBody = ShapeFigures.LoadBody(shape.Id), figureDetail = ShapeFigures.LoadDetail(shape.Id)
+                    figureBody = ShapeFigures.LoadBody(shape.Id), figureDetail = ShapeFigures.LoadDetail(shape.Id),
+                    figureParts = ShapeFigures.LoadParts(shape.Id),
+                    partsOwnColor = ShapeFigures.OwnPartsColor(UnitShapeAssets.Load(shape.LeaderAsset ?? shape.Asset))
                 });
             }
             var entries = new WorldEntry[worlds.Length];
@@ -694,38 +699,43 @@ namespace Claybreak.Editor
             return catalog;
         }
 
-        /// <summary>A paid crowd skin: stable save id, shop title, sRGB color and price in coins.</summary>
+        /// <summary>A paid crowd skin (a paint, D39): stable save id, shop title, sRGB body and parts colors and price in coins.</summary>
         public readonly struct SkinDefinition
         {
-            public SkinDefinition(string id, string title, string hex, int price)
+            public SkinDefinition(string id, string title, string hex, string partsHex, int price)
             {
                 Id = id;
                 Title = title;
                 Hex = hex;
+                PartsHex = partsHex;
                 Price = price;
             }
 
             public string Id { get; }
             public string Title { get; }
             public string Hex { get; }
+
+            /// <summary>The parts' color (spring or accessory, hands, feet, gear: the crowd material's accent).</summary>
+            public string PartsHex { get; }
             public int Price { get; }
         }
 
         /// <summary>
-        /// The 8 paid skins (D26 A, RT-6t.6b): the ids, order and prices of RT-5/RT-6 (D19 A), with new pastel colors and names
-        /// in the crowd-toon style. Each color stays apart (CIE76 delta E of 20 or more) from every palette's track, stripe and
-        /// ground, from both gate colors and from the other skins; the validator warns if a change breaks that.
+        /// The 6 paid paints (D39 = B, 2026-11-29; before, the 8 one-color skins of D26 A, retired with their coins given back by
+        /// <see cref="SaveMigration.RetireOldLooks"/>): the Bibopzi's body in one vinyl color and its parts (spring or
+        /// accessory, hands, feet, gear) in a second; the belly stays cream. Colors of the D39 concept renders
+        /// (Tools/art/bibopzi_skin_concepts.py), prices of the first six old skins. Each body color stays apart (CIE76 delta E
+        /// of 20 or more) from every palette's track, stripe and ground, from both gate colors and from the other paints; the
+        /// validator warns if a change breaks that.
         /// </summary>
         public static readonly SkinDefinition[] Skins =
         {
-            new SkinDefinition("ember", "CORAL", "#ff8a5c", 150),
-            new SkinDefinition("moss", "MANGO", "#ffc94a", 300),
-            new SkinDefinition("slate", "SKY", "#6fa8ff", 500),
-            new SkinDefinition("bone", "LILAC", "#b98cf0", 800),
-            new SkinDefinition("ink", "INDIGO", "#3d3a7c", 1200),
-            new SkinDefinition("mire", "LAGOON", "#2fb3c4", 1500),
-            new SkinDefinition("cinder", "BERRY", "#e0569b", 2000),
-            new SkinDefinition("frost", "BUBBLEGUM", "#ff9ed2", 2500),
+            new SkinDefinition("mint-chip", "MINT CHIP", "#8fe3d6", "#6b4232", 150), // lighter than the concept #7fdcc0: delta E 25 from the good gate
+            new SkinDefinition("blueprint", "BLUEPRINT", "#4c78f0", "#ffd23f", 300),
+            new SkinDefinition("grape", "GRAPE", "#9c6bff", "#ffd23f", 500),
+            new SkinDefinition("sorbet", "SORBET", "#ffb48a", "#2fb3c4", 800),
+            new SkinDefinition("banana", "BANANA", "#ffd84a", "#3f8cff", 1200),
+            new SkinDefinition("bubble-pop", "BUBBLE POP", "#c49bff", "#7fe3b8", 1600),
         };
 
         /// <summary>
@@ -756,24 +766,25 @@ namespace Claybreak.Editor
         }
 
         /// <summary>
-        /// The crowd shapes of the shop's SHAPES tab (RT-6t.20: D31 A, prices D32 A), all with eyes (D25 A; the eyeless
-        /// meshes stay generated as the reserve). The first is the default: since 2026-11-25 Bibopzi (user's decision, "O jogo ta
-        /// apenas em teste, pode substituir a padrão"), free and owned by everyone; the Bolinha (<see cref="SaveMigration.ShapeBeforeV4"/>,
-        /// the default up to save version 5) stays free on offer. Bibopzi bounces like a little robot. Each hops its own way so the crowd reads from afar: the
-        /// Bolinha the reference hop, the Pintinho quick pecks leaning forward, the Coelhinho big slow hops, the Sapinho
-        /// squashed leaps and the Pinguim an upright shuffle.
+        /// The crowd shapes of the shop's HATS tab (D39 = B, 2026-11-29: the Bibopzi's accessories; before, the animal shapes of
+        /// D31 A / D32 A, retired with their coins given back by <see cref="SaveMigration.RetireOldLooks"/>). The first is the
+        /// default since 2026-11-25, Bibopzi, free and owned by everyone; the others are the same robot with a piece in place of
+        /// the spring, in the same three levels (Tools/blender/bibopzi.py), at the first three old shape prices. All bounce like
+        /// the Bibopzi.
         /// </summary>
         public static readonly ShapeDefinition[] Shapes =
         {
-            new ShapeDefinition(SaveMigration.DefaultShape, "BIBOPZI", UnitShapeAssets.Named("Bibopzi"), 0,
-                Hop(8f, 0.24f, 0.86f, 0.24f, 0.06f, BibopziLandSquash, BibopziRiseStretch),
+            new ShapeDefinition(SaveMigration.DefaultShape, "BIBOPZI", UnitShapeAssets.Named("Bibopzi"), 0, BibopziHop,
                 UnitShapeAssets.Named("BibopziDetail")),
-            new ShapeDefinition(SaveMigration.ShapeBeforeV4, "BALL", UnitShapeAssets.Named("Bolinha"), 0, SwarmMotionSettings.Default),
-            new ShapeDefinition("chick", "CHICK", UnitShapeAssets.Named("Pintinho"), 300, Hop(11f, 0.15f, 0.82f, 0.28f, 0.2f)),
-            new ShapeDefinition("bunny", "BUNNY", UnitShapeAssets.Named("Coelhinho"), 1000, Hop(6.5f, 0.42f, 0.7f, 0.5f, 0.08f)),
-            new ShapeDefinition("froggy", "FROGGY", UnitShapeAssets.Named("Sapinho"), 1600, Hop(5.5f, 0.3f, 0.6f, 0.6f, 0.18f)),
-            new ShapeDefinition("penguin", "PENGUIN", UnitShapeAssets.Named("Pinguim"), 2400, Hop(14f, 0.05f, 0.94f, 0.1f, 0f)),
+            new ShapeDefinition("chef", "CHEF BOP", UnitShapeAssets.Named("BibopziChef"), 300, BibopziHop,
+                UnitShapeAssets.Named("BibopziChefDetail")),
+            new ShapeDefinition("heli", "HELI BOP", UnitShapeAssets.Named("BibopziHeli"), 1000, BibopziHop,
+                UnitShapeAssets.Named("BibopziHeliDetail")),
+            new ShapeDefinition("fire", "FIREBOP", UnitShapeAssets.Named("BibopziFire"), 1600, BibopziHop,
+                UnitShapeAssets.Named("BibopziFireDetail")),
         };
+
+        private static SwarmMotionSettings BibopziHop => Hop(8f, 0.24f, 0.86f, 0.24f, 0.06f, BibopziLandSquash, BibopziRiseStretch);
 
         /// <summary>
         /// RT-6v3.4b (D36, "estica e achata no pulo"): the Bibopzi squashes 12% more at each landing and stretches up to 10%

@@ -44,15 +44,15 @@ namespace Claybreak.Tests
                 new[]
                 {
                     new CrowdSkin { id = "clay", title = "CLAY", price = 0 },
-                    new CrowdSkin { id = "ember", title = "EMBER", price = 150 },
-                    new CrowdSkin { id = "ink", title = "INK", price = 1200 }
+                    new CrowdSkin { id = "mint-chip", title = "MINT CHIP", color = new Color(0.5f, 0.86f, 0.75f), partsColor = new Color(0.42f, 0.26f, 0.2f), price = 150 },
+                    new CrowdSkin { id = "banana", title = "BANANA", color = new Color(1f, 0.85f, 0.29f), partsColor = new Color(0.25f, 0.55f, 1f), price = 1200 }
                 },
                 new[]
                 {
+                    // D39 = B: the Bibopzi and two of its accessories (the real catalog has three).
                     new CrowdShapeOption { id = SaveMigration.DefaultShape, title = "BIBOPZI", mesh = Shape("bibopzi", 10) },
-                    new CrowdShapeOption { id = SaveMigration.ShapeBeforeV4, title = "BALL", mesh = Shape("ball", 12) },
-                    new CrowdShapeOption { id = "chick", title = "CHICK", mesh = Shape("chick", 24), price = 300 },
-                    new CrowdShapeOption { id = "bunny", title = "BUNNY", mesh = Shape("bunny", 18), price = 1000 }
+                    new CrowdShapeOption { id = "chef", title = "CHEF BOP", mesh = Shape("chef", 24), price = 300 },
+                    new CrowdShapeOption { id = "heli", title = "HELI BOP", mesh = Shape("heli", 18), price = 1000 }
                 },
                 2, 3);
         }

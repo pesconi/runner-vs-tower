@@ -2827,3 +2827,31 @@ a camera, pensar em um conceito de merge na crowd [...] alguma outra ideia". Rec
 patamar, merge só na vitória, provador na loja, abertura curta 1x por sessão; merge na corrida e câmera mais perto
 adiados). Segunda opinião (fable): concorda com A; trocou a câmera mais perto (sem folga em retrato sem mexer no kit)
 pelo líder por patamar e sugeriu o merge só na vitória, já incorporado. Nenhum código de jogo foi mudado.
+
+## 2026-11-29 — T-UNIVERSO-6..10 — Pinturas e acessórios do Bibopzi (D39 = B) — técnicas do maestro (sessão universo-bibopzi)
+
+- **T-UNIVERSO-6 — Segunda cor das peças pelo kit (K.v3e, studiokit 0.19.0, decisão T47 de lá).** O `ToonVinyl` ganhou a
+  palavra-chave opcional `STUDIOKIT_VINYL_ACCENT`: os vértices marcados em UV3.x tomam uma cor global (`ToonVinylAccent`),
+  alfa 0 = cor própria. O `CrowdToon.mat` liga a palavra-chave (`BibopziFaceArt.Apply`, conferido pelo validador); o fluxo
+  escreve a cor das peças da pintura vestida em `DressArmy` (multidão, líder e unidades em voo usam o mesmo material) e limpa
+  na COR DO MUNDO. Sem layout novo nem desenho a mais. Descartadas: cor por instância (layout de 80 bytes cheio) e uma malha
+  por pintura (pinturas × formas × níveis).
+- **T-UNIVERSO-7 — Marca das peças nos dados do Blender.** A paleta dos dados simples ganhou `accent` (laranja: mola,
+  engrenagem, mãos, pés; o boné do HELI BOP); `SimpleMeshData.ToMesh` escreve UV3.x = 1 nesses vértices; as receitas antigas
+  ganham UV3 zerado (`UnitShapeAssets.WithMarks`). A chave de corda e a barriga ficam fixas.
+- **T-UNIVERSO-8 — Acessórios no lugar da mola, nos três níveis.** `Tools/blender/bibopzi.py` gera `bibopzi_{chef,heli,fire}_
+  {detail,crowd,reserve}.json` (multidão 1.144 / 1.084 / 1.096 triângulos, teto 1.200; líder 4.902 / 4.470 / 4.486). A hélice
+  balança pelo peso da mola (UV2.x), sem giro (o eixo de giro é da chave). Vermelho do bombeiro `#D8392C` (longe do portão
+  vermelho e do laranja). O contorno do líder (T-UNIVERSO-2) sai para cada acessório. Teste de silhueta da loja passa a medir a
+  peça acima da cabeça (`EveryPairOfShapesHasADifferentHeadPiece`, ≥ 15% em largura, altura ou proporção).
+- **T-UNIVERSO-9 — Save versão 7: as aparências antigas viram moedas.** `SaveMigration.RetireOldLooks`: cada skin (8) e
+  forma (5) antiga possuída volta pelo preço antigo, uma vez cada (repetição na lista não paga duas vezes), sai das listas,
+  e a vestida vira a padrão (COR DO MUNDO, BIBOPZI). Roda só para versões < 7 (um save 7 com ids antigos só os perde). O
+  Pintinho que um save versão 4 ganhou de graça (D31 A) também é pago (o jogo só está em teste; regra simples). O validador
+  recusa reusar um id aposentado. Fixture nova `v6-retired-looks` (1.310 + 1.950 = 3.260 moedas).
+- **T-UNIVERSO-10 — Loja.** Abas PAINTS e HATS (os três acessórios são chapéus; "ACCESSORIES" não cabe na aba). A linha
+  de pintura mostra o robô vestido (com o chapéu dele) na pintura; a de chapéu mostra o chapéu na pintura vestida: a figura
+  tem uma terceira camada (peças, branca, tingida pela segunda cor; `ShapeFigures` + `ClaybreakListRow.figureParts`). MINT CHIP
+  clareou de `#7fdcc0` para `#8fe3d6` (ΔE 15 → 25 do portão verde, aviso do validador). A captura de estilo mede o contraste
+  D36 com a forma padrão (o gate veste o mais pesado, o chef, cujo chapéu branco baixava o croma medido da multidão).
+

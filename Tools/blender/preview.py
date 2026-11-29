@@ -1,6 +1,6 @@
 """Preview of simple-mesh JSON files (RT-6v3.4a): renders each file from the front, 3/4, back and the run camera.
 
-Run: blender -b --factory-startup -P Tools/blender/preview.py -- <out.png> <file.json> [file.json ...]
+Run: blender -b --factory-startup -P Tools/blender/preview.py -- [--views=front,34,back,run] <out.png> <file.json> [...]
 Workbench render with the vertex colors (tinted parts in a teal stand-in for the palette), on a light background; one row
 per file, one column per view. A quick look while shaping, not the game's shader (the game's captures are the
 BibopziCaptureTests in PlayMode).
@@ -41,6 +41,10 @@ def load(path):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
+    wanted = None
+    if argv[0].startswith("--views="):
+        wanted = argv[0].split("=", 1)[1].split(",")
+        argv = argv[1:]
     out, files = argv[0], argv[1:]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -55,22 +59,24 @@ def main():
     scene.render.resolution_y = 420
     cam_data = bpy.data.cameras.new("cam")
     cam_data.type = 'ORTHO'
-    cam_data.ortho_scale = 0.95
+    cam_data.ortho_scale = 1.0  # room for the accessories (up to ~0.82 m)
     cam = bpy.data.objects.new("cam", cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
     views = [("front", 0, 0), ("34", 35, 8), ("back", 180, 0), ("run", 160, 35)]
+    if wanted:
+        views = [v for v in views if v[0] in wanted]
     tiles = []
     for fi, path in enumerate(files):
         obj = load(path)
         for name, yaw, pitch in views:
             # Character faces -Y in Blender; a camera at -Y looks at the front.
             a, p = math.radians(yaw), math.radians(pitch)
-            target = Vector((0, 0, 0.36))
+            target = Vector((0, 0, 0.4))
             d = Vector((math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p)))
             cam.location = target + d * 3
             cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
-            tile = os.path.join(os.path.dirname(out), f"_tile_{fi}_{name}.png")
+            tile = os.path.join(os.path.dirname(out), f"_tile_{os.path.splitext(os.path.basename(out))[0]}_{fi}_{name}.png")
             scene.render.filepath = tile
             bpy.ops.render.render(write_still=True)
             tiles.append(tile)
