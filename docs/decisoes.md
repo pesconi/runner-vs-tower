@@ -2866,3 +2866,15 @@ vira o Bibopzi gigante liso, com a skin, que dança acima do cartão. "Numberblo
 se somam): nada da aparência, cores ou marca; tudo é Bibopzi. Implementação em 3 entregas: (1) líder por patamar +
 montagem da vitória + derrota com o líder triste; (2) abertura curta; (3) provador da loja. Sem Instantiate/Destroy em
 runtime; gate 3x no OPPO em cada entrega.
+- **T-UNIVERSO-11 — Gate 3× no OPPO: aprovado (2026-11-29).** APK de medição do `main` em `295cf7a`; o nível do gate veste o
+  mais pesado (CHEF BOP, 1.144 triângulos, e a pintura mais cara). Assalto do mundo 4 (chefe, 300 em voo, 12 projéteis):
+  Vulkan GPU p95 5,3–6,6 ms, CPU principal ≤ 5,0 ms, PSS 302 MB; GLES em blocos GPU p95 6,7–8,2 ms, CPU ≤ 3,8 ms, PSS 333 MB;
+  corrida do mundo 4: GPU p95 5,8–6,7 ms, PSS 319 MB. Sempre 62,5 fps, 0 quadros perdidos, sem erro de shader (antes, com o
+  Bibopzi de 1.028: 5,3–6,9 / 6,7–8,1 / 5,6–6,8 ms; dentro do ruído). Uma rodada "GLES" caiu em Vulkan (linha `[ToonRoute]`)
+  e foi repetida. APK do jogo do mesmo commit instalado no OPPO (IDs de teste, correção do anúncio de continuar `a7ad1f6`,
+  líder novo, pinturas e chapéus) e o app fechado.
+- **T-UNIVERSO-12 — Moedas por minuto 425 → 368 na tabela de economia: esperado, não é erro.** A média é das moedas sobre o
+  tempo da sessão simulada até comprar tudo; com a loja mais barata (17.880 em vez de 24.680) ela termina na fase 62 em vez
+  de 73, e as fases cortadas eram as voltas repetidas, as que mais pagam por minuto. O ganho por fase é o mesmo (as
+  primeiras passadas de cada mundo dão as mesmas moedas: 1.663 / 2.607 / 3.703 / 5.008).
+

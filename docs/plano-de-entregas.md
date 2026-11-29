@@ -54,7 +54,7 @@ lançamento jun/2027.
 | RT-6v3.4a Bibopzi detalhado (3–5 mil tri) e de multidão (800–1.200) por Blender (dados simples) + gate 3× — **concluída em 2026-11-26** (detalhado 4.990 no líder, multidão 1.160, reserva 546; chave de corda e olhos maiores; gate 3× no OPPO aprovado nas duas rotas, sem reserva) | 1 | 1,2 | jan/2027 |
 | RT-6v3.4b Rosto (8 expressões) e animação do Bibopzi; aceite agrupado 1 — **concluída em 2026-11-26, com gate 3× no OPPO aprovado nas duas rotas e aceite agrupado 1 pendente** (atlas 8 rostos no líder, multidão e loja; tabela evento → expressão no guia; amassar/esticar pelo kit 0.18.0; mola, mãos e chave pelo layout animado; pacote em `docs/aceite/agrupado-1/`) | 1 | 1,2 | fev/2027 |
 | RT-6v3.4c As outras 5 formas da loja no padrão — **planejada** | 0,75 | 0,9 | fev/2027 |
-| Universo Bibopzi (fora da série, pedido do usuário de 2026-11-29): líder sem coroa, 1,9× e com contorno — **concluída em 2026-11-29** (gate 3× no OPPO aprovado: assalto do mundo 4 Vulkan GPU p95 5,3–6,9 ms, GLES 6,7–8,1 ms, corrida 5,6–6,8 ms, 62,5 fps); skins do universo do robô (D39 = B: 6 pinturas de duas cores + CHEF BOP, HELI BOP, FIREBOP; save 7 devolve as moedas das aparências antigas; kit 0.19.0) — **feita em 2026-11-29, gate 3× no OPPO pendente** (celular desconectado; APKs prontos); a RT-6v3.4c perde o objeto (as formas antigas saíram da loja) | 0,5 | 0,6 | dez/2026 |
+| Universo Bibopzi (fora da série, pedido do usuário de 2026-11-29): líder sem coroa, 1,9× e com contorno — **concluída em 2026-11-29** (gate 3× no OPPO aprovado: assalto do mundo 4 Vulkan GPU p95 5,3–6,9 ms, GLES 6,7–8,1 ms, corrida 5,6–6,8 ms, 62,5 fps); skins do universo do robô (D39 = B: 6 pinturas de duas cores + CHEF BOP, HELI BOP, FIREBOP; save 7 devolve as moedas das aparências antigas; kit 0.19.0) — **concluída em 2026-11-29** (gate 3× no OPPO aprovado vestindo o CHEF BOP: assalto do mundo 4 Vulkan GPU p95 5,3–6,6 ms, GLES 6,7–8,2 ms, corrida 5,8–6,7 ms, 62,5 fps); a RT-6v3.4c perde o objeto (as formas antigas saíram da loja) | 0,5 | 0,6 | dez/2026 |
 | RT-6v3.5 Inimigos, torres e chefes (tema pela D36) + gate 3× — **planejada** | 1,5 | 1,8 | fev/2027 |
 | RT-6v3.6 Portões e obstáculos + gate 3× — **planejada** | 0,75 | 0,9 | fev–mar/2027 |
 | RT-6v3.7 Piso, cenário e céu + gate 3×; aceite agrupado 2 — **planejada** | 1 | 1,2 | mar/2027 |
@@ -1236,10 +1236,11 @@ Calendário: o encaixe em jun/2027 é **justo**; ver "Folga e riscos de prazo".
   K.v3e) e aba HATS com CHEF BOP 300, HELI BOP 1.000, FIREBOP 1.600 (Blender, três níveis, multidão ≤ 1.144 triângulos); save
   versão 7 devolve as moedas das 8 skins e 5 formas antigas; economia refeita (`docs/rt6-economia.md`: tudo em ~49 min).
   Validação: scene, style, validate, isolation, EditMode 812/812, PlayMode 28; capturas
-  `docs/art/universo-bibopzi/pinturas-mundos.jpg` e `chapeus-mundos.jpg`. **Gate 3× no OPPO pendente**: o celular não estava
-  no adb; o gate veste o mais pesado (CHEF BOP, 1.144 triângulos contra os 1.028 medidos). A RT-6v3.4c (refazer as 5 formas
-  antigas) perdeu o objeto: as formas saíram da loja.
-- **Exige o usuário:** conectar o OPPO para o gate 3× e a instalação do APK; olhar as pinturas e os chapéus no celular.
+  `docs/art/universo-bibopzi/pinturas-mundos.jpg` e `chapeus-mundos.jpg`. Gate 3× no OPPO aprovado vestindo o mais pesado
+  (CHEF BOP, 1.144 triângulos): Vulkan GPU p95 5,3–6,6 ms, GLES 6,7–8,2 ms, corrida 5,8–6,7 ms, 62,5 fps, PSS ≤ 333 MB
+  (T-UNIVERSO-11); APK do jogo instalado. A queda de moedas por minuto na tabela é efeito da loja mais curta (T-UNIVERSO-12).
+  A RT-6v3.4c (refazer as 5 formas antigas) perdeu o objeto: as formas saíram da loja.
+- **Exige o usuário:** olhar as pinturas e os chapéus no celular.
 
 ## RT-6v3.5 — Inimigos, torres e chefes (Sonnet)
 
