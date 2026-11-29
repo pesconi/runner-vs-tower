@@ -572,11 +572,14 @@ namespace Claybreak
         }
 
         // Continue: the army fell in the assault; offered once per level, only with an ad loaded and a real army.
+        // Without a loaded ad the defeat screen comes straight away (RETRY one tap away, GDD 3): never offer what
+        // cannot play (T-RT7-3). The log says why no offer was made (T-ANUNCIO-2: diagnosis on the phone).
         private bool TryOfferContinue()
         {
-            if (deviceGate || obstacleLabMode || continueUsed || !monetization.ContinueOnce || armyAtLine < monetization.ContinueMinimumArmy
-                || !adGateway.RewardedReady)
+            string skipped = ContinueSkipReason();
+            if (skipped != null)
             {
+                Debug.Log($"[Claybreak] Continue not offered: {skipped}.", this);
                 return false;
             }
 
@@ -584,6 +587,32 @@ namespace Claybreak
             continueUnits = Mathf.Min(monetization.ContinueArmy(armyAtLine), crowd.MaximumArmy);
             Enter(FlowState.ContinueOffer);
             return true;
+        }
+
+        // Null when the continue can be offered; otherwise the first rule that refuses it.
+        private string ContinueSkipReason()
+        {
+            if (deviceGate || obstacleLabMode)
+            {
+                return "measurement or obstacle lab level";
+            }
+
+            if (!monetization.ContinueOnce)
+            {
+                return "continue is off in the monetization settings";
+            }
+
+            if (continueUsed)
+            {
+                return "already used in this level";
+            }
+
+            if (armyAtLine < monetization.ContinueMinimumArmy)
+            {
+                return $"army at the line {armyAtLine} < {monetization.ContinueMinimumArmy}";
+            }
+
+            return adGateway.RewardedReady ? null : "no rewarded ad loaded (see the ads log)";
         }
 
         private void OnContinueAd()

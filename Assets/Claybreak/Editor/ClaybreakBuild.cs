@@ -9,7 +9,8 @@ namespace Claybreak.Editor
     /// <summary>
     /// Android release builds of the game, outside the repository (nothing uploaded anywhere).
     /// Batchmode: -buildTarget Android -executeMethod Claybreak.Editor.ClaybreakBuild.BuildAndroidAndQuit
-    ///   [-claybreakApk C:\temp\rt2\Claybreak.apk] [-claybreakMeasure] [-claybreakAab C:\temp\rt8\Claybreak.aab]
+    ///   [-claybreakApk C:\temp\rt2\Claybreak.apk] [-claybreakMeasure] [-claybreakProductionAds]
+    ///   [-claybreakAab C:\temp\rt8\Claybreak.aab]
     /// -claybreakMeasure adds RELEASE_MEASUREMENT: a release player that also reads the device-gate
     /// extras (`--ez stress true`, the kit's `--ei fps N`) and logs the kit's frame timing probe; it also carries
     /// the toon lab scene (RT-6t.1: `--ez toonlab true --ei units N [--ei msaa 1|4] [--ez hdr true|false]`).
@@ -19,8 +20,11 @@ namespace Claybreak.Editor
     /// CLAYBREAK_KEYSTORE (path outside the repo), CLAYBREAK_KEYSTORE_PASS, CLAYBREAK_KEY_ALIAS and
     /// CLAYBREAK_KEY_PASS in the environment of the build; the values are used for this build only and the
     /// project settings are restored afterwards, so nothing about the key is saved in ProjectSettings.
-    /// AdMob (D35): the game player (APK or AAB) needs <c>..\_privado\runner-vs-tower\admob-ids.json</c>
-    /// (<see cref="ClaybreakAdMob"/>); the measurement player keeps Google's test IDs.
+    /// AdMob (D35, T-ANUNCIO-1): only the Play bundle (AAB) carries the studio's AdMob IDs by default; it needs
+    /// <c>..\_privado\runner-vs-tower\admob-ids.json</c> (<see cref="ClaybreakAdMob"/>). APKs are sideloaded test
+    /// players (the studio's phones, acceptances): they keep Google's test app and rewarded unit, so their ads load
+    /// (also while the AdMob app is under review) and no real ad is ever served to the studio's own devices.
+    /// -claybreakProductionAds puts the studio's IDs into a game APK too (to check the real setup on a phone).
     /// </summary>
     public static class ClaybreakBuild
     {
@@ -43,7 +47,8 @@ namespace Claybreak.Editor
                     return;
                 }
 
-                Build(BatchRunner.GetArgument("-claybreakApk") ?? DefaultApk, measure, false);
+                Build(BatchRunner.GetArgument("-claybreakApk") ?? DefaultApk, measure, false,
+                    BatchRunner.HasFlag("-claybreakProductionAds"));
             });
         }
 
@@ -54,10 +59,25 @@ namespace Claybreak.Editor
 
         public static void Build(string output, bool measure, bool bundle)
         {
+            Build(output, measure, bundle, false);
+        }
+
+        /// <summary>
+        /// True when a build carries the studio's AdMob IDs: the game AAB always, a game APK only when asked
+        /// (<paramref name="productionAdsInApk"/>), the measurement player never (T-ANUNCIO-1).
+        /// </summary>
+        public static bool UsesProductionAds(bool measure, bool bundle, bool productionAdsInApk)
+        {
+            return !measure && (bundle || productionAdsInApk);
+        }
+
+        public static void Build(string output, bool measure, bool bundle, bool productionAdsInApk)
+        {
             ProjectConfiguration.Apply();
-            // D35: the game build carries the studio's AdMob IDs, read from outside the repository (it fails without
-            // them); the measurement player keeps Google's test IDs.
-            ClaybreakAdMob.Ids? adMob = measure ? (ClaybreakAdMob.Ids?)null : ClaybreakAdMob.Load(ClaybreakAdMob.ConfigPath());
+            // D35: production IDs are read from outside the repository (the build fails without them).
+            ClaybreakAdMob.Ids? adMob = UsesProductionAds(measure, bundle, productionAdsInApk)
+                ? ClaybreakAdMob.Load(ClaybreakAdMob.ConfigPath())
+                : (ClaybreakAdMob.Ids?)null;
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             bool previousBundle = EditorUserBuildSettings.buildAppBundle;
             // The measurement player reads debug extras: it never carries the upload key.

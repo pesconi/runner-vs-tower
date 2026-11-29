@@ -251,3 +251,10 @@
   `validate` antes de dar a arte por boa. Pacote de aceite agrupado: `python -X utf8 Tools/art/aceite_pacote.py <pasta>
   <título> <pares.json>` (JPEGs lado a lado + `index.html` sem rede). Na ferramenta Bash, `| grep` no fim de um script
   longo segura a saída até o fim: para acompanhar, olhar os logs em `<out>/logs`.
+- 2026-11-29 (anuncio-derrota): APKs (jogo e medição) saem com os IDs de teste do Google; só o AAB leva os IDs reais
+  (T-ANUNCIO-1; `-claybreakProductionAds` põe os reais num APK). Sem premiado carregado o jogo não oferece continuar: o
+  motivo sai no logcat (`[Claybreak] Continue not offered: ...`); o erro do AdMob, em `Rewarded ad failed to load`. Duas
+  sessões no mesmo repo: validar numa cópia ao lado dos repos (`robocopy <repo> C:\projects\games\rvt-<nome> /MIR /XD
+  .git Temp Logs`, com Library, ~5 min; o caminho relativo do kit continua valendo) e depois conferir com
+  `git --git-dir=<repo>/.git --work-tree=rvt-<nome> status` que a cópia só tem o HEAD e as suas mudanças (voltar os
+  arquivos da outra sessão com `git show HEAD:<arquivo>`); commit só dos seus trechos (`git apply --cached` de um patch).

@@ -2741,3 +2741,32 @@ Nada aqui exige decisão do usuário; o visual entra no **aceite agrupado 1** (l
 já), B (ampliar e ligar o intersticial com limite), C (manter), E (em etapas: baú fixo e presente em dobro na 1ª turma,
 reforço e skin na 2ª), recomendação do maestro E, segunda opinião (fable) a favor de etapas. O usuário escolheu não mudar
 nada e confirmou a D6. Reabrir só com dados do soft launch (evento `rewarded_ad` oferecido/aceito/ganho).
+
+## 2026-11-29 — T-ANUNCIO-1..3 — Oferta de continuar não aparecia no OPPO — técnica (sessão anuncio-derrota)
+
+Relato do usuário (APK do aceite agrupado 1, RT-6v3.4b): ao perder a fase, a oferta de continuar com anúncio não
+aparece. Diagnóstico no OPPO (logcat): o consentimento passa, o SDK inicia, mas o premiado falha ao carregar com
+**"Account not approved yet"** (erro 3): o APK de jogo levava os IDs reais do AdMob (D35) e o app novo ainda está em
+revisão no AdMob. Sem anúncio carregado o jogo, de propósito, não oferece (T-RT7-3: nunca oferecer o que não toca) e vai
+direto à tela de derrota com RETRY a um toque (GDD 3). Com os IDs de teste do Google (APK de medição) o mesmo aparelho
+carrega o premiado na hora. Causa externa: some quando o AdMob aprovar o app. Também visto: o hash de aparelho de teste
+do OPPO mudou com o pacote novo (`4DA8...`, o kit só conhece o do Wild Pack), então nem o registro de teste salvava.
+
+- **T-ANUNCIO-1 — APK é jogador de teste: IDs de teste do Google; só o AAB leva os IDs reais.** `ClaybreakBuild`:
+  `UsesProductionAds(measure, bundle, productionAdsInApk)`; APK de jogo sem `-claybreakProductionAds` sai com o app e a
+  unidade de teste do Google (os valores já commitados), então o anúncio carrega no aparelho também durante a revisão do
+  AdMob e nenhum anúncio real é servido nos aparelhos do estúdio (tráfego inválido). O AAB (Play) segue sempre com os
+  IDs reais de `_privado` (D35 intacta). `-claybreakProductionAds` existe para conferir a configuração real num APK.
+  Teste: `AdMobIdsTests.OnlyThePlayBundleCarriesTheStudioIdsByDefault`.
+- **T-ANUNCIO-2 — O log diz por que não houve oferta.** `ClaybreakFlow.ContinueSkipReason`: uma linha
+  `[Claybreak] Continue not offered: <motivo>` (nível de medição/laboratório, desligado, já usado, exército na linha
+  abaixo do mínimo, sem premiado carregado). Só na derrota da torre (uma vez por fase).
+- **T-ANUNCIO-3 — Comportamento sem anúncio pronto: fica como está.** Sem premiado carregado não há oferta e a derrota
+  vem direto, com RETRY a um toque (GDD 3: no máximo 2 toques até tentar de novo). Mostrar uma oferta que pode falhar
+  promete o que não se entrega; um "carregando" seguraria o jogador na derrota. A derrota na corrida (exército zerado em
+  portão ou obstáculo) não oferece continuar por desenho (T-RT7-3, D38 = C mantém os dois momentos). Nada de produto
+  novo: sem ficha.
+- **Para o kit (entrega studiokit, fora desta sessão):** o `RewardedAdService` não tenta carregar de novo depois de uma
+  falha de carga (fica em `Failed` até alguém pedir para mostrar, e o jogo só pede com anúncio pronto): em produção, uma
+  falta de anúncio ou queda de rede no início deixa a sessão inteira sem oferta. Precisa de nova tentativa com espera
+  crescente. E o hash de aparelho de teste deveria vir do jogo (o do OPPO muda por pacote).

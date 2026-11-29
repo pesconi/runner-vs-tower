@@ -31,6 +31,16 @@ namespace Claybreak.Tests
         }
 
         [Test]
+        public void OnlyThePlayBundleCarriesTheStudioIdsByDefault()
+        {
+            Assert.IsTrue(ClaybreakBuild.UsesProductionAds(false, true, false), "game AAB");
+            Assert.IsFalse(ClaybreakBuild.UsesProductionAds(false, false, false), "sideloaded game APK: Google's test IDs");
+            Assert.IsTrue(ClaybreakBuild.UsesProductionAds(false, false, true), "game APK with -claybreakProductionAds");
+            Assert.IsFalse(ClaybreakBuild.UsesProductionAds(true, false, true), "measurement player");
+            Assert.IsFalse(ClaybreakBuild.UsesProductionAds(true, true, false), "measurement bundle");
+        }
+
+        [Test]
         public void TheIdsFileLivesOutsideTheRepositoryAndIsIgnoredByGit()
         {
             Assert.IsFalse(ClaybreakBuild.InsideARepository(ClaybreakAdMob.DefaultPath),

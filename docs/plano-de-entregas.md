@@ -917,6 +917,11 @@ Calendário: o encaixe em jun/2027 é **justo**; ver "Folga e riscos de prazo".
 - **Exige o usuário:** quase tudo (Console, AdMob, site, Google Cloud, chave de upload, aprovar textos e imagens).
 - **Calendário:** sem teste fechado obrigatório (conta de organização; confirmar). Se o Console exigir, +14 dias com
   12 testadores.
+- **Nota 2026-11-29 (sessão anuncio-derrota, T-ANUNCIO-1..3):** a oferta de continuar não aparecia no APK do aceite
+  porque o premiado real falha com "Account not approved yet" (app em revisão no AdMob). Desde então os APKs (aceites,
+  medição) levam os IDs de teste do Google e mostram o anúncio de teste; só o AAB leva os IDs reais. Conferir o anúncio
+  real no OPPO (passo deste roteiro) quando o AdMob aprovar o app: pelo app instalado da Play, ou num APK com
+  `-claybreakProductionAds`.
 
 ## RT-9b.1 — Trocar o application ID para `com.jungledegree.stampeep` (D34 = B)
 

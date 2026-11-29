@@ -3,6 +3,8 @@
 # scene build, game validator (catalog, worlds, save fixtures, scene, code rules), kit isolation, EditMode
 # and PlayMode tests, the economy and level table (docs/rt6-economia.md; docs/rt5-economia.md is the RT-5 record), art captures (needs a GPU, so no
 # -nographics there), the two Android APKs (game and measurement) and the Play bundle (AAB, RT-8).
+# T-ANUNCIO-1: both APKs carry Google's test AdMob IDs (ads load on the phone also while AdMob reviews the app); only
+# the AAB carries the studio's IDs. A game APK with the real IDs: add -claybreakProductionAds to the apk-game line.
 # Usage (Git Bash, repository root): Tools/rt4-check.sh [out=/c/temp/rt4] [steps="scene style validate isolation editmode playmode economy capture apk aab"]
 # RT-6v3.3: "style" takes the style captures of the four worlds with a GPU (docs/art/v3/telas, contrast measures in
 # docs/art/v3/contraste.json, read by the style validator in "validate"), so it runs before it.
