@@ -2733,3 +2733,11 @@ Nada aqui exige decisão do usuário; o visual entra no **aceite agrupado 1** (l
   ≤ 3,9 ms, 62,4 fps, 0 quadros perdidos, PSS 320 MB. GLES em blocos: GPU p95 7,2–7,9 ms, CPU ≤ 3,8 ms, 62,5 fps, PSS
   309 MB. Igual à RT-6v3.4a dentro do ruído (o layout animado custa o que a K.v3b mediu e a malha tem 11% menos
   triângulos). Também fica medido o APK final da 6v3.4a (o Bibopzi daquela entrega mudou só no rosto e na chave).
+
+## 2026-11-29 — D38 — Momentos de anúncio premiado (usuário)
+
+**Decidido: C — manter como está.** O anúncio premiado continua em 2 momentos (dobrar moedas no resultado; continuar
+1× por fase após derrota na torre), o intersticial segue pronto e desligado (D6). Opções apresentadas: A (seis momentos
+já), B (ampliar e ligar o intersticial com limite), C (manter), E (em etapas: baú fixo e presente em dobro na 1ª turma,
+reforço e skin na 2ª), recomendação do maestro E, segunda opinião (fable) a favor de etapas. O usuário escolheu não mudar
+nada e confirmou a D6. Reabrir só com dados do soft launch (evento `rewarded_ad` oferecido/aceito/ganho).
