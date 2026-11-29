@@ -266,3 +266,7 @@
   cópias `<forma>Outline` de cada malha que o líder veste (`LeaderArt`, passo `scene`); captura com
   `-testFilter Claybreak.Tests.LeaderCaptureTests -leaderCaptureDir <pasta>` com GPU. Conceitos de skins por Blender:
   `Tools/art/bibopzi_skin_concepts.py` + `bibopzi_skin_sheet.py`.
+- 2026-11-29 (destaque-crowd, D40): em retrato a câmera da corrida já está no limite do encaixe da pista (FOV no teto de 65°,
+  `SwarmCameraMath.FitLane` resolve para o menor exército); aproximar mais que ~15% (`FrameMargin`) é mudança no kit. O número
+  do exército é `swarm.Count` (corpos = contagem). Imagens de ficha sem Unity, montadas de capturas versionadas:
+  `python -X utf8 Tools/art/destaque_crowd.py` (rotula captura × simulação × montagem).

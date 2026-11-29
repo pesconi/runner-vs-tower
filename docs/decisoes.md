@@ -2817,3 +2817,13 @@ incorporada. Nada é modelado até a resposta.
 SKINS vira 6 PINTURAS de vinil em 2 cores (MINT CHIP, BLUEPRINT, GRAPE, SORBET, BANANA, BUBBLE POP) + COR DO MUNDO grátis;
 SHAPES vira ACESSÓRIOS (CHEF BOP, HELI BOP, FIREBOP; 300 · 1.000 · 1.600), combináveis. As formas antigas saem; o save migra
 quem usava outra forma para o BIBOPZI e devolve as moedas gastas. Entra em etapas, com o gate 3× no OPPO.
+
+## 2026-11-29 — D40 — Destaque das skins e do líder — PENDENTE (usuário)
+
+Ficha completa em `docs/riscos-e-decisoes.md` (seção 2, ficha D40), com as imagens `docs/art/destaque-crowd/` (captura
+real × recorte de câmera mais perto, montagem do merge e montagem da vitrine na vitória; refazer:
+`python -X utf8 Tools/art/destaque_crowd.py`). Pedido do usuário: "como podemos dar mais destaque a eles, talvez aproximar
+a camera, pensar em um conceito de merge na crowd [...] alguma outra ideia". Recomendação do maestro: A (líder cresce por
+patamar, merge só na vitória, provador na loja, abertura curta 1x por sessão; merge na corrida e câmera mais perto
+adiados). Segunda opinião (fable): concorda com A; trocou a câmera mais perto (sem folga em retrato sem mexer no kit)
+pelo líder por patamar e sugeriu o merge só na vitória, já incorporado. Nenhum código de jogo foi mudado.

@@ -195,6 +195,7 @@ uma antes da entrega indicada.
 | **D37** | **Imagem e música geradas por IA (vidIQ)**: gasto de créditos e licença | Regra de Custo; licença do que entra no build | RT-6v3.2 (conceito) e RT-6v3.9 (música); não trava nada (sem resposta: C) | C agora (nada por IA); A depois de 15/12 com os termos lidos; música na RT-6v3.9 — ficha abaixo (2026-11-25) — **decidido em 2026-11-25: C** (usuário) |
 | **D38** | **Momentos de anúncio premiado**: ampliar de 2 para mais momentos? | Receita vs. economia e medição limpa no soft launch | Pós RT-7; não trava nada | E (em etapas) — **decidido em 2026-11-29: C** (usuário: manter 2 momentos, intersticial desligado pela D6) |
 | **D39** | **Skins da loja no universo do Bibopzi** (pinturas de vinil e acessórios no lugar das formas antigas) | Pedido do usuário de 2026-11-29: as formas e cores da loja "não conversam" com o personagem | Não trava nada (a RT-6v3.4c, refazer as formas antigas, fica em espera dela) | B (6 pinturas + 3 acessórios, em etapas) — ficha D39 abaixo, imagens em `docs/art/universo-bibopzi/` — **decidido em 2026-11-29: B** (usuário) |
+| **D40** | **Destaque das skins e do líder** (câmera, merge da multidão, vitrine) | Pedido do usuário de 2026-11-29: as skins novas e o líder precisam aparecer na tela | Não trava nada (vem depois das pinturas e acessórios da D39) | A (vitrine + líder por patamar + merge só na vitória; merge na corrida e câmera mais perto ficam para depois) — ficha D40 abaixo, imagens em `docs/art/destaque-crowd/` — **pendente** |
 
 ### Ficha D39 — Skins da loja no universo do Bibopzi (sessão universo-bibopzi, 2026-11-29; não bloqueia nenhuma entrega)
 
@@ -268,6 +269,103 @@ Se você não responder: a loja fica como está; o líder maior com contorno já
 
 Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por ASTRO", "B com outros nomes"), ou
 "explica melhor".
+```
+
+### Ficha D40 — Dar destaque às skins e ao líder (sessão destaque-crowd, 2026-11-29; não bloqueia nenhuma entrega)
+
+Imagens em `docs/art/destaque-crowd/` (refazer: `python -X utf8 Tools/art/destaque_crowd.py`): `camera-perto.jpg`
+(captura real × recorte 1,45x da mesma captura), `merge-montagem.jpg` (captura real × MONTAGEM de 3 Bibopzões) e
+`vitrine-resultado.jpg` (tela de vitória real × MONTAGEM com o líder CHEF BOP acima do cartão). As montagens não são
+capturas do jogo: mostram a ideia, não a arte final.
+
+```text
+DECISÃO D40 — Como dar destaque às skins e ao líder
+
+O que você está aprovando: as skins e o líder ganham palco sem mudar a conta da corrida: (1) na corrida, o líder cresce
+por patamar junto com o exército (hoje 1,9x; ~2,2x a partir de 25, ~2,6x a partir de 100); (2) na vitória, os
+sobreviventes correm até o líder e se fundem num Bibopzão gigante vestido com a skin, que dança acima do cartão (o seu
+"merge", mas só como festa no final); na derrota, o líder aparece sozinho com a cara triste; (3) na loja, um provador:
+tocar numa pintura ou acessório mostra o Bibopzi girando com ela antes de comprar; (4) abertura curta (~1,5 s, pula no
+primeiro toque) com a câmera perto do líder vestido, só na primeira fase de cada sessão e logo depois de trocar de skin.
+O merge DURANTE a corrida ("a cada 25 viram um Bibopzão") e a câmera mais perto NÃO entram; ficam registrados como ideias
+para testar depois do soft launch, se os dados pedirem. Entra em ~3 entregas, depois das pinturas e acessórios da D39.
+
+Por que agora: você pediu ("como podemos dar mais destaque a eles"). As pinturas e acessórios da D39 estão sendo feitos
+agora; sabendo onde vão aparecer grandes, o modelo do líder já é feito pensando nesses closes. Não trava nada.
+
+Contexto que você precisa saber:
+- Câmera hoje (fato, código): ela já é dinâmica. Fica atrás e acima do exército e se afasta conforme ele cresce (com 10
+  unidades fica a ~84% da distância que fica com 300, ~22 m contra ~26 m). Em celular de pé (retrato) quem manda é outra
+  regra: a pista inteira, de 8 m, com os dois portões, tem de caber na largura da tela, e essa folga já está no limite
+  (abertura da lente no máximo). Por isso o Bibopzi sai pequeno mesmo com o exército pequeno.
+- Câmera mais perto (imagem camera-perto.jpg; recorte da captura real, não a câmera nova): com 1,45x o Bibopzi fica
+  maior, mas saem do quadro as bordas da pista e metade dos portões que estão chegando: o jogador deixa de ver as duas
+  escolhas ao mesmo tempo. Só mexendo em ajuste há ~15% de folga (pouco visível); mais que isso é mudar o motor
+  compartilhado (studiokit), que também muda o Wild Pack. E a graça do gênero é ver a massa crescer na pista inteira.
+- Merge durante a corrida (montagem merge-montagem.jpg; cada Bibopzão tem o volume de 25, quase 3x a altura):
+  · Hoje o número do exército É a contagem de corpos (fato, código). O merge obriga a separar as duas coisas: o número
+    continua exato, mas o jogador não "vê" 87 em 3 Bibopzões + 12 pequenos; ele precisa ler o número.
+  · Cada portão e obstáculo muda a composição: −8 com 75 obriga um Bibopzão a se desfazer em 25 e voltar a 17
+    pequenos; ×2 junta tudo de novo. Em fase cheia isso é animação estourando o tempo todo, justamente quando o
+    jogador precisa ler os números (inferência nossa).
+  · Assalto à torre: hoje cada unidade voa e bate sozinha (1 de dano; o canhão acerta por raio). Um Bibopzão de 25
+    morreria inteiro num tiro ou precisaria se desfazer no ar; isso mexe no equilíbrio das 40 fases e se confunde com os
+    ELITES (Bruto, Corredor, Guardião), que já são "a unidade grande" do assalto (fato, RT-5).
+  · Desempenho: o ganho existe (menos corpos a desenhar), mas não é necessário. No último teste de desempenho no OPPO
+    (limite 11 ms da placa de vídeo), a corrida com 300 mediu 5,6–6,8 ms e o assalto pior 5,3–6,9 ms (fato,
+    2026-11-29); o motor já desenha os 300 de uma vez.
+  · N: com 10, 300 viram 30 Bibopzões e a massa some; com 100 quase nunca acontece; por níveis (10/25/100) é a versão
+    mais cara e mais confusa. Se um dia entrar, 25 é o melhor N.
+  · No gênero (pesquisa web, não verificamos jogando): "merge" é um subgênero próprio (Merge Shoot Run, Merge Rush
+    Attack, Crowd Merge), onde juntar É a decisão do jogador; nos jogos de portão clássicos o prêmio é ver a multidão
+    enorme. Merge na corrida seria mudar a regra do jogo, não só o visual.
+  · Custo: ~4–5 entregas (separar número e corpos, 2 tamanhos na formação, juntar/separar, assalto, obstáculos, economia).
+- Merge só na vitória: a fantasia do "ser maior que vale por todos" sem tocar em portões, obstáculos nem equilíbrio
+  (a fase já acabou). É o momento mais visto do jogo e o melhor para mostrar a skin grande.
+- Líder por patamar: o líder já é um modelo à parte, com mais detalhe, 1,9x e contorno (fato). Crescer por patamar não
+  muda conta nem câmera; risco é tapar portões ou obstáculos à frente quando grande (por isso o teto ~2,6x).
+- Vitrine (imagem vitrine-resultado.jpg): hoje nenhuma tela mostra o Bibopzi grande. A vitória mostra só o cartão; a loja
+  mostra uma figura. Fora da corrida a câmera pode chegar perto à vontade. O líder tem 8 caras, entre elas vitória e
+  derrota (fato), mas não tem esqueleto e só existe na corrida: vitória e loja precisam de um "apresentador" novo (o
+  Bibopzi em 3D sobre a tela), com dança e giro simples. Na montagem o líder ficou sobre a torre; na arte final ele não
+  tapa o cartão.
+- Skin grátis por uma fase ("experimente o CHEF BOP nesta fase"): mostra a skin onde ela importa, mas é decisão de
+  economia; com anúncio, contraria a D38 (só 2 momentos de anúncio). Fica fora desta ficha; pode entrar depois sem anúncio.
+- Desempenho dos itens recomendados: vitória, derrota, loja e abertura desenham menos que a corrida; a corrida com 300 fica
+  igual (o líder maior é 1 corpo). Teste de desempenho no OPPO (gate 3x) na entrega, como sempre.
+
+Opções:
+A) Vitrine + líder por patamar + merge na vitória (recomendada) — os itens 1 a 4 de cima.
+   + O jogador vê a skin grande em toda vitória, derrota, na loja (onde decide comprar) e no começo da sessão; o líder
+     cresce com o exército; o seu merge aparece como festa; corrida, conta e câmera não mudam.
+   - Riscos: abertura cansar (chance baixa; impacto baixo; só 1x por sessão e pula no toque); líder grande tapar portão
+     ou obstáculo (chance média; impacto médio; teto ~2,6x e a captura da corrida confere); o apresentador 3D custar mais
+     que o previsto (chance média; impacto baixo no jogo, médio no prazo).
+   Custo: ~3 entregas, nada pago. Dá para voltar atrás? sim, item a item.
+B) A + merge na corrida com N=25 — tudo de A, e a cada 25 unidades na corrida vira 1 Bibopzão (que se desfaz ao perder).
+   + Bibopzões grandes mostram pintura e acessório também na corrida; o vídeo da loja foge do comum do gênero.
+   - Riscos: leitura da massa e dos portões piorar (chance alta; impacto alto); assalto e elites refeitos e as 40 fases
+     reequilibradas (chance alta; impacto médio); animação estourando em fase cheia (chance média; impacto médio).
+   Custo: ~7–8 entregas. Dá para voltar atrás? com custo (formação, assalto e economia).
+C) Só câmera mais perto — ajustar o perfil da câmera da corrida (~15% mais perto, o que cabe sem mexer no motor).
+   + 1 entrega curta.
+   - Riscos: ganho pouco visível (chance alta; impacto baixo); portões cortados nos lados (chance média; impacto alto;
+     o validador confere). Mais perto que isso exige mudar o motor compartilhado com o Wild Pack.
+   Custo: ~1 entrega. Dá para voltar atrás? sim, fácil.
+D) Adiar — fica como está (o líder já está 1,9x com contorno).
+   + Nada a fazer; as pinturas da D39 entram mesmo assim. - As skins continuam pequenas na tela. Custo: zero.
+
+Recomendação: A — dá palco às skins onde o jogador olha com calma e onde decide comprar, e realiza a sua ideia do merge
+no único momento em que ela não atrapalha (a vitória). Merge na corrida troca a regra do jogo, custa mais que o dobro e o
+ganho de desempenho não é necessário; câmera mais perto quase não tem folga em retrato. Se no soft launch as skins não
+venderem, o merge na corrida volta como teste.
+Segunda opinião (fable): concorda com A e com adiar o merge na corrida; apontou que a câmera mais perto quase não tem
+folga (a pista em retrato já é o limite; mais perto exige mexer no motor) e sugeriu trocá-la pelo líder que cresce por
+patamar, o merge só na vitória e a abertura só no começo da sessão e na troca de skin; tudo incorporado nesta versão.
+Se você não responder: nada é feito; as pinturas e acessórios da D39 seguem com a apresentação de hoje.
+
+Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "A sem a abertura", "A + skin grátis por uma fase",
+"B com N=10"), ou "explica melhor".
 ```
 
 ### Ficha D33 — Proteger o nome "Stampeep" (gasto pendente, escrita na RT-6t.21; não bloqueia nenhuma entrega)
