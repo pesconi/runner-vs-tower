@@ -70,6 +70,7 @@ namespace Claybreak.Editor
         public const string ProfileTrackV3 = "track";
         public const string ProfileContactShadow = "contact-shadow";
         public const string ProfileOverlay = "unlit-overlay";
+        public const string ProfileLeaderOutline = "leader-outline";
 
         /// <summary>The threat color of the enemies' rim (warm red, against the cool night of every world).</summary>
         public static readonly Color ThreatRim = new Color(1f, 0.42f, 0.34f);
@@ -99,6 +100,7 @@ namespace Claybreak.Editor
             Profile(ProfileTrackV3, false, "v3: the neutral striped track (unlit stripes, no gloss).", "StudioKit/StripedTrack"),
             Profile(ProfileContactShadow, false, "v3: the contact shadow, a round blob under each figure (D36).", "StudioKit/BlobShadowInstanced"),
             Profile(ProfileOverlay, false, "v3: unlit translucent overlays of the play area (lane marker, danger strip, shield dome).", "Universal Render Pipeline/Unlit"),
+            Profile(ProfileLeaderOutline, false, "v3: the leader's outline, an unlit inverted hull in the world's accent (universo-bibopzi, replaces the crown).", LeaderArt.OutlineShader),
             Profile("gate-glow", false, "v3: translucent gate with a lit edge, no depth write (RT-6v3.6)."),
             Profile("ui-effect", false, "v3: unlit UI and effects (RT-6v3.8/3.10)."),
         };
@@ -127,7 +129,7 @@ namespace Claybreak.Editor
 
             Add(StyleClass.Unit, ProfileVinyl, "CrowdToon");
             Add(StyleClass.Unit, ProfileContactShadow, "CrowdShadow");
-            Add(StyleClass.Leader, ProfileVinyl, "LeaderCrown");
+            Add(StyleClass.Leader, ProfileLeaderOutline, "LeaderOutline");
             Add(StyleClass.Tower, ProfileStructure, "Stone", "StoneDark", "StoneLight", "StoneWarm", "Wood", "Banner", "Terracotta", "ClayDark",
                 "Moss", "Bone", "Health", "Glow", "GlowHot", "WoodDark", "Thatch", "Lantern", "Brick", "Frost", "Basalt", "Ice");
             Add(StyleClass.Enemy, ProfileEnemy, "Iron", "IronWarm", "Soot", "Steel", "Wall", "ShieldCore");
@@ -618,7 +620,7 @@ namespace Claybreak.Editor
         /// <summary>
         /// Moves every material whose guide profile is a vinyl one onto <c>StudioKit/ToonVinyl</c> (same properties, keywords and
         /// instance data as ToonLit: the owners, the routes and GPU instancing stay as they are) and writes the profile's surface.
-        /// Emission and fog amount stay as the material's art set them (the glows of the towers, the crown's light, the structures'
+        /// Emission and fog amount stay as the material's art set them (the glows of the towers, the structures'
         /// lower fog): the surface brings gloss, highlight, rim, darkening and the blend. Run after every material exists (the
         /// scene builder's last step; the art builders recreate their materials on ToonLit and this moves them again).
         /// </summary>

@@ -747,7 +747,8 @@ namespace Claybreak
 
         // The army's color in the world shown (RT-6t.6a: the default skin wears the world's palette color, any other skin
         // its own): the run crowd wears it as its tint and the assault's plain units as theirs (RT-6t.7, per instance).
-        // The leader wears the crowd's color and a crown in the world's UI accent (RT-6t.13).
+        // The leader wears the crowd's color (universo-bibopzi: its outline color follows from it; the crown in the world's UI
+        // accent is gone).
         private void DressArmy(int world)
         {
             Color color = progression.CrowdColorIn(world);
@@ -756,7 +757,6 @@ namespace Claybreak
             ToonPalette palette = catalog.Worlds[world].world.Look.palette;
             if (palette != null)
             {
-                crowd.CrownLeader(palette.UiAccent);
                 obstacles.Dress(palette.Defense);
             }
         }

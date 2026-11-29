@@ -1,5 +1,6 @@
 using Claybreak.Editor;
 using JungleDegree.StudioKit.Swarm;
+using JungleDegree.StudioKit.Toon;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -7,8 +8,8 @@ namespace Claybreak.Tests
 {
     /// <summary>
     /// RT-6t.13: the guard that replaced "the fog ends before the props' window" (it finds where a game camera sees props
-    /// wrap in), the shipped numbers against it (no fog: the wraps must lie past the camera far clip), and the leader's
-    /// crown mesh.
+    /// wrap in), the shipped numbers against it (no fog: the wraps must lie past the camera far clip), and (universo-bibopzi)
+    /// the leader's outline copies that replaced the crown.
     /// </summary>
     public sealed class LeaderAndFogTests
     {
@@ -60,31 +61,88 @@ namespace Claybreak.Tests
         }
 
         [Test]
-        public void TheCrownTakesTheTintAndSitsOnItsBase()
+        public void TheOutlineCopyKeepsTheMeshAndSmoothsEveryHardEdge()
         {
-            Mesh crown = LeaderArt.Crown();
+            // A flat-shaded cube: 24 vertices, three normals per corner. The copy keeps them and the marks, and every copy of a
+            // corner points the same way, out along the diagonal (no crack when the hull is pushed along the normals).
+            var source = new LowPolyMeshBuilder();
+            source.AddBox(LowPolyMeshBuilder.Place(Vector3.zero, Vector3.one), new Color32(255, 255, 255, 255));
+            Mesh cube = source.ToMesh("Cube");
+            var marks = new System.Collections.Generic.List<Vector4>();
+            for (int i = 0; i < cube.vertexCount; i++)
+            {
+                marks.Add(new Vector4(i, 0f, 0f, 0f));
+            }
+
+            cube.SetUVs(1, marks);
+            Mesh outline = LeaderArt.OutlineMesh(cube);
             try
             {
-                Bounds bounds = crown.bounds;
-                Assert.AreEqual(0f, bounds.min.y, 0.02f, "the crown base is at y = 0");
-                Assert.That(bounds.size.x, Is.InRange(0.95f, 1.15f), "about 1 m across");
-                int tinted = 0;
-                int jewels = 0;
-                foreach (Color32 color in crown.colors32)
+                Assert.AreEqual(cube.vertexCount, outline.vertexCount);
+                CollectionAssert.AreEqual(cube.triangles, outline.triangles);
+                var copied = new System.Collections.Generic.List<Vector4>();
+                outline.GetUVs(1, copied);
+                CollectionAssert.AreEqual(marks, copied, "the motion marks go with the copy");
+                Vector3[] vertices = outline.vertices;
+                Vector3[] normals = outline.normals;
+                for (int i = 0; i < vertices.Length; i++)
                 {
-                    tinted += color.a == 255 ? 1 : 0;
-                    jewels += color.a == 0 ? 1 : 0;
+                    Assert.Greater(Vector3.Dot(normals[i], vertices[i].normalized), 0.999f, $"vertex {i} points out along its corner");
                 }
-
-                Assert.Greater(tinted, 0, "the band takes the crown color");
-                Assert.Greater(jewels, 0, "the jewels keep their white");
-                Assert.AreEqual(crown.vertexCount, tinted + jewels);
-                Assert.Less(crown.triangles.Length / 3, 400, "a small mesh");
             }
             finally
             {
-                Object.DestroyImmediate(crown);
+                Object.DestroyImmediate(cube);
+                Object.DestroyImmediate(outline);
             }
+        }
+
+        [Test]
+        public void TheOutlineStandsOutAgainstEveryCrowdColor()
+        {
+            // Every world's crowd color and every paid skin: the rim is gold or cyan, and never close to the units around it.
+            var crowds = new System.Collections.Generic.List<Color>();
+            foreach (PaletteDefinition palette in PaletteContent.Palettes)
+            {
+                crowds.Add(Hex(palette.Crowd));
+            }
+
+            foreach (WorldContent.SkinDefinition skin in WorldContent.Skins)
+            {
+                crowds.Add(Hex(skin.Hex));
+            }
+
+            foreach (Color crowd in crowds)
+            {
+                Color rim = CrowdLeader.OutlineColorFor(crowd);
+                Assert.That(rim == CrowdLeader.OutlineGold || rim == CrowdLeader.OutlineCyan);
+                Vector3 gap = new Vector3(rim.r - crowd.r, rim.g - crowd.g, rim.b - crowd.b);
+                Assert.GreaterOrEqual(gap.sqrMagnitude, CrowdLeader.GoldClearance, $"the rim melts into the crowd {crowd}");
+            }
+
+            Assert.AreEqual(CrowdLeader.OutlineGold, CrowdLeader.OutlineColorFor(Hex("#ff2e9a")), "the pink world keeps the gold");
+        }
+
+        private static Color Hex(string hex)
+        {
+            Assert.IsTrue(ColorUtility.TryParseHtmlString(hex, out Color color), hex);
+            return color;
+        }
+
+        [Test]
+        public void EveryShopShapeGivesTheLeaderAnOutlineCopy()
+        {
+            foreach (WorldContent.ShapeDefinition shape in WorldContent.Shapes)
+            {
+                UnitShapeAssets.Entry source = shape.LeaderAsset ?? shape.Asset;
+                string path = LeaderArt.OutlinePath(source);
+                Assert.AreSame(source, LeaderArt.SourceOfOutline(path), path);
+                var copy = UnityEditor.AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                Assert.IsNotNull(copy, $"{path} (run the scene builder)");
+                Assert.AreEqual(UnitShapeAssets.Load(source).vertexCount, copy.vertexCount, path);
+            }
+
+            Assert.IsNull(LeaderArt.SourceOfOutline(UnitShapeAssets.Folder + "/Bibopzi.asset"));
         }
     }
 }

@@ -258,3 +258,11 @@
   .git Temp Logs`, com Library, ~5 min; o caminho relativo do kit continua valendo) e depois conferir com
   `git --git-dir=<repo>/.git --work-tree=rvt-<nome> status` que a cópia só tem o HEAD e as suas mudanças (voltar os
   arquivos da outra sessão com `git show HEAD:<arquivo>`); commit só dos seus trechos (`git apply --cached` de um patch).
+- 2026-11-29 (universo-bibopzi): com outra sessão escrevendo no checkout, validar numa cópia irmã feita do HEAD
+  (`git archive HEAD | tar -x -C ../rvt-uvb`, caminho curto, o manifest relativo e o `../_privado` continuam valendo) e
+  aplicar só os próprios arquivos. **Não copiar a `Library`** do checkout: o primeiro `scene` na cópia gravou `.asset` com
+  `m_Script: {fileID: 0}` ("No script asset for ..."); a Library nova importa em ~15 min. No HEAD limpo o
+  `LeaderCaptureTests` falha (NRE) até rodar `scene`. Contorno do líder: shader `Claybreak/LeaderOutline` (casca invertida),
+  cópias `<forma>Outline` de cada malha que o líder veste (`LeaderArt`, passo `scene`); captura com
+  `-testFilter Claybreak.Tests.LeaderCaptureTests -leaderCaptureDir <pasta>` com GPU. Conceitos de skins por Blender:
+  `Tools/art/bibopzi_skin_concepts.py` + `bibopzi_skin_sheet.py`.

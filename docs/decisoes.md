@@ -2770,3 +2770,45 @@ do OPPO mudou com o pacote novo (`4DA8...`, o kit só conhece o do Wild Pack), e
   falha de carga (fica em `Failed` até alguém pedir para mostrar, e o jogo só pede com anúncio pronto): em produção, uma
   falta de anúncio ou queda de rede no início deixa a sessão inteira sem oferta. Precisa de nova tentativa com espera
   crescente. E o hash de aparelho de teste deveria vir do jogo (o do OPPO muda por pacote).
+
+## 2026-11-29 — T-UNIVERSO-1..4 — Líder sem coroa: maior e com contorno — técnicas do maestro (sessão universo-bibopzi)
+
+Pedido do usuário (2026-11-29): "ao invés do player ter uma coroa, talvez só por ele ser maior, talvez ter um contorno
+diferente, já seja diferenciação o suficiente para não se confundir com a manada". A direção é dele; a técnica é nossa.
+
+- **T-UNIVERSO-1 — Contorno por casca invertida, no espaço da tela.** O líder é desenhado mais uma vez com uma cópia da
+  própria malha, empurrada para fora ao longo das normais, só as faces de trás, numa cor chapada sem luz (shader local
+  `Claybreak/LeaderOutline`). A espessura é uma fração da altura da tela (`LeaderArt.OutlineWidth` = 0,003: ~7 px no OPPO),
+  então lê igual perto e longe e em qualquer resolução. Lê a mesma instância e o mesmo vetor de movimento do corpo
+  (mola, mãos e chave se mexem junto) pelas duas rotas do kit (buffer e blocos de 256). Custo: 1 desenho instanciado de
+  1 instância (~4,4 mil triângulos), sem textura nem luz. Descartadas: pós-processo de borda (passa por toda a tela, caro
+  no Mali), luz de borda no shader do corpo (some no vinil já brilhante) e anel no chão (escondido pela multidão atrás).
+  O shader fica no jogo (como o `VinylLab`), incluindo o `ToonInstanceData.hlsl`/`ToonVinylMotion.hlsl` do kit; vira
+  entrega do kit se outro jogo precisar.
+- **T-UNIVERSO-2 — Cópia da malha com normais suavizadas, gerada no editor.** `LeaderArt.OutlineMesh`: mesma posição,
+  triângulos e marcas de movimento (UV2), uma normal por posição (soma das normais das faces, ponderada pelo ângulo do canto), para a
+  casca não rachar numa aresta viva. Uma cópia `<forma>Outline` por forma da loja (`CrowdShapeOption.leaderOutline`), que
+  responde à classe e ao orçamento da malha que copia no guia de estilo. Nada é criado em jogo (regra 2.2.1).
+- **T-UNIVERSO-3 — Cor do contorno: dourado próprio do líder, ciano quando a multidão é amarelada.** O destaque do mundo
+  (a cor da coroa) é rosa no mundo 1, a mesma família do corpo rosa da multidão: não destacaria. `CrowdLeader.OutlineColorFor`:
+  dourado `#FFD140`, ou ciano claro quando a cor da multidão está a menos de 0,3 (distância sRGB ao quadrado) do dourado
+  (mundos laranja e lima, skins CORAL e MANGO). Teste `TheOutlineStandsOutAgainstEveryCrowdColor` confere as 4 paletas e
+  as 8 skins.
+- **T-UNIVERSO-4 — Escala 1,6 → 1,9 e coroa removida.** Sem a coroa, o tamanho sozinho afasta o líder da primeira fila.
+  Saem `LeaderCrown.asset`/`.mat`, o assento da coroa (`crownSeat`) do catálogo e das formas e a cor da coroa no fluxo
+  (`RunCrowd.CrownLeader`). A coroa da UI (marca da fase de chefe no medidor) continua.
+- **T-UNIVERSO-5 — Gate 3× no OPPO: aprovado.** APK de medição desta sessão (sem erro de shader no log). Assalto do mundo 4
+  (chefe, 300 em voo, 12 projéteis): Vulkan GPU p95 5,3–6,9 ms, CPU principal ≤ 4,1 ms; GLES em blocos GPU p95 6,7–8,1 ms,
+  CPU ≤ 3,6 ms; corrida do mundo 4 (300 e o líder): GPU p95 5,6–6,8 ms. Sempre 62,5 fps, 0 quadros perdidos, PSS 305–341 MB
+  (RT-6v3.4b: 4,7–6,4 / 7,2–7,9 ms, 309–320 MB; o contorno ficou dentro do ruído). Validação na cópia isolada
+  (`C:/projects/games/rvt-uvb`, a outra sessão escrevia no checkout): scene, style, validate, isolation, EditMode 806/806,
+  PlayMode 28 passaram (as capturas ficam ignoradas sem pasta). Capturas: `docs/art/universo-bibopzi/lider-antes-depois.jpg`
+  (e `-perto`), e no aparelho `lider-oppo-mango.jpg` (save com a skin MANGO: contorno ciano).
+
+## 2026-11-29 — D39 — Skins da loja no universo do Bibopzi — PENDENTE (usuário)
+
+Ficha completa em `docs/riscos-e-decisoes.md` (seção 2, ficha D39), com as imagens `docs/art/universo-bibopzi/`
+(renders do Bibopzi real no Blender: `Tools/art/bibopzi_skin_concepts.py` + `Tools/art/bibopzi_skin_sheet.py`).
+Recomendação do maestro: B (pinturas + 3 acessórios, em etapas). Segunda opinião (fable): concorda com ressalva (etapas,
+triângulos 1.028, custo de código e economia declarados; cortar ASTRO, DJ e BUILDER; trocar GALAXY, CHROME e LAVA), já
+incorporada. Nada é modelado até a resposta.

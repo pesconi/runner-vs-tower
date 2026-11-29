@@ -194,6 +194,81 @@ uma antes da entrega indicada.
 | **D36** | **Imagem-alvo da direção visual v3** (telas-conceito A, B, C e a mistura M, feitas no Unity e medidas no OPPO), com o tema das torres (D17/D28) e o ícone (D25) | Sem alvo, a crítica das capturas não tem referência | RT-6v3.3 (trava 8 das 13 entregas do jogo na série) | Recomendação: M + torre fábrica nas cores de cada mundo + ícone 2 — ficha completa abaixo (RT-6v3.2, imagens em `docs/art/v3/alvo/`) — **decidido em 2026-11-25: personagem A, contraste da C, cenário da fábrica noturna, torres fábrica, ícone A1** (resposta do usuário com 6 diretrizes; `decisoes.md` e `direcao-visual-v3.md` seção 10) |
 | **D37** | **Imagem e música geradas por IA (vidIQ)**: gasto de créditos e licença | Regra de Custo; licença do que entra no build | RT-6v3.2 (conceito) e RT-6v3.9 (música); não trava nada (sem resposta: C) | C agora (nada por IA); A depois de 15/12 com os termos lidos; música na RT-6v3.9 — ficha abaixo (2026-11-25) — **decidido em 2026-11-25: C** (usuário) |
 | **D38** | **Momentos de anúncio premiado**: ampliar de 2 para mais momentos? | Receita vs. economia e medição limpa no soft launch | Pós RT-7; não trava nada | E (em etapas) — **decidido em 2026-11-29: C** (usuário: manter 2 momentos, intersticial desligado pela D6) |
+| **D39** | **Skins da loja no universo do Bibopzi** (pinturas de vinil e acessórios no lugar das formas antigas) | Pedido do usuário de 2026-11-29: as formas e cores da loja "não conversam" com o personagem | Não trava nada (a RT-6v3.4c, refazer as formas antigas, fica em espera dela) | B (6 pinturas + 3 acessórios, em etapas) — ficha D39 abaixo, imagens em `docs/art/universo-bibopzi/` |
+
+### Ficha D39 — Skins da loja no universo do Bibopzi (sessão universo-bibopzi, 2026-11-29; não bloqueia nenhuma entrega)
+
+Imagens: `docs/art/universo-bibopzi/conceitos-pinturas.jpg`, `conceitos-acessorios.jpg`, `conceitos-familia.jpg` e
+`conceitos-todos.jpg` (renders do Bibopzi do jogo no Blender; refazer: `Tools/art/bibopzi_skin_concepts.py` e
+`Tools/art/bibopzi_skin_sheet.py`). Os renders de acessórios ainda mostram ASTRO, DJ e BUILDER, cortados na ficha.
+
+```text
+DECISÃO D39 — Skins da loja no universo do Bibopzi
+
+O que você está aprovando: a loja passa a vender só variações do Bibopzi. A aba SKINS vira PINTURAS de vinil (corpo e
+peças em 2 cores, barriga clara; a COR DO MUNDO continua grátis) e a aba SHAPES vira ACESSÓRIOS (o mesmo robô com uma
+peça na cabeça), combináveis (1 pintura + 1 acessório). As formas antigas (BALL, CHICK, BUNNY, FROGGY, PENGUIN) saem da
+loja. Entra em etapas: primeiro as 6 pinturas e 3 acessórios (CHEF BOP, HELI BOP, FIREBOP), medidos no celular; outros
+acessórios depois, cada um com o seu teste. Nomes e preços são ponto de partida, trocáveis depois sem mexer em código.
+
+Por que agora: você pediu ("as outras skins que temos hoje na loja não conversam com o personagem principal"). Sem a
+escolha, nada novo é modelado; só a parte do líder (maior, com contorno, sem coroa) segue e já está pronta. Não trava
+nenhuma entrega do plano.
+
+Contexto que você precisa saber:
+- Hoje (fato, código e telas atuais): SKINS = só a cor do exército (COR DO MUNDO grátis + 8 cores pagas, de CORAL 150 a
+  BUBBLEGUM 2.500 moedas; decisões D19/D26). SHAPES = a forma das unidades (BIBOPZI e BALL grátis; CHICK 300, BUNNY 1.000,
+  FROGGY 1.600, PENGUIN 2.400; D31/D32). As formas antigas são bichinhos simples de antes do Bibopzi e do visual de vinil:
+  é isso que "não conversa".
+- As imagens são renders do Bibopzi real do jogo (o modelo do líder, com o rosto do jogo) com pintura e peças de
+  conceito. Não são a arte final: a escolhida é modelada nos três níveis do jogo (líder, multidão, reserva).
+- Pinturas: hoje cada skin é UMA cor (só o corpo); pintar também as peças (mola, mãos, pés, engrenagem) pede marcar essas
+  peças no modelo e guardar 2 cores por skin. É trabalho de código (1 entrega), mas não pesa no celular: continua sendo
+  cor, sem desenho a mais (inferência nossa, confirmada no gate 3x = teste de desempenho no OPPO).
+- Acessórios: a unidade da multidão tem 1.028 triângulos, o teto é 1.200 (fato, dados do modelo). O chapéu precisa caber
+  nessa folga de ~170, por isso os chapéus SUBSTITUEM a mola (que é marca do personagem: a hélice do HELI BOP sai da cabeça
+  no lugar dela). Cada acessório = 3 modelos (líder, multidão, reserva) + gate 3x.
+- Cortados pela revisão: ASTRO (bolha transparente em 300 unidades pesa e some de longe), DJ (arco fino, quase invisível
+  pela câmera de trás) e BUILDER (mesma silhueta do FIREBOP). Das cores, troquei GALAXY (escura, apagava o rosto à noite),
+  CHROME (lia como cinza) e LAVA (confundia com o portão vermelho) por GRAPE, SORBET e BUBBLE POP.
+- Perde-se o pulo próprio de cada bicho (o pintinho bica, o coelho pula alto); os acessórios pulam como o Bibopzi.
+- Economia: as formas somavam 5.300 moedas; os 3 acessórios iniciais a 300 · 1.000 · 1.600 somam 2.900 e as 6 pinturas
+  ficam com os preços das cores de hoje (150 · 300 · 500 · 800 · 1.200 · 1.600). O tempo para comprar tudo (D32: ~55–56
+  min) cai um pouco; a tabela de economia é refeita na entrega.
+- Jogadores: o jogo ainda está só em teste (sua frase de 2026-11-25), então tirar formas não afeta ninguém de fora; o save
+  migra quem usava outra forma para o BIBOPZI e devolve as moedas gastas nela.
+- Nada pago: Blender e scripts próprios; nada gerado por IA (D37 = C segue).
+
+Opções:
+A) Só pinturas — SKINS vira 6 pinturas (MINT CHIP, BLUEPRINT, GRAPE, SORBET, BANANA, BUBBLE POP) + COR DO MUNDO; SHAPES sai.
+   + 1 entrega, zero risco de desempenho, o personagem sempre igual.
+   - Riscos: a multidão só muda de cor, nada de silhueta nova (chance média; impacto médio na vontade de comprar).
+   Custo: ~1 entrega. Dá para voltar atrás? sim, fácil.
+B) Pinturas + 3 acessórios, em etapas (recomendada) — A, e SHAPES vira ACESSÓRIOS com CHEF BOP, HELI BOP e FIREBOP;
+   mais acessórios depois, um por vez, se o celular aguentar.
+   + Silhueta nova que se lê de longe, tudo do mesmo robô; risco de desempenho medido peça a peça.
+   - Riscos: chapéu tira a mola de vista (chance alta; impacto baixo; a hélice e a crista ocupam o lugar dela); acessório
+     não caber nos 1.200 triângulos (chance baixa; impacto médio; simplificar a peça na multidão).
+   Custo: ~2–3 entregas. Dá para voltar atrás? sim, peça a peça.
+C) Tudo de uma vez — B com os 6 acessórios e a família de corpos (BIBOLAO alto, BIBOLINHA redondo).
+   + Mais variedade já.
+   - Riscos: os 3 acessórios cortados têm os problemas acima; corpos novos diluem a cara do personagem (chance média;
+     impacto alto) e multiplicam o trabalho (cada corpo refaz rosto, mola e encaixe de cada peça).
+   Custo: ~5 entregas. Dá para voltar atrás? com custo.
+D) Adiar — loja como está.
+   + Nada a fazer agora. - O problema que você apontou continua. Custo: zero.
+
+Recomendação: B — dá o "universo" sem perder o rosto do Bibopzi: as pinturas cobrem a vontade de cor e os acessórios
+trocam a silhueta, entrando um por vez com o teste de desempenho. A família fica para depois do lançamento, se os dados
+mostrarem que a loja de visual vende.
+Segunda opinião (fable): concorda com ressalva — B responde ao pedido sem diluir o personagem, mas deve entrar em etapas
+(pinturas + 3 acessórios), com o número de triângulos certo (1.028) e o custo de código e de economia declarados (feito
+nesta versão da ficha; a revisão também pediu cortar ASTRO, DJ e BUILDER e trocar 3 cores, feito).
+Se você não responder: a loja fica como está; o líder maior com contorno já vai no APK.
+
+Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por ASTRO", "B com outros nomes"), ou
+"explica melhor".
+```
 
 ### Ficha D33 — Proteger o nome "Stampeep" (gasto pendente, escrita na RT-6t.21; não bloqueia nenhuma entrega)
 

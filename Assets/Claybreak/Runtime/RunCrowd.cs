@@ -186,21 +186,15 @@ namespace Claybreak
             swarm.SetTint(color);
         }
 
-        /// <summary>The leader's crown color (the world's UI accent).</summary>
-        public void CrownLeader(Color color)
-        {
-            leader.WearCrown(color);
-        }
-
         /// <summary>
         /// The unit shape the crowd (and its leader) is drawn with (one of the generated crowd shapes), with its own hop
-        /// (RT-6t.20) and the leader's crown seat.
+        /// (RT-6t.20) and the leader's detailed mesh and outline copy.
         /// </summary>
         public void UseShape(CrowdShapeOption shape)
         {
             swarm.SetUnitMesh(shape.mesh);
             SwarmMotionBridge.Apply(swarm, shape.motion);
-            leader.UseShape(shape.motion, shape.crownSeat, shape.leaderMesh);
+            leader.UseShape(shape.motion, shape.leaderMesh, shape.leaderOutline);
         }
 
         /// <summary>Shakes the run camera (a bad gate).</summary>

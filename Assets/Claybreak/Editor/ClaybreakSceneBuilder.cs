@@ -100,6 +100,8 @@ namespace Claybreak.Editor
             ToonLabBuilder.Build();
             // RT-6t.20: the shop figures of the shapes, drawn from their meshes, before the catalog points at them.
             ShapeFigures.Build();
+            // Universo-bibopzi: the leader's outline copies of the shape meshes, before the catalog points at them.
+            LeaderArt.BuildAssets();
             WorldContent.Write();
             MonetizationContent.Write();
             BuildCrowdData();
@@ -109,7 +111,6 @@ namespace Claybreak.Editor
             BuildTheme();
             new ArtPalette();
             GateArt.BuildAssets();
-            LeaderArt.BuildAssets();
             ObstacleArt.BuildAssets();
             CreatePillSprite();
             CreateStarSprite();
@@ -342,7 +343,8 @@ namespace Claybreak.Editor
             SetRef(rig, "profile", Load<SwarmCameraProfile>(CrowdCameraProfilePath));
             SetRef(rig, "swarm", swarm);
 
-            // RT-6t.13: the leader at the front, drawn instanced with the crowd's material and shadow plus its crown.
+            // RT-6t.13: the leader at the front, drawn instanced with the crowd's material and shadow plus (universo-bibopzi) its
+            // outline instead of the crown.
             var leaderObject = new GameObject("Leader");
             leaderObject.transform.SetParent(crowdObject.transform, false);
             CrowdLeader leader = leaderObject.AddComponent<CrowdLeader>();
@@ -351,8 +353,7 @@ namespace Claybreak.Editor
             leaderSo.FindProperty("bodyMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.SwarmMaterialPath);
             leaderSo.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             leaderSo.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
-            leaderSo.FindProperty("crownMesh").objectReferenceValue = Load<Mesh>(LeaderArt.CrownMeshPath);
-            leaderSo.FindProperty("crownMaterial").objectReferenceValue = Load<Material>(LeaderArt.CrownMaterialPath);
+            leaderSo.FindProperty("outlineMaterial").objectReferenceValue = Load<Material>(LeaderArt.OutlineMaterialPath);
             // It bounces and leans like the crowd: the swarm's own motion and animation settings, copied.
             leaderSo.CopyFromSerializedProperty(so.FindProperty("motion"));
             leaderSo.CopyFromSerializedProperty(so.FindProperty("unitAnimation"));

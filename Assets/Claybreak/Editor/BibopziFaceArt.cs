@@ -55,7 +55,7 @@ namespace Claybreak.Editor
 
         public static ToonFaceAtlas Atlas(Texture2D texture) => new ToonFaceAtlas(texture, FaceRules.AtlasColumns, FaceRules.AtlasRows, Inset);
 
-        /// <summary>Imports the atlas (mipmaps, clamp, trilinear; ASTC 4×4 on Android) and puts face and motion on the crowd materials.</summary>
+        /// <summary>Imports the atlas (mipmaps, clamp, trilinear; ASTC 4×4 on Android) and puts face and motion on the crowd materials (and the motion on the leader's outline).</summary>
         public static void Apply()
         {
             ConfigureImporter();
@@ -69,6 +69,10 @@ namespace Claybreak.Editor
 
             Motion().ApplyTo(crowd);
             Atlas(atlas).ApplyTo(crowd);
+            // Universo-bibopzi: the leader's outline moves its spring, hands and key with the body (same 80-byte instances).
+            Material outline = Load<Material>(LeaderArt.OutlineMaterialPath);
+            Motion().ApplyTo(outline);
+            EditorUtility.SetDirty(outline);
             // The blob shadow reads the same 80-byte instances (no vertex motion in it, only the layout).
             shadow.EnableKeyword(ToonShaderIds.AnimatedKeyword);
             EditorUtility.SetDirty(crowd);

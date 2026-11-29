@@ -25,7 +25,7 @@ namespace Claybreak.Editor
         /// <summary>Fixed white (bunny tail, frog eye bulbs, penguin belly): never takes the skin.</summary>
         public static readonly Color32 White = new Color32(0xfb, 0xf7, 0xf0, 0);
 
-        /// <summary>Where the leader's crown sits on the Coelhinho: on the head between the ears, not on the ear tips.</summary>
+        /// <summary>Top of the Coelhinho's head, between the ears (where the ears start).</summary>
         public const float BunnyHeadTop = Radius * 1.9f;
 
         // Detail resolution (the reference uses 8×6 for the small spheres; 6×4 keeps the budget and reads the same at
@@ -185,7 +185,7 @@ namespace Claybreak.Editor
         /// <summary>The screw nose.</summary>
         public static readonly Color32 Steel = new Color32(0xc8, 0xce, 0xd6, 0);
 
-        /// <summary>Top of Bibopzi's head (the leader's crown sits there, the spring goes through it); HEAD_TOP of the script.</summary>
+        /// <summary>Top of Bibopzi's head (the spring goes through it); HEAD_TOP of the script.</summary>
         public const float BibopziHeadTop = 0.03f + 0.594f;
 
         /// <summary>Blob shadow disc under a unit: radius 0.95 R, 12 sides, facing up.</summary>

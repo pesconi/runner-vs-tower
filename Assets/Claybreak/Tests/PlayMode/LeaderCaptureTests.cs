@@ -9,7 +9,7 @@ namespace Claybreak.Tests
 {
     /// <summary>
     /// RT-6t.13 record: the crowd's leader in the game scene, on the OPPO CPH2791 screen shape (1080×2354, half size): level 1
-    /// a moment after the start (the leader with its crown at the front), the leader steered left just before the first pair,
+    /// a moment after the start (the leader at the front: since universo-bibopzi bigger and outlined, no crown), the leader steered left just before the first pair,
     /// just after it (the side it took lit, the other out), the crowd at its cap behind the leader, and the assault with the
     /// leader at the firing line. Runs only when asked and with a GPU (batchmode without -nographics):
     /// <c>-runTests -testPlatform PlayMode -testFilter Claybreak.Tests.LeaderCaptureTests -leaderCaptureDir &lt;folder&gt;</c>.
@@ -83,7 +83,7 @@ namespace Claybreak.Tests
             sheet.Put(column, 0, shot.Panel);
             CrowdLeader leader = flow.Crowd.Leader;
             Debug.Log($"[LeaderCapture] {label} state={flow.State} army={flow.Crowd.Army} leader=({leader.Ground.x:0.0}, {leader.Ground.z:0.0}) "
-                + $"formation z={flow.Crowd.FormationCenter.z:0.0} crown={leader.CrownColor} draws={leader.DrawCalls}");
+                + $"formation z={flow.Crowd.FormationCenter.z:0.0} outline={leader.OutlineColor} draws={leader.DrawCalls}");
         }
 
         private static IEnumerator WaitFor(Func<bool> condition, float seconds)

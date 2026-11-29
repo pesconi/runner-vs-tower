@@ -886,7 +886,8 @@ namespace Claybreak.Editor
                 return;
             }
 
-            // RT-6t.13: the leader, drawn instanced (no renderer of its own) with the crowd's material and shadow plus a crown.
+            // RT-6t.13: the leader, drawn instanced (no renderer of its own) with the crowd's material and shadow plus (universo-bibopzi)
+            // its outline; every shop shape gives it an outline copy.
             var leader = crowdSo.FindProperty("leader").objectReferenceValue as CrowdLeader;
             string leaderError = leader == null ? "missing" : leader.Validate();
             if (leaderError != null)
@@ -898,6 +899,19 @@ namespace Claybreak.Editor
                 != new SerializedObject(swarm).FindProperty("unitMaterial").objectReferenceValue)
             {
                 failures.Add("the leader is drawn instanced with the crowd's own material (no renderer of its own)");
+            }
+
+            ClaybreakCatalog shapeCatalog = AssetDatabase.LoadAssetAtPath<ClaybreakCatalog>(WorldContent.CatalogPath);
+            if (shapeCatalog != null)
+            {
+                foreach (CrowdShapeOption shape in shapeCatalog.Shapes)
+                {
+                    Mesh worn = shape.leaderMesh != null ? shape.leaderMesh : shape.mesh;
+                    if (shape.leaderOutline == null || worn == null || shape.leaderOutline.vertexCount != worn.vertexCount)
+                    {
+                        failures.Add($"the shape {shape.id} needs the leader's outline copy of the mesh the leader wears (LeaderArt)");
+                    }
+                }
             }
 
             if (swarm.Capacity != ClaybreakSceneBuilder.CrowdCapacity)

@@ -49,7 +49,7 @@ namespace Claybreak.Tests
             mesh.GetUVs(1, marks);
             Color32 orange = UnitShapeRecipes.BibopziOrange;
             float headTop = UnitShapeRecipes.BibopziHeadTop;
-            Assert.AreEqual(headTop, data.Landmarks.headTop, 1e-4f, "the script's head top is the game's crown seat");
+            Assert.AreEqual(headTop, data.Landmarks.headTop, 1e-4f, "the script's head top is the game's");
 
             Assert.AreEqual(0f, mesh.bounds.min.y, 1e-4f, "stands on the ground");
 

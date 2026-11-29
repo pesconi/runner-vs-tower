@@ -510,10 +510,8 @@ namespace Claybreak.Tests
             Object.DestroyImmediate(onVinyl);
             Object.DestroyImmediate(onLit);
 
-            const string crown = "Assets/Claybreak/Content/Generated/Units/LeaderCrown.mat";
-            Assert.AreSame(vinyl, AssetDatabase.LoadAssetAtPath<Material>(crown).shader, "the committed crown material is vinyl");
-            LeaderArt.BuildAssets();
-            Assert.AreSame(vinyl, AssetDatabase.LoadAssetAtPath<Material>(crown).shader, "rebuilding the crown art keeps it vinyl");
+            const string crowd = "Assets/Claybreak/Content/Generated/Units/CrowdToon.mat";
+            Assert.AreSame(vinyl, AssetDatabase.LoadAssetAtPath<Material>(crowd).shader, "the committed crowd material is vinyl");
         }
 
         // RT-6v3.4a: only hard edges count; the same cube shaded smooth (one normal per corner) reads round to the light.

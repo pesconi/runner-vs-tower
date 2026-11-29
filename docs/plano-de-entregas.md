@@ -54,6 +54,7 @@ lançamento jun/2027.
 | RT-6v3.4a Bibopzi detalhado (3–5 mil tri) e de multidão (800–1.200) por Blender (dados simples) + gate 3× — **concluída em 2026-11-26** (detalhado 4.990 no líder, multidão 1.160, reserva 546; chave de corda e olhos maiores; gate 3× no OPPO aprovado nas duas rotas, sem reserva) | 1 | 1,2 | jan/2027 |
 | RT-6v3.4b Rosto (8 expressões) e animação do Bibopzi; aceite agrupado 1 — **concluída em 2026-11-26, com gate 3× no OPPO aprovado nas duas rotas e aceite agrupado 1 pendente** (atlas 8 rostos no líder, multidão e loja; tabela evento → expressão no guia; amassar/esticar pelo kit 0.18.0; mola, mãos e chave pelo layout animado; pacote em `docs/aceite/agrupado-1/`) | 1 | 1,2 | fev/2027 |
 | RT-6v3.4c As outras 5 formas da loja no padrão — **planejada** | 0,75 | 0,9 | fev/2027 |
+| Universo Bibopzi (fora da série, pedido do usuário de 2026-11-29): líder sem coroa, 1,9× e com contorno — **concluída em 2026-11-29** (gate 3× no OPPO aprovado: assalto do mundo 4 Vulkan GPU p95 5,3–6,9 ms, GLES 6,7–8,1 ms, corrida 5,6–6,8 ms, 62,5 fps); skins do universo do robô — **esperando a D39** (a RT-6v3.4c fica em espera dela) | 0,5 | 0,6 | dez/2026 |
 | RT-6v3.5 Inimigos, torres e chefes (tema pela D36) + gate 3× — **planejada** | 1,5 | 1,8 | fev/2027 |
 | RT-6v3.6 Portões e obstáculos + gate 3× — **planejada** | 0,75 | 0,9 | fev–mar/2027 |
 | RT-6v3.7 Piso, cenário e céu + gate 3×; aceite agrupado 2 — **planejada** | 1 | 1,2 | mar/2027 |
@@ -1222,6 +1223,17 @@ Calendário: o encaixe em jun/2027 é **justo**; ver "Folga e riscos de prazo".
 - **Prompt da sessão:** "Entrega RT-6v3.4c do Stampeep: as outras formas da loja no padrão v3. Leia
   `docs/direcao-visual-v3.md` (seção 3.1) e as decisões D31/D32. Refaça as 5 formas lisas com o construtor da K.v3c, mesma
   silhueta e preços; figuras da loja; testes de silhueta; capturas. Registre decisões e status."
+
+## Universo Bibopzi — líder sem coroa e skins do robô (Opus; pedido do usuário de 2026-11-29)
+
+- **Escopo:** (A) o líder deixa a coroa e se distingue da multidão por tamanho (1,6× → 1,9×) e um contorno próprio
+  (casca invertida no espaço da tela, dourado ou ciano conforme a cor da multidão); (B) conceitos de skins do mesmo
+  universo do Bibopzi (pinturas de vinil, acessórios, corpos irmãos) numa ficha (D39), implementados só depois da escolha.
+- **Status:** (A) **concluída em 2026-11-29** — técnicas T-UNIVERSO-1..4 em `decisoes.md`; capturas antes/depois em
+  `docs/art/universo-bibopzi/lider-antes-depois.jpg`; gate 3× no OPPO aprovado: assalto do mundo 4 Vulkan GPU p95 5,3–6,9 ms, GLES 6,7–8,1 ms, corrida 5,6–6,8 ms, 62,5 fps. (B) **esperando a D39** (ficha em
+  `riscos-e-decisoes.md`, imagens em `docs/art/universo-bibopzi/`). A RT-6v3.4c (refazer as 5 formas antigas) fica em
+  espera: com a D39 = A ou B as formas antigas saem da loja e ela vira a entrega das pinturas/acessórios.
+- **Exige o usuário:** responder a D39; olhar o líder no APK instalado.
 
 ## RT-6v3.5 — Inimigos, torres e chefes (Sonnet)
 

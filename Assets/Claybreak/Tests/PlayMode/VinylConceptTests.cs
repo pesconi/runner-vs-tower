@@ -26,7 +26,7 @@ namespace Claybreak.Tests
         public const string FolderArgument = "-vinylConceptDir";
         private const string UnitPath = "Assets/Claybreak/Lab/Generated/BibopziVinyl.asset";
         private const string ProfileFolder = "Assets/Claybreak/Lab/Generated";
-        private static readonly string[] Heroes = { "CrowdToon", "LeaderCrown" };
+        private static readonly string[] Heroes = { "CrowdToon" }; // the crown (LeaderCrown) is gone (universo-bibopzi)
         private const int IconSize = 512;
         /// <summary>Icon backgrounds per direction (A warm yellow, B pastel pink, C sunset, M warm orange).</summary>
         private static readonly Color[] IconBackgrounds = { new Color(1f, 0.74f, 0.3f), new Color(0.97f, 0.84f, 0.89f), new Color(1f, 0.62f, 0.45f), new Color(1f, 0.66f, 0.4f) };

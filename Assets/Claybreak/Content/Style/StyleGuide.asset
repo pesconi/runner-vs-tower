@@ -943,6 +943,23 @@ MonoBehaviour:
       fogAmount: 0
       translucent: 0
       alpha: 0
+  - id: leader-outline
+    legacy: 0
+    shaders:
+    - Claybreak/LeaderOutline
+    note: 'v3: the leader''s outline, an unlit inverted hull in the world''s accent (universo-bibopzi, replaces the crown).'
+    vinyl: 0
+    surface:
+      gloss: 0
+      specSize: 0
+      rim: 0
+      rimTint: {r: 0, g: 0, b: 0, a: 0}
+      topGloss: 0
+      darken: 0
+      emission: 0
+      fogAmount: 0
+      translucent: 0
+      alpha: 0
   - id: gate-glow
     legacy: 0
     shaders: []
@@ -982,9 +999,9 @@ MonoBehaviour:
   - material: CrowdShadow
     styleClass: 0
     profile: contact-shadow
-  - material: LeaderCrown
+  - material: LeaderOutline
     styleClass: 1
-    profile: vinyl
+    profile: leader-outline
   - material: Stone
     styleClass: 3
     profile: structure

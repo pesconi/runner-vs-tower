@@ -98,8 +98,8 @@ namespace Claybreak
         [Min(0)] public int price;
         [Tooltip("How the units of this shape hop (the crowd, the leader, the assault).")]
         public SwarmMotionSettings motion = SwarmMotionSettings.Default;
-        [Tooltip("Height of the leader's crown seat (m); 0 = the top of the mesh (a shape with ears seats it on the head).")]
-        [Min(0f)] public float crownSeat;
+        [Tooltip("The leader's outline: a copy of the mesh it wears with smoothed normals (universo-bibopzi; generated).")]
+        public Mesh leaderOutline;
         [Tooltip("Shop figure, body layer: white shading the shop tints with the army's color (generated from the mesh).")]
         public Sprite figureBody;
         [Tooltip("Shop figure, detail layer: the fixed colors and the outline, drawn over the body layer untinted.")]

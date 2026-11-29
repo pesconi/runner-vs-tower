@@ -164,10 +164,10 @@ namespace Claybreak.Editor
 
             if (path.StartsWith(GeneratedFolder + "/Units/", StringComparison.Ordinal))
             {
-                // RT-6v3.4a: the detailed Bibopzi is what the leader wears.
-                return name == "LeaderCrown" || UnitShapeAssets.AtPath(path)?.Level == UnitShapeAssets.ShapeLevel.Detail
-                    ? StyleClass.Leader
-                    : StyleClass.Unit;
+                // RT-6v3.4a: the detailed Bibopzi is what the leader wears. Universo-bibopzi: an outline copy answers to the
+                // class of the mesh it copies.
+                UnitShapeAssets.Entry shape = LeaderArt.SourceOfOutline(path) ?? UnitShapeAssets.AtPath(path);
+                return shape?.Level == UnitShapeAssets.ShapeLevel.Detail ? StyleClass.Leader : StyleClass.Unit;
             }
 
             if (path.StartsWith(GeneratedFolder + "/Obstacles/", StringComparison.Ordinal))
@@ -225,7 +225,7 @@ namespace Claybreak.Editor
         // RT-6v3.4a: the shapes written by Blender answer to the v3 budgets before their class migrates.
         private static MeshTier TierOf(string path)
         {
-            switch (UnitShapeAssets.AtPath(path)?.Level)
+            switch ((LeaderArt.SourceOfOutline(path) ?? UnitShapeAssets.AtPath(path))?.Level)
             {
                 case UnitShapeAssets.ShapeLevel.Crowd:
                 case UnitShapeAssets.ShapeLevel.Detail:
