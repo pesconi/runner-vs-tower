@@ -2855,3 +2855,14 @@ pelo líder por patamar e sugeriu o merge só na vitória, já incorporado. Nenh
   clareou de `#7fdcc0` para `#8fe3d6` (ΔE 15 → 25 do portão verde, aviso do validador). A captura de estilo mede o contraste
   D36 com a forma padrão (o gate veste o mais pesado, o chef, cujo chapéu branco baixava o croma medido da multidão).
 
+**Resposta do usuário (2026-11-29, via maestro): A, com ajuste na fusão da vitória.** Palavras dele: "vamos com a A, mas
+... usar os robos meio como numberblocks, ou seja um monte de 1, no fim eles se juntam pra criar um robo maior ... não
+queria aquela animação tosca de toda crowd correndo pro mesmo ponto e isso vai 'inflando' o principal para uma versão
+maior... queria que os robos se conectassem, como que para construir um megazord que pode sim ser uma personificação
+robótica em tamanho maior do principal." Pergunta de esclarecimento (os robozinhos continuam visíveis depois de
+encaixados?): "Os dois em sequência". Fica assim: (1) cada robozinho voa e se encaixa no seu lugar; o gigante aparece
+feito de dezenas de pequenos Bibopzis empilhados como peças de montar (dá para ver que é a soma deles); (2) com um brilho,
+vira o Bibopzi gigante liso, com a skin, que dança acima do cartão. "Numberblocks" é só referência de ideia (unidades que
+se somam): nada da aparência, cores ou marca; tudo é Bibopzi. Implementação em 3 entregas: (1) líder por patamar +
+montagem da vitória + derrota com o líder triste; (2) abertura curta; (3) provador da loja. Sem Instantiate/Destroy em
+runtime; gate 3x no OPPO em cada entrega.
