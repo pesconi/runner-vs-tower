@@ -2805,10 +2805,15 @@ diferente, já seja diferenciação o suficiente para não se confundir com a ma
   PlayMode 28 passaram (as capturas ficam ignoradas sem pasta). Capturas: `docs/art/universo-bibopzi/lider-antes-depois.jpg`
   (e `-perto`), e no aparelho `lider-oppo-mango.jpg` (save com a skin MANGO: contorno ciano).
 
-## 2026-11-29 — D39 — Skins da loja no universo do Bibopzi — PENDENTE (usuário)
+## 2026-11-29 — D39 — Skins da loja no universo do Bibopzi — DECIDIDO: B (usuário)
 
 Ficha completa em `docs/riscos-e-decisoes.md` (seção 2, ficha D39), com as imagens `docs/art/universo-bibopzi/`
 (renders do Bibopzi real no Blender: `Tools/art/bibopzi_skin_concepts.py` + `Tools/art/bibopzi_skin_sheet.py`).
 Recomendação do maestro: B (pinturas + 3 acessórios, em etapas). Segunda opinião (fable): concorda com ressalva (etapas,
 triângulos 1.028, custo de código e economia declarados; cortar ASTRO, DJ e BUILDER; trocar GALAXY, CHROME e LAVA), já
 incorporada. Nada é modelado até a resposta.
+
+**Resposta do usuário (2026-11-29, via maestro): "Concordo com o B".** A loja passa a vender só variações do Bibopzi:
+SKINS vira 6 PINTURAS de vinil em 2 cores (MINT CHIP, BLUEPRINT, GRAPE, SORBET, BANANA, BUBBLE POP) + COR DO MUNDO grátis;
+SHAPES vira ACESSÓRIOS (CHEF BOP, HELI BOP, FIREBOP; 300 · 1.000 · 1.600), combináveis. As formas antigas saem; o save migra
+quem usava outra forma para o BIBOPZI e devolve as moedas gastas. Entra em etapas, com o gate 3× no OPPO.
