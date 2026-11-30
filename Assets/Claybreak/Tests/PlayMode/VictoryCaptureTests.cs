@@ -25,6 +25,7 @@ namespace Claybreak.Tests
         public void TearDown()
         {
 #if UNITY_EDITOR
+            ClaybreakFlow.EditorPlaysIntro = false;
             ClaybreakFlow.EditorStartsWithoutTap = false;
             ClaybreakFlow.EditorUsesFreshSave = false;
 #endif
@@ -90,6 +91,38 @@ namespace Claybreak.Tests
             {
                 tiers.Save(Path.Combine(folder, "lider-patamares.png"));
                 build.Save(Path.Combine(folder, "vitoria-montagem.png"));
+            }
+        }
+
+        [UnityEngine.TestTools.UnityTest]
+        public IEnumerator TheFirstLevelOpensOnTheDressedLeader()
+        {
+            string folder = Argument(FolderArgument);
+            bool capture = folder != null && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+#if UNITY_EDITOR
+            ClaybreakFlow.EditorPlaysIntro = true;
+#endif
+            ClaybreakFlow flow = null;
+            yield return Start(f => flow = f);
+            RunCrowd crowd = flow.Crowd;
+            Camera view = crowd.CameraRig.GetComponent<Camera>();
+            using var shot = capture ? new ShapeSkinCaptureTests.Shot(view, Width, Height) : null;
+            using var sheet = capture ? new ShapeSkinCaptureTests.Sheet(2, 1, Width, Height) : null;
+            Assert.IsTrue(flow.InIntro, "the first level of a session opens on the leader");
+            Assert.IsTrue(crowd.Leader.Staged);
+            float startZ = crowd.Position.z;
+            yield return new WaitForSeconds(0.7f);
+            Assert.AreEqual(startZ, crowd.Position.z, 1e-3f, "the run waits for the opening");
+            yield return Take(shot, sheet, 0, "intro", flow);
+            yield return WaitFor(() => !flow.InIntro, ClaybreakFlow.IntroSeconds + 1f);
+            Assert.IsFalse(flow.InIntro, "the opening ends by itself");
+            Assert.IsFalse(crowd.Leader.Staged, "the leader is back at the front of the run");
+            yield return new WaitForSeconds(1f);
+            Assert.Greater(crowd.Position.z, startZ + 1f, "the run started");
+            yield return Take(shot, sheet, 1, "run", flow);
+            if (capture)
+            {
+                sheet.Save(Path.Combine(folder, "abertura.png"));
             }
         }
 

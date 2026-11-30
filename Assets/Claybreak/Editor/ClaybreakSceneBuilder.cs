@@ -52,6 +52,7 @@ namespace Claybreak.Editor
         public const string VictoryBuildShotPath = Root + "/Data/SwarmCameraVictoryBuild.asset";
         public const string VictoryResultShotPath = Root + "/Data/SwarmCameraVictoryResult.asset";
         public const string DefeatShotPath = Root + "/Data/SwarmCameraDefeat.asset";
+        public const string IntroShotPath = Root + "/Data/SwarmCameraIntro.asset";
         public const string CrowdLookPath = Root + "/Data/CrowdToonLook.asset";
         /// <summary>The skybox: the palette's screen-space sky gradient (RT-6t.6a).</summary>
         public const string SkyMaterialPath = ArtPalette.MaterialFolder + "/SkyGradient.mat";
@@ -180,6 +181,8 @@ namespace Claybreak.Editor
                 VictoryShowcase.ResultFov, 0.6f);
             WriteShot(DefeatShotPath, new Vector3(0f, VictoryShowcase.DefeatCameraHeight, -VictoryShowcase.DefeatCameraBack),
                 VictoryShowcase.ResultFov, 0.6f);
+            // D40.2: the opening close-up, 4.2 m in front of the leader at eye height (a cut in, a cut back to the run).
+            WriteShot(IntroShotPath, new Vector3(0f, 1.5f, 4.2f), 50f, 0.01f);
 
             AssetDatabase.SaveAssets();
         }
@@ -317,6 +320,7 @@ namespace Claybreak.Editor
             SetRef(flow, "victoryBuildShot", Load<SwarmCameraShot>(VictoryBuildShotPath));
             SetRef(flow, "victoryResultShot", Load<SwarmCameraShot>(VictoryResultShotPath));
             SetRef(flow, "defeatShot", Load<SwarmCameraShot>(DefeatShotPath));
+            SetRef(flow, "introShot", Load<SwarmCameraShot>(IntroShotPath));
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

@@ -52,6 +52,10 @@ namespace Claybreak
         private const float ResultGroundFromTop = VictoryShowcase.ResultGroundFromTop;
         // D40 device gate: the victory build replays this often with the army at its cap.
         private const float VictoryLoopSeconds = 4f;
+        // D40.2: the opening close-up of the dressed leader lasts this long unless a tap skips it (after IntroSkipAfter, so
+        // the PLAY tap itself does not).
+        public const float IntroSeconds = 1.5f;
+        private const float IntroSkipAfter = 0.2f;
         // Boss rule "overheat": each fallen floor makes the cannon and the sweeper this much quicker.
         private const float OverheatFactor = 0.75f;
         // The device-gate run loops back to the start this far before the tower (the scenery and the tower stay ahead).
@@ -100,6 +104,8 @@ namespace Claybreak
         [SerializeField] private SwarmCameraShot victoryResultShot;
         [Tooltip("D40: the camera at a defeat: the leader alone above the card.")]
         [SerializeField] private SwarmCameraShot defeatShot;
+        [Tooltip("D40.2: the opening close-up: in front of the leader, looking at it and the army behind.")]
+        [SerializeField] private SwarmCameraShot introShot;
 
         private IAdGateway adGateway;
         private bool continueUsed;
@@ -117,6 +123,9 @@ namespace Claybreak
         private bool deviceGate;
         private bool deviceGateRun;
         private bool deviceGateVictory;
+        private bool intro;
+        private bool introPending = true;
+        private string introLook;
         private bool obstacleLabMode;
         private int pendingLoss;
         private float lossTimer;
@@ -145,6 +154,12 @@ namespace Claybreak
 
         /// <summary>Editor only (PlayMode tests): the device-gate level measures its run (the crowd at its cap, looping).</summary>
         public static bool EditorUsesDeviceGateRun { get; set; }
+
+        /// <summary>
+        /// Editor only (PlayMode tests): the level opens on the dressed leader (D40.2) also when a test presses PLAY by itself
+        /// (<see cref="EditorStartsWithoutTap"/>); without it those tests start running at once, as before.
+        /// </summary>
+        public static bool EditorPlaysIntro { get; set; }
 
         /// <summary>Editor only (PlayMode tests): the device-gate level measures the victory build (D40) in a loop, the army at its cap.</summary>
         public static bool EditorUsesDeviceGateVictory { get; set; }
@@ -177,6 +192,9 @@ namespace Claybreak
 
         /// <summary>The end-of-level show (D40): the victory build and the defeat pose.</summary>
         public VictoryShowcase Showcase => showcase;
+
+        /// <summary>True while the level opens on the dressed leader (D40.2): the run waits.</summary>
+        public bool InIntro => intro;
 
         /// <summary>True when the device gate measures the victory build (D40), replayed with the army at its cap.</summary>
         public bool MeasuresVictory => deviceGate && deviceGateVictory;
@@ -283,7 +301,8 @@ namespace Claybreak
                 || tower == null || cannon == null || hud == null || screens == null
                 || firingLine == null || laneMarker == null || gameAudio == null || frameRateGovernor == null
                 || monetization == null || ads == null || face == null
-                || showcase == null || victoryBuildShot == null || victoryResultShot == null || defeatShot == null)
+                || showcase == null || victoryBuildShot == null || victoryResultShot == null || defeatShot == null
+                || introShot == null)
             {
                 error = "a scene reference is missing (rebuild the scene with Claybreak > Build Scene).";
                 return false;
@@ -932,12 +951,14 @@ namespace Claybreak
 
             crowd.Speed = level.RunSpeed;
             crowd.Steering = true;
+            intro = false;
             theme.SelectWorldMusic(progression.WorldIndex);
             ClaybreakSfx.Play(ClaybreakSfx.Cue.KeyWind);
             Debug.Log($"[Claybreak] Level '{level.name}' starts: army {crowd.Army}, {level.RunGates.Count} gate pairs, {level.Obstacles.Count} obstacles, "
                 + $"tower {level.Tower} {tower.MaximumHealth} in {level.Floors} floor(s), projectile limit {level.MaximumProjectiles}, "
                 + $"sweeper {(level.SweeperEnabled ? "on" : "off")}, wall {(level.WallEnabled ? "on" : "off")}.", this);
             Enter(FlowState.Run);
+            MaybeBeginIntro();
         }
 
         private void Update()
@@ -948,7 +969,7 @@ namespace Claybreak
             }
 
             stateTime += Time.deltaTime;
-            if (state == FlowState.Run || state == FlowState.Assault)
+            if ((state == FlowState.Run && !intro) || state == FlowState.Assault)
             {
                 levelTime += Time.deltaTime;
             }
@@ -966,6 +987,16 @@ namespace Claybreak
                     if (stateTime > 2.5f && progression.LevelIndex == 0)
                     {
                         hud.SetHint(null);
+                    }
+
+                    if (intro)
+                    {
+                        if (stateTime >= IntroSeconds || (stateTime >= IntroSkipAfter && PointerInput.WasPressedThisFrame))
+                        {
+                            EndIntro();
+                        }
+
+                        break;
                     }
 
                     if (MeasuresVictory)
@@ -1324,6 +1355,51 @@ namespace Claybreak
                 return false;
 #endif
             }
+        }
+
+        // D40.2: the first level of a session, and the first after the paint or hat changed, opens on the dressed leader
+        // seen by a camera in front of it; the run starts when it ends (or on a tap).
+        private void MaybeBeginIntro()
+        {
+            if (deviceGate || obstacleLabMode)
+            {
+                return;
+            }
+#if UNITY_EDITOR
+            if (EditorStartsWithoutTap && !EditorPlaysIntro)
+            {
+                return;
+            }
+#endif
+
+            string look = progression.Skin.id + "/" + progression.Shape.id;
+            if (!introPending && look == introLook)
+            {
+                return;
+            }
+
+            introPending = false;
+            introLook = look;
+            intro = true;
+            stateTime = 0f;
+            crowd.Speed = 0f;
+            crowd.Steering = false;
+            CrowdLeader leader = crowd.Leader;
+            // The camera is in front of the run here: the leader keeps its heading (its face is already toward it).
+            leader.Stage(leader.Ground, leader.CurrentScale, 0f, 0.6f);
+            Vector3 ground = leader.Ground;
+            crowd.FrameWithCamera(introShot, ground, ground + Vector3.up * (leader.CurrentScale * 0.45f));
+            face.Trigger(FaceEvent.GoodGate);
+        }
+
+        private void EndIntro()
+        {
+            intro = false;
+            stateTime = 0f;
+            crowd.Leader.Unstage();
+            crowd.FollowWithCamera();
+            crowd.Speed = activeLevel.RunSpeed;
+            crowd.Steering = true;
         }
 
         private float ResultDelay => state == FlowState.Won ? (showcase.Building ? VictoryBuild.ResultDelay : WonResultDelay) : LostResultDelay;

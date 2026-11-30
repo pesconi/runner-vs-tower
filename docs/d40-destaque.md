@@ -6,7 +6,7 @@ Decisão do usuário em 2026-11-29: **A**, com a vitória montada com os robozin
 | Entrega | O que é | Status |
 |---|---|---|
 | D40.1 | Líder por patamar + montagem da vitória (peças → brilho → gigante liso com a skin) + derrota com o líder triste | concluída 2026-11-30 |
-| D40.2 | Abertura curta (câmera perto do líder vestido, 1x por sessão e depois de trocar de skin) | pendente |
+| D40.2 | Abertura curta (câmera perto do líder vestido, 1x por sessão e depois de trocar de skin) | concluída 2026-11-30 (gate 3x no OPPO pendente: o aparelho caiu do adb) |
 | D40.3 | Provador da loja (o Bibopzi girando com a pintura/acessório antes de comprar) | pendente |
 
 ## D40.1 — o que mudou no jogo
@@ -52,3 +52,15 @@ Gate 3x no OPPO CPH2791 (limite: GPU p95 ≤ 11 ms, CPU principal p95 ≤ 11 ms,
 
 APK do jogo instalado no OPPO (`/c/temp/d40/Claybreak.apk`) para o aceite: jogue uma fase até derrubar a torre e perca
 uma de propósito.
+
+## D40.2 — abertura curta
+
+A primeira fase de cada sessão, e a primeira depois de trocar a pintura ou o acessório, abre com a câmera 4,2 m à frente
+do líder vestido (de frente, feliz, balançando, o exército atrás) por 1,5 s; um toque pula (depois de 0,2 s, para o
+toque do PLAY não pular). A corrida só começa quando a abertura acaba (o tempo da fase também). No editor, os testes
+que apertam PLAY sozinhos não veem a abertura, a não ser que peçam (`ClaybreakFlow.EditorPlaysIntro`). Captura:
+`docs/art/d40/abertura.jpg` (abertura e a corrida 1 s depois).
+
+Validação (cópia irmã): scene, validate, isolation, EditMode 827/827, PlayMode 31, `VictoryCaptureTests` 3/3 com GPU,
+APKs sem erro de shader. Gate 3x no OPPO: **pendente** (o celular saiu do adb antes da medição; a abertura desenha menos
+que a corrida e o assalto já medidos na D40.1).
