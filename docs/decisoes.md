@@ -2947,3 +2947,14 @@ runtime; gate 3x no OPPO em cada entrega.
   7,2–9,7 ms (a última janela com o aparelho aquecido), CPU ≤ 8,1 ms, PSS 333 MB. Sempre 62,5 fps, 0 quadros perdidos.
   Os vídeos do modo de medição (`C:\temp\d41\video`) não servem de antes/depois para o usuário (texto de teste e pintura de
   teste); o aceite é ele jogar o APK do jogo, instalado no OPPO.
+
+## 2026-11-30 — D41.2 preparada (música alegre) — técnicas decididas pelo maestro
+
+- **T-D41-4 — Causas prováveis do "macabro" (o modelo não ouve; a página pede ao usuário):** sino com parciais inarmônicos
+  (2,76×, 5,4×, 8,93×) dobrando a melodia do menu e o líder da corrida, com sala reverberante; arpejo da corrida com
+  sétima menor sobre acordes maiores; só senos puros; a corda de abertura com tiques desacelerando.
+- **T-D41-5 — Três opções por síntese própria** (`Tools/audio/d41_music_options.py`, determinístico, D37 = C): só timbres
+  harmônicos, tom maior, pouco eco, motivo 1-5-3-8 mantido; todas no mesmo volume (-17 dBFS RMS da parte ativa, alvo das
+  músicas do jogo; picos -2,8 / -4,8 / -7,5 dBFS) para a escolha não ser pelo volume. Conferido por números: afinação
+  (picos em 130,8/261,6/659 Hz), sem NaN, emenda do laço sem salto. Nada entra no jogo antes da escolha; os arquivos
+  ficam em `docs/audio/d41/` (fora de `Assets`, então o validador de licenças não os vê).

@@ -1408,7 +1408,9 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
 - **Status:** decidida em 2026-11-30. **D41.1 feita em 2026-11-30** (técnicas T-D41-1..3 em `decisoes.md`): dança 1 vez
   por segundo no ritmo do pulo, pulo mais baixo e lento, peças da vitória paradas; scene, validate, isolation, EditMode
   827/827, PlayMode 33, APKs PASS; gate 3x no OPPO passou (GPU p95 ≤ 9,7 ms, 62,5 fps, 0 perdidos, PSS ≤ 333 MB); APK do
-  jogo instalado. Falta o aceite do usuário ("jogaria a fase 2?").
+  jogo instalado. Falta o aceite do usuário ("jogaria a fase 2?"). **D41.2 em escolha (2026-11-30):** 3 opções de música alegre (ukulele, fanfarra de desenho, 8-bit) e os
+  sons atuais em `docs/audio/d41/escuta.html` (gerados por `Tools/audio/d41_music_options.py`); ficha D41.2 em
+  `riscos-e-decisoes.md`.
 - **Opção C da ficha** (material CC0 de terceiros para cenário/música) fica de reserva dentro da D41.2/D41.3 se as nossas
   opções não agradarem.
 

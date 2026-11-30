@@ -281,6 +281,46 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
+### Ficha D41.2 — Qual música alegre fica no jogo (sessão direção-de-arte, 2026-11-30; pendente; não bloqueia nada)
+
+```text
+DECISÃO D41.2 — Qual música alegre fica no jogo
+
+O que você está aprovando: a música da corrida e do assalto do mundo 1 passa a ser a opção escolhida (A, B ou C);
+o mesmo estilo depois vai para o menu e para os mundos 2 a 4 (cada mundo com sua variação), e os sons que você
+marcar como macabros são refeitos no mesmo espírito.
+
+Por que agora: você achou a música atual macabra; é o passo 2 da virada de arte (D41).
+
+Contexto que você precisa saber:
+- Prováveis causas do "macabro" (inferência nossa; o assistente não ouve): a melodia do menu e a da corrida são
+  dobradas por um sino com harmônicos "tortos" (o som de caixinha de música assombrada), numa sala com eco; o
+  arpejo da corrida toca uma nota de tensão (sétima menor) por cima de acordes alegres; tudo é seno puro, sem
+  timbre de instrumento quente; e cada fase abre com uma corda de brinquedo cujos tiques vão desacelerando.
+- As 3 opções: só timbres "afinados" (sem o sino), tom maior, ritmo saltitante, pouco eco, um toque cômico em
+  cada, e o mesmo motivo de 4 notas do jogo. Mesmo volume nas três, para nenhuma ganhar por ser mais alta.
+- Tudo feito por nós, por código (nada pago, nada de IA, nada de terceiros: D37 = C). Arquivos e página de
+  escuta em docs/audio/d41/ (também enviados no chat).
+
+Opções:
+A) Ukulele e assobio — 118 BPM com balanço, palmas. Leve e sorridente.
+B) Fanfarra de desenho — 128 BPM, tuba "um-pá", marimba, apito de êmbolo no fim. Bobo e animado.
+C) 8-bit fofo — 140 BPM, som de videogame antigo. Rápido e brincalhão.
+D) Nenhuma — diga do que sentiu falta (mais calma? mais rápida? outro instrumento?) e vem outra rodada.
+   Risco de todas: enjoar em fases longas (chance média; impacto médio) → cada mundo ganha variação; volta
+   atrás é fácil (é só trocar o arquivo).
+
+Diga também quais sons ATUAIS te incomodam: menu, corrida, chave de corda, vitória, chegada.
+
+Recomendação: B — é a que mais casa com "engraçado/bobo" (tuba e apito de desenho animado) e com a
+fanfarra da vitória; A é a segunda, mais suave. Mas é gosto: escolha ouvindo.
+Segunda opinião: dispensada — escolha de gosto, sem custo nem risco de produto; um revisor também não ouve.
+Se você não responder: nada muda no jogo; o maestro segue preparando a D41.3 (personagem + cenário) até a
+parte que também pede sua escolha.
+
+Responda: A, B, C ou D, e quais sons atuais incomodam.
+```
+
 ### Ficha D41 — Virar a direção de arte para "engraçado e alegre" (sessão direção-de-arte, 2026-11-30; **decidido em 2026-11-30: A** pelo usuário; não bloqueia nenhuma entrega)
 
 ```text
