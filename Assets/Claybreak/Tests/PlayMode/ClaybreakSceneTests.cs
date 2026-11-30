@@ -411,6 +411,49 @@ namespace Claybreak.Tests
             Assert.AreEqual("Level02", flow.ActiveLevel.name);
         }
 
+        // D40 crash on the phone: the unit whose hit brings the tower down does it from inside the field's loop, and the win
+        // (the victory build) empties the field right there. The loop must stop: before the fix it went on removing units
+        // the renderer no longer had, its count went below zero and the next frame's animation job read out of bounds.
+        [UnityTest]
+        public IEnumerator AUnitBringingTheTowerDownLeavesTheFieldEmptyAndWhole()
+        {
+#if UNITY_EDITOR
+            ClaybreakFlow.EditorStartsWithoutTap = true;
+#endif
+            yield return LoadScene(false);
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            float deadline = Time.realtimeSinceStartup + 60f;
+            while (Time.realtimeSinceStartup < deadline && flow.State != FlowState.Assault)
+            {
+                yield return null;
+            }
+
+            Assert.AreEqual(FlowState.Assault, flow.State, "the run never reached the firing line");
+            // A short stream in the middle lane (no wall there), spaced along the run: the first one's hit ends the level
+            // while the others are still in flight behind it.
+            float line = flow.ActiveLevel.FiringLineZ;
+            for (int i = 0; i < 6; i++)
+            {
+                flow.Field.TryLaunch(1, new Vector3(0f, 0f, line + i * 1.5f), -1);
+            }
+
+            Assert.GreaterOrEqual(flow.Field.InFlight, 3, "no units in flight to bring the tower down");
+            flow.Tower.Hit(flow.Tower.Health - 1); // the next unit to reach the tower brings it down
+            deadline = Time.realtimeSinceStartup + 30f;
+            while (Time.realtimeSinceStartup < deadline && flow.State == FlowState.Assault)
+            {
+                yield return null;
+            }
+
+            Assert.AreEqual(FlowState.Won, flow.State, "no unit brought the tower down");
+            for (int frame = 0; frame < 10; frame++)
+            {
+                Assert.AreEqual(0, flow.Field.InFlight, "units left in flight after the win");
+                Assert.AreEqual(0, flow.Field.Flyers.Count, "the renderer's units are not the field's after the win");
+                yield return null;
+            }
+        }
+
         // RT-6: every world's device gate shows its own scenery and boss tower; from world 2 on the shield
         // stands over the tower for the whole measurement and takes part of every hit.
         [UnityTest]

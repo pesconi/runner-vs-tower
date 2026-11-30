@@ -467,6 +467,14 @@ namespace Claybreak
                     TowerHits++;
                     // The device gate keeps the slice's flat damage so its endless tower outlasts the measurement.
                     tower.Hit(level.RecycleUnits ? towerDamage : Damage(i, towerDamage, ref towerCarry, 1f - shield.Block));
+                    if (!running)
+                    {
+                        // The hit brought the tower down and the win stopped the field from inside this loop (D40: the
+                        // victory build empties it, its units are the giant's pieces): nothing is left to move or remove.
+                        // Going on would remove units the renderer no longer has and drive its count below zero.
+                        return;
+                    }
+
                     RemoveOrRecycle(i, false, Backward);
                     continue;
                 }

@@ -99,3 +99,14 @@ aquecendo depois de 4 rodadas seguidas), ainda dentro do limite.
 APK do jogo (`/c/temp/d40b/Claybreak.apk`) instalado no OPPO e o app fechado, para o aceite: jogue uma fase até a vitória
 (montagem do gigante), perca uma de propósito (líder triste), veja a abertura no primeiro PLAY e prove um chapéu na aba
 HATS da loja.
+
+## Correção 2026-11-30: o app fechava na vitória
+
+No celular, a vitória numa fase de verdade derrubava o app (SIGSEGV no job de animação das unidades em voo,
+`LooseSwarmAnimateJob`). Causa: a unidade que derruba a torre faz isso de dentro do laço do `AssaultField`; a vitória
+(D40.1) esvazia o campo ali mesmo e o laço seguia removendo unidades que o renderizador já não tinha, levando a contagem
+a −1; no quadro seguinte o job lia fora do vetor. O gate não via isso porque a vitória de medição começa antes de haver
+unidades no ar. Correção: o laço para quando o golpe encerra o campo (`AssaultField`, depois de `tower.Hit`). Teste novo
+`ClaybreakSceneTests.AUnitBringingTheTowerDownLeavesTheFieldEmptyAndWhole` (falhava com `Index -1` antes da correção).
+Validação na cópia irmã: validate, isolation, EditMode 827/827, PlayMode 33 sem falhas, APKs PASS
+(`/c/temp/d40c/full/`). Instalação no OPPO pendente: o aparelho saiu do adb antes.
