@@ -281,7 +281,7 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
-### Ficha D41.2 — Qual música alegre fica no jogo (sessão direção-de-arte, 2026-11-30; pendente; não bloqueia nada)
+### Ficha D41.2 — Qual música alegre fica no jogo (sessão direção-de-arte, 2026-11-30; **decidido em 2026-11-30: manter a música atual** — usuário: "Deixe como está, prossiga pra próxima fase"; nenhuma das 3 opções entra)
 
 ```text
 DECISÃO D41.2 — Qual música alegre fica no jogo

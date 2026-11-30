@@ -2958,3 +2958,9 @@ runtime; gate 3x no OPPO em cada entrega.
   músicas do jogo; picos -2,8 / -4,8 / -7,5 dBFS) para a escolha não ser pelo volume. Conferido por números: afinação
   (picos em 130,8/261,6/659 Hz), sem NaN, emenda do laço sem salto. Nada entra no jogo antes da escolha; os arquivos
   ficam em `docs/audio/d41/` (fora de `Assets`, então o validador de licenças não os vê).
+
+## 2026-11-30 — D41.2 decidida: manter a música atual (usuário)
+
+- **Decisão do usuário:** "Deixe como está, prossiga pra próxima fase" — nenhuma das opções A/B/C entra; a música e os
+  efeitos atuais ficam como estão. O jogo não muda. As três opções e a página de escuta ficam em `docs/audio/d41/` como
+  reserva, fora de `Assets`. Segue a D41.3 (personagem + cenário).
