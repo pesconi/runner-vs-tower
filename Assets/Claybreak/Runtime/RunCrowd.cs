@@ -83,7 +83,11 @@ namespace Claybreak
         public float FormationBehind(int army)
         {
             SwarmFormationSettings formation = swarm.Formation;
-            return formation.DepthStretch * SunflowerFormation.Radius(army, formation.Spacing) + leaderClearance;
+            // D40: a bigger leader step keeps the front row that much farther behind it.
+            Mesh unit = swarm.UnitMesh;
+            float halfDepth = unit != null ? unit.bounds.extents.z : 0f;
+            return formation.DepthStretch * SunflowerFormation.Radius(army, formation.Spacing) + leaderClearance
+                + LeaderTiers.ExtraClearance(LeaderTiers.ScaleFor(army), halfDepth);
         }
 
         /// <summary>Center of the track across (the swarm keeps its units inside it).</summary>
@@ -228,6 +232,7 @@ namespace Claybreak
         // The formation settled behind the leader for the army now (start, restart): no easing.
         private void SnapFormation()
         {
+            leader.SetTier(LeaderTiers.ScaleFor(Army), true);
             behind = FormationBehind(Army);
             PlaceFormation();
             leader.Place(Position, true);
@@ -258,6 +263,7 @@ namespace Claybreak
         // The leader is drawn where the steering has it this frame (the swarm moved its center in its Update).
         private void LateUpdate()
         {
+            leader.SetTier(LeaderTiers.ScaleFor(Army));
             leader.Place(Position);
         }
 

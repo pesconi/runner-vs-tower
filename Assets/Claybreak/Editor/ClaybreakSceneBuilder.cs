@@ -49,6 +49,9 @@ namespace Claybreak.Editor
         /// <summary>The camera rig's fixed shots of the assault (RT-6t.7; the old AssaultCamera values).</summary>
         public const string AssaultShotPath = Root + "/Data/SwarmCameraAssault.asset";
         public const string BossAssaultShotPath = Root + "/Data/SwarmCameraAssaultBoss.asset";
+        public const string VictoryBuildShotPath = Root + "/Data/SwarmCameraVictoryBuild.asset";
+        public const string VictoryResultShotPath = Root + "/Data/SwarmCameraVictoryResult.asset";
+        public const string DefeatShotPath = Root + "/Data/SwarmCameraDefeat.asset";
         public const string CrowdLookPath = Root + "/Data/CrowdToonLook.asset";
         /// <summary>The skybox: the palette's screen-space sky gradient (RT-6t.6a).</summary>
         public const string SkyMaterialPath = ArtPalette.MaterialFolder + "/SkyGradient.mat";
@@ -169,6 +172,14 @@ namespace Claybreak.Editor
             // farther back, looking 55% of the way to the tower, 60 degrees, 0.8 s blend).
             CreateShotOnce(AssaultShotPath, new Vector3(0f, 17f, -11f));
             CreateShotOnce(BossAssaultShotPath, new Vector3(0f, 20f, -14f));
+            // D40: the end-of-level framings, data from here (rewritten on every build). Focus 1: the flow gives the point
+            // looked at. The build looks at the giant's middle from 12 m back; the result shots keep the giant (up to 6x a
+            // unit, ~4.7 m) or the sad leader on the top quarter of the screen, above the result card (tall phones included).
+            WriteShot(VictoryBuildShotPath, new Vector3(0f, 4.5f, -12f), 50f, 0.7f);
+            WriteShot(VictoryResultShotPath, new Vector3(0f, VictoryShowcase.ResultCameraHeight, -VictoryShowcase.ResultCameraBack),
+                VictoryShowcase.ResultFov, 0.6f);
+            WriteShot(DefeatShotPath, new Vector3(0f, VictoryShowcase.DefeatCameraHeight, -VictoryShowcase.DefeatCameraBack),
+                VictoryShowcase.ResultFov, 0.6f);
 
             AssetDatabase.SaveAssets();
         }
@@ -296,6 +307,16 @@ namespace Claybreak.Editor
             SetRef(face, "flyers", field.Flyers);
             SetRef(face, "obstacleDeaths", obstacles.GetComponentInChildren<LooseSwarmRenderer>(true));
             SetRef(flow, "face", face);
+
+            // D40: the victory build and the defeat pose, drawn with the crowd's material.
+            VictoryShowcase showcase = flowObject.AddComponent<VictoryShowcase>();
+            SetRef(showcase, "crowd", crowd);
+            SetRef(showcase, "field", field);
+            SetRef(showcase, "bodyMaterial", Load<Material>(ToonLabBuilder.SwarmMaterialPath));
+            SetRef(flow, "showcase", showcase);
+            SetRef(flow, "victoryBuildShot", Load<SwarmCameraShot>(VictoryBuildShotPath));
+            SetRef(flow, "victoryResultShot", Load<SwarmCameraShot>(VictoryResultShotPath));
+            SetRef(flow, "defeatShot", Load<SwarmCameraShot>(DefeatShotPath));
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -579,6 +600,29 @@ namespace Claybreak.Editor
             so.FindProperty("dyingCapacity").intValue = FlightDyingCapacity;
             so.ApplyModifiedPropertiesWithoutUndo();
             return flyers;
+        }
+
+        private static void WriteShot(string path, Vector3 offset, float verticalFov, float blendSeconds)
+        {
+            var shot = AssetDatabase.LoadAssetAtPath<SwarmCameraShot>(path);
+            bool created = shot == null;
+            if (created)
+            {
+                shot = ScriptableObject.CreateInstance<SwarmCameraShot>();
+            }
+
+            shot.Offset = offset;
+            shot.Focus = 1f;
+            shot.VerticalFov = verticalFov;
+            shot.BlendSeconds = blendSeconds;
+            if (created)
+            {
+                AssetDatabase.CreateAsset(shot, path);
+            }
+            else
+            {
+                EditorUtility.SetDirty(shot);
+            }
         }
 
         private static void CreateShotOnce(string path, Vector3 offset)

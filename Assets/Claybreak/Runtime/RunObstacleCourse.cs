@@ -120,6 +120,7 @@ namespace Claybreak
         /// </summary>
         public bool Configure(ClaybreakLevel level, float trackCenterX, float laneHalfWidth)
         {
+            Hidden = false;
             count = 0;
             clock = 0f;
             Kills = 0;
@@ -162,6 +163,11 @@ namespace Claybreak
         }
 
         /// <summary>Forgets which slots were hit (the device gate loops the same crowd through the same obstacles).</summary>
+        /// <summary>
+        /// D40: true stops drawing the course (the end-of-level show looks back over it); <see cref="Configure"/> shows it again.
+        /// </summary>
+        public bool Hidden { get; set; }
+
         public void ClearMarks()
         {
             if (hitBy != null)
@@ -308,7 +314,7 @@ namespace Claybreak
         {
             DrawCalls = 0;
             KindsDrawn = 0;
-            if (headless || count == 0)
+            if (headless || count == 0 || Hidden)
             {
                 return;
             }

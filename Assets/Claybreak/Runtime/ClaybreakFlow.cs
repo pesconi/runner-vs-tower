@@ -47,6 +47,11 @@ namespace Claybreak
         private const int DeviceGateSpecials = 1_000_000;
         private const float WonResultDelay = 1.5f;
         private const float LostResultDelay = 0.8f;
+        // D40: on the result screen the giant (or the sad leader) stands on the upper part, its feet this share of the screen
+        // from the top, above the result card.
+        private const float ResultGroundFromTop = VictoryShowcase.ResultGroundFromTop;
+        // D40 device gate: the victory build replays this often with the army at its cap.
+        private const float VictoryLoopSeconds = 4f;
         // Boss rule "overheat": each fallen floor makes the cannon and the sweeper this much quicker.
         private const float OverheatFactor = 0.75f;
         // The device-gate run loops back to the start this far before the tower (the scenery and the tower stay ahead).
@@ -87,6 +92,14 @@ namespace Claybreak
         [SerializeField] private ClaybreakAds ads;
         [Tooltip("RT-6v3.4b: the crowd's face, told what happens (gates, obstacles, the assault, the level's end).")]
         [SerializeField] private CrowdFace face;
+        [Tooltip("D40: the victory build and the defeat pose (the leader and the skin on show at the end of a level).")]
+        [SerializeField] private VictoryShowcase showcase;
+        [Tooltip("D40: the camera while the survivors build the giant (looks at the giant's middle).")]
+        [SerializeField] private SwarmCameraShot victoryBuildShot;
+        [Tooltip("D40: the camera on the result screen: the giant above the card.")]
+        [SerializeField] private SwarmCameraShot victoryResultShot;
+        [Tooltip("D40: the camera at a defeat: the leader alone above the card.")]
+        [SerializeField] private SwarmCameraShot defeatShot;
 
         private IAdGateway adGateway;
         private bool continueUsed;
@@ -103,6 +116,7 @@ namespace Claybreak
         private FlowState state = FlowState.Menu;
         private bool deviceGate;
         private bool deviceGateRun;
+        private bool deviceGateVictory;
         private bool obstacleLabMode;
         private int pendingLoss;
         private float lossTimer;
@@ -132,6 +146,9 @@ namespace Claybreak
         /// <summary>Editor only (PlayMode tests): the device-gate level measures its run (the crowd at its cap, looping).</summary>
         public static bool EditorUsesDeviceGateRun { get; set; }
 
+        /// <summary>Editor only (PlayMode tests): the device-gate level measures the victory build (D40) in a loop, the army at its cap.</summary>
+        public static bool EditorUsesDeviceGateVictory { get; set; }
+
         /// <summary>Editor only (PlayMode tests): the world (from 1) whose device-gate level runs.</summary>
         public static int EditorDeviceGateWorld { get; set; } = 1;
 
@@ -157,6 +174,12 @@ namespace Claybreak
         /// <summary>True when this session plays the obstacle lab (RT-6t.18) instead of the player's levels.</summary>
         public bool PlaysObstacleLab => obstacleLabMode;
         public ClaybreakHud Hud => hud;
+
+        /// <summary>The end-of-level show (D40): the victory build and the defeat pose.</summary>
+        public VictoryShowcase Showcase => showcase;
+
+        /// <summary>True when the device gate measures the victory build (D40), replayed with the army at its cap.</summary>
+        public bool MeasuresVictory => deviceGate && deviceGateVictory;
 
         /// <summary>True when the device gate measures the run (the crowd loops at its cap and never reaches the assault).</summary>
         public bool MeasuresRun => deviceGate && deviceGateRun;
@@ -204,6 +227,7 @@ namespace Claybreak
         {
             ApplyMeasurementExtras();
             deviceGate = PickDeviceGate(out deviceGateWorld, out deviceGateRun);
+            deviceGateVictory = deviceGate && !deviceGateRun && PickDeviceGateVictory();
             obstacleLabMode = !deviceGate && PickObstacleLab();
             if (!Configure(out string error))
             {
@@ -218,7 +242,7 @@ namespace Claybreak
                 + $"coins {progression.Save.coins}, stars {progression.TotalStars}, army +{ready.StartingArmy}, damage x{ready.DamageMultiplier:0.##}, "
                 + $"gates +{ready.GateBonus}, launch x{ready.LaunchRateMultiplier:0.##}, loadout [{string.Join(", ", progression.Save.loadout)}], "
                 + $"skin {progression.Skin.id}, crowd cap {crowd.MaximumArmy} (shape {progression.Shape.id}), units in flight {field.FlightCapacity}"
-                + (deviceGate ? $", DEVICE GATE world {deviceGateWorld + 1} {(deviceGateRun ? "RUN" : "assault")} (maximum loadout)" : string.Empty) + ".", this);
+                + (deviceGate ? $", DEVICE GATE world {deviceGateWorld + 1} {(deviceGateRun ? "RUN" : deviceGateVictory ? "VICTORY build" : "assault")} (maximum loadout)" : string.Empty) + ".", this);
             if (deviceGate)
             {
 #if DEVELOPMENT_BUILD || RELEASE_MEASUREMENT
@@ -258,7 +282,8 @@ namespace Claybreak
                 || assaultShot == null || bossAssaultShot == null || gates == null || obstacles == null || obstacleLab == null || field == null
                 || tower == null || cannon == null || hud == null || screens == null
                 || firingLine == null || laneMarker == null || gameAudio == null || frameRateGovernor == null
-                || monetization == null || ads == null || face == null)
+                || monetization == null || ads == null || face == null
+                || showcase == null || victoryBuildShot == null || victoryResultShot == null || defeatShot == null)
             {
                 error = "a scene reference is missing (rebuild the scene with Claybreak > Build Scene).";
                 return false;
@@ -269,7 +294,7 @@ namespace Claybreak
                 return false;
             }
 
-            error = face.Validate();
+            error = face.Validate() ?? showcase.Validate();
             if (error != null)
             {
                 return false;
@@ -351,6 +376,28 @@ namespace Claybreak
             adGateway.Changed += OnAdsChanged;
             error = null;
             return true;
+        }
+
+        private static bool PickDeviceGateVictory()
+        {
+#if UNITY_EDITOR
+            return EditorUsesDeviceGateVictory;
+#elif (DEVELOPMENT_BUILD || RELEASE_MEASUREMENT) && UNITY_ANDROID
+            try
+            {
+                using AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+                using AndroidJavaObject intent = activity.Call<AndroidJavaObject>("getIntent");
+                return intent.Call<bool>("getBooleanExtra", "victory", false);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("[Claybreak] Could not read the victory extra: " + exception.Message);
+                return false;
+            }
+#else
+            return false;
+#endif
         }
 
         private bool PickDeviceGate(out int world, out bool run)
@@ -844,6 +891,7 @@ namespace Claybreak
 
             pendingLoss = 0;
             lossTimer = 0f;
+            showcase.Clear();
             crowd.FollowWithCamera();
             crowd.ResetRun(level.StartCount + (played ? runLoadout.StartingArmy : 0));
             for (int i = 0; i < specials.Length; i++)
@@ -920,6 +968,19 @@ namespace Claybreak
                         hud.SetHint(null);
                     }
 
+                    if (MeasuresVictory)
+                    {
+                        // D40 device gate: straight to the victory build with the army at its cap.
+                        if (stateTime > 0.3f)
+                        {
+                            crowd.Speed = 0f;
+                            crowd.SetArmy(crowd.MaximumArmy);
+                            Enter(FlowState.Won);
+                        }
+
+                        break;
+                    }
+
                     Vector3 center = crowd.Position;
                     int hit = obstacles.Track(crowd);
                     if (MeasuresRun)
@@ -952,9 +1013,26 @@ namespace Claybreak
                     break;
                 case FlowState.Won:
                 case FlowState.Lost:
-                    if (!resultShown && stateTime >= (state == FlowState.Won ? WonResultDelay : LostResultDelay))
+                    if (MeasuresVictory)
+                    {
+                        if (stateTime >= VictoryLoopSeconds)
+                        {
+                            crowd.SetArmy(crowd.MaximumArmy);
+                            stateTime = 0f;
+                            BeginVictoryShow();
+                        }
+
+                        break;
+                    }
+
+                    if (!resultShown && stateTime >= ResultDelay)
                     {
                         resultShown = true;
+                        if (state == FlowState.Won && showcase.Building)
+                        {
+                            Frame(victoryResultShot, showcase.GiantGround);
+                        }
+
                         if (deviceGate)
                         {
                             StartLevel(StressLevel);
@@ -1209,6 +1287,18 @@ namespace Claybreak
                 case FlowState.Lost:
                     EndLevel(next == FlowState.Won);
                     face.Trigger(next == FlowState.Won ? FaceEvent.Victory : FaceEvent.Defeat);
+                    // D40: the end-of-level cameras look back over the run; its obstacles are behind the show now.
+                    obstacles.Hidden = true;
+                    if (next == FlowState.Won)
+                    {
+                        BeginVictoryShow();
+                    }
+                    else
+                    {
+                        showcase.Mourn();
+                        Frame(defeatShot, crowd.Leader.Ground);
+                    }
+
                     break;
                 case FlowState.ContinueOffer:
                     crowd.Steering = false;
@@ -1235,6 +1325,35 @@ namespace Claybreak
 #endif
             }
         }
+
+        private float ResultDelay => state == FlowState.Won ? (showcase.Building ? VictoryBuild.ResultDelay : WonResultDelay) : LostResultDelay;
+
+        // D40: the survivors build the giant ahead of the firing line, the camera on its middle.
+        private void BeginVictoryShow()
+        {
+            Vector3 ground = new Vector3(track.bounds.center.x, track.bounds.max.y, activeLevel.FiringLineZ + VictoryShowcase.GiantAhead);
+            showcase.Build(ground);
+            crowd.FrameWithCamera(victoryBuildShot, ground, ground + Vector3.up * (showcase.GiantHeight * 0.55f));
+        }
+
+        // D40: a result framing: the camera's shot from `ground`, looking low enough that `ground` sits at
+        // ResultGroundFromTop of the screen (the card below it).
+        private void Frame(SwarmCameraShot shot, Vector3 ground)
+        {
+            float drop = VictoryBuild.LookDrop(shot.Offset, shot.VerticalFov, ResultGroundFromTop);
+            crowd.FrameWithCamera(shot, ground, ground + Vector3.down * drop);
+        }
+
+#if UNITY_EDITOR
+        /// <summary>Editor only (PlayMode tests): ends the level now as a victory or a defeat, as the assault would.</summary>
+        public void EditorEndLevel(bool won)
+        {
+            if (state == FlowState.Run || state == FlowState.Assault)
+            {
+                Enter(won ? FlowState.Won : FlowState.Lost);
+            }
+        }
+#endif
 
         private void BeginAssault()
         {

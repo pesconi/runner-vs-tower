@@ -2878,3 +2878,17 @@ runtime; gate 3x no OPPO em cada entrega.
   de 73, e as fases cortadas eram as voltas repetidas, as que mais pagam por minuto. O ganho por fase é o mesmo (as
   primeiras passadas de cada mundo dão as mesmas moedas: 1.663 / 2.607 / 3.703 / 5.008).
 
+## 2026-11-30 — D40.1 entregue (líder por patamar, vitória montada com as peças, derrota) — técnicas decididas pelo maestro
+
+- **T-D40-1 — Patamares do líder 1,9 / 2,25 / 2,6 (0, 25, 100 unidades).** 2,2/2,5 quase não apareciam na câmera da
+  corrida; 2,6 é o teto que a segunda opinião indicou para não tapar portões.
+- **T-D40-2 — As peças são as unidades reais.** Uma peça por sobrevivente (multidão na linha + unidades no ar, até 300);
+  o gigante mede a raiz cúbica disso (3x–6x) e as peças crescem quando são poucas, para encher o mesmo ovo. O gigante
+  liso é o próprio líder num palco (pintura, acessório e contorno de graça).
+- **T-D40-3 — Gigante 10 m depois da linha, câmera do cartão 24 m atrás dele, a 2,7 m de altura, lente 60°.** Mais perto
+  ou mais alto, o gigante não cabia inteiro acima do cartão no OPPO; mais longe, a câmera caía entre os portões da
+  corrida. Teste garante as duas coisas nas 40 fases. Obstáculos da corrida e portas de faixa do assalto escondidos
+  durante o show.
+- **T-D40-4 — Cartão da vitória aos 2,5 s (antes 1,5 s)**, para a montagem terminar antes dele.
+- Gate 3x no OPPO aprovado (vitória com 300 peças: Vulkan GPU p95 5,6–6,8 ms, GLES 7,3–8,0 ms; assalto do mundo 4:
+  5,6–7,1 ms; 60 fps). Registro completo em `docs/d40-destaque.md`.

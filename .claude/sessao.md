@@ -270,3 +270,9 @@
   `SwarmCameraMath.FitLane` resolve para o menor exército); aproximar mais que ~15% (`FrameMargin`) é mudança no kit. O número
   do exército é `swarm.Count` (corpos = contagem). Imagens de ficha sem Unity, montadas de capturas versionadas:
   `python -X utf8 Tools/art/destaque_crowd.py` (rotula captura × simulação × montagem).
+- 2026-11-30 (D40.1): fim de fase = `VictoryShowcase` (peças da vitória e pose da derrota) + `CrowdLeader.Stage`; gate da
+  vitória com `RT2_EXTRA="--ez victory true" Tools/rt2-gate.sh <rótulo> 60 20 <apk> 4`; captura com
+  `-testFilter Claybreak.Tests.VictoryCaptureTests -victoryCaptureDir <pasta>` (GPU). Câmera de resultado que fica mais
+  longe que ~14 m da linha de tiro cai entre os portões da corrida (o `VictoryBuildTests` confere as 40 fases). Lição de
+  enquadramento: com a câmera inclinada, o terço de cima da tela "comprime"; cabe-se inteiro acima do cartão pondo a câmera
+  na meia altura do objeto e longe (o teste `TheWholeShowFitsAboveTheResultCard` faz a conta).

@@ -20,6 +20,8 @@
 # RT-6t.11: RT2_EXTRA adds launch arguments to every run, e.g. the fallback draw route on OpenGL ES:
 #   RT2_EXTRA="--ez chunks true -e unity -force-gles" Tools/rt2-gate.sh assault-w4-gles 60 20 <apk> 4
 # The [ToonRoute] line of the log says the route, the API and the GPU.
+# D40: RT2_EXTRA="--ez victory true" with an assault world measures the victory build instead (the army at its cap
+#   builds the giant Bibopzi, replayed every 4 s), e.g. RT2_EXTRA="--ez victory true" Tools/rt2-gate.sh victory-w4 60 20 <apk> 4
 # Gate (SISTEMA.md 5.4 of the studio): CPU main p95 <= 11 ms, GPU p95 <= 11 ms, frame p95 <= 33.3 ms,
 # < 5% of frames over 50 ms, PSS <= 450 MB, with inFlight=300 and projectiles at the level's limit.
 set -euo pipefail

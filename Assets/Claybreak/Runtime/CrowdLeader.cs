@@ -19,14 +19,22 @@ namespace Claybreak
     /// (<see cref="Place"/>); it is not part of the army. RT-6v3.4b: with the crowd's animated material it also sends its
     /// motion vector (hop phase and speed, the crowd's face and hands, <see cref="SwarmRenderer.Expression"/>), so its
     /// spring, hands, key and face move like the crowd's; the outline gets the same vector and moves with them.
+    /// D40 (user decision 2026-11-29): its size steps up with the army (<see cref="LeaderTiers"/>, eased, <see cref="SetTier"/>),
+    /// and the flow can put it on a stage (<see cref="Stage"/>): anywhere, at any size, turned toward the camera, dancing and
+    /// flashing white, as the smooth giant of a victory or alone and sad at a defeat; the run's placement waits until
+    /// <see cref="Unstage"/>.
     /// </summary>
     public sealed class CrowdLeader : MonoBehaviour
     {
         /// <summary>
-        /// The leader's size against a crowd unit: 1.6× with the crown (RT-6t.13), 1.9× without it (universo-bibopzi), so the
-        /// size alone keeps it apart from the front row.
+        /// The leader's size against a crowd unit with a small army: 1.6× with the crown (RT-6t.13), 1.9× without it
+        /// (universo-bibopzi), so the size alone keeps it apart from the front row. D40: bigger armies step it up
+        /// (<see cref="LeaderTiers"/>).
         /// </summary>
         public const float Scale = 1.9f;
+
+        /// <summary>How fast the drawn size follows a new step (1/s).</summary>
+        public const float TierSharpness = 6f;
 
         /// <summary>The leader's outline color: a warm gold, apart from every world's track and from most crowd colors.</summary>
         public static readonly Color OutlineGold = new Color(1f, 0.82f, 0.25f);
@@ -83,6 +91,12 @@ namespace Claybreak
         private float unitHeight = 1f;
         private Mesh leaderMesh;
         private Mesh outlineMesh;
+        private float currentScale = Scale;
+        private float targetScale = Scale;
+        private bool staged;
+        private float stageScale = Scale;
+        private float stageYaw;
+        private float stageDance;
 
         /// <summary>The hop the leader draws with now (the worn shape's, RT-6t.20).</summary>
         public SwarmMotionSettings Motion => motion;
@@ -114,6 +128,56 @@ namespace Claybreak
         /// <summary>Instanced draws of the last frame (body, shadow, outline).</summary>
         public int DrawCalls { get; private set; }
 
+        /// <summary>The size drawn now against a crowd unit (the step's, eased; the stage's while staged).</summary>
+        public float CurrentScale => staged ? stageScale : currentScale;
+
+        /// <summary>The size of the step the leader is growing (or shrinking) to.</summary>
+        public float TargetScale => targetScale;
+
+        /// <summary>True while the flow holds the leader on a stage (<see cref="Stage"/>).</summary>
+        public bool Staged => staged;
+
+        /// <summary>False hides the leader (its pieces are flying to build the giant).</summary>
+        public bool Visible { get; set; } = true;
+
+        /// <summary>0..1: the body glows from its skin to white (the flash of the victory build).</summary>
+        public float Flash { get; set; }
+
+        /// <summary>The size step to grow to (<see cref="LeaderTiers.ScaleFor"/> of the army); <paramref name="snap"/> jumps there.</summary>
+        public void SetTier(float scale, bool snap = false)
+        {
+            targetScale = scale;
+            if (snap)
+            {
+                currentScale = scale;
+            }
+        }
+
+        /// <summary>
+        /// Holds the leader on <paramref name="position"/> (ground) at <paramref name="scale"/>, turned by <paramref name="yaw"/>
+        /// (radians; π faces a camera behind the run), swaying and stepping with <paramref name="dance"/> (0 = still, 1 = a
+        /// victory dance) until <see cref="Unstage"/>.
+        /// </summary>
+        public void Stage(Vector3 position, float scale, float yaw, float dance)
+        {
+            staged = true;
+            ground = position;
+            lastX = position.x;
+            placed = true;
+            stageScale = scale;
+            stageYaw = yaw;
+            stageDance = dance;
+        }
+
+        /// <summary>Back to the run: placed by the crowd again, visible, not flashing, at its step's size.</summary>
+        public void Unstage()
+        {
+            staged = false;
+            Visible = true;
+            Flash = 0f;
+            currentScale = targetScale;
+        }
+
         public string Validate()
         {
             if (swarm == null || bodyMaterial == null || outlineMaterial == null)
@@ -138,6 +202,11 @@ namespace Claybreak
         /// <summary>Puts the leader on the ground at <paramref name="position"/>; <paramref name="snap"/> skips the lean.</summary>
         public void Place(Vector3 position, bool snap = false)
         {
+            if (staged)
+            {
+                return;
+            }
+
             ground = position;
             if (snap || !placed)
             {
@@ -193,8 +262,11 @@ namespace Claybreak
         // The leader reads the crowd's shape and tint, not its instances: no ordering with the swarm's own LateUpdate.
         private void LateUpdate()
         {
-            if (headless || !placed)
+            currentScale = JungleDegree.StudioKit.Swarm.SwarmCameraMath.Smooth(currentScale, targetScale, TierSharpness,
+                Mathf.Max(Time.deltaTime, 1e-4f));
+            if (headless || !placed || !Visible)
             {
+                DrawCalls = 0;
                 return;
             }
 
@@ -216,9 +288,11 @@ namespace Claybreak
             float deltaTime = Mathf.Max(Time.deltaTime, 1e-4f);
             float acrossSpeed = (ground.x - lastX) / deltaTime;
             lastX = ground.x;
-            Compose(Time.time, acrossSpeed);
+            float scale = CurrentScale;
+            Compose(Time.time, acrossSpeed, scale);
             bodyDraw.Upload(body, bodyMotion, 1);
-            var drawBounds = new Bounds(ground + new Vector3(0f, unitHeight * Scale, 0f), new Vector3(3f, unitHeight * Scale * 2f + 2f, 3f));
+            float extent = unitHeight * scale;
+            var drawBounds = new Bounds(ground + new Vector3(0f, extent, 0f), new Vector3(extent + 3f, extent * 2f + 2f, extent + 3f));
             bodyDraw.Draw(unit, 1, drawBounds);
             int calls = 1;
             if (shadowMaterial != null && shadowMesh != null)
@@ -239,7 +313,7 @@ namespace Claybreak
 
         // Body: the unit's bounce, squash, lean and tilt at the leader's scale; outline: the same transform and motion, its own
         // color as the tint (the shader pushes the hull out on screen).
-        private void Compose(float time, float acrossSpeed)
+        private void Compose(float time, float acrossSpeed, float scale)
         {
             float bounce = SwarmMotion.Bounce(time, 0f, motion.Frequency);
             float sy = SwarmMotion.ScaleY(time, 0f, motion);
@@ -247,19 +321,44 @@ namespace Claybreak
             bodyMotion[0] = ToonInstanceMotion.Hop(face.Cell, time, 0f, motion.Frequency, face.HandsOpen);
             float sxz = SwarmMotion.SquashXZ(sy);
             float tilt = SwarmAnimation.Tilt(acrossSpeed, unitAnimation);
-            Color skin = swarm.Tint.linear;
+            Color skin = Color.Lerp(swarm.Tint, Color.white, Mathf.Clamp01(Flash)).linear;
             var instance = new ToonInstance
             {
-                Tint = new float4(skin.r, skin.g, skin.b, Scale * SwarmAnimation.ShadowScale(bounce, 1f, unitAnimation)),
+                Tint = new float4(skin.r, skin.g, skin.b, scale * SwarmAnimation.ShadowScale(bounce, 1f, unitAnimation)),
             };
-            var position = new float3(ground.x, bounce * motion.HopHeight * Scale, ground.z);
-            SwarmAnimation.Compose(ref instance, position, motion.ForwardLean, tilt, sxz * Scale, sy * Scale);
+            // The hop grows with the size up to the largest run leader (a giant does not jump out of its framing).
+            var position = new float3(ground.x, bounce * motion.HopHeight * Mathf.Min(scale, LeaderTiers.Largest), ground.z);
+            if (staged)
+            {
+                // A dance: a sway around the turn toward the camera and a side rock, on the hop's beat.
+                float beat = time * motion.Frequency * Mathf.PI;
+                float yaw = stageYaw + Mathf.Sin(beat) * 0.35f * stageDance;
+                float rock = Mathf.Sin(beat * 2f) * 0.18f * stageDance;
+                ComposeTurned(ref instance, position, yaw, motion.ForwardLean * (1f - stageDance), rock, sxz * scale, sy * scale);
+            }
+            else
+            {
+                SwarmAnimation.Compose(ref instance, position, motion.ForwardLean, tilt, sxz * scale, sy * scale);
+            }
+
             body[0] = instance;
 
             outlineColor = OutlineColorFor(swarm.Tint);
             Color accent = outlineColor.linear;
             instance.Tint = new float4(accent.r, accent.g, accent.b, 0f);
             outline[0] = instance;
+        }
+
+        /// <summary>
+        /// <see cref="SwarmAnimation.Compose"/> turned by <paramref name="yaw"/> about the vertical (radians): turn · lean (x) ·
+        /// tilt (z) · scale (x and z by <paramref name="scaleXZ"/>, y by <paramref name="scaleY"/>), at <paramref name="position"/>.
+        /// </summary>
+        public static void ComposeTurned(ref ToonInstance instance, float3 position, float yaw, float lean, float tilt, float scaleXZ, float scaleY)
+        {
+            float3x3 r = math.mul(float3x3.RotateY(yaw), math.mul(float3x3.RotateX(lean), float3x3.RotateZ(tilt)));
+            instance.Row0 = new float4(r.c0.x * scaleXZ, r.c1.x * scaleY, r.c2.x * scaleXZ, position.x);
+            instance.Row1 = new float4(r.c0.y * scaleXZ, r.c1.y * scaleY, r.c2.y * scaleXZ, position.y);
+            instance.Row2 = new float4(r.c0.z * scaleXZ, r.c1.z * scaleY, r.c2.z * scaleXZ, position.z);
         }
 
         private void CreateDraws()

@@ -168,6 +168,8 @@ namespace Claybreak
                 gateVisuals[i].position = new Vector3(laneX[i], position.y, level.AssaultGateZ);
             }
 
+            ShowGates(true);
+
             gateShift = 0;
             Array.Clear(gateTurned, 0, gateTurned.Length);
             towerCarry = 0f;
@@ -356,6 +358,17 @@ namespace Claybreak
             z = Mathf.Min(z, level.TowerZ - 2f);
             target = new Vector3(laneX[lane], transform.position.y, z);
             return true;
+        }
+
+        /// <summary>
+        /// D40: shows or hides the lane gates (the victory's giant stands just past them); <see cref="Configure"/> shows them.
+        /// </summary>
+        public void ShowGates(bool shown)
+        {
+            for (int i = 0; i < gateVisuals.Length; i++)
+            {
+                gateVisuals[i].gameObject.SetActive(shown);
+            }
         }
 
         /// <summary>Clears every unit in flight (and the ones dying) and the counters.</summary>
