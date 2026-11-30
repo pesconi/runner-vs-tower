@@ -109,4 +109,5 @@ a −1; no quadro seguinte o job lia fora do vetor. O gate não via isso porque 
 unidades no ar. Correção: o laço para quando o golpe encerra o campo (`AssaultField`, depois de `tower.Hit`). Teste novo
 `ClaybreakSceneTests.AUnitBringingTheTowerDownLeavesTheFieldEmptyAndWhole` (falhava com `Index -1` antes da correção).
 Validação na cópia irmã: validate, isolation, EditMode 827/827, PlayMode 33 sem falhas, APKs PASS
-(`/c/temp/d40c/full/`). Instalação no OPPO pendente: o aparelho saiu do adb antes.
+(`/c/temp/d40c/full/`). Gate 3x no OPPO com o APK corrigido (assalto mundo 4, Vulkan): GPU p95 5,9–7,1 ms, CPU
+principal p95 ≤ 3,1 ms, 62,5 fps, 0 perdidos, PSS 306 MB. APK do jogo corrigido instalado no OPPO e o app fechado.
