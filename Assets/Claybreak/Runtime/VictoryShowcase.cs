@@ -239,7 +239,7 @@ namespace Claybreak
                 CreateDraw();
             }
 
-            Compose(UnityEngine.Time.time);
+            Compose();
             Mesh unit = crowd.Swarm.UnitMesh;
             float reach = GiantHeight + 4f;
             var bounds = new Bounds(giantGround + new Vector3(0f, reach * 0.5f, -reach), new Vector3(reach * 3f, reach * 2f, reach * 4f));
@@ -251,11 +251,10 @@ namespace Claybreak
 
         // Each piece: waiting where it stood (facing the run), then an arc to its place turning to the camera, a pop as it
         // lands; at the flash all of them glow white and swell a little.
-        private void Compose(float clock)
+        private void Compose()
         {
             SwarmRenderer swarm = crowd.Swarm;
             SwarmExpression face = swarm.Expression;
-            SwarmMotionSettings hop = crowd.Leader.Motion;
             // The glow reaches white in the first half of the flash and holds.
             float flash = math.saturate((time - VictoryBuild.FlashStart) / (VictoryBuild.FlashLength * 0.5f));
             Color tint = Color.Lerp(swarm.Tint, Color.white, flash).linear;
@@ -276,9 +275,14 @@ namespace Claybreak
                 var instance = new ToonInstance { Tint = new float4(tint.r, tint.g, tint.b, size) };
                 CrowdLeader.ComposeTurned(ref instance, position, yaw, 0f, 0f, size, size);
                 instances[i] = instance;
-                motions[i] = ToonInstanceMotion.Hop(face.Cell, clock, i * 0.37f, hop.Frequency, face.HandsOpen);
+                // D41.1: a piece is held still (hands and feet at rest, no flapping) so 300 of them read as pieces, not as a
+                // cloud of loose dots.
+                motions[i] = ToonInstanceMotion.Pack(face.Cell, PieceRestPhase, 0f, 0f);
             }
         }
+
+        /// <summary>D41.1: the hop phase a flying piece is held at: |sin| = 0.5, the hands in their middle place.</summary>
+        public const float PieceRestPhase = math.PI / 6f;
 
         private void CreateDraw()
         {

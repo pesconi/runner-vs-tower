@@ -163,13 +163,13 @@ MonoBehaviour:
     leaderMesh: {fileID: 4300000, guid: 7f6834fe54b088e4db57c6ebdd48a01c, type: 2}
     price: 0
     motion:
-      Frequency: 8
-      HopHeight: 0.24
-      SquashBase: 0.86
-      SquashAmount: 0.24
+      Frequency: 6.5
+      HopHeight: 0.12
+      SquashBase: 0.95
+      SquashAmount: 0.07
       ForwardLean: 0.06
-      LandSquash: 0.12
-      RiseStretch: 0.1
+      LandSquash: 0.04
+      RiseStretch: 0.03
     leaderOutline: {fileID: 4300000, guid: 18f9a33bc52e84048808d2a5768720ec, type: 2}
     figureBody: {fileID: 21300000, guid: 831ba089a26124448af4937295bb0823, type: 3}
     figureDetail: {fileID: 21300000, guid: ff1c5be5d57117c4992fa820d1081971, type: 3}
@@ -181,13 +181,13 @@ MonoBehaviour:
     leaderMesh: {fileID: 4300000, guid: 5e1af4ce630f0a54d9d6c27137bfc917, type: 2}
     price: 300
     motion:
-      Frequency: 8
-      HopHeight: 0.24
-      SquashBase: 0.86
-      SquashAmount: 0.24
+      Frequency: 6.5
+      HopHeight: 0.12
+      SquashBase: 0.95
+      SquashAmount: 0.07
       ForwardLean: 0.06
-      LandSquash: 0.12
-      RiseStretch: 0.1
+      LandSquash: 0.04
+      RiseStretch: 0.03
     leaderOutline: {fileID: 4300000, guid: 668eaa90b4357d34eab0a3b8d9da8cc8, type: 2}
     figureBody: {fileID: 21300000, guid: 1a992769ff78d844ea04ccc4d7853747, type: 3}
     figureDetail: {fileID: 21300000, guid: 7e5ed74ec5259834b9c80b3ba32219e1, type: 3}
@@ -199,13 +199,13 @@ MonoBehaviour:
     leaderMesh: {fileID: 4300000, guid: 2e8b04a10ff8a70438b2431db8a33f4b, type: 2}
     price: 1000
     motion:
-      Frequency: 8
-      HopHeight: 0.24
-      SquashBase: 0.86
-      SquashAmount: 0.24
+      Frequency: 6.5
+      HopHeight: 0.12
+      SquashBase: 0.95
+      SquashAmount: 0.07
       ForwardLean: 0.06
-      LandSquash: 0.12
-      RiseStretch: 0.1
+      LandSquash: 0.04
+      RiseStretch: 0.03
     leaderOutline: {fileID: 4300000, guid: b04e76b5457c3374fa121e34a7b81d77, type: 2}
     figureBody: {fileID: 21300000, guid: e35837ffee9568b44b34070b0fdef412, type: 3}
     figureDetail: {fileID: 21300000, guid: 32ade7a3da68ed5438197b86936f3cea, type: 3}
@@ -217,13 +217,13 @@ MonoBehaviour:
     leaderMesh: {fileID: 4300000, guid: d2d8d806a01c59f46a98dab08ae33969, type: 2}
     price: 1600
     motion:
-      Frequency: 8
-      HopHeight: 0.24
-      SquashBase: 0.86
-      SquashAmount: 0.24
+      Frequency: 6.5
+      HopHeight: 0.12
+      SquashBase: 0.95
+      SquashAmount: 0.07
       ForwardLean: 0.06
-      LandSquash: 0.12
-      RiseStretch: 0.1
+      LandSquash: 0.04
+      RiseStretch: 0.03
     leaderOutline: {fileID: 4300000, guid: 8116dda36625aa74cb1961974846ff3f, type: 2}
     figureBody: {fileID: 21300000, guid: c11102d27f005d1478961b228f85b35d, type: 3}
     figureDetail: {fileID: 21300000, guid: 8dea3f5215cdf3247a4a3991d3679025, type: 3}

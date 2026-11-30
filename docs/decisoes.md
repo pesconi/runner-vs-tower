@@ -2926,3 +2926,24 @@ runtime; gate 3x no OPPO em cada entrega.
   atualiza o R8 (risco de "apelo a crianças" na Play: médio/alto; regras checadas antes da D41.3).
 - **Entregas:** D41.1 movimento, D41.2 música, D41.3 personagem + cenário, D41.4 forma do andar no kit (só se precisar),
   D41.5 "quero jogar mais uma"; aceite de cada uma pelo usuário: "jogaria a fase 2?". Detalhe em `plano-de-entregas.md`.
+
+## 2026-11-30 — D41.1 entregue (movimento) — técnicas decididas pelo maestro
+
+- **T-D41-1 — Dança no ritmo do pulo.** `CrowdLeader.Compose`: `beat = t·Frequency` (antes `t·Frequency·π`, que dava giro de
+  4 Hz e balanço de 8 Hz, fora do pulo). Agora giro e balanço andam juntos, um lado por pulo (~1 vez por segundo), cruzando o
+  meio a cada pouso: giro 0,22 rad (antes 0,35) e balanço 0,1 rad (antes 0,18), constantes `DanceYaw`/`DanceRock`. Vale para a
+  vitória (dança 1), a abertura (0,6) e o provador (0,3).
+- **T-D41-2 — Pulo mais calmo (dados do jogo, sem mexer no kit).** `WorldContent.BibopziHop`: 8 → 6,5 rad/s (~2,5 → ~2 pulos
+  por segundo), altura 0,24 → 0,12 m, achatamento 0,86–1,10 → 0,95–1,02, extra no pouso 12% → 4% e na subida 10% → 3%. A
+  forma do pulo (|seno|) continua; trocá-la é a D41.4, no studiokit, se o usuário ainda vir uma bola.
+- **T-D41-3 — Peças da vitória paradas.** Cada peça voa com o movimento congelado (fase π/6: mãos e pés no meio, sem bater),
+  em vez de pular com 300 pares de mãos se mexendo. Observação honesta: as "bolinhas marrons" das capturas da D40 vêm
+  sobretudo da pintura MINT CHIP (gotas de chocolate no corpo e peças marrons), que foi a usada nas capturas; a revisão das
+  pinturas entra na D41.3.
+- Validação no checkout (Unity fechado; a cena e as configurações reserializadas pelo build foram descartadas, só os 4
+  arquivos da mudança entram): scene, validate, isolation, EditMode 827/827, PlayMode 33, APKs sem erro. Gate 3x no OPPO
+  CPH2791 (APK de medição desta mudança): assalto mundo 4 Vulkan GPU p95 5,9–6,3 ms, CPU ≤ 3,2 ms, PSS 328 MB; corrida mundo 4
+  GPU p95 6,2 ms, PSS 325 MB; vitória 300 peças Vulkan GPU p95 5,6–6,3 ms, PSS 327 MB; vitória GLES em blocos GPU p95
+  7,2–9,7 ms (a última janela com o aparelho aquecido), CPU ≤ 8,1 ms, PSS 333 MB. Sempre 62,5 fps, 0 quadros perdidos.
+  Os vídeos do modo de medição (`C:\temp\d41\video`) não servem de antes/depois para o usuário (texto de teste e pintura de
+  teste); o aceite é ele jogar o APK do jogo, instalado no OPPO.

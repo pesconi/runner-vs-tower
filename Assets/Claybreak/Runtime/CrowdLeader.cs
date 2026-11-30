@@ -36,6 +36,12 @@ namespace Claybreak
         /// <summary>How fast the drawn size follows a new step (1/s).</summary>
         public const float TierSharpness = 6f;
 
+        /// <summary>D41.1: the staged dance's sway around the vertical at full dance (radians, ~13°).</summary>
+        public const float DanceYaw = 0.22f;
+
+        /// <summary>D41.1: the staged dance's side rock at full dance (radians, ~6°), with the sway.</summary>
+        public const float DanceRock = 0.1f;
+
         /// <summary>The leader's outline color: a warm gold, apart from every world's track and from most crowd colors.</summary>
         public static readonly Color OutlineGold = new Color(1f, 0.82f, 0.25f);
 
@@ -330,10 +336,13 @@ namespace Claybreak
             var position = new float3(ground.x, bounce * motion.HopHeight * Mathf.Min(scale, LeaderTiers.Largest), ground.z);
             if (staged)
             {
-                // A dance: a sway around the turn toward the camera and a side rock, on the hop's beat.
-                float beat = time * motion.Frequency * Mathf.PI;
-                float yaw = stageYaw + Mathf.Sin(beat) * 0.35f * stageDance;
-                float rock = Mathf.Sin(beat * 2f) * 0.18f * stageDance;
+                // A dance: a sway around the turn toward the camera and a side rock together, one side per hop (D41.1: the
+                // bounce is |sin(t·f)|, so sin(t·f) crosses the middle at each landing and peaks in the air; before, a stray π
+                // made it 4 sways and 8 rocks a second, off the hop's beat).
+                float beat = time * motion.Frequency;
+                float sway = Mathf.Sin(beat) * stageDance;
+                float yaw = stageYaw + sway * DanceYaw;
+                float rock = sway * DanceRock;
                 ComposeTurned(ref instance, position, yaw, motion.ForwardLean * (1f - stageDance), rock, sxz * scale, sy * scale);
             }
             else

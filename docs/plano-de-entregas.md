@@ -1405,7 +1405,10 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
 | D41.4 | Se o andar ainda parecer bola: nova forma do andar (passinho em vez de quique) no motor compartilhado | studiokit (aceite do kit + Wild Pack) | jogar |
 | D41.5 | "Quero jogar mais uma": surpresas a cada poucas fases (recompensa, novidade de cenário, chefe engraçado); ficha própria antes de implementar | jogo | ficha |
 
-- **Status:** decidida em 2026-11-30; nenhuma entrega começou.
+- **Status:** decidida em 2026-11-30. **D41.1 feita em 2026-11-30** (técnicas T-D41-1..3 em `decisoes.md`): dança 1 vez
+  por segundo no ritmo do pulo, pulo mais baixo e lento, peças da vitória paradas; scene, validate, isolation, EditMode
+  827/827, PlayMode 33, APKs PASS; gate 3x no OPPO passou (GPU p95 ≤ 9,7 ms, 62,5 fps, 0 perdidos, PSS ≤ 333 MB); APK do
+  jogo instalado. Falta o aceite do usuário ("jogaria a fase 2?").
 - **Opção C da ficha** (material CC0 de terceiros para cenário/música) fica de reserva dentro da D41.2/D41.3 se as nossas
   opções não agradarem.
 
