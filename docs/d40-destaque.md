@@ -6,8 +6,8 @@ Decisão do usuário em 2026-11-29: **A**, com a vitória montada com os robozin
 | Entrega | O que é | Status |
 |---|---|---|
 | D40.1 | Líder por patamar + montagem da vitória (peças → brilho → gigante liso com a skin) + derrota com o líder triste | concluída 2026-11-30 |
-| D40.2 | Abertura curta (câmera perto do líder vestido, 1x por sessão e depois de trocar de skin) | concluída 2026-11-30 (gate 3x no OPPO pendente: o aparelho caiu do adb) |
-| D40.3 | Provador da loja (o Bibopzi girando com a pintura/acessório antes de comprar) | concluída 2026-11-30 (gate 3x no OPPO pendente: o aparelho caiu do adb) |
+| D40.2 | Abertura curta (câmera perto do líder vestido, 1x por sessão e depois de trocar de skin) | concluída 2026-11-30 (gate 3x no OPPO passou) |
+| D40.3 | Provador da loja (o Bibopzi girando com a pintura/acessório antes de comprar) | concluída 2026-11-30 (gate 3x no OPPO passou) |
 
 ## D40.1 — o que mudou no jogo
 
@@ -62,8 +62,7 @@ que apertam PLAY sozinhos não veem a abertura, a não ser que peçam (`Claybrea
 `docs/art/d40/abertura.jpg` (abertura e a corrida 1 s depois).
 
 Validação (cópia irmã): scene, validate, isolation, EditMode 827/827, PlayMode 31, `VictoryCaptureTests` 3/3 com GPU,
-APKs sem erro de shader. Gate 3x no OPPO: **pendente** (o celular saiu do adb antes da medição; a abertura desenha menos
-que a corrida e o assalto já medidos na D40.1).
+APKs sem erro de shader. Gate 3x no OPPO: **passou** (rodadas finais abaixo, em "Gate 3x final").
 
 ## D40.3 — provador da loja
 
@@ -77,11 +76,26 @@ comprar e conferem a prova. Captura: `docs/art/d40/provador.jpg` (CHEF BOP prova
 Nota técnica: com o palco a 300 m de altura os sombreadores toon não desenhavam o líder; no chão atrás da largada, sim.
 
 Validação (cópia irmã): scene, validate, isolation, EditMode 827/827, PlayMode 32 (+ `ClaybreakSceneTests` 10/10 depois da
-última correção), `VictoryCaptureTests` 4/4 com GPU, APKs sem erro de shader. Gate 3x no OPPO: **pendente** (aparelho fora
-do adb); o provador desenha 1 Bibopzi numa textura pequena, só no menu.
+última correção), `VictoryCaptureTests` 4/4 com GPU, APKs sem erro de shader. Gate 3x no OPPO: **passou** (rodadas finais abaixo, em "Gate 3x final").
 
-## Pendente para fechar a D40
+## Gate 3x final (D40.1 + D40.2 + D40.3), 2026-11-30
 
-- Gate 3x no OPPO com o APK de medição final (`/c/temp/d40/Claybreak-measure.apk`, ou reconstruir com
-  `Tools/rt4-check.sh <out> "apk"`): `Tools/rt2-gate.sh d40-assault-w4 60 20 <apk> 4` e
-  `RT2_EXTRA="--ez victory true" Tools/rt2-gate.sh d40-victory-w4 60 20 <apk> 4`; depois instalar o APK do jogo.
+APKs gerados de novo na cópia irmã com o código idêntico ao `main` em `bfca2da` (`Tools/rt4-check.sh /c/temp/d40b "apk"`:
+PASS, sem erro de shader). OPPO CPH2791, 60 fps alvo, 20 s por rodada; limite: GPU p95 ≤ 11 ms, CPU principal p95 ≤ 11 ms,
+quadro p95 ≤ 33 ms, PSS ≤ 450 MB.
+
+| Rodada | GPU p95 | CPU principal p95 | Quadros | PSS |
+|---|---|---|---|---|
+| Assalto mundo 4 (chefe, 300 em voo, 12 projéteis), Vulkan | 5,6–6,3 ms | ≤ 4,0 ms | 62,4 fps, 0 perdidos, 0 > 50 ms | 309 MB |
+| Corrida mundo 4 (`run:4`: exército 300, líder no maior patamar 2,6x), Vulkan | 4,8–6,2 ms | ≤ 2,4 ms | 62,4 fps, 0 perdidos | 315 MB |
+| Vitória com 300 peças (`--ez victory true`), Vulkan | 5,5–6,9 ms | ≤ 4,5 ms | 62,5 fps, 0 perdidos, máx 16 ms | 321 MB |
+| Vitória com 300 peças, GLES em blocos | 7,2–9,6 ms | ≤ 3,3 ms | 62,4 fps, 0 perdidos | 322 MB |
+
+A abertura (D40.2) e o provador (D40.3) não têm modo próprio no gate: a abertura é a corrida parada com o líder no palco
+e a câmera mais perto (menos do que a rodada de corrida acima), e o provador desenha um Bibopzi numa textura de 688×320
+só no menu. Ambos ficam abaixo das rodadas medidas. A GLES subiu para 9,1–9,6 ms nas duas últimas janelas (aparelho
+aquecendo depois de 4 rodadas seguidas), ainda dentro do limite.
+
+APK do jogo (`/c/temp/d40b/Claybreak.apk`) instalado no OPPO e o app fechado, para o aceite: jogue uma fase até a vitória
+(montagem do gigante), perca uma de propósito (líder triste), veja a abertura no primeiro PLAY e prove um chapéu na aba
+HATS da loja.

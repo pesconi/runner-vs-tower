@@ -2900,5 +2900,6 @@ runtime; gate 3x no OPPO em cada entrega.
 - **T-D40-6 — Provador: primeiro toque prova, segundo compra** (a ficha D40 aprovada diz "tocar numa pintura ou acessório
   mostra o líder girando com ela antes de comprar"); itens já comprados continuam com um toque. O cartão do provador
   ocupa o lugar do cartão de loadout nas abas PAINTS e HATS.
-- Gates 3x no OPPO da D40.2 e D40.3 **pendentes**: o aparelho saiu do adb depois do gate da D40.1 (registro em
-  `docs/d40-destaque.md`).
+- Gates 3x no OPPO da D40.2 e D40.3: **passaram** em 2026-11-30 com o APK de medição gerado do `main` em `bfca2da`
+  (assalto, corrida e vitória com 300 peças em Vulkan e GLES: GPU p95 ≤ 9,6 ms, CPU p95 ≤ 4,5 ms, 62,5 fps, 0 quadros
+  perdidos, PSS ≤ 322 MB; registro em `docs/d40-destaque.md`).
