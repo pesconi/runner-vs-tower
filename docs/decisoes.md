@@ -2903,3 +2903,18 @@ runtime; gate 3x no OPPO em cada entrega.
 - Gates 3x no OPPO da D40.2 e D40.3: **passaram** em 2026-11-30 com o APK de medição gerado do `main` em `bfca2da`
   (assalto, corrida e vitória com 300 peças em Vulkan e GLES: GPU p95 ≤ 9,6 ms, CPU p95 ≤ 4,5 ms, 62,5 fps, 0 quadros
   perdidos, PSS ≤ 322 MB; registro em `docs/d40-destaque.md`).
+
+## 2026-11-30 — D41 aberta: direção de arte "engraçado e alegre" (sessão direção-de-arte; pendente)
+
+- Feedback do usuário depois de jogar o APK da D40 no OPPO: música macabra, o robô quica como bola, a dança da vitória
+  é frenética e a arte é desagradável ("não jogaria mais que a primeira fase"). A mecânica agrada.
+- Respostas do usuário (2026-11-30): sensação **engraçada/boba**; público **todas as idades** (a ficha redige: "para
+  adolescentes e adultos, que criança também pode ver", por causa do risco de a Play considerar o app voltado a crianças);
+  personagem robô ou bichinho, "o que ficar bonito"; referências de que gosta: Supercell, Nintendo/Animal Crossing, Pixar e
+  runners casuais (só princípios, nada copiado).
+- Diagnóstico: cenário noturno (céu marinho, árvores petróleo) com personagem fofo; músicas sintéticas sem escuta humana
+  (mundos 2 e 4 em tom menor; o mundo 1 é maior, então o "macabro" deve vir do timbre ou de outra faixa); pulo em |seno| a
+  ~2,5 quiques/s com achatamento de borracha; dança da vitória com giro de 4 Hz e balanço de 8 Hz (`beat = t·Frequency·π`
+  em `CrowdLeader.cs`, fora do ritmo do pulo); mãos e pés marrons soltos na montagem parecendo sujeira.
+- Ficha D41 em `riscos-e-decisoes.md` seção 2 (recomendação A, 5 entregas, cada uma com o aceite "jogaria a fase 2?";
+  revoga GDD 2 e a mitigação do R8 se aprovada). Segunda opinião (fable): concorda com A, com ajustes já incorporados.

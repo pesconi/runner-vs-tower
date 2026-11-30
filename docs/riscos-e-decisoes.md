@@ -271,6 +271,81 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
+### Ficha D41 — Virar a direção de arte para "engraçado e alegre" (sessão direção-de-arte, 2026-11-30; pendente; não bloqueia nenhuma entrega)
+
+```text
+DECISÃO D41 — Virar a direção de arte para "engraçado e alegre"
+
+O que você está aprovando: o Stampeep troca a direção "adulta/escura" herdada do Wild Pack por uma direção
+engraçada, boba e alegre, "para adolescentes e adultos, que criança também pode ver". Isso revoga a seção 2
+do GDD ("direção adulta, paleta escura, sem bichinhos fofos, sem olhos enormes nem sorrisos") e a mitigação
+do risco R8; os dois são reescritos junto com a decisão. A virada vem em 5 entregas pequenas, e cada uma
+termina com você jogando no celular e respondendo "jogaria a fase 2? sim/não" antes da seguinte:
+(1) movimento: dança calma, pulo mais baixo e lento, mãos/pés da montagem da vitória sem "bolinhas marrons";
+(2) música: descobrir qual faixa soou macabra e trazer 3 versões alegres (timbre e instrumentos, não só tom
+maior) para você escolher; (3) personagem + cenário juntos: 2–3 combinações (robô de verdade x bichinho, com
+céu de dia) em capturas lado a lado, depois de checar as regras da Play; (4) se ainda parecer bola, mudar a
+forma do andar no motor compartilhado; (5) só depois, o "quero jogar mais uma" (surpresas a cada poucas fases).
+
+Por que agora: você jogou o APK da D40, achou a arte macabra e o jogo cansativo depois da fase 1; fazer mais
+conteúdo nessa arte é trabalho jogado fora. Nada técnico está travado, mas é a prioridade.
+
+Contexto que você precisa saber:
+- GDD seção 2 hoje: 13+, "direção adulta, paleta escura/quente, sem bichinhos fofos" (adultização do Wild
+  Pack) [fato: docs/gdd.md]. O Bibopzi (D39) já é fofo; o céu é azul-marinho e as árvores verde-petróleo
+  (pista e torre já são claras) [fato: docs/art/d40/abertura.jpg]. Fofo em cenário escuro dá
+  "brinquedo assombrado" [inferência nossa].
+- Música: 100% gerada por código. O mundo 1 está em dó MAIOR, 124 BPM, com sino; os mundos 2 e 4 estão em
+  menor, e o 4 usa onda quadrada a 140 BPM [fato: Tools/audio/stampeep_toy_audio.py]. Como você só jogou a
+  fase 1, o "macabro" deve vir do timbre (sino/caixinha de música metálica) ou das faixas de menu/vitória,
+  não do tom [inferência nossa + segunda opinião]. Ninguém ouviu e aprovou antes de entrar.
+- Movimento: o pulo é um |seno| a ~2,5 quiques/s com achatamento de borracha, ou seja, uma bola. A dança da
+  vitória gira 4 vezes por segundo e balança 8 (uma dança alegre fica em 1–2) e nem acompanha o pulo,
+  porque a conta usa π (pi) onde não devia [fato: CrowdLeader.cs, Catalog.asset Frequency 8].
+- Velocidade, altura e achatamento do pulo são dados do jogo (barato). Mudar a forma do andar é código do
+  motor compartilhado (studiokit), que também roda no Wild Pack, então pede mais cuidado [fato].
+- Na montagem da vitória, as mãos e os pés marrons de até 300 robozinhos voam soltos e parecem bolinhas de
+  sujeira [fato: docs/art/d40/vitoria-montagem.jpg].
+- Suas respostas: sensação engraçada/boba; todas as idades; robô ou bichinho "o que ficar bonito"; gosta de
+  Supercell, Nintendo/Animal Crossing, Pixar e runners casuais. Usamos só princípios (cor clara e saturada,
+  formas redondas, exagero cômico, música animada), nunca marca ou visual de ninguém.
+- Play (risco R8): visual fofo + bichinho + cores claras é exatamente o que a Play considera "atrair
+  crianças", mesmo com o app declarado 13+. Se ela reclassificar, entra a política de Famílias (só SDKs de
+  anúncio certificados, sem ID de publicidade) e, sendo empresa portuguesa, consentimento de menores no
+  RGPD. Isso mexe no AdMob e no Firebase já decididos (D4, D7, D21). Chance média; impacto ALTO.
+  Mitigação: checar as regras antes do passo 3; humor e ficha da loja voltados a adolescentes/adultos;
+  revisar ícone e ficha antes da loja.
+- Custo em dinheiro: zero (tudo feito por nós, nada pago). Cada entrega passa o gate 3x no OPPO. Prazo:
+  sem promessa; uma entrega de cada vez.
+
+Opções:
+A) Virada completa nos 5 passos acima, começando pelo movimento
+   + ataca as 4 queixas; você julga cada passo jogando
+   - Riscos: Play ver o app como infantil (chance média; impacto alto) → checagem antes do passo 3;
+     refazer capturas da loja (chance alta; impacto baixo)
+   Custo: ~5 entregas pequenas. Dá para voltar atrás? sim (cor e música são dados)
+B) Só o conserto barato: passos 1 e 2 + céu de dia, sem mexer no personagem nem no "mais uma"
+   + mais rápido
+   - Riscos: o personagem continuar sem encantar (chance média; impacto médio)
+   Custo: ~3 entregas. Dá para voltar atrás? sim
+C) Usar material CC0 de terceiros (gratuito, uso livre) só para cenário e música, mantendo o Bibopzi nosso
+   + pode soar e parecer mais profissional
+   - Riscos: estilos misturados (chance média; impacto médio); achar material bom leva tempo
+   Custo: zero em dinheiro. Dá para voltar atrás? sim
+D) Adiar: seguir como está
+   - Riscos: você já disse que não jogaria além da fase 1; o desânimo cresce (chance alta; impacto alto)
+
+Recomendação: A. O movimento é barato e dá alívio imediato; música e cor dão o maior ganho de sensação por
+hora de trabalho; o personagem você escolhe vendo, como pediu. C pode entrar dentro do passo 2 ou 3 se as
+nossas opções não agradarem.
+Segunda opinião (fable): concorda com A, com ajustes já incorporados: o mundo 1 já está em tom maior, então
+o macabro deve ser timbre ou outra faixa; o risco Play é alto e a decisão revoga o GDD 2/R8; personagem e
+cenário juntos; mudar a forma do andar é trabalho do kit; aceite por "jogaria a fase 2?".
+Se você não responder: nenhuma arte nova é feita; a correção do crash da vitória segue.
+
+Responda: A, ou A + ajuste, ou "explica melhor".
+```
+
 ### Ficha D40 — Dar destaque às skins e ao líder (sessão destaque-crowd, 2026-11-29; não bloqueia nenhuma entrega)
 
 Imagens em `docs/art/destaque-crowd/` (refazer: `python -X utf8 Tools/art/destaque_crowd.py`): `camera-perto.jpg`
