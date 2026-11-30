@@ -1392,6 +1392,23 @@ Calendário: o encaixe em jun/2027 é **justo**; ver "Folga e riscos de prazo".
 
 ---
 
+## D41 — Direção de arte "engraçado e alegre" (pedido do usuário de 2026-11-30; D41 = A)
+
+Cinco entregas em sequência; cada uma termina com o usuário jogando no OPPO e respondendo **"jogaria a fase 2?"**
+antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha em `riscos-e-decisoes.md` seção 2.
+
+| Entrega | O que é | Onde | Exige o usuário |
+|---|---|---|---|
+| D41.1 | Movimento: dança da vitória calma (1–2 vezes por segundo, no ritmo do pulo; hoje 4 e 8 Hz pelo π em `CrowdLeader.cs`), pulo mais baixo e lento com menos achatamento (dados do `Catalog.asset`), montagem da vitória sem mãos/pés marrons voando soltos | jogo | vídeo antes/depois + jogar |
+| D41.2 | Música: descobrir qual faixa soou macabra (menu, corrida, vitória) e gerar 3 versões alegres por síntese própria (timbre e instrumentos, não só tom maior); página de escuta no celular | jogo (`Tools/audio`) | ouvir e escolher |
+| D41.3 | Personagem + cenário juntos: checar antes as regras de "apelo a crianças" da Play; 2–3 combinações (robô de verdade x bichinho, céu de dia, árvores claras) em capturas lado a lado | jogo | escolher vendo |
+| D41.4 | Se o andar ainda parecer bola: nova forma do andar (passinho em vez de quique) no motor compartilhado | studiokit (aceite do kit + Wild Pack) | jogar |
+| D41.5 | "Quero jogar mais uma": surpresas a cada poucas fases (recompensa, novidade de cenário, chefe engraçado); ficha própria antes de implementar | jogo | ficha |
+
+- **Status:** decidida em 2026-11-30; nenhuma entrega começou.
+- **Opção C da ficha** (material CC0 de terceiros para cenário/música) fica de reserva dentro da D41.2/D41.3 se as nossas
+  opções não agradarem.
+
 ## Folga e riscos de prazo
 
 - **Série RT-6v3 + K.v3 (2026-11-25) [I]:** ~16,5 semanas com a margem (caminho crítico ~15,3) + ~1 de espera da D36 + ~1

@@ -2918,3 +2918,11 @@ runtime; gate 3x no OPPO em cada entrega.
   em `CrowdLeader.cs`, fora do ritmo do pulo); mãos e pés marrons soltos na montagem parecendo sujeira.
 - Ficha D41 em `riscos-e-decisoes.md` seção 2 (recomendação A, 5 entregas, cada uma com o aceite "jogaria a fase 2?";
   revoga GDD 2 e a mitigação do R8 se aprovada). Segunda opinião (fable): concorda com A, com ajustes já incorporados.
+
+## 2026-11-30 — D41 = A (usuário): direção de arte "engraçado e alegre"
+
+- **Decisão:** o Stampeep troca a "direção adulta/escura" herdada do Wild Pack por uma direção engraçada, boba e alegre,
+  "para adolescentes e adultos, que criança também pode ver". Revoga a direção adulta do GDD seção 2 (reescrita) e
+  atualiza o R8 (risco de "apelo a crianças" na Play: médio/alto; regras checadas antes da D41.3).
+- **Entregas:** D41.1 movimento, D41.2 música, D41.3 personagem + cenário, D41.4 forma do andar no kit (só se precisar),
+  D41.5 "quero jogar mais uma"; aceite de cada uma pelo usuário: "jogaria a fase 2?". Detalhe em `plano-de-entregas.md`.

@@ -36,15 +36,21 @@ torre."*
 
 - **13+, não direcionado a crianças** [F: decisão P3 do usuário, SISTEMA.md 7.27;
   `docs/adultizacao-ideias.md`]. Sem política de Famílias, sem tag infantil nos
-  anúncios.
-- Direção adulta, a mesma do Wild Pack [F: registro 7.31]: verbos de ação,
-  paleta escura/quente, humor seco, sem bichinhos fofos, sem "amiguinhos".
+  anúncios. Atenção desde a D41: o visual fofo e claro aumenta o risco de a Play
+  ler o app como "apelo a crianças" (R8); checar as regras antes da D41.3.
+- **Direção engraçada e alegre (D41, usuário, 2026-11-30; substitui a "direção
+  adulta" herdada do Wild Pack):** "para adolescentes e adultos, que criança também
+  pode ver". Humor bobo/pastelão, cores claras e saturadas, céu de dia, formas
+  redondas, exagero cômico, música animada. Referências de princípio (nada copiado):
+  jogos casuais da Supercell, Nintendo/Animal Crossing, desenhos tipo Pixar, runners
+  casuais. O Bibopzi pode ser robô de verdade ou bichinho: decidido vendo (D41.3).
 - Combate de bonecos de massinha, **sem sangue**. Unidades "caem" e somem com o
   respingo curto de massinha já existente (`RunnerDeathEffects`). Classificação
   etária (IARC) será respondida na entrega do soft launch com evidência do
   código; **não presumir** o resultado [I].
-- Ícone e nome: nada de olhos enormes nem sorrisos (lição da adultização).
-  Ícone mostra a multidão contra a torre, não personagem fofo.
+- Ícone e nome: revisar depois da D41.3 (personagem + cenário); a regra antiga
+  "nada de olhos enormes nem sorrisos" caiu com a D41, mas o ícone continua
+  mostrando a multidão contra a torre e o humor, não um bebê.
 
 ## 3. Loop central (30–90 s)
 

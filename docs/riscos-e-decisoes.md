@@ -132,6 +132,15 @@ sem medida.
   **Média**, impacto **Médio**.
 - **Mitigação:** sem sangue; direção adulta; responder o IARC com o código na
   mão; revisar o ícone e a ficha com a mesma lista da adultização.
+- **Atualização D41 (2026-11-30, usuário: A):** a direção passa a ser engraçada e
+  alegre, "para adolescentes e adultos, que criança também pode ver", com personagem
+  fofo e cenário claro. Isso **aumenta** o risco: visual fofo + cores claras é o que a
+  Play lê como "apelo a crianças", mesmo declarado 13+; se reclassificar, entram a
+  política de Famílias (só SDKs de anúncio certificados, sem ID de publicidade) e o
+  consentimento de menores no RGPD, mexendo em D4/D7/D21. Probabilidade **Média**,
+  impacto **Alto**. Nova mitigação: checar as regras de "apelo a crianças" da Play
+  **antes** da entrega D41.3 (personagem + cenário); humor, ficha da loja e ícone
+  voltados a adolescentes/adultos; responder o IARC com o código na mão.
 
 ### R9 — Escopo oficial "apps quase idênticos"
 
@@ -196,6 +205,7 @@ uma antes da entrega indicada.
 | **D38** | **Momentos de anúncio premiado**: ampliar de 2 para mais momentos? | Receita vs. economia e medição limpa no soft launch | Pós RT-7; não trava nada | E (em etapas) — **decidido em 2026-11-29: C** (usuário: manter 2 momentos, intersticial desligado pela D6) |
 | **D39** | **Skins da loja no universo do Bibopzi** (pinturas de vinil e acessórios no lugar das formas antigas) | Pedido do usuário de 2026-11-29: as formas e cores da loja "não conversam" com o personagem | Não trava nada (a RT-6v3.4c, refazer as formas antigas, fica em espera dela) | B (6 pinturas + 3 acessórios, em etapas) — ficha D39 abaixo, imagens em `docs/art/universo-bibopzi/` — **decidido em 2026-11-29: B** (usuário) |
 | **D40** | **Destaque das skins e do líder** (câmera, merge da multidão, vitrine) | Pedido do usuário de 2026-11-29: as skins novas e o líder precisam aparecer na tela | Não trava nada (vem depois das pinturas e acessórios da D39) | A (vitrine + líder por patamar + merge só na vitória; merge na corrida e câmera mais perto ficam para depois) — ficha D40 abaixo, imagens em `docs/art/destaque-crowd/` — **decidido em 2026-11-29: A** (usuário), com ajuste: na vitória os robozinhos voam e se encaixam como peças de montar num Bibopzi gigante (a soma deles, visível), que com um brilho vira o gigante liso com a skin; nada de multidão correndo para um ponto nem líder inflando |
+| **D41** | **Direção de arte "engraçado e alegre"** (música, movimento, cores, personagem, vontade de jogar mais uma) | O usuário jogou o APK da D40 e achou a arte macabra e cansativa depois da fase 1 | Não trava nada; vira a prioridade de conteúdo | A (5 entregas pequenas, aceite "jogaria a fase 2?" em cada uma) — ficha D41 abaixo — **decidido em 2026-11-30: A** (usuário); revoga a "direção adulta" do GDD 2 e atualiza o R8 |
 
 ### Ficha D39 — Skins da loja no universo do Bibopzi (sessão universo-bibopzi, 2026-11-29; não bloqueia nenhuma entrega)
 
@@ -271,7 +281,7 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
-### Ficha D41 — Virar a direção de arte para "engraçado e alegre" (sessão direção-de-arte, 2026-11-30; pendente; não bloqueia nenhuma entrega)
+### Ficha D41 — Virar a direção de arte para "engraçado e alegre" (sessão direção-de-arte, 2026-11-30; **decidido em 2026-11-30: A** pelo usuário; não bloqueia nenhuma entrega)
 
 ```text
 DECISÃO D41 — Virar a direção de arte para "engraçado e alegre"
