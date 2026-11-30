@@ -126,6 +126,77 @@ namespace Claybreak.Tests
             }
         }
 
+        // D40.3: the shop's fitting room: the HATS tab with the CHEF BOP tried on, then the PAINTS tab with SORBET tried on.
+        [UnityEngine.TestTools.UnityTest]
+        public IEnumerator TheShopFittingRoomShowsTheLookTriedOn()
+        {
+            string folder = Argument(FolderArgument);
+            bool capture = folder != null && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+            if (folder != null)
+            {
+                Directory.CreateDirectory(folder);
+            }
+#if UNITY_EDITOR
+            ClaybreakFlow.EditorUsesFreshSave = true;
+#endif
+            yield return ClaybreakSceneTests.LoadScene(false);
+            var flow = UnityEngine.Object.FindFirstObjectByType<ClaybreakFlow>();
+            flow.Progress.Save.coins = 600;
+            Camera view = flow.Crowd.CameraRig.GetComponent<Camera>();
+            using var shot = capture ? new ShapeSkinCaptureTests.Shot(view, Width, Height) : null;
+            using var sheet = capture ? new ShapeSkinCaptureTests.Sheet(2, 1, Width, Height) : null;
+            if (capture)
+            {
+                StoreCaptureTestsUi.OnCamera(view);
+            }
+
+            Press("/Ui/Screens/Home/Safe/ShopButton");
+            Press("/Ui/Screens/Shop/Safe/TabHATS");
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/Action");
+            Assert.AreEqual(1, flow.TrialIndex, "CHEF BOP tried on");
+            Assert.AreEqual("bibopzi", flow.Progress.Save.shape, "trying on does not buy");
+            yield return new WaitForSeconds(0.8f);
+            Assert.IsTrue(flow.FittingRoomOn && flow.Crowd.Leader.Staged);
+            Camera fittingView = flow.FittingCamera;
+            Debug.Log($"[FittingCapture] leader ground={flow.Crowd.Leader.Ground} draws={flow.Crowd.Leader.DrawCalls} visible={flow.Crowd.Leader.Visible} "
+                + $"scale={flow.Crowd.Leader.CurrentScale} camera enabled={fittingView.enabled} active={fittingView.isActiveAndEnabled} "
+                + $"at {fittingView.transform.position} forward {fittingView.transform.forward} mask={fittingView.cullingMask} far={fittingView.farClipPlane} "
+                + $"target={fittingView.targetTexture} leader layer={flow.Crowd.Swarm.gameObject.layer}");
+            if (capture)
+            {
+                yield return null;
+                yield return null;
+                RenderTexture room = flow.FittingCamera.targetTexture;
+                RenderTexture previous = RenderTexture.active;
+                RenderTexture.active = room;
+                var read = new Texture2D(room.width, room.height, TextureFormat.RGBA32, false);
+                read.ReadPixels(new Rect(0, 0, room.width, room.height), 0, 0);
+                RenderTexture.active = previous;
+                File.WriteAllBytes(Path.Combine(folder, "provador-textura.png"), read.EncodeToPNG());
+                UnityEngine.Object.Destroy(read);
+            }
+
+            yield return Take(shot, sheet, 0, "fitting-hat", flow);
+
+            Press("/Ui/Screens/Shop/Safe/TabPAINTS");
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row5/Action");
+            Assert.AreEqual(4, flow.TrialIndex, "SORBET tried on");
+            Assert.AreEqual(flow.Progress.Catalog.Shapes[0].mesh, flow.Crowd.Swarm.UnitMesh, "the hat tried on the other tab is off");
+            yield return new WaitForSeconds(0.8f);
+            yield return Take(shot, sheet, 1, "fitting-paint", flow);
+            if (capture)
+            {
+                sheet.Save(Path.Combine(folder, "provador.png"));
+            }
+        }
+
+        private static void Press(string path)
+        {
+            GameObject target = GameObject.Find(path);
+            Assert.IsNotNull(target, path + " is not on screen");
+            target.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+        }
+
         [UnityEngine.TestTools.UnityTest]
         public IEnumerator AtADefeatTheLeaderStandsAloneAndSad()
         {

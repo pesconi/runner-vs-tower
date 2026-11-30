@@ -32,6 +32,10 @@ namespace Claybreak
         [SerializeField] private TMP_Text worldText;
         [SerializeField] private TMP_Text starsText;
         [SerializeField] private TMP_Text loadoutText;
+        [Tooltip("D40.3: the fitting room card (the leader spinning in the look tried on), on the PAINTS and HATS tabs.")]
+        [SerializeField] private GameObject fittingCard;
+        [Tooltip("D40.3: the shop list's viewport: it starts under the fitting room card on the tabs that show it.")]
+        [SerializeField] private RectTransform shopViewport;
         [SerializeField] private Image[] levelDots = new Image[0];
         [Tooltip("RT-6t.16: the level meter's caption (LEVEL x/n) over the dots.")]
         [SerializeField] private TMP_Text levelMeterText;
@@ -117,6 +121,12 @@ namespace Claybreak
         /// <summary>One tab per <see cref="ShopTab"/>.</summary>
         public const int ShopTabCount = 4;
 
+        /// <summary>Top of the shop list under the loadout card (canvas units from the top of the safe area).</summary>
+        public const float ShopListTop = -480f;
+
+        /// <summary>D40.3: top of the shop list under the fitting room card.</summary>
+        public const float FittingListTop = -840f;
+
         private ShopTab tab;
         private Progression shownProgression;
         private string privacyPolicyUrl;
@@ -136,6 +146,12 @@ namespace Claybreak
         public event Action ContinueDeclined;
 
         public ShopTab Tab => tab;
+
+        /// <summary>D40.3: the row of the current tab being tried on (-1 = none); a tab change clears it.</summary>
+        public int TrialIndex { get; set; } = -1;
+
+        /// <summary>D40.3: true while the shop shows the fitting room card.</summary>
+        public bool FittingShown => fittingCard != null && fittingCard.activeSelf;
         public int ShopRowCapacity => shopRows == null ? 0 : shopRows.Length;
         public int WorldRowCapacity => worldRows == null ? 0 : worldRows.Length;
         public int DotCapacity => levelDots == null ? 0 : levelDots.Length;
@@ -148,7 +164,7 @@ namespace Claybreak
         public bool DailyShown => dailyButton != null && dailyButton.gameObject.activeSelf;
 
         public bool HasParts => home != null && homeCoins != null && worldText != null && starsText != null
-            && loadoutText != null && levelDots != null && levelDots.Length > 0 && levelMeterText != null && playButton != null && playLabel != null
+            && loadoutText != null && fittingCard != null && shopViewport != null && levelDots != null && levelDots.Length > 0 && levelMeterText != null && playButton != null && playLabel != null
             && shopButton != null && shopBadge != null && worldsButton != null
             && soundButton != null && soundLabel != null
             && musicButton != null && musicLabel != null && vibrationButton != null && vibrationLabel != null
@@ -254,6 +270,7 @@ namespace Claybreak
         {
             GameAudio.Play(GameSound.ButtonClick);
             tab = pick;
+            TrialIndex = -1;
             shopContent.anchoredPosition = new Vector2(shopContent.anchoredPosition.x, 0f);
             if (shownProgression != null)
             {
@@ -399,8 +416,13 @@ namespace Claybreak
             shop.SetActive(true);
             shownProgression = progression;
             shopCoins.text = UiIcons.Coins(progression.Save.coins);
-            // RT-6t.17: what the army takes into a run, over the list (it left the home screen).
+            // RT-6t.17: what the army takes into a run, over the list (it left the home screen). D40.3: on the PAINTS and HATS
+            // tabs the fitting room card takes its place and the list starts under it.
             loadoutText.text = LoadoutLine(progression);
+            bool fitting = FittingRoom.Shows(tab);
+            fittingCard.SetActive(fitting);
+            loadoutText.transform.parent.gameObject.SetActive(!fitting);
+            shopViewport.offsetMax = new Vector2(shopViewport.offsetMax.x, fitting ? FittingListTop : ShopListTop);
             for (int i = 0; i < shopTabs.Length; i++)
             {
                 Color color = i == (int)tab ? tabOn : tabOff;
@@ -512,8 +534,10 @@ namespace Claybreak
             }
             else
             {
+                // D40.3: a first tap tries it on in the fitting room (so the row answers even without the coins), a second buys.
                 bool canBuy = progression.CanBuySkin(skin);
-                row.Show(data.title, "Two colors for the army in every world", UiIcons.Coins(data.price), canBuy, canBuy ? buttonEnabled : buttonDisabled);
+                row.Show(data.title, skin == TrialIndex ? TrialLine(canBuy) : "Two colors for the army in every world", UiIcons.Coins(data.price),
+                    true, canBuy ? buttonEnabled : buttonDisabled);
             }
 
             // D39 = B: a paint row shows the robot worn (its accessory too) in that paint. The free default skin has no color
@@ -522,6 +546,12 @@ namespace Claybreak
             Color body = skin == 0 ? progression.WorldCrowdColor(progression.WorldIndex) : data.color;
             Color parts = skin == 0 || data.partsColor.a <= 0f ? shape.partsOwnColor : data.partsColor;
             row.ShowFigure(shape.figureBody, shape.figureParts, shape.figureDetail, body, parts);
+        }
+
+        /// <summary>D40.3: the line of the row being tried on.</summary>
+        public static string TrialLine(bool canBuy)
+        {
+            return canBuy ? "Trying it on  ·  tap again to buy" : "Trying it on  ·  need more coins";
         }
 
         /// <summary>How many rows the shop shows on <paramref name="list"/>.</summary>
@@ -554,7 +584,8 @@ namespace Claybreak
             else
             {
                 bool canBuy = progression.CanBuyShape(shape);
-                row.Show(data.title, line, UiIcons.Coins(data.price), canBuy, canBuy ? buttonEnabled : buttonDisabled);
+                row.Show(data.title, shape == TrialIndex ? TrialLine(canBuy) : line, UiIcons.Coins(data.price), true,
+                    canBuy ? buttonEnabled : buttonDisabled);
             }
 
             Color parts = progression.PartsColor;

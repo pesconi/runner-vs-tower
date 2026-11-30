@@ -276,3 +276,7 @@
   longe que ~14 m da linha de tiro cai entre os portões da corrida (o `VictoryBuildTests` confere as 40 fases). Lição de
   enquadramento: com a câmera inclinada, o terço de cima da tela "comprime"; cabe-se inteiro acima do cartão pondo a câmera
   na meia altura do objeto e longe (o teste `TheWholeShowFitsAboveTheResultCard` faz a conta).
+- 2026-11-30 (D40.3): os sombreadores toon/vinil não desenham a multidão muito alta (palco a y=300 sumia; no chão, ok):
+  palco para câmera própria fica no chão, longe da pista (provador em `FittingRoom.Spot`). Em teste batchmode com GPU a
+  câmera extra com `targetTexture` renderiza sozinha no laço; `Camera.Render()` manual perde os desenhos instanciados do
+  quadro. A loja agora compra pintura/chapéu com dois toques (o primeiro prova): teste novo de loja precisa tocar duas vezes.

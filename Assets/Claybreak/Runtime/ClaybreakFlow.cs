@@ -106,6 +106,8 @@ namespace Claybreak
         [SerializeField] private SwarmCameraShot defeatShot;
         [Tooltip("D40.2: the opening close-up: in front of the leader, looking at it and the army behind.")]
         [SerializeField] private SwarmCameraShot introShot;
+        [Tooltip("D40.3: the fitting room camera (off until the shop shows the fitting room), drawing into the card's texture.")]
+        [SerializeField] private Camera fittingCamera;
 
         private IAdGateway adGateway;
         private bool continueUsed;
@@ -124,6 +126,9 @@ namespace Claybreak
         private bool deviceGateRun;
         private bool deviceGateVictory;
         private bool intro;
+        private bool fitting;
+        private int trialIndex = -1;
+        private ShopTab trialTab;
         private bool introPending = true;
         private string introLook;
         private bool obstacleLabMode;
@@ -192,6 +197,15 @@ namespace Claybreak
 
         /// <summary>The end-of-level show (D40): the victory build and the defeat pose.</summary>
         public VictoryShowcase Showcase => showcase;
+
+        /// <summary>D40.3: true while the shop's fitting room shows the leader (its camera on).</summary>
+        public bool FittingRoomOn => fitting;
+
+        /// <summary>D40.3: the fitting room camera (tests render it by hand: batchmode draws no camera by itself).</summary>
+        public Camera FittingCamera => fittingCamera;
+
+        /// <summary>D40.3: the shop row tried on now (-1 = none).</summary>
+        public int TrialIndex => trialIndex;
 
         /// <summary>True while the level opens on the dressed leader (D40.2): the run waits.</summary>
         public bool InIntro => intro;
@@ -302,7 +316,7 @@ namespace Claybreak
                 || firingLine == null || laneMarker == null || gameAudio == null || frameRateGovernor == null
                 || monetization == null || ads == null || face == null
                 || showcase == null || victoryBuildShot == null || victoryResultShot == null || defeatShot == null
-                || introShot == null)
+                || introShot == null || fittingCamera == null)
             {
                 error = "a scene reference is missing (rebuild the scene with Claybreak > Build Scene).";
                 return false;
@@ -760,6 +774,17 @@ namespace Claybreak
                 return;
             }
 
+            // D40.3: a paint or hat not owned is tried on first (the fitting room shows it); tapping it again buys it.
+            if (FittingRoom.Shows(tab))
+            {
+                bool owned = tab == ShopTab.Skins ? progression.IsSkinOwned(index) : progression.IsShapeOwned(index);
+                if (!owned && (trialTab != tab || trialIndex != index))
+                {
+                    TryOn(tab, index);
+                    return;
+                }
+            }
+
             bool changed;
             bool bought;
             switch (tab)
@@ -795,6 +820,7 @@ namespace Claybreak
             }
 
             GameAudio.Play(bought ? GameSound.Coin : GameSound.ButtonClick);
+            ClearTrial();
             WriteSave();
             Debug.Log($"[Claybreak] Shop: {tab} #{index} {(bought ? "bought" : "toggled")}; coins {progression.Save.coins}, "
                 + $"loadout [{string.Join(", ", progression.Save.loadout)}], skin {progression.Save.skin}, shape {progression.Save.shape}.", this);
@@ -911,6 +937,8 @@ namespace Claybreak
             pendingLoss = 0;
             lossTimer = 0f;
             showcase.Clear();
+            fitting = false;
+            fittingCamera.enabled = false;
             crowd.FollowWithCamera();
             crowd.ResetRun(level.StartCount + (played ? runLoadout.StartingArmy : 0));
             for (int i = 0; i < specials.Length; i++)
@@ -980,7 +1008,10 @@ namespace Claybreak
                     if (StartsWithoutTap && stateTime > 0.5f)
                     {
                         StartLevel(progression.CurrentLevel);
+                        break;
                     }
+
+                    UpdateFittingRoom();
 
                     break;
                 case FlowState.Run:
@@ -1355,6 +1386,79 @@ namespace Claybreak
                 return false;
 #endif
             }
+        }
+
+        // D40.3: the fitting room follows the shop: on while it shows the PAINTS or HATS tab (the leader spins on its stage,
+        // its camera draws the card), off otherwise; a tab change or leaving the shop puts the worn look back.
+        private void UpdateFittingRoom()
+        {
+            bool shown = screens.ShopShown && FittingRoom.Shows(screens.Tab);
+            if (trialIndex >= 0 && (!shown || screens.Tab != trialTab))
+            {
+                ClearTrial();
+            }
+
+            if (shown)
+            {
+                fitting = true;
+                fittingCamera.enabled = true;
+                crowd.Leader.Stage(FittingRoom.Spot, FittingRoom.Scale, Time.time * FittingRoom.Spin, 0.3f);
+            }
+            else if (fitting)
+            {
+                fitting = false;
+                fittingCamera.enabled = false;
+                crowd.Leader.Unstage();
+            }
+        }
+
+        // The crowd (and so the leader on the fitting stage) wears the tried look; the save does not change.
+        private void TryOn(ShopTab tab, int index)
+        {
+            if (trialIndex >= 0 && trialTab != tab)
+            {
+                // A try-on from the other tab (a tab change and a tap in the same frame): back to the worn look first.
+                ClearTrial();
+            }
+
+            trialTab = tab;
+            trialIndex = index;
+            if (tab == ShopTab.Skins)
+            {
+                CrowdSkin skin = catalog.Skins[index];
+                crowd.Wear(index == 0 ? progression.WorldCrowdColor(progression.WorldIndex) : skin.color);
+                if (index != 0 && skin.partsColor.a > 0f)
+                {
+                    ToonVinylAccent.Wear(skin.partsColor);
+                }
+                else
+                {
+                    ToonVinylAccent.Clear();
+                }
+            }
+            else
+            {
+                crowd.UseShape(catalog.Shapes[index]);
+            }
+
+            GameAudio.Play(GameSound.ButtonClick);
+            screens.TrialIndex = index;
+            screens.ShowShop(progression);
+            Debug.Log($"[Claybreak] Shop: trying on {tab} #{index}.", this);
+        }
+
+        // Back to the worn look (paint, parts and hat) after a try-on.
+        private void ClearTrial()
+        {
+            if (trialIndex < 0)
+            {
+                return;
+            }
+
+            trialIndex = -1;
+            screens.TrialIndex = -1;
+            DressArmy(progression.WorldIndex);
+            UseShape(progression.Shape);
         }
 
         // D40.2: the first level of a session, and the first after the paint or hat changed, opens on the dressed leader

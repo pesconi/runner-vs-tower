@@ -2892,3 +2892,13 @@ runtime; gate 3x no OPPO em cada entrega.
 - **T-D40-4 — Cartão da vitória aos 2,5 s (antes 1,5 s)**, para a montagem terminar antes dele.
 - Gate 3x no OPPO aprovado (vitória com 300 peças: Vulkan GPU p95 5,6–6,8 ms, GLES 7,3–8,0 ms; assalto do mundo 4:
   5,6–7,1 ms; 60 fps). Registro completo em `docs/d40-destaque.md`.
+
+## 2026-11-30 — D40.2 e D40.3 entregues — técnicas decididas pelo maestro
+
+- **T-D40-5 — Abertura de 1,5 s, pulável no toque** (depois de 0,2 s, para o toque do PLAY não pular), na primeira fase
+  da sessão e na primeira depois de trocar a pintura ou o chapéu; câmera 4,2 m à frente do líder.
+- **T-D40-6 — Provador: primeiro toque prova, segundo compra** (a ficha D40 aprovada diz "tocar numa pintura ou acessório
+  mostra o líder girando com ela antes de comprar"); itens já comprados continuam com um toque. O cartão do provador
+  ocupa o lugar do cartão de loadout nas abas PAINTS e HATS.
+- Gates 3x no OPPO da D40.2 e D40.3 **pendentes**: o aparelho saiu do adb depois do gate da D40.1 (registro em
+  `docs/d40-destaque.md`).

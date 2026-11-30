@@ -7,7 +7,7 @@ Decisão do usuário em 2026-11-29: **A**, com a vitória montada com os robozin
 |---|---|---|
 | D40.1 | Líder por patamar + montagem da vitória (peças → brilho → gigante liso com a skin) + derrota com o líder triste | concluída 2026-11-30 |
 | D40.2 | Abertura curta (câmera perto do líder vestido, 1x por sessão e depois de trocar de skin) | concluída 2026-11-30 (gate 3x no OPPO pendente: o aparelho caiu do adb) |
-| D40.3 | Provador da loja (o Bibopzi girando com a pintura/acessório antes de comprar) | pendente |
+| D40.3 | Provador da loja (o Bibopzi girando com a pintura/acessório antes de comprar) | concluída 2026-11-30 (gate 3x no OPPO pendente: o aparelho caiu do adb) |
 
 ## D40.1 — o que mudou no jogo
 
@@ -64,3 +64,24 @@ que apertam PLAY sozinhos não veem a abertura, a não ser que peçam (`Claybrea
 Validação (cópia irmã): scene, validate, isolation, EditMode 827/827, PlayMode 31, `VictoryCaptureTests` 3/3 com GPU,
 APKs sem erro de shader. Gate 3x no OPPO: **pendente** (o celular saiu do adb antes da medição; a abertura desenha menos
 que a corrida e o assalto já medidos na D40.1).
+
+## D40.3 — provador da loja
+
+Nas abas PAINTS e HATS, um cartão no lugar do cartão de loadout mostra o líder (2,6x) girando no chão atrás da largada,
+desenhado por uma câmera própria numa textura (`Data/FittingRoom.renderTexture`, criada pelo construtor da cena; a câmera
+só liga com o cartão na tela e só enxerga 12 m). O primeiro toque num item que o jogador não tem **prova** o item (grátis:
+a multidão e o líder vestem a pintura ou o chapéu; a linha diz "Trying it on · tap again to buy" ou "need more coins"); o
+segundo toque compra, como antes. Itens já comprados continuam sendo vestidos com um toque. Trocar de aba ou sair da loja
+devolve o visual vestido. Os testes de ponta a ponta da loja (`ClaybreakSceneTests`) passaram a tocar duas vezes para
+comprar e conferem a prova. Captura: `docs/art/d40/provador.jpg` (CHEF BOP provado na aba HATS; SORBET na aba PAINTS).
+Nota técnica: com o palco a 300 m de altura os sombreadores toon não desenhavam o líder; no chão atrás da largada, sim.
+
+Validação (cópia irmã): scene, validate, isolation, EditMode 827/827, PlayMode 32 (+ `ClaybreakSceneTests` 10/10 depois da
+última correção), `VictoryCaptureTests` 4/4 com GPU, APKs sem erro de shader. Gate 3x no OPPO: **pendente** (aparelho fora
+do adb); o provador desenha 1 Bibopzi numa textura pequena, só no menu.
+
+## Pendente para fechar a D40
+
+- Gate 3x no OPPO com o APK de medição final (`/c/temp/d40/Claybreak-measure.apk`, ou reconstruir com
+  `Tools/rt4-check.sh <out> "apk"`): `Tools/rt2-gate.sh d40-assault-w4 60 20 <apk> 4` e
+  `RT2_EXTRA="--ez victory true" Tools/rt2-gate.sh d40-victory-w4 60 20 <apk> 4`; depois instalar o APK do jogo.

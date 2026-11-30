@@ -248,7 +248,16 @@ namespace Claybreak.Tests
             Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/Action");
             Assert.IsTrue(flow.Progress.IsUnitEquipped(1), "the Sprinter was not bought into the loadout");
             Press("/Ui/Screens/Shop/Safe/TabPAINTS");
+            yield return null;
+            Assert.IsTrue(flow.FittingRoomOn && flow.Screens.FittingShown, "the PAINTS tab shows the fitting room (D40.3)");
+            Assert.IsTrue(crowd.Leader.Staged, "the leader stands in the fitting room");
+            int coins = flow.Progress.Save.coins;
             Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/Action");
+            Assert.AreEqual(1, flow.TrialIndex, "a first tap tries the paint on");
+            Assert.AreEqual(coins, flow.Progress.Save.coins, "trying on is free");
+            Assert.AreEqual(flow.Progress.Catalog.Skins[1].color, crowd.Swarm.Tint, "the fitting room wears the paint tried on");
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/Action");
+            Assert.AreEqual(-1, flow.TrialIndex);
             Assert.AreEqual("mint-chip", flow.Progress.Skin.id, "the paint was not bought and worn");
             Assert.IsTrue(GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row2/FigureParts").activeSelf, "no parts layer on the paint row");
             Assert.Less(flow.Progress.Save.coins, 5000);
@@ -292,6 +301,14 @@ namespace Claybreak.Tests
             StringAssert.Contains("1000", price.text, "the propeller row shows its price");
             Assert.IsTrue(GameObject.Find("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/FigureBody").activeSelf, "no figure on the row");
 
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/Action");
+            Assert.AreEqual(1500, flow.Progress.Save.coins, "a first tap only tries the hat on (D40.3)");
+            Assert.AreEqual(catalog.Shapes[2].mesh, crowd.Swarm.UnitMesh, "the fitting room wears the hat tried on");
+            Press("/Ui/Screens/Shop/Safe/TabPAINTS");
+            yield return null;
+            Assert.AreEqual(catalog.Shapes[0].mesh, crowd.Swarm.UnitMesh, "a tab change puts the worn hat back");
+            Press("/Ui/Screens/Shop/Safe/TabHATS");
+            Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/Action");
             Press("/Ui/Screens/Shop/Safe/ShopList/Content/Row3/Action");
             Assert.AreEqual("heli", flow.Progress.Save.shape, "the propeller hat was not bought and worn");
             Assert.AreEqual(500, flow.Progress.Save.coins, "the propeller hat costs 1000");

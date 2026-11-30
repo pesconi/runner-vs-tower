@@ -53,6 +53,7 @@ namespace Claybreak.Editor
         public const string VictoryResultShotPath = Root + "/Data/SwarmCameraVictoryResult.asset";
         public const string DefeatShotPath = Root + "/Data/SwarmCameraDefeat.asset";
         public const string IntroShotPath = Root + "/Data/SwarmCameraIntro.asset";
+        public const string FittingTexturePath = Root + "/Data/FittingRoom.renderTexture";
         public const string CrowdLookPath = Root + "/Data/CrowdToonLook.asset";
         /// <summary>The skybox: the palette's screen-space sky gradient (RT-6t.6a).</summary>
         public const string SkyMaterialPath = ArtPalette.MaterialFolder + "/SkyGradient.mat";
@@ -321,6 +322,7 @@ namespace Claybreak.Editor
             SetRef(flow, "victoryResultShot", Load<SwarmCameraShot>(VictoryResultShotPath));
             SetRef(flow, "defeatShot", Load<SwarmCameraShot>(DefeatShotPath));
             SetRef(flow, "introShot", Load<SwarmCameraShot>(IntroShotPath));
+            SetRef(flow, "fittingCamera", CreateFittingCamera());
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -604,6 +606,45 @@ namespace Claybreak.Editor
             so.FindProperty("dyingCapacity").intValue = FlightDyingCapacity;
             so.ApplyModifiedPropertiesWithoutUndo();
             return flyers;
+        }
+
+        // D40.3: the shop card's texture, an asset (created once, resized here when the room's numbers change).
+        private static RenderTexture FittingTexture()
+        {
+            var texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(FittingTexturePath);
+            if (texture == null)
+            {
+                texture = new RenderTexture(FittingRoom.TextureWidth, FittingRoom.TextureHeight, 24) { name = "FittingRoom", antiAliasing = 2 };
+                AssetDatabase.CreateAsset(texture, FittingTexturePath);
+            }
+            else if (texture.width != FittingRoom.TextureWidth || texture.height != FittingRoom.TextureHeight)
+            {
+                texture.Release();
+                texture.width = FittingRoom.TextureWidth;
+                texture.height = FittingRoom.TextureHeight;
+                EditorUtility.SetDirty(texture);
+            }
+
+            return texture;
+        }
+
+        // D40.3: the fitting room camera, off until the shop shows the room; it sees only what is within a few meters of
+        // the stage behind the start line (the leader on the ground, the sky behind).
+        private static Camera CreateFittingCamera()
+        {
+            var cameraObject = new GameObject("FittingCamera");
+            Vector3 position = FittingRoom.Spot + FittingRoom.CameraOffset;
+            Vector3 look = FittingRoom.Spot + Vector3.up * FittingRoom.LookHeight;
+            cameraObject.transform.SetPositionAndRotation(position, Quaternion.LookRotation(look - position, Vector3.up));
+            Camera camera = cameraObject.AddComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = FittingRoom.Backdrop;
+            camera.fieldOfView = FittingRoom.Fov;
+            camera.nearClipPlane = 0.3f;
+            camera.farClipPlane = FittingRoom.FarClip;
+            camera.targetTexture = FittingTexture();
+            camera.enabled = false;
+            return camera;
         }
 
         private static void WriteShot(string path, Vector3 offset, float verticalFov, float blendSeconds)
@@ -1041,6 +1082,20 @@ namespace Claybreak.Editor
             }
 
             Image loadoutCard = Card("LoadoutCard", shopRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -418f), new Vector2(900f, 80f));
+            // D40.3: the fitting room card (PAINTS and HATS tabs), from under the tabs to the list's top there.
+            Image fittingCard = Card("FittingCard", shopRoot, pill, new Vector2(0.5f, 1f),
+                new Vector2(0f, (-380f + ClaybreakScreens.FittingListTop + 20f) * 0.5f), new Vector2(900f, -380f - ClaybreakScreens.FittingListTop - 20f));
+            var fittingImage = new GameObject("Leader", typeof(RectTransform), typeof(RawImage));
+            fittingImage.transform.SetParent(fittingCard.transform, false);
+            RectTransform fittingRect = fittingImage.GetComponent<RectTransform>();
+            fittingRect.anchorMin = Vector2.zero;
+            fittingRect.anchorMax = Vector2.one;
+            fittingRect.offsetMin = new Vector2(20f, 20f);
+            fittingRect.offsetMax = new Vector2(-20f, -20f);
+            RawImage fittingRaw = fittingImage.GetComponent<RawImage>();
+            fittingRaw.texture = FittingTexture();
+            fittingRaw.raycastTarget = false;
+            fittingCard.gameObject.SetActive(false);
             TMP_Text loadout = Caption("Loadout", loadoutCard.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(840f, 64f), 36,
                 UiColors.Ink, true);
             int shopCount = 0;
@@ -1050,7 +1105,9 @@ namespace Claybreak.Editor
             }
 
             (RectTransform shopContent, UnityEngine.Object[] shopRows, GameObject shopFade) =
-                List(shopRoot, pill, fade, "ShopList", -480f, 240f, shopCount);
+                List(shopRoot, pill, fade, "ShopList", ClaybreakScreens.ShopListTop, 240f, shopCount);
+            RectTransform shopViewportRect = (RectTransform)shopContent.parent;
+            GameObject shopFittingCard = fittingCard.gameObject;
             Button shopBack = BackButton(shopRoot, pill);
 
             // Worlds: one row per catalog world, any number (RT-6 adds them as data).
@@ -1123,6 +1180,8 @@ namespace Claybreak.Editor
             SetRef(screens, "worldText", world);
             SetRef(screens, "starsText", worldStars);
             SetRef(screens, "loadoutText", loadout);
+            SetRef(screens, "fittingCard", shopFittingCard);
+            SetRef(screens, "shopViewport", shopViewportRect);
             SetArray(screens, "levelDots", dots);
             SetRef(screens, "levelMeterText", levelMeterText);
             SetRef(screens, "dotIcon", pill);
