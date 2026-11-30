@@ -1411,6 +1411,10 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
   jogo instalado. Falta o aceite do usuário ("jogaria a fase 2?"). **D41.2 decidida (2026-11-30): manter a música atual** (usuário: "Deixe como está, prossiga pra próxima fase");
   as 3 opções (ukulele, fanfarra de desenho, 8-bit) ficam guardadas em `docs/audio/d41/` (gerador
   `Tools/audio/d41_music_options.py`) caso a música volte à pauta; o jogo não mudou. Ficha D41.2 em `riscos-e-decisoes.md`.
+  **D41.3 em escolha (2026-11-30):** regras da Play checadas (R8 atualizado); 3 "dias" para o mundo 1 (A parque de
+  manhã, B algodão-doce, C tarde dourada) contra o atual, em capturas do jogo real só trocando cores
+  (`docs/art/d41/personagem-cenario.jpg`, teste `DaylightLookCaptureTests` com `-daylightCaptureDir`); ficha D41.3 em
+  `riscos-e-decisoes.md`.
 - **Opção C da ficha** (material CC0 de terceiros para cenário/música) fica de reserva dentro da D41.2/D41.3 se as nossas
   opções não agradarem.
 

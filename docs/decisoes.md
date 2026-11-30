@@ -2964,3 +2964,16 @@ runtime; gate 3x no OPPO em cada entrega.
 - **Decisão do usuário:** "Deixe como está, prossiga pra próxima fase" — nenhuma das opções A/B/C entra; a música e os
   efeitos atuais ficam como estão. O jogo não muda. As três opções e a página de escuta ficam em `docs/audio/d41/` como
   reserva, fora de `Assets`. Segue a D41.3 (personagem + cenário).
+
+## 2026-11-30 — D41.3 preparada (personagem + cenário) — técnicas decididas pelo maestro
+
+- **T-D41-6 — Regras da Play antes do visual:** lidas as páginas de público-alvo (9867159) e de Famílias (9893335); o
+  peso está no marketing da loja; resumo no R8. Nenhuma opção muda a classificação sozinha; B (rosa/pastel) é a que
+  mais puxa para infantil.
+- **T-D41-7 — Opções só de dados:** em vez de arte nova, as três opções trocam a paleta do mundo 1 (céu, névoa, chão,
+  pista, árvores, pedras, torre), a cor do exército, a cor das peças (`ToonVinylAccent`) e a luz ambiente/sol, aplicadas
+  no jogo real em PlayMode (`DaylightLookCaptureTests`, só roda com GPU e `-daylightCaptureDir`; sem a pasta é ignorado,
+  então a contagem de PlayMode não muda de resultado). Luz de vinil e pós-processamento do mundo 1 ficaram os atuais.
+  Quem for escolhido vira edição de `PaletteContent.cs` (e do validador de estilo, se o D36 "fábrica noturna" travar),
+  com gate 3x no OPPO.
+

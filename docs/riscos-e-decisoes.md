@@ -141,6 +141,12 @@ sem medida.
   impacto **Alto**. Nova mitigação: checar as regras de "apelo a crianças" da Play
   **antes** da entrega D41.3 (personagem + cenário); humor, ficha da loja e ícone
   voltados a adolescentes/adultos; responder o IARC com o código na mão.
+- **Regras checadas (2026-11-30, antes da D41.3)** [F: support.google.com/googleplay/android-developer
+  answer 9867159 e 9893335]: a Play avalia sobretudo o marketing da loja ("youthful animation or young characters"
+  nas imagens podem levar à recusa de um app não infantil; saída: tirar esses elementos ou virar público infantil, com a
+  política de Famílias inteira). Imagens e termos dentro do app também entram na avaliação do público declarado. A
+  faixa 13–15 "pode contar como criança em alguns países". Estilo de desenho sozinho não decide. Mitigação mantida: a
+  vitrine da RT-9 (ícone, capturas, vídeo, texto) mira adolescentes/adultos; avaliar declarar 16+ se a vitrine ficar fofa.
 
 ### R9 — Escopo oficial "apps quase idênticos"
 
@@ -279,6 +285,57 @@ Se você não responder: a loja fica como está; o líder maior com contorno já
 
 Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por ASTRO", "B com outros nomes"), ou
 "explica melhor".
+```
+
+### Ficha D41.3 — Personagem e cenário: qual "dia" o jogo ganha (sessão direção-de-arte, 2026-11-30; pendente; não bloqueia nada)
+
+```text
+DECISÃO D41.3 — Personagem e cenário: qual "dia" o jogo ganha
+
+O que você está aprovando: o mundo 1 troca a noite azul-escura por um dos três "dias" abaixo
+(céu, chão, pista, árvores, pedras, cores da torre e a cor do exército); os mundos 2 a 4 depois
+ganham dias irmãos, cada um com seu clima. O Bibopzi continua o mesmo boneco; muda a cor dele
+e a das "peças" (mãos, pés, mola), que hoje podem sair marrons e sujas.
+
+Por que agora: é o passo 3 da virada para "engraçado e alegre" (D41 = A). A música ficou como
+está (D41.2).
+
+Contexto que você precisa saber:
+- Imagem lado a lado: docs/art/d41/personagem-cenario.jpg (também no chat). Da esquerda para a
+  direita: ATUAL, A, B, C. Em cima, a abertura com o líder; embaixo, a corrida 1 s depois. São
+  capturas do jogo de verdade, só trocando as cores (nenhuma arte nova).
+- Regras da Play (lidas hoje nas páginas oficiais de público-alvo e de Famílias): o que pesa é
+  sobretudo o MARKETING da loja (ícone, capturas, vídeo, texto). Animação "infantil" ou
+  personagens "jovens" nas imagens da loja podem fazer a Play recusar um app que não é para
+  crianças; aí as saídas são tirar esses elementos ou virar app infantil (política de Famílias:
+  só anúncios certificados, sem anúncio personalizado, sem ID de publicidade). Estilo de desenho
+  sozinho não decide, mas conta. Cores fortes, tom bobo e personagem engraçado aparecem nas
+  listas de "combina com 6–8 anos"; para 13–15 combinam humor e mecânica mais elaborados.
+  A faixa 13–15 "pode contar como criança em alguns países".
+- Consequência prática: o jogo pode ficar alegre por dentro; a vitrine da loja (RT-9) precisa ser
+  pensada para adolescentes e adultos (humor, desafio, multidão enorme, nada de "bebê"). Isso já
+  está no R8.
+
+Opções:
+A) Parque de manhã — céu azul, grama verde, pinheiros verdes, exército rosa com peças amarelas.
+   O mais "Supercell/Nintendo": limpo, alegre, contraste forte. Risco Play: médio (igual a hoje).
+B) Algodão-doce — céu rosa, chão menta, exército azul com peças brancas. O mais fofo; peças
+   brancas somem um pouco no chão claro; é o que mais puxa para "infantil". Risco Play: maior.
+C) Tarde dourada — céu laranja, grama limão, exército azul-piscina com peças laranja. Quente e
+   animado, um pouco "verão". Risco Play: médio.
+D) Nenhuma — diga o que faltou (outra cor de céu? outro exército?) e vem outra rodada; ou
+   misture ("A com o exército de C").
+   Volta atrás é barata (são só cores num arquivo); custo: 1 entrega pequena + teste no celular.
+
+Recomendação: A — é o mais claro e legível na corrida, o que menos puxa para "bebê" (bom para a
+Play) e o mais parecido com as suas referências (Supercell, Nintendo, Pixar). As árvores seguem
+pinheiros; árvores redondas seriam arte nova e podem vir depois.
+Segunda opinião: dispensada — escolha de gosto, só cores, sem custo nem risco novo além do R8 já
+registrado.
+Se você não responder: nada muda no jogo; o maestro prepara a ficha da D41.5 ("quero jogar mais
+uma").
+
+Responda: A, B, C ou D (ou uma mistura, por exemplo "A com o exército de C").
 ```
 
 ### Ficha D41.2 — Qual música alegre fica no jogo (sessão direção-de-arte, 2026-11-30; **decidido em 2026-11-30: manter a música atual** — usuário: "Deixe como está, prossiga pra próxima fase"; nenhuma das 3 opções entra)
