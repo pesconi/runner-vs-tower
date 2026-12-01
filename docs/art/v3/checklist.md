@@ -24,109 +24,109 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 
 | Papel | Classe | Base | Sombra | Destaque |
 |---|---|---|---|---|
-| skyTop | Scenery | #233764 | #1d2e5c | #354c76 |
-| skyBottom | Scenery | #3a5a79 | #314b6f | #587c8f |
-| fog | Scenery | #3a5a79 | #314b6f | #587c8f |
-| ground | Floor | #2f6f7a | #275c70 | #479991 |
-| track | Floor | #e9e9ec | #c4c1d9 | #fbe5c7 |
-| trackStripe | Floor | #dbdade | #b8b5cc | #fae2c6 |
+| skyTop | Scenery | #5bb8f5 | #4c99e1 | #74d6f4 |
+| skyBottom | Scenery | #c4e8ff | #a5c1eb | #e7f9ea |
+| fog | Scenery | #c4e8ff | #a5c1eb | #e7f9ea |
+| ground | Floor | #7ccb5c | #68a855 | #a2f25e |
+| track | Floor | #fbf7ee | #d3cddb | #fde2bb |
+| trackStripe | Floor | #efe6d4 | #c9bfc3 | #fcddae |
 | crowd | Unit | #ff2e9a | #d6268e | #fd2a77 |
-| foliageDark | Scenery | #1f5d6b | #1a4d62 | #2f817f |
-| foliageLight | Scenery | #3f8f97 | #35778b | #60c6b3 |
-| trunk | Scenery | #3a3f66 | #31345e | #585779 |
-| rock | Scenery | #c9c3e6 | #a9a2d4 | #f7dadc |
+| foliageDark | Scenery | #3d9b47 | #338141 | #5cd453 |
+| foliageLight | Scenery | #93da62 | #7bb55a | #b6f65f |
+| trunk | Scenery | #9a6a44 | #81583f | #e18d4d |
+| rock | Scenery | #f2ecdc | #cbc4ca | #fce0b3 |
 | uiAccent | Screen | #ff6f91 | #ff6f91 | #ff6f91 |
 | uiInk | Screen | #3b2f4a | #3b2f4a | #3b2f4a |
-| structureLight | Tower | #f2f4fa | #cbcbe6 | #fce7cb |
-| structureDark | Tower | #3b4a7a | #323d70 | #5a6691 |
-| structureDetail | Tower | #39e6ff | #30bfeb | #44f8ec |
-| defense | Enemy | #0d5a55 | #0b4b4e | #147c65 |
+| structureLight | Tower | #fffaf0 | #d6d0dd | #fde2ba |
+| structureDark | Tower | #5b7bd6 | #4c66c5 | #7f9dea |
+| structureDetail | Tower | #ffcf3a | #d6ac35 | #fdbb2d |
+| defense | Enemy | #1f8a6e | #1a7365 | #2fbf82 |
 
-- [ ] Clima: fábrica noturna, céu azul-marinho, pista clara neutra, multidão rosa-choque, brilho ciano, defesas petróleo-escuro
-- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #6c7da2 × 0.7; sombra #d6d4eb; contorno #92f1ff × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
+- [ ] Clima: parque de manhã, céu azul, grama verde, pinheiros verdes, pista creme neutra, multidão rosa-choque com peças amarelas, defesas verde-petróleo
+- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #879d98 × 0.7; sombra #d6d4eb; contorno #ffe593 × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
 - [ ] Névoa na cor `fog` da paleta, 40–180 m.
-- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.22 (#0a0d24), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
+- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.14 (#1f2947), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
 
 ### PorDoSol
 
 | Papel | Classe | Base | Sombra | Destaque |
 |---|---|---|---|---|
-| skyTop | Scenery | #2e2458 | #271e51 | #463268 |
-| skyBottom | Scenery | #5a4a7e | #4c3d74 | #896695 |
-| fog | Scenery | #5a4a7e | #4c3d74 | #896695 |
-| ground | Floor | #2e4f5e | #274256 | #466d6f |
-| track | Floor | #efebe7 | #c9c3d5 | #fce1be |
-| trackStripe | Floor | #e2ddd8 | #beb7c7 | #fbdfbb |
+| skyTop | Scenery | #3fb6e8 | #3597d5 | #54dcf1 |
+| skyBottom | Scenery | #d2f3f7 | #b0cae3 | #eefada |
+| fog | Scenery | #d2f3f7 | #b0cae3 | #eefada |
+| ground | Floor | #e9d98f | #c4b484 | #fbd578 |
+| track | Floor | #fbf8f1 | #d3cede | #fde3bd |
+| trackStripe | Floor | #efe8da | #c9c1c9 | #fcdfb3 |
 | crowd | Unit | #f0600a | #ca5009 | #fc5c08 |
-| foliageDark | Scenery | #2b2552 | #241f4b | #413361 |
-| foliageLight | Scenery | #4a3f7a | #3e3470 | #705791 |
-| trunk | Scenery | #241d40 | #1e183b | #37284c |
-| rock | Scenery | #9b7fb8 | #8269a9 | #e2a8d1 |
+| foliageDark | Scenery | #2f9a78 | #27806e | #47d38d |
+| foliageLight | Scenery | #86d6a2 | #71b295 | #a9f59f |
+| trunk | Scenery | #9a6a44 | #81583f | #e18d4d |
+| rock | Scenery | #f7e7c4 | #cfc0b4 | #fdd79c |
 | uiAccent | Screen | #f26a5a | #f26a5a | #f26a5a |
 | uiInk | Screen | #2d2448 | #2d2448 | #2d2448 |
-| structureLight | Tower | #f3eef8 | #ccc6e4 | #fce1c9 |
-| structureDark | Tower | #4a3a78 | #3e306e | #70508e |
+| structureLight | Tower | #fffaf2 | #d6d0df | #fde2bb |
+| structureDark | Tower | #3f86c0 | #356fb1 | #5db4dd |
 | structureDetail | Tower | #ffb347 | #d69541 | #fda237 |
-| defense | Enemy | #2a52b8 | #2344a9 | #3f70d7 |
+| defense | Enemy | #3a52c8 | #3144b8 | #546ce3 |
 
-- [ ] Clima: fábrica noturna ao fim do turno, céu violeta-escuro, pista clara neutra, multidão laranja, brilho âmbar, defesas azul-cobalto
-- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #6b7298 × 0.7; sombra #d6d4eb; contorno #ffd59a × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
+- [ ] Clima: tarde de praia, céu turquesa, chão de areia, pista creme neutra, multidão laranja com peças azuis, defesas azul-cobalto
+- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #ada2a9 × 0.7; sombra #d6d4eb; contorno #ffd59a × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
 - [ ] Névoa na cor `fog` da paleta, 40–180 m.
-- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.22 (#0a0d24), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
+- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.14 (#1f2947), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
 
 ### Doce
 
 | Papel | Classe | Base | Sombra | Destaque |
 |---|---|---|---|---|
-| skyTop | Scenery | #173a5c | #133055 | #23506d |
-| skyBottom | Scenery | #2f6a80 | #275876 | #479398 |
-| fog | Scenery | #2f6a80 | #275876 | #479398 |
-| ground | Floor | #2c7a6a | #256562 | #43a97e |
-| track | Floor | #f0efe9 | #cac6d6 | #fce4bf |
-| trackStripe | Floor | #e3e1d8 | #bfbbc7 | #fbe2ba |
+| skyTop | Scenery | #86ccff | #71a9eb | #a6e6f6 |
+| skyBottom | Scenery | #ffe0ef | #d6badc | #fdcab9 |
+| fog | Scenery | #ffe0ef | #d6badc | #fdcab9 |
+| ground | Floor | #96dcb4 | #7eb7a6 | #b9f6ad |
+| track | Floor | #fdfaf4 | #d5d0e0 | #fde3be |
+| trackStripe | Floor | #f1e9ea | #cac1d7 | #fcdebf |
 | crowd | Unit | #a03cff | #8632eb | #c644f6 |
-| foliageDark | Scenery | #1d5f55 | #184f4e | #2c8365 |
-| foliageLight | Scenery | #3d9a7f | #338075 | #5cd395 |
-| trunk | Scenery | #2f3b52 | #27314b | #475261 |
-| rock | Scenery | #f2b8d0 | #cb99bf | #fcafa9 |
+| foliageDark | Scenery | #49b37f | #3d9575 | #68e78d |
+| foliageLight | Scenery | #b2eec6 | #96c6b6 | #cdf9b2 |
+| trunk | Scenery | #b07a5a | #946553 | #ee965f |
+| rock | Scenery | #ffc6dc | #d6a4ca | #fdb3aa |
 | uiAccent | Screen | #2fa7e6 | #2fa7e6 | #2fa7e6 |
 | uiInk | Screen | #24435a | #24435a | #24435a |
-| structureLight | Tower | #fbf7ea | #d3cdd7 | #fde2b8 |
-| structureDark | Tower | #3a4f6e | #314265 | #586d82 |
+| structureLight | Tower | #fffaf4 | #d6d0e0 | #fde2bd |
+| structureDark | Tower | #d86a9a | #b5588e | #f96f8b |
 | structureDetail | Tower | #5ff2c2 | #50c9b2 | #6cfaac |
-| defense | Enemy | #b07a12 | #946511 | #ee9613 |
+| defense | Enemy | #9a8a08 | #817307 | #e1b709 |
 
-- [ ] Clima: fábrica noturna de doces, céu azul-petróleo, pista clara neutra, multidão violeta, brilho menta, defesas âmbar-escuro
-- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #6b819c × 0.7; sombra #d6d4eb; contorno #a7f8dd × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
+- [ ] Clima: pomar de doces, céu azul que vira rosa, chão menta, pista creme neutra, multidão violeta com peças amarelas, defesas oliva-dourado
+- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #90a3b6 × 0.7; sombra #d6d4eb; contorno #a7f8dd × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
 - [ ] Névoa na cor `fog` da paleta, 40–180 m.
-- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.22 (#0a0d24), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
+- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.14 (#1f2947), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
 
 ### Aurora
 
 | Papel | Classe | Base | Sombra | Destaque |
 |---|---|---|---|---|
-| skyTop | Scenery | #152a52 | #12234b | #203a61 |
-| skyBottom | Scenery | #2f5a7e | #274b74 | #477c95 |
-| fog | Scenery | #2f5a7e | #274b74 | #477c95 |
-| ground | Floor | #24586a | #1e4962 | #377a7e |
-| track | Floor | #23273a | #1d2035 | #353645 |
-| trackStripe | Floor | #2f3446 | #272b40 | #474853 |
+| skyTop | Scenery | #6cbcf2 | #5b9cdf | #8bdcf3 |
+| skyBottom | Scenery | #86b0d6 | #7192c5 | #bce0ea |
+| fog | Scenery | #86b0d6 | #7192c5 | #bce0ea |
+| ground | Floor | #2f7a9e | #276591 | #47a9bb |
+| track | Floor | #1c2030 | #181b2c | #2b2c39 |
+| trackStripe | Floor | #272c3e | #212539 | #3b3d49 |
 | crowd | Unit | #9be21c | #82bc1a | #bbf81a |
-| foliageDark | Scenery | #1e5a66 | #194b5e | #2e7c79 |
-| foliageLight | Scenery | #2f7f86 | #27697b | #47b09f |
-| trunk | Scenery | #2a2d44 | #23253f | #403e51 |
-| rock | Scenery | #b8c8ef | #9ba6dc | #efedf3 |
+| foliageDark | Scenery | #2f8a6a | #277362 | #47bf7e |
+| foliageLight | Scenery | #7fc9a5 | #6ba798 | #a8f1aa |
+| trunk | Scenery | #6a5a52 | #594b4b | #a17c61 |
+| rock | Scenery | #cfdff2 | #aeb9df | #f8f3e2 |
 | uiAccent | Screen | #ff8a5c | #ff8a5c | #ff8a5c |
 | uiInk | Screen | #22313f | #22313f | #22313f |
-| structureLight | Tower | #e8f1fb | #c3c8e7 | #fbeed4 |
-| structureDark | Tower | #33406a | #2b3562 | #4d587e |
+| structureLight | Tower | #f4f9ff | #cdcfeb | #fceace |
+| structureDark | Tower | #4a64b0 | #3e53a2 | #708ad0 |
 | structureDetail | Tower | #6af0ff | #59c7eb | #79fae3 |
 | defense | Enemy | #7a2f9e | #662791 | #b941bb |
 
-- [ ] Clima: fábrica noturna de gelo, céu azul-profundo, pista escura neutra sobre chão petróleo, multidão lima, brilho ciano-gelo, defesas roxas
-- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #68759c × 0.7; sombra #d6d4eb; contorno #adf7ff × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
+- [ ] Clima: manhã no lago gelado, céu azul-claro, chão azul de lago, pista escura neutra, multidão lima com peças rosa, defesas roxas
+- [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #6c81af × 0.7; sombra #d6d4eb; contorno #adf7ff × 0.55; rampa 0.12; ombro 0.78; pico 1.1.
 - [ ] Névoa na cor `fog` da paleta, 40–180 m.
-- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.22 (#0a0d24), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
+- [ ] Pós: exposição 0, contraste 10, saturação 10, vinheta 0.14 (#1f2947), bloom 0.4 acima de 1; sem tonemapping; UI fora do pós.
 
 ## Contraste (D36, CIELAB; paleta antes do pós e captura dos 4 mundos depois dele)
 

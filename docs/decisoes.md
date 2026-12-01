@@ -2977,3 +2977,31 @@ runtime; gate 3x no OPPO em cada entrega.
   Quem for escolhido vira edição de `PaletteContent.cs` (e do validador de estilo, se o D36 "fábrica noturna" travar),
   com gate 3x no OPPO.
 
+## 2026-11-30 — D41.3 decidida: A, parque de manhã (usuário)
+
+- **Decisão do usuário:** "A, parque de manhã" — o mundo 1 vira dia (céu azul, grama verde, pinheiros verdes, exército
+  rosa com peças amarelas); os mundos 2 a 4 ganham dias irmãos no mesmo espírito (escolha de arte do maestro).
+
+## 2026-12-01 — D41.5 decidida: A, depois B, depois C (usuário)
+
+- **Decisão do usuário:** "Quero a Letra A depois B depois C" — três entregas em sequência: D41.5a baú + "o que vem
+  aí", D41.5b chefe engraçado (cuidando do R8), D41.5c novidade a cada fase (ficha se o conteúdo pedir escolha de
+  produto). Gate 3x e instalação no OPPO ficam como aceite pendente acumulado enquanto o adb não vê o aparelho.
+
+## 2026-12-01 — D41.3 feita: os quatro mundos de dia — técnicas decididas pelo maestro
+
+- **T-D41-8 — Paletas de dia (`PaletteContent.cs`):** mundo 1 parque de manhã (céu azul, grama verde, pinheiros verdes,
+  pista creme, exército rosa-choque com peças amarelas, defesas verde-petróleo); mundo 2 tarde de praia (céu turquesa,
+  areia, exército laranja com peças azuis); mundo 3 pomar de doces (céu azul que vira rosa, chão menta, exército violeta
+  com peças amarelas, defesas oliva-dourado); mundo 4 manhã no lago gelado (céu azul, chão azul de lago, pista escura,
+  exército lima com peças rosa). As cores do exército de cada mundo são as de antes. As regras de contraste D36 continuam
+  valendo e passam; precisaram de ajuste: a névoa clara do mundo 4 era "véu branco" e clareava a pista escura até o
+  exército lima (8 de L* na tela), por isso o mundo 4 tem horizonte azul médio (#86b0d6) e pista mais escura; as defesas
+  do mundo 3 viraram oliva-dourado (89° → acima de 90° na tela).
+- **T-D41-9 — Peças do "WORLD COLOR" por mundo:** `WorldLook.parts` (dado do mundo, alfa 0 = cor própria) e
+  `Progression.PartsColorIn/WorldPartsColor`; o fluxo, o provador e as fichas da loja usam a cor do mundo quando a pintura
+  é a grátis. `PartsColor` antigo ficou igual (testes do save).
+- **T-D41-10 — Pós mais leve:** vinheta 0,22 azul-marinho → 0,14 azul suave (era a noite).
+- **Validação (2026-12-01):** scene, style, validate, isolation, EditMode 827/827, PlayMode 33, APKs PASS (o primeiro APK
+  do jogo falhou num `ld.lld duplicate symbol` do IL2CPP, passageiro; passou na nova rodada).
+

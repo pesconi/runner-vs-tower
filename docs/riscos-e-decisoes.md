@@ -287,7 +287,56 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
-### Ficha D41.3 — Personagem e cenário: qual "dia" o jogo ganha (sessão direção-de-arte, 2026-11-30; pendente; não bloqueia nada)
+### Ficha D41.5 — "Quero jogar mais uma": o que puxa para a próxima fase (sessão direção-de-arte, 2026-12-01; **decidido em 2026-12-01: A, depois B, depois C** — usuário: "Quero a Letra A depois B depois C")
+
+```text
+DECISÃO D41.5 — "Quero jogar mais uma": o que puxa para a próxima fase
+
+O que você está aprovando: qual "isca" entra primeiro no fim de cada fase, para dar vontade
+de jogar a seguinte. Implementação depois da sua escolha, em entrega pequena, com teste no OPPO.
+
+Por que agora: você disse que não jogaria mais que a 1ª fase. Música (mantida), movimento
+(D41.1) e cenário de dia (D41.3) atacam o "desagradável"; esta ficha ataca o "não tem motivo
+para seguir".
+
+Contexto que você precisa saber:
+- Hoje, no fim da fase: moedas, estrelas, botão "próxima"/"de novo", presente diário, dobrar
+  moedas com anúncio. Cada mundo tem 10 fases e 1 chefe; a loja tem melhorias, elites, pinturas
+  e chapéus. Não há nada que diga "o que vem a seguir" nem surpresa no caminho.
+- Regras do estúdio: sem energia, sem espera forçada, sem servidor, nada pago para nós, nada de
+  IA (D37 = C), anúncio só por escolha do jogador. Missões diárias e eventos estão fora do
+  escopo até você reabrir (GDD 8).
+
+Opções:
+A) Baú + "o que vem aí" — o primeiro baú abre já na vitória da fase 1; depois, 3 bolinhas no
+   cartão de resultado enchem e a cada 3 vitórias abre outro, com surpresa (moedas, um
+   chapéu/pintura de graça por uma fase, ou uma elite emprestada). Embaixo, um aviso da próxima
+   novidade REAL do jogo ("Daqui a 2 fases: o primeiro obstáculo!", "Fase 10: o chefe!"),
+   tirada do que já existe (obstáculos, torres, chefe, elites), nunca prometendo o que não há.
+   Custo: ~1 entrega (dados, cartão, um campo novo no save, um baú simples feito por código e
+   sua animação de abrir). Risco: baixo; se o baú der moeda demais, a economia acelera (ajuste
+   em dados). Limite: é um incentivo "de fora"; não conserta uma fase sem graça.
+B) Chefe engraçado — cada chefe ganha rosto e reações (olha assustado, treme, cai de forma
+   cômica), e a vitória contra ele dá um troféu na tela de mundos. Custo: ~2 entregas (arte e
+   animação). Risco: médio (arte nova; pode ficar "fofo demais" para a Play, R8).
+C) Novidade a cada fase — cada fase mostra um elemento novo (portão estranho, obstáculo
+   engraçado, torre de formato diferente). Custo: alto (conteúdo para 40 fases). Risco: médio.
+D) Nenhuma agora — primeiro jogue com o dia novo e diga se ainda falta motivo (a vontade de
+   parar pode ter vindo só do visual "desagradável", e isso ainda não foi separado).
+
+Recomendação: A primeiro — é a mais barata, mexe só no fim da fase (onde se decide "mais uma"),
+não precisa de arte nova e combina surpresa com curiosidade. B pode vir depois, como segundo
+passo, se o chefe parecer sem graça.
+Segunda opinião (fable): concorda com ressalva — A é barata e no lugar certo, mas o aviso só
+funciona se a próxima novidade for real, e o primeiro baú precisa vir na fase 1 (quem larga na
+1 nunca veria o da 3); lembrou que o baú é arte nova (simples, por código) e que D é razoável
+porque o "sem motivo" ainda não foi separado do visual. Tudo isso já entrou nesta versão.
+Se você não responder: nada muda; o maestro espera você jogar o dia novo.
+
+Responda: A, B, C ou D (ou "A e depois B").
+```
+
+### Ficha D41.3 — Personagem e cenário: qual "dia" o jogo ganha (sessão direção-de-arte, 2026-11-30; **decidido em 2026-11-30: A, parque de manhã** — usuário: "A, parque de manhã")
 
 ```text
 DECISÃO D41.3 — Personagem e cenário: qual "dia" o jogo ganha

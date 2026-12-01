@@ -19,7 +19,7 @@ MonoBehaviour:
   keyIntensity: 1.05
   directIntensity: 0.78
   skyAmbient: {r: 0.66, g: 0.78, b: 1, a: 1}
-  groundAmbient: {r: 0.4069118, g: 0.4587843, b: 0.6134902, a: 1}
+  groundAmbient: {r: 0.42200983, g: 0.50545096, b: 0.6848628, a: 1}
   ambientIntensity: 0.7
   rimColor: {r: 0.67862743, g: 0.9676471, b: 1, a: 1}
   rimStrength: 0.55

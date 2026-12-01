@@ -544,7 +544,8 @@ namespace Claybreak
             // of its own (RT-6t.6a): it wears each world's palette color and the parts keep their own.
             CrowdShapeOption shape = progression.Shape;
             Color body = skin == 0 ? progression.WorldCrowdColor(progression.WorldIndex) : data.color;
-            Color parts = skin == 0 || data.partsColor.a <= 0f ? shape.partsOwnColor : data.partsColor;
+            Color worn = skin == 0 ? progression.WorldPartsColor(progression.WorldIndex) : data.partsColor;
+            Color parts = worn.a > 0f ? worn : shape.partsOwnColor;
             row.ShowFigure(shape.figureBody, shape.figureParts, shape.figureDetail, body, parts);
         }
 
@@ -588,7 +589,7 @@ namespace Claybreak
                     canBuy ? buttonEnabled : buttonDisabled);
             }
 
-            Color parts = progression.PartsColor;
+            Color parts = progression.PartsColorIn(progression.WorldIndex);
             row.ShowFigure(data.figureBody, data.figureParts, data.figureDetail, progression.CrowdColorIn(progression.WorldIndex),
                 parts.a > 0f ? parts : data.partsOwnColor);
         }

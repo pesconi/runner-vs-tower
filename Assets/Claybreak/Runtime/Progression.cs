@@ -378,6 +378,23 @@ namespace Claybreak
         public Color PartsColor => WearsDefaultSkin ? Color.clear : Skin.partsColor;
 
         /// <summary>
+        /// D41.3: the parts' color worn in the world at catalog index <paramref name="world"/>: the paint's second color, or for
+        /// the free world color the world's own parts color (alpha 0 = the parts keep their own color).
+        /// </summary>
+        public Color PartsColorIn(int world) => WearsDefaultSkin ? WorldPartsColor(world) : Skin.partsColor;
+
+        /// <summary>D41.3: the parts' color of the free world color in the world at <paramref name="world"/> (alpha 0 = their own).</summary>
+        public Color WorldPartsColor(int world)
+        {
+            if (world >= 0 && world < catalog.Worlds.Count && catalog.Worlds[world].world != null)
+            {
+                return catalog.Worlds[world].world.Look.parts;
+            }
+
+            return Color.clear;
+        }
+
+        /// <summary>
         /// The color the default skin wears in the world at catalog index <paramref name="world"/>: its palette's crowd color
         /// (the default skin's own color when the world or its palette is missing). The shop shows it on the default skin's row.
         /// </summary>

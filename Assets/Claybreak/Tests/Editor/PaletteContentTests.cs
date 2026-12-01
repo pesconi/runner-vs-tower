@@ -12,13 +12,13 @@ namespace Claybreak.Tests
     public sealed class PaletteContentTests
     {
         // Sky top, sky bottom, fog, ground, track, stripe, crowd, tree (2 tones), trunk, rock, UI accent, UI ink.
-        // RT-6v3.3 (D36, "night factory" and the contrast logic of option C) replaced the RT-6t.6a palettes (git history keeps them).
+        // D41.3 = A (2026-11-30, "A, parque de manhã") replaced the RT-6v3.3 night palettes with daylight ones (git history keeps them).
         private static readonly string[][] Approved =
         {
-            new[] { "#233764", "#3a5a79", "#3a5a79", "#2f6f7a", "#e9e9ec", "#dbdade", "#ff2e9a", "#1f5d6b", "#3f8f97", "#3a3f66", "#c9c3e6", "#ff6f91", "#3b2f4a" },
-            new[] { "#2e2458", "#5a4a7e", "#5a4a7e", "#2e4f5e", "#efebe7", "#e2ddd8", "#f0600a", "#2b2552", "#4a3f7a", "#241d40", "#9b7fb8", "#f26a5a", "#2d2448" },
-            new[] { "#173a5c", "#2f6a80", "#2f6a80", "#2c7a6a", "#f0efe9", "#e3e1d8", "#a03cff", "#1d5f55", "#3d9a7f", "#2f3b52", "#f2b8d0", "#2fa7e6", "#24435a" },
-            new[] { "#152a52", "#2f5a7e", "#2f5a7e", "#24586a", "#23273a", "#2f3446", "#9be21c", "#1e5a66", "#2f7f86", "#2a2d44", "#b8c8ef", "#ff8a5c", "#22313f" },
+            new[] { "#5bb8f5", "#c4e8ff", "#c4e8ff", "#7ccb5c", "#fbf7ee", "#efe6d4", "#ff2e9a", "#3d9b47", "#93da62", "#9a6a44", "#f2ecdc", "#ff6f91", "#3b2f4a" },
+            new[] { "#3fb6e8", "#d2f3f7", "#d2f3f7", "#e9d98f", "#fbf8f1", "#efe8da", "#f0600a", "#2f9a78", "#86d6a2", "#9a6a44", "#f7e7c4", "#f26a5a", "#2d2448" },
+            new[] { "#86ccff", "#ffe0ef", "#ffe0ef", "#96dcb4", "#fdfaf4", "#f1e9ea", "#a03cff", "#49b37f", "#b2eec6", "#b07a5a", "#ffc6dc", "#2fa7e6", "#24435a" },
+            new[] { "#6cbcf2", "#86b0d6", "#86b0d6", "#2f7a9e", "#1c2030", "#272c3e", "#9be21c", "#2f8a6a", "#7fc9a5", "#6a5a52", "#cfdff2", "#ff8a5c", "#22313f" },
         };
 
         [Test]

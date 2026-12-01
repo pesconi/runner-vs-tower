@@ -72,10 +72,13 @@ namespace Claybreak.Editor
                 for (int w = 0; w < worlds.Length; w++)
                 {
                     JungleDegree.StudioKit.Toon.ToonPalette palette = PaletteContent.Load(w);
+                    Color parts = PaletteContent.PartsOf(w);
                     worlds[w].Look.palette = palette;
+                    worlds[w].Look.parts = parts;
                     for (int i = 0; worlds[w].LookOptions != null && i < worlds[w].LookOptions.Length; i++)
                     {
                         worlds[w].LookOptions[i].palette = palette;
+                        worlds[w].LookOptions[i].parts = parts;
                     }
                 }
 

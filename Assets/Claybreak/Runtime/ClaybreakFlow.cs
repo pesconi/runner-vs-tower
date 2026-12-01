@@ -848,7 +848,7 @@ namespace Claybreak
             field.Wear(color);
             // D39 = B: a paint also colors the parts (spring or accessory, hands, feet, gear) of every unit, leader and flyer
             // (the crowd material's accent); the world color keeps their own orange.
-            Color parts = progression.PartsColor;
+            Color parts = progression.PartsColorIn(world);
             if (parts.a > 0f)
             {
                 ToonVinylAccent.Wear(parts);
@@ -1427,9 +1427,10 @@ namespace Claybreak
             {
                 CrowdSkin skin = catalog.Skins[index];
                 crowd.Wear(index == 0 ? progression.WorldCrowdColor(progression.WorldIndex) : skin.color);
-                if (index != 0 && skin.partsColor.a > 0f)
+                Color trialParts = index == 0 ? progression.WorldPartsColor(progression.WorldIndex) : skin.partsColor;
+                if (trialParts.a > 0f)
                 {
-                    ToonVinylAccent.Wear(skin.partsColor);
+                    ToonVinylAccent.Wear(trialParts);
                 }
                 else
                 {

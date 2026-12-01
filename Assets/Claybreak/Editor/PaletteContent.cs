@@ -10,6 +10,9 @@ namespace Claybreak.Editor
         public string Name;
         public string SkyTop, SkyBottom, Fog, Ground, Track, TrackStripe, Crowd, FoliageDark, FoliageLight, Trunk, Rock,
             UiAccent, UiInk, TowerLight, TowerDark, TowerDetail, Defense;
+
+        /// <summary>D41.3: the parts' color of the free world color in this world (not a palette role; null = their own).</summary>
+        public string Parts;
         // Tower* fill the palette's structure colors (the towers are this game's structures).
         // RT-6v3.3 (D36): colored depth fog, from the middle of the play area to just past the camera far clip (170 m): the far
         // ground meets the fog color at the horizon, the towers keep most of their colors (structures take a third of it) and
@@ -26,8 +29,8 @@ namespace Claybreak.Editor
 
     /// <summary>
     /// The world palettes as code, like the rest of the content: the scene builder rewrites the assets from here on every build,
-    /// so a palette change is a reviewed edit of this file. RT-6v3.3 (D36): every world is the "night factory" of the A/M
-    /// concept screens (dark blue sky in a gradient, clear structures, a glow) with its own accents, and follows the D36
+    /// so a palette change is a reviewed edit of this file. D41.3 = A (2026-11-30): every world is a cheerful day (before, RT-6v3.3
+    /// D36's "night factory" with a dark blue sky), each with its own accents, and still follows the D36
     /// contrast logic, checked by the style validator: the crowd is the most saturated color (CIELAB chroma 81–108), the
     /// track is neutral (chroma ≤ 15) and far from the crowd in value (|ΔL*| ≥ 30: light track in worlds 1–3, dark in world 4
     /// for the light lime crowd), the defenses sit across the hue wheel from the crowd (≥ 115°). The fog is on again
@@ -40,41 +43,43 @@ namespace Claybreak.Editor
         /// <summary>One palette per world, in catalog order.</summary>
         public static PaletteDefinition[] Palettes => new[]
         {
+            // D41.3 = A (2026-11-30, "A, parque de manhã"): every world is a cheerful day; world 1 the morning park, worlds
+            // 2-4 its sisters (beach afternoon, candy orchard, frozen-lake morning). Same D36 contrast logic, same crowd colors.
             new PaletteDefinition
             {
                 Name = "Pastel",
-                SkyTop = "#233764", SkyBottom = "#3a5a79", Fog = "#3a5a79", Ground = "#2f6f7a",
-                Track = "#e9e9ec", TrackStripe = "#dbdade", Crowd = "#ff2e9a",
-                FoliageDark = "#1f5d6b", FoliageLight = "#3f8f97", Trunk = "#3a3f66", Rock = "#c9c3e6",
+                SkyTop = "#5bb8f5", SkyBottom = "#c4e8ff", Fog = "#c4e8ff", Ground = "#7ccb5c",
+                Track = "#fbf7ee", TrackStripe = "#efe6d4", Crowd = "#ff2e9a", Parts = "#ffd23f",
+                FoliageDark = "#3d9b47", FoliageLight = "#93da62", Trunk = "#9a6a44", Rock = "#f2ecdc",
                 UiAccent = "#ff6f91", UiInk = "#3b2f4a",
-                TowerLight = "#f2f4fa", TowerDark = "#3b4a7a", TowerDetail = "#39e6ff", Defense = "#0d5a55",
+                TowerLight = "#fffaf0", TowerDark = "#5b7bd6", TowerDetail = "#ffcf3a", Defense = "#1f8a6e",
             },
             new PaletteDefinition
             {
                 Name = "PorDoSol",
-                SkyTop = "#2e2458", SkyBottom = "#5a4a7e", Fog = "#5a4a7e", Ground = "#2e4f5e",
-                Track = "#efebe7", TrackStripe = "#e2ddd8", Crowd = "#f0600a",
-                FoliageDark = "#2b2552", FoliageLight = "#4a3f7a", Trunk = "#241d40", Rock = "#9b7fb8",
+                SkyTop = "#3fb6e8", SkyBottom = "#d2f3f7", Fog = "#d2f3f7", Ground = "#e9d98f",
+                Track = "#fbf8f1", TrackStripe = "#efe8da", Crowd = "#f0600a", Parts = "#2f7be8",
+                FoliageDark = "#2f9a78", FoliageLight = "#86d6a2", Trunk = "#9a6a44", Rock = "#f7e7c4",
                 UiAccent = "#f26a5a", UiInk = "#2d2448",
-                TowerLight = "#f3eef8", TowerDark = "#4a3a78", TowerDetail = "#ffb347", Defense = "#2a52b8",
+                TowerLight = "#fffaf2", TowerDark = "#3f86c0", TowerDetail = "#ffb347", Defense = "#3a52c8",
             },
             new PaletteDefinition
             {
                 Name = "Doce",
-                SkyTop = "#173a5c", SkyBottom = "#2f6a80", Fog = "#2f6a80", Ground = "#2c7a6a",
-                Track = "#f0efe9", TrackStripe = "#e3e1d8", Crowd = "#a03cff",
-                FoliageDark = "#1d5f55", FoliageLight = "#3d9a7f", Trunk = "#2f3b52", Rock = "#f2b8d0",
+                SkyTop = "#86ccff", SkyBottom = "#ffe0ef", Fog = "#ffe0ef", Ground = "#96dcb4",
+                Track = "#fdfaf4", TrackStripe = "#f1e9ea", Crowd = "#a03cff", Parts = "#ffd23f",
+                FoliageDark = "#49b37f", FoliageLight = "#b2eec6", Trunk = "#b07a5a", Rock = "#ffc6dc",
                 UiAccent = "#2fa7e6", UiInk = "#24435a",
-                TowerLight = "#fbf7ea", TowerDark = "#3a4f6e", TowerDetail = "#5ff2c2", Defense = "#b07a12",
+                TowerLight = "#fffaf4", TowerDark = "#d86a9a", TowerDetail = "#5ff2c2", Defense = "#9a8a08",
             },
             new PaletteDefinition
             {
                 Name = "Aurora",
-                SkyTop = "#152a52", SkyBottom = "#2f5a7e", Fog = "#2f5a7e", Ground = "#24586a",
-                Track = "#23273a", TrackStripe = "#2f3446", Crowd = "#9be21c",
-                FoliageDark = "#1e5a66", FoliageLight = "#2f7f86", Trunk = "#2a2d44", Rock = "#b8c8ef",
+                SkyTop = "#6cbcf2", SkyBottom = "#86b0d6", Fog = "#86b0d6", Ground = "#2f7a9e",
+                Track = "#1c2030", TrackStripe = "#272c3e", Crowd = "#9be21c", Parts = "#ff5fa0",
+                FoliageDark = "#2f8a6a", FoliageLight = "#7fc9a5", Trunk = "#6a5a52", Rock = "#cfdff2",
                 UiAccent = "#ff8a5c", UiInk = "#22313f",
-                TowerLight = "#e8f1fb", TowerDark = "#33406a", TowerDetail = "#6af0ff", Defense = "#7a2f9e",
+                TowerLight = "#f4f9ff", TowerDark = "#4a64b0", TowerDetail = "#6af0ff", Defense = "#7a2f9e",
             },
         };
 
@@ -105,6 +110,13 @@ namespace Claybreak.Editor
                 palette.EditorAssign(Colors(definitions[w]), definitions[w].FogStart, definitions[w].FogEnd);
                 EditorUtility.SetDirty(palette);
             }
+        }
+
+        /// <summary>D41.3: the parts' color of world <paramref name="world"/>'s free world color (alpha 0 = their own).</summary>
+        public static Color PartsOf(int world)
+        {
+            string hex = world >= 0 && world < Palettes.Length ? Palettes[world].Parts : null;
+            return hex != null && ColorUtility.TryParseHtmlString(hex, out Color color) ? color : Color.clear;
         }
 
         /// <summary>The colors of a definition, parsed from its hex values.</summary>

@@ -32,6 +32,7 @@ MonoBehaviour:
     ambient: {r: 0.3, g: 0.38, b: 0.36, a: 1}
     sun: {r: 0.72, g: 0.88, b: 0.82, a: 1}
     sunIntensity: 1.05
+    parts: {r: 0.18431373, g: 0.48235294, b: 0.9098039, a: 1}
   expectedDamage: 1.3
   loopPowerExponent: 0.7
   healthPerLoop: 0.25

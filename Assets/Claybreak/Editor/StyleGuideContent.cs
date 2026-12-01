@@ -362,20 +362,22 @@ namespace Claybreak.Editor
             contrast = 10f,
             saturation = 10f,
             filter = Color.white,
-            vignette = 0.22f,
-            vignetteColor = new Color(0.04f, 0.05f, 0.14f),
+            // D41.3: a lighter, softer vignette for the daylight worlds (was 0.22 navy for the night).
+            vignette = 0.14f,
+            vignetteColor = new Color(0.12f, 0.16f, 0.28f),
             // Review round 1: at 1.15 nothing reached the bloom; at 1.0 only the vinyl highlights and rims (which pass 1 in HDR)
             // glow a little, the matte track and structures stay under it.
             bloom = 0.4f,
             bloomThreshold = 1f,
         };
 
+        // D41.3 = A (2026-11-30): the night factories became cheerful days, sisters of world 1's morning park.
         private static readonly string[] Moods =
         {
-            "fábrica noturna, céu azul-marinho, pista clara neutra, multidão rosa-choque, brilho ciano, defesas petróleo-escuro",
-            "fábrica noturna ao fim do turno, céu violeta-escuro, pista clara neutra, multidão laranja, brilho âmbar, defesas azul-cobalto",
-            "fábrica noturna de doces, céu azul-petróleo, pista clara neutra, multidão violeta, brilho menta, defesas âmbar-escuro",
-            "fábrica noturna de gelo, céu azul-profundo, pista escura neutra sobre chão petróleo, multidão lima, brilho ciano-gelo, defesas roxas",
+            "parque de manhã, céu azul, grama verde, pinheiros verdes, pista creme neutra, multidão rosa-choque com peças amarelas, defesas verde-petróleo",
+            "tarde de praia, céu turquesa, chão de areia, pista creme neutra, multidão laranja com peças azuis, defesas azul-cobalto",
+            "pomar de doces, céu azul que vira rosa, chão menta, pista creme neutra, multidão violeta com peças amarelas, defesas oliva-dourado",
+            "manhã no lago gelado, céu azul-claro, chão azul de lago, pista escura neutra, multidão lima com peças rosa, defesas roxas",
         };
 
         private static WorldStyle[] Worlds()

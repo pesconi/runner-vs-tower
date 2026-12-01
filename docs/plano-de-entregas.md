@@ -1403,7 +1403,10 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
 | D41.2 | Música: descobrir qual faixa soou macabra (menu, corrida, vitória) e gerar 3 versões alegres por síntese própria (timbre e instrumentos, não só tom maior); página de escuta no celular | jogo (`Tools/audio`) | ouvir e escolher |
 | D41.3 | Personagem + cenário juntos: checar antes as regras de "apelo a crianças" da Play; 2–3 combinações (robô de verdade x bichinho, céu de dia, árvores claras) em capturas lado a lado | jogo | escolher vendo |
 | D41.4 | Se o andar ainda parecer bola: nova forma do andar (passinho em vez de quique) no motor compartilhado | studiokit (aceite do kit + Wild Pack) | jogar |
-| D41.5 | "Quero jogar mais uma": surpresas a cada poucas fases (recompensa, novidade de cenário, chefe engraçado); ficha própria antes de implementar | jogo | ficha |
+| D41.5 | "Quero jogar mais uma": surpresas a cada poucas fases (recompensa, novidade de cenário, chefe engraçado); ficha própria antes de implementar | jogo | ficha (decidida: A → B → C) |
+| D41.5a | Baú: o primeiro na vitória da fase 1, depois a cada 3 vitórias (moedas, chapéu/pintura grátis por uma fase, elite emprestada), baú simples feito por código; aviso "o que vem aí" com a próxima novidade real | jogo | jogar |
+| D41.5b | Chefe engraçado: rosto e reações no chefe (susto, tremedeira, queda cômica) e troféu na tela de mundos; cuidar do R8 (nada "fofo demais") | jogo | jogar |
+| D41.5c | Novidade a cada fase: um elemento novo por fase nas 40 fases, do catálogo existente; ficha se pedir escolha de produto | jogo | ficha/jogar |
 
 - **Status:** decidida em 2026-11-30. **D41.1 feita em 2026-11-30** (técnicas T-D41-1..3 em `decisoes.md`): dança 1 vez
   por segundo no ritmo do pulo, pulo mais baixo e lento, peças da vitória paradas; scene, validate, isolation, EditMode
@@ -1411,7 +1414,7 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
   jogo instalado. Falta o aceite do usuário ("jogaria a fase 2?"). **D41.2 decidida (2026-11-30): manter a música atual** (usuário: "Deixe como está, prossiga pra próxima fase");
   as 3 opções (ukulele, fanfarra de desenho, 8-bit) ficam guardadas em `docs/audio/d41/` (gerador
   `Tools/audio/d41_music_options.py`) caso a música volte à pauta; o jogo não mudou. Ficha D41.2 em `riscos-e-decisoes.md`.
-  **D41.3 em escolha (2026-11-30):** regras da Play checadas (R8 atualizado); 3 "dias" para o mundo 1 (A parque de
+  **D41.3 decidida (2026-11-30): A, parque de manhã** (usuário); mundo 1 de dia (céu azul, grama verde, exército rosa com peças amarelas) e mundos 2–4 com dias irmãos. **Feita em 2026-12-01** (T-D41-8..10 em `decisoes.md`); validação do perfil PASS. Material da escolha: regras da Play checadas (R8 atualizado); 3 "dias" para o mundo 1 (A parque de
   manhã, B algodão-doce, C tarde dourada) contra o atual, em capturas do jogo real só trocando cores
   (`docs/art/d41/personagem-cenario.jpg`, teste `DaylightLookCaptureTests` com `-daylightCaptureDir`); ficha D41.3 em
   `riscos-e-decisoes.md`.

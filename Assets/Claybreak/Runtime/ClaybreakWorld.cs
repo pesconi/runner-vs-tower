@@ -26,6 +26,8 @@ namespace Claybreak
         public Color ambient;
         public Color sun;
         [Range(0.2f, 2f)] public float sunIntensity;
+        [Tooltip("D41.3: the parts' color (spring or accessory, hands, feet, gear) of the free world color in this world; alpha 0 = the parts keep their own color.")]
+        public Color parts;
 
         public bool IsSet => sunIntensity > 0f && palette != null && trees >= 0 && rocks >= 0 && trees + rocks > 0
             && trees <= MaximumProps && rocks <= MaximumProps;

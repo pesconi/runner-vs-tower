@@ -19,9 +19,9 @@ MonoBehaviour:
   keyIntensity: 1.05
   directIntensity: 0.78
   skyAmbient: {r: 0.66, g: 0.78, b: 1, a: 1}
-  groundAmbient: {r: 0.42200983, g: 0.49035293, b: 0.635451, a: 1}
+  groundAmbient: {r: 0.5276961, g: 0.61662745, b: 0.5942745, a: 1}
   ambientIntensity: 0.7
-  rimColor: {r: 0.5729412, g: 0.9460784, b: 1, a: 1}
+  rimColor: {r: 1, g: 0.8964706, b: 0.57509804, a: 1}
   rimStrength: 0.55
   rimWidth: 3
   shoulderKnee: 0.78
