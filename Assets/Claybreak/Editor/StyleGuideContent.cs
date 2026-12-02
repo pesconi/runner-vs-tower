@@ -223,7 +223,7 @@ namespace Claybreak.Editor
             new EffectStyle { effect = StyleEffect.TowerBreak, maxActive = AssaultTower.BlocksPerBody, note = "tower floors crumbling (blocks per body)" },
         };
 
-        /// <summary>The generator's peaks (stampeep_toy_audio / clay_siege_audio.py): effects are normalized to -1 dBFS, the music loops sit at -3.</summary>
+        /// <summary>The generator's peaks (gigabolt_toy_audio / clay_siege_audio.py): effects are normalized to -1 dBFS, the music loops sit at -3.</summary>
         public const float EffectPeakDb = -1f;
         public const float MusicPeakDb = -3f;
 

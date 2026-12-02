@@ -6,7 +6,7 @@ do código; o que depende do texto exato do formulário (que o Google não publi
 Console]**. Regras e fontes: [`requisitos-play.md`](requisitos-play.md). Substitui o rascunho
 [`../data-safety.md`](../data-safety.md) (RT-7/RT-8b), que fica como histórico do levantamento.
 
-App: **Gigabolt**, pacote (application ID) `com.jungledegree.stampeep` (D34 = B, RT-9b.1; fica fixo com o primeiro
+App: **Gigabolt**, pacote (application ID) `com.jungledegree.gigabolt` (D34 = B, RT-9b.1; fica fixo com o primeiro
 envio à Play). As respostas abaixo não mudaram com o pacote: o código, os SDKs e os dados são os mesmos.
 
 Versão do código: `Stage RT.6t.21` + RT-9a (só o endereço da política mudou) + RT-9b.1 (só o pacote mudou). Se o código mudar (IDs reais do AdMob,
@@ -73,7 +73,7 @@ Notas:
   informações financeiras e de compras, saúde, mensagens, fotos, vídeos, áudio, ficheiros, calendário, contactos,
   histórico de navegação, pesquisas no app, apps instalados, outros conteúdos gerados pelo utilizador. Compras: o
   Firebase lista "eventos de compra", mas o jogo não tem compras com dinheiro (D6), por isso não há o que recolher.
-- **Política de privacidade** (campo da seção): `https://jungledegree.com/stampeep/privacy/`
+- **Política de privacidade** (campo da seção): `https://jungledegree.com/gigabolt/privacy/`
 
 ## 2. Anúncios (Conteúdo do app > Anúncios)
 
@@ -143,14 +143,14 @@ plano **[conferir no Console]**.
 - **Países:** só os da ficha **D9** (Europa: EEE, Reino Unido, Suíça), enquanto valer a D23 = B
   (decisão técnica T-RT9a-3 em `../decisoes.md`).
 - **Detalhes de contacto da ficha:** e-mail `<e-mail de contacto>`; site `https://jungledegree.com`; política
-  `https://jungledegree.com/stampeep/privacy/`. Conta de organização: nome legal, D-U-N-S, morada e telefone aparecem
+  `https://jungledegree.com/gigabolt/privacy/`. Conta de organização: nome legal, D-U-N-S, morada e telefone aparecem
   na loja automaticamente.
 
 ## 9. Política de privacidade
 
 - Texto final: [`../politica-de-privacidade.md`](../politica-de-privacidade.md); página pronta:
-  [`site/stampeep/privacy/index.html`](site/stampeep/privacy/index.html) (gerada por
+  [`site/gigabolt/privacy/index.html`](site/gigabolt/privacy/index.html) (gerada por
   `python -X utf8 Tools/store/make_privacy_html.py`).
-- URL (no jogo e no Console): `https://jungledegree.com/stampeep/privacy/`.
+- URL (no jogo e no Console): `https://jungledegree.com/gigabolt/privacy/`.
 - Antes de publicar: preencher os 5 campos `<...>` no Markdown, gerar o HTML de novo e conferir com
   `python -X utf8 Tools/store/make_privacy_html.py --check` (falha enquanto sobrar campo).

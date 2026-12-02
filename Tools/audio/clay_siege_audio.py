@@ -1,4 +1,4 @@
-"""Stampeep audio, made by Jungle Degree (RT-8, redone as the wind-up toy set in RT-6v3.9): every sound effect and music loop.
+"""Gigabolt audio, made by Jungle Degree (RT-8, redone as the wind-up toy set in RT-6v3.9): every sound effect and music loop.
 
 Own work, synthesized from math only (no samples, no third-party audio): see docs/audio-licenses.md.
 Deterministic (fixed seeds), so the same script always writes the same files.
@@ -274,7 +274,7 @@ def sfx_ad_reward():
     out = np.zeros(int(1.0 * SR))
     for i, n in enumerate([76, 79, 83, 88, 91]):
         place(out, bell(midi(n), 0.5, 8.0), i * 0.07, 0.35)
-    import stampeep_toy_audio as toy
+    import gigabolt_toy_audio as toy
     place(out, toy.toy_coin(), 0.32, 0.6)
     return room(out, 0.25, 0.7)
 
@@ -461,7 +461,7 @@ def write_wav(path, samples):
 
 
 def main():
-    import stampeep_toy_audio as toy
+    import gigabolt_toy_audio as toy
     SOUNDS.update(toy.TOY_SOUNDS)
     MUSIC.update(toy.WORLD_MUSIC)
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

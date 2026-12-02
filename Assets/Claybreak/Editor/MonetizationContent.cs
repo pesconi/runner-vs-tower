@@ -31,9 +31,9 @@ namespace Claybreak.Editor
         /// <summary>
         /// RT-8: public page of the privacy policy, opened from the settings page; the monetization validator refuses
         /// a production build without it. RT-9a (T-RT9a-2): the studio site's page for this game, same pattern as the
-        /// other game's; the page itself is docs/store/site/stampeep/privacy/index.html, published by the user (RT-9b).
+        /// other game's; the page itself is docs/store/site/gigabolt/privacy/index.html, published by the user (RT-9b).
         /// </summary>
-        public const string PrivacyPolicyUrl = "https://jungledegree.com/stampeep/privacy/";
+        public const string PrivacyPolicyUrl = "https://jungledegree.com/gigabolt/privacy/";
 
         public static void Write()
         {

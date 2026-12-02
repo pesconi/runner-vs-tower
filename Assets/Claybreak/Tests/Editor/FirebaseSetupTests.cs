@@ -46,7 +46,7 @@ namespace Claybreak.Tests
         public void TheApplicationIdIsTheStoreOne()
         {
             // D34 = B: fixed once the first build reaches Google Play; the provisional one must not come back.
-            Assert.AreEqual("com.jungledegree.stampeep", ProjectConfiguration.ApplicationId);
+            Assert.AreEqual("com.jungledegree.gigabolt", ProjectConfiguration.ApplicationId);
             var failures = new System.Collections.Generic.List<string>();
             ClaybreakValidation.CheckApplicationId(failures);
             CollectionAssert.IsEmpty(failures);

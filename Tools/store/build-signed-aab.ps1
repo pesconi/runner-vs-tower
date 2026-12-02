@@ -2,11 +2,11 @@
 RT-9a: builds the Play bundle (AAB) signed with YOUR upload key, for the RT-9b upload. Run it yourself in PowerShell
 (the AI never runs it and never sees the passwords):
 
-    powershell -ExecutionPolicy Bypass -File Tools\store\build-signed-aab.ps1 -Keystore C:\Users\<you>\keys\stampeep-upload.jks
+    powershell -ExecutionPolicy Bypass -File Tools\store\build-signed-aab.ps1 -Keystore C:\Users\<you>\keys\gigabolt-upload.jks
 
 It asks for the two passwords without showing them, passes them to this one Unity build only (process environment,
 cleared at the end; nothing is written to the repository or to ProjectSettings: see ClaybreakBuild.UploadKeyScope),
-builds C:\temp\rt9b\Stampeep-<version>-<code>.aab and prints the certificate of the key that signed it (the SHA-1 is
+builds C:\temp\rt9b\Gigabolt-<version>-<code>.aab and prints the certificate of the key that signed it (the SHA-1 is
 the upload key's: the Firebase key restriction needs it next to the app signing key's SHA-1 from the Play Console).
 Close the Unity Editor of this project first.
 #>
@@ -35,8 +35,8 @@ function Read-Secret([string]$prompt) {
 $version = (Select-String -Path (Join-Path $project "ProjectSettings\ProjectSettings.asset") -Pattern "^\s*bundleVersion: (.+)$").Matches[0].Groups[1].Value.Trim()
 $code = (Select-String -Path (Join-Path $project "ProjectSettings\ProjectSettings.asset") -Pattern "^\s*AndroidBundleVersionCode: (\d+)").Matches[0].Groups[1].Value
 New-Item -ItemType Directory -Force $OutDir | Out-Null
-$aab = Join-Path $OutDir "Stampeep-$version-$code.aab"
-$log = Join-Path $OutDir "Stampeep-$version-$code.log"
+$aab = Join-Path $OutDir "Gigabolt-$version-$code.aab"
+$log = Join-Path $OutDir "Gigabolt-$version-$code.log"
 
 $env:CLAYBREAK_KEYSTORE = $keystoreFull
 $env:CLAYBREAK_KEY_ALIAS = $Alias

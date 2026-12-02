@@ -3388,3 +3388,19 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
 - **Ficam para o usuário/uma entrega de loja:** as imagens da loja já geradas ainda mostram "STAMPEEP" (o gerador já escreve
   o nome novo; falta gerar de novo com capturas novas); o título da loja segue "Gigabolt: Storm the Tower" (a D47 só
   sugeriu "Gigabolt: Robot Crowd Run").
+
+## 2026-12-02 — D47, complemento: o nome antigo sai de tudo, inclusive do identificador do app — usuário (nesta sessão)
+
+- **Palavras do usuário:** "não temos nada realmente publicado, posso simplesmente deletar o app stampeep do console e colocar
+  o gigabolt, ou seja, tudo que envolver stampeep pode remover, não usaremos em nenhum outro projeto."
+- **Revoga** a nota técnica da D47 que mantinha o identificador antigo. **Passa a valer:** identificador do app
+  `com.jungledegree.gigabolt`; endereço da política `https://jungledegree.com/gigabolt/privacy/` (pasta
+  `docs/store/site/gigabolt/`); `Tools/audio/gigabolt_toy_audio.py`; nomes de AAB e o exemplo de keystore nos documentos
+  (`gigabolt-upload.jks`); o termo antigo sai da lista de isolamento. O nome antigo fica só no histórico (este arquivo,
+  `riscos-e-decisoes.md` e o plano).
+- **Consequências para o usuário (fora do repositório, as sessões não fazem):** (1) no Firebase, registrar o app Android
+  `com.jungledegree.gigabolt` e baixar o `google-services.json` novo para `_privado/runner-vs-tower/` - até lá o build deixa
+  o Firebase de fora com um aviso, sem quebrar; (2) no Play Console, apagar o app antigo e criar o novo com o identificador
+  novo; (3) publicar a política no endereço novo; (4) se já existir um keystore com o nome antigo, pode ser usado como está
+  (o nome do arquivo não importa) ou renomeado; (5) nos celulares, o app antigo (`com.jungledegree.stampeep`) vira outro app:
+  a sessão o desinstala do aparelho do gate quando ele estiver conectado; o progresso salvo de teste não migra.

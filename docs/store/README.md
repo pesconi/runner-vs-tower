@@ -10,7 +10,7 @@ seguindo [`passo-a-passo-console.md`](passo-a-passo-console.md).
 | Gráfico de destaque | [`graficos/destaque-1024x500.png`](graficos/destaque-1024x500.png) | 1024×500 JPEG/PNG 24 bits, sem alfa | 1024×500 RGB, ~160 KB |
 | Capturas de telemóvel | [`graficos/capturas/`](graficos/capturas/) | 2–8; ≥ 3 em 9:16 ≥ 1080×1920 para promoção de jogos | 6 × 1080×1920 (9:16) |
 | Declarações (Segurança dos dados, IARC, público, anúncios, acesso, ID de publicidade) | [`declaracoes.md`](declaracoes.md) | — | respostas com evidência do código |
-| Política de privacidade | [`../politica-de-privacidade.md`](../politica-de-privacidade.md) + [`site/stampeep/privacy/index.html`](site/stampeep/privacy/index.html) | URL pública https | falta preencher os dados da empresa e publicar (passo 1) |
+| Política de privacidade | [`../politica-de-privacidade.md`](../politica-de-privacidade.md) + [`site/gigabolt/privacy/index.html`](site/gigabolt/privacy/index.html) | URL pública https | falta preencher os dados da empresa e publicar (passo 1) |
 | Regras vigentes da Play (fontes e datas) | [`requisitos-play.md`](requisitos-play.md) | — | pesquisa de 2026-11-24 |
 | Passo a passo da RT-9b | [`passo-a-passo-console.md`](passo-a-passo-console.md) | — | para o usuário |
 

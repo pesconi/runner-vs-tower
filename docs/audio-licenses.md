@@ -9,7 +9,7 @@ estiver nesta lista ou se houver arquivo de áudio sem uso na pasta.
 
 - **Origem:** síntese por código, sem amostras e sem áudio de terceiros, **nada gerado por serviço de IA** (D37 = C):
   [`Tools/audio/clay_siege_audio.py`](../Tools/audio/clay_siege_audio.py) e, desde a RT-6v3.9,
-  [`Tools/audio/stampeep_toy_audio.py`](../Tools/audio/stampeep_toy_audio.py) (Python + numpy/scipy,
+  [`Tools/audio/gigabolt_toy_audio.py`](../Tools/audio/gigabolt_toy_audio.py) (Python + numpy/scipy,
   sementes fixas: o mesmo script grava sempre os mesmos arquivos). Gerado em 2026-11-20; efeitos de brinquedo e músicas por mundo em 2026-11-26.
   Métricas (pico, volume aproximado, duração) e página de escuta: `python Tools/audio/audio_metrics.py [--page]`.
 - **Licença:** obra da Jungle Degree, todos os direitos do estúdio. Nenhuma atribuição a terceiros é
@@ -71,4 +71,4 @@ uma versão modificada não use nome reservado (não há). A Roboto Black (Apach
 - Nada do Wild Pack (sons e fontes dele são conteúdo daquele jogo; regra do CLAUDE.md).
 - Nada pago e nenhum pacote baixado de loja de assets.
 - Trocar ou acrescentar um som: editar o script, rodar
-  `python Tools/audio/clay_siege_audio.py` (ele chama o `stampeep_toy_audio.py`), acrescentar a linha nesta tabela e reconstruir a cena.
+  `python Tools/audio/clay_siege_audio.py` (ele chama o `gigabolt_toy_audio.py`), acrescentar a linha nesta tabela e reconstruir a cena.

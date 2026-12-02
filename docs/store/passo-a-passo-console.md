@@ -18,9 +18,9 @@ Tempo estimado: 2 a 3 horas no total, mais a espera das revisões do Google.
    Dica: se forem os mesmos da política do Wild Pack, copie de lá (https://jungledegree.com/wild-pack/privacy/pt/).
 3. **Peça à IA:** "Gere o HTML da política do Gigabolt e confira que não sobrou campo."
    (Ela roda `python -X utf8 Tools/store/make_privacy_html.py --check`.)
-4. Copie a pasta `docs/store/site/stampeep/` para o repositório do site (`jungledegree-site`), na raiz, ao lado de
+4. Copie a pasta `docs/store/site/gigabolt/` para o repositório do site (`jungledegree-site`), na raiz, ao lado de
    `wild-pack/`. Publique o site como fez com o Wild Pack.
-5. Abra https://jungledegree.com/stampeep/privacy/ no celular. Tem de abrir a página, sem nenhum campo amarelo.
+5. Abra https://jungledegree.com/gigabolt/privacy/ no celular. Tem de abrir a página, sem nenhum campo amarelo.
 
 ## Passo 2 — Criar a chave de upload (10 min, só uma vez)
 
@@ -30,11 +30,11 @@ A chave de upload assina o arquivo que você envia à Play. Ela fica **só no se
 2. Rode (uma linha só):
 
    ```powershell
-   & "C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\keytool.exe" -genkeypair -v -keystore $HOME\keys\stampeep-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   & "C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\keytool.exe" -genkeypair -v -keystore $HOME\keys\gigabolt-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
    ```
 
 3. Ele pede uma senha (duas vezes) e o seu nome/empresa. Use uma senha forte.
-4. Guarde a senha num gestor de senhas e faça uma cópia do arquivo `stampeep-upload.jks` (pen drive ou nuvem
+4. Guarde a senha num gestor de senhas e faça uma cópia do arquivo `gigabolt-upload.jks` (pen drive ou nuvem
    privada). Se perder a chave, é preciso pedir uma nova à Play (demora dias).
 
 Não reutilize a chave do Wild Pack: cada jogo tem a sua.
@@ -66,12 +66,12 @@ Não reutilize a chave do Wild Pack: cada jogo tem a sua.
 
 ## Passo 4b — Firebase com o pacote novo (10 min)
 
-Desde a D34 o pacote do jogo é `com.jungledegree.stampeep`. O arquivo do Firebase que está no computador foi feito
+Desde a D34 o pacote do jogo é `com.jungledegree.gigabolt`. O arquivo do Firebase que está no computador foi feito
 para o pacote antigo; com ele, o jogo funciona mas **não mede nada**. Faça antes do passo 5.
 
 1. Entre em https://console.firebase.google.com e abra o projeto do jogo (ainda chamado "Clay Siege").
 2. **Visão geral do projeto > Adicionar app > Android**.
-   - Nome do pacote Android: `com.jungledegree.stampeep` (exatamente assim).
+   - Nome do pacote Android: `com.jungledegree.gigabolt` (exatamente assim).
    - Apelido: `Gigabolt`. SHA-1: deixe vazio. **Registar app**.
 3. Baixe o `google-services.json` que ele oferece.
 4. Ponha esse arquivo em `C:\projects\games\_privado\runner-vs-tower\`, **substituindo** o que já está lá (mesmo
@@ -90,7 +90,7 @@ O AAB é o arquivo que vai para a Play. Faça depois de a IA terminar os passos 
 2. No PowerShell, na pasta do projeto (`C:\projects\games\RunnerVsTower`), rode:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File Tools\store\build-signed-aab.ps1 -Keystore $HOME\keys\stampeep-upload.jks
+   powershell -ExecutionPolicy Bypass -File Tools\store\build-signed-aab.ps1 -Keystore $HOME\keys\gigabolt-upload.jks
    ```
 
 3. Ele pede a senha da chave (não aparece na tela). Espere ~10 minutos.
@@ -105,7 +105,7 @@ O AAB é o arquivo que vai para a Play. Faça depois de a IA terminar os passos 
 3. **Criar nova versão**. Na primeira vez o Console pergunta pela assinatura do app: aceite **a assinatura de
    apps do Google Play** (o Google guarda a chave final; você só usa a de upload). Se ele falar de "assinatura
    híbrida pronta para quântica", aceite o padrão.
-4. Arraste o arquivo `.aab` do passo 5. O Console mostra o pacote: tem de ser `com.jungledegree.stampeep`. Este
+4. Arraste o arquivo `.aab` do passo 5. O Console mostra o pacote: tem de ser `com.jungledegree.gigabolt`. Este
    primeiro envio fixa o pacote para sempre; se aparecer outro, pare e **peça à IA**.
 5. Nome da versão: deixe o automático (`1 (0.1.0)`). Notas da versão (en-US): `First internal test build.`
 6. **Seguinte > Guardar e publicar**. Em poucos minutos fica disponível.
@@ -121,7 +121,7 @@ Play Console > **Política > Conteúdo do app**. Para cada item, copie as respos
 
 | Item no Console | Seção de `declaracoes.md` |
 |---|---|
-| Política de privacidade | 9 (URL `https://jungledegree.com/stampeep/privacy/`) |
+| Política de privacidade | 9 (URL `https://jungledegree.com/gigabolt/privacy/`) |
 | Anúncios | 2 (**Sim**) |
 | Acesso ao app | 5 (tudo disponível sem acesso especial) |
 | Classificação de conteúdo | 4 (questionário IARC, categoria Jogo) |
@@ -155,7 +155,7 @@ Sem esta mensagem, na Europa o jogo não pede consentimento e não mostra anúnc
 3. Opção **"Não consentir"**: ligada (é exigida para o RGPD).
 4. **Segmentação: "Em todo o lado" (Everywhere)** — não só "países sujeitos ao RGPD". A empresa é portuguesa e
    aplica o RGPD a todos (decisão técnica T-RT9a-3).
-5. URL da política: `https://jungledegree.com/stampeep/privacy/`.
+5. URL da política: `https://jungledegree.com/gigabolt/privacy/`.
 6. Parceiros de publicidade: deixe a lista padrão do Google. Se a mensagem pedir "finalidades", deixe as padrão.
 7. **Publicar**.
 8. **Peça à IA:** "RT-9b: a mensagem RGPD do Gigabolt está publicada; confere no OPPO." (Ela usa
@@ -170,7 +170,7 @@ A chave de API do Firebase vai dentro do app (é normal). Restringi-la impede qu
 2. Abra https://console.cloud.google.com, escolha o projeto do Firebase do jogo (ainda chamado "Clay Siege").
 3. **APIs e serviços > Credenciais**. Clique na chave "Android key (auto created by Firebase)".
 4. **Restrições de aplicação: Apps Android > Adicionar**, uma linha para cada SHA-1, todas com o pacote novo:
-   - nome do pacote: `com.jungledegree.stampeep` (o pacote antigo `com.jungledegree.runnervstower` não serve mais;
+   - nome do pacote: `com.jungledegree.gigabolt` (o pacote antigo `com.jungledegree.runnervstower` não serve mais;
      se ele já estiver na lista, pode apagar a linha dele)
    - SHA-1: a do passo 10.1. Adicione também a SHA-1 da chave de upload (passo 5.4).
 5. **Restrições de API:** deixe as que já estão marcadas (o Firebase marcou as dele). Não tire nenhuma.

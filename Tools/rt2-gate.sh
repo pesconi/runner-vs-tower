@@ -26,6 +26,7 @@
 #   ANDROID_SERIAL); the model, Android version, GPU, battery and temperature are written at the top of the result.
 #   The gate refuses to start when the phone is locked or asleep (no frames would be measured), under RT2_MIN_BATTERY
 #   percent of battery (default 50; a low battery throttles) or hotter than RT2_MAX_TEMP tenths of a degree (default 400).
+#   RT2_SKIP_INSTALL=1 measures the APK already installed by hand (a phone that refuses installs over USB).
 #   RT2_SKIP_READY=1 skips these checks (never for a result that approves performance).
 # Gate (SISTEMA.md 5.4 of the studio): CPU main p95 <= 11 ms, GPU p95 <= 11 ms, frame p95 <= 33.3 ms,
 # < 5% of frames over 50 ms, PSS <= 450 MB, with inFlight=300 and projectiles at the level's limit.
@@ -55,7 +56,12 @@ if [ "${RT2_SKIP_READY:-0}" != 1 ]; then
   if [ "$BATTERY" -lt "${RT2_MIN_BATTERY:-50}" ]; then echo "FAIL battery $BATTERY% is under ${RT2_MIN_BATTERY:-50}%"; exit 1; fi
   if [ "$TEMP" -gt "${RT2_MAX_TEMP:-400}" ]; then echo "FAIL the battery is at $((TEMP / 10)) C: let the phone cool down"; exit 1; fi
 fi
-adb install -r "$APK" >/dev/null || { echo "FAIL install (MIUI: Settings > Additional settings > Developer options > Install via USB)"; exit 1; }
+if [ "${RT2_SKIP_INSTALL:-0}" = 1 ]; then
+  # The phone refuses installs over USB (MIUI without a SIM): the APK was copied to it and installed by hand.
+  adb shell pm path "$PKG" >/dev/null 2>&1 || { echo "FAIL $PKG is not installed (RT2_SKIP_INSTALL=1: copy the APK with adb push and install it on the phone)"; exit 1; }
+else
+  adb install -r "$APK" >/dev/null || { echo "FAIL install (MIUI: Developer options > Install via USB; without a SIM: adb push the APK to /sdcard/Download, install it on the phone and run with RT2_SKIP_INSTALL=1)"; exit 1; }
+fi
 adb shell am force-stop "$PKG"
 adb logcat -c
 ACTIVITY=$(adb shell cmd package resolve-activity --brief "$PKG" | tr -d '\r' | tail -n 1)

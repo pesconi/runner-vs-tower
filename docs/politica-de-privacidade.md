@@ -1,9 +1,9 @@
 # Política de privacidade — Gigabolt (versão final da RT-9a, para publicar)
 
-**Versão final (RT-9a, 2026-11-24)** para publicar em **https://jungledegree.com/stampeep/privacy/** (endereço que o
+**Versão final (RT-9a, 2026-11-24)** para publicar em **https://jungledegree.com/gigabolt/privacy/** (endereço que o
 jogo já abre no botão da política, `MonetizationContent.PrivacyPolicyUrl`, e que vai no Play Console). A mesma
 política em HTML estático, pronta para subir no site, está em
-[`store/site/stampeep/privacy/index.html`](store/site/stampeep/privacy/index.html) (copiar a pasta `stampeep/` para a
+[`store/site/gigabolt/privacy/index.html`](store/site/gigabolt/privacy/index.html) (copiar a pasta `gigabolt/` para a
 raiz do site, ao lado de `wild-pack/`). Nada foi publicado pela IA: publicar é o passo 1 de
 [`store/passo-a-passo-console.md`](store/passo-a-passo-console.md). Escrito **só** com o que o código faz hoje; cada frase tem a evidência na tabela do
 fim. Quando o código mudar (IDs reais do AdMob na RT-9, intersticial ligado, pedido próprio de consentimento da
