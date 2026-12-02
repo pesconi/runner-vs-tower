@@ -3088,3 +3088,24 @@ de cada mundo tem rosto).
   dourado na 7, turbo na 9. 14 das 40 fases têm reviravolta; somadas às estreias de armadilhas, defesas e torres,
   quase toda fase traz algo para anunciar.
 
+
+## 2026-12-02 — Gate 3x no OPPO: D41.5c1 (estreias, portões dourados) + D41.5c2 (turbo, mistério, vento) — passou
+
+APK de medição do main 5bcba0f (main atual cc77ede só mudou documentos; OPPO CPH2791, Mali-G1-Ultra; limite: GPU e CPU
+principal p95 ≤ 11 ms, quadro p95 ≤ 33 ms, PSS ≤ 450 MB):
+
+| Rodada | GPU p95 | CPU principal p95 | Quadros | PSS |
+|---|---|---|---|---|
+| Assalto mundo 4 (chefe, 300 em voo, lançamento 150/s), Vulkan | 5,6–7,6 ms | ≤ 3,6 ms | 62,5 fps, 0 perdidos | 311 MB |
+| Vitória com 300 peças, mundo 4, Vulkan | 5,6–7,1 ms | ≤ 2,7 ms | 62,5 fps, 0 perdidos | 308 MB |
+| Assalto mundo 4, GLES em blocos | 7,2–8,7 ms | ≤ 5,5 ms | 62,5 fps, 0 perdidos | 312 MB |
+| Corrida mundo 1 (300 na pista), Vulkan | 5,9–7,0 ms | ≤ 2,2 ms | 62,5 fps, 0 perdidos | 305 MB |
+
+- **T-D41-24 — Por que o gate de sempre cobre as reviravoltas:** o nível de medição lança 150 unidades/s com reciclagem
+  e mantém 300 em voo e 12 projéteis; o turbo mais rápido do jogo é a taxa da fase × 1,5 (ordem de 27/s antes do bônus
+  de carga), bem abaixo, e o teto de 300 em voo não muda. O vento é um seno e um desvio do alvo por quadro na corrida; o
+  mistério só troca o texto do rótulo uma vez por portão; o dourado só troca o material. Nenhuma acrescenta desenho ou
+  alocação. Não houve nível de medição próprio para reviravolta.
+
+APK do jogo instalado no OPPO e app fechado. Aceite do usuário pendente: jogar (faixas "NEW: …", dourados no mundo 1
+fases 7 e 9, turbo/mistério/vento a partir do mundo 2).
