@@ -3404,3 +3404,15 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   novo; (3) publicar a política no endereço novo; (4) se já existir um keystore com o nome antigo, pode ser usado como está
   (o nome do arquivo não importa) ou renomeado; (5) nos celulares, o app antigo (`com.jungledegree.stampeep`) vira outro app:
   a sessão o desinstala do aparelho do gate quando ele estiver conectado; o progresso salvo de teste não migra.
+
+## 2026-12-02 — Gate 3x no Mi 9T Pro aprovado (D42.4 a D42.8 e D47) e medição no Android 10 — técnica, decidida pela sessão
+
+- **Resultado:** as 21 medições (7 cenários x 3) passam com os limites de sempre: CPU principal p95 até 8,5 ms e GPU p95
+  até 9,5 ms (limite 11), quadro p95 16 ms, 0% acima de 50 ms, memória até 317 MB (limite 450). O jogo corre em Vulkan
+  na Adreno 640 pela rota normal (`Buffer`), a mesma do OPPO.
+- **Leitura de quadros no Android 10:** a ferramenta do kit não achava a camada do jogo (o nome muda entre o Android 10/11
+  e o 12+). Corrigido no kit, como entrega K.v3h (0.21.1, decisão T50 de lá), e não com um script próprio no jogo.
+- **Tela do aparelho:** a MIUI ignora os comandos de acordar pelo cabo; o usuário ligou "Permanecer ativo" nas opções do
+  desenvolvedor (ajuste feito por ele; pode desligar quando quiser). A sessão não mudou nenhum ajuste nem conta.
+- **Instalação:** segue à mão (copiar para Download com `adb push` e tocar no arquivo), com `RT2_SKIP_INSTALL=1` no gate.
+- **Atenção:** a GPU fica a 1,5 ms do limite neste aparelho; desenho novo (mais contorno, efeitos, resolução) pede gate antes de aprovar.

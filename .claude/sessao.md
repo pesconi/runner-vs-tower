@@ -301,3 +301,7 @@
   repositório (`..\_privado\runner-vs-tower\ia-entrada\`). A geração de imagem pelo vidIQ é barrada pelo modo
   automático da sessão: o usuário roda os pacotes ou libera a ferramenta. Conceito novo de personagem passa por busca de semelhança (R2) antes de ir ao jogo.
 - 2026-12-02 (D46): o Mi 9T Pro (MIUI, Android 10) recusa `adb install` com `INSTALL_FAILED_USER_RESTRICTED` até o usuário ligar "Instalar via USB" nas opções do desenvolvedor; o `rt2-gate.sh` agora se recusa a medir com aparelho bloqueado, bateria < 50% ou quente, e escolhe o aparelho por `RT2_SERIAL`. É o celular do filho do usuário: nada de mexer em contas, dados ou ajustes de sistema sem desfazer.
+- 2026-12-02 (gate Mi 9T Pro): a MIUI ignora `adb shell input keyevent` (não acorda nem desbloqueia pelo cabo): o usuário
+  liga a tela e "Permanecer ativo"; instalar é à mão (`adb push` para `/sdcard/Download`, `RT2_SKIP_INSTALL=1`). O gate
+  completo é 7 cenários x 3 (`run:1`, `run:4`, assalto 1 a 4, vitória 4 com `RT2_EXTRA="--ez victory true"`), ~12 min; a GPU
+  fica em 9,5 ms p95 (limite 11) neste aparelho. Kit 0.21.1 lê a camada do jogo no Android 10.
