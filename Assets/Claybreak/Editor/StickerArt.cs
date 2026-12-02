@@ -23,6 +23,13 @@ namespace Claybreak.Editor
         public const string Folder = "Assets/Claybreak/Content/Generated/Stickers";
         public const string MaterialPath = Folder + "/CrowdSticker.mat";
         public const string OutlineMaterialPath = Folder + "/LeaderStickerOutline.mat";
+        /// <summary>The light ring on the ground under the leader (LeaderMark.GroundRing): the blob shadow's shader, a ring mesh.</summary>
+        public const string RingMaterialPath = Folder + "/LeaderRing.mat";
+        public const string RingMeshPath = Folder + "/LeaderRing.asset";
+        /// <summary>The ring's inner and outer radius against the unit (m, at the leader's scale 1) and its sides.</summary>
+        public const float RingInner = 0.34f;
+        public const float RingOuter = 0.6f;
+        public const int RingSides = 32;
 
         // D42.7: the leader is seen close (the opening shot, the fitting room), so it reads the same sheet at twice the size.
         public const string LeaderAtlasPath = "Assets/Claybreak/Content/Style/BibopziStickersLeader.png";
@@ -30,6 +37,32 @@ namespace Claybreak.Editor
         public const string LeaderMaterialPath = Folder + "/LeaderSticker.mat";
         public const int LeaderScale = 2;
         public const string ShaderName = ToonShaderIds.StickerInstancedShader; // D42.8: the shader lives in the kit
+        /// <summary>A flat ring on the ground around the origin (two triangles a side, facing up).</summary>
+        public static Mesh Ring()
+        {
+            var vertices = new Vector3[RingSides * 2];
+            var triangles = new int[RingSides * 6];
+            for (int i = 0; i < RingSides; i++)
+            {
+                float angle = i * 2f * Mathf.PI / RingSides;
+                var direction = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                vertices[i * 2] = direction * RingInner;
+                vertices[i * 2 + 1] = direction * RingOuter;
+                int next = (i + 1) % RingSides;
+                int t = i * 6;
+                triangles[t] = i * 2;
+                triangles[t + 1] = next * 2;
+                triangles[t + 2] = i * 2 + 1;
+                triangles[t + 3] = i * 2 + 1;
+                triangles[t + 4] = next * 2;
+                triangles[t + 5] = next * 2 + 1;
+            }
+
+            var mesh = new Mesh { name = "LeaderRing", vertices = vertices, triangles = triangles };
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
         public const string SilhouetteKeyword = "STICKER_SILHOUETTE";
         public const string AtlasScript = "Tools/art/bibopzi_atlas.py";
 
@@ -156,6 +189,15 @@ namespace Claybreak.Editor
             SaveMaterial(MaterialPath, shader, layout, false, AtlasPath, MaskPath);
             SaveMaterial(LeaderMaterialPath, shader, layout, false, LeaderAtlasPath, LeaderMaskPath);
             SaveMaterial(OutlineMaterialPath, shader, layout, true, LeaderAtlasPath, LeaderMaskPath);
+            ToonLabBuilder.SaveMesh(Ring(), RingMeshPath);
+            ToonLabBuilder.SaveMaterial(RingMaterialPath, Shader.Find(ToonLabBuilder.ShadowShaderName), material =>
+            {
+                // The leader's instances are in the animated layout: the ring reads the same buffer.
+                material.EnableKeyword(ToonShaderIds.AnimatedKeyword);
+                material.SetColor("_ShadowColor", new Color(1f, 1f, 1f, 0.9f));
+                material.SetFloat("_GroundHeight", 0.03f);
+                material.enableInstancing = true;
+            });
             AssetDatabase.SaveAssets();
         }
 

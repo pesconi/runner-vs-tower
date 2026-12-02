@@ -354,6 +354,9 @@ namespace Claybreak.Editor
 
         // RT-6t.4: the run crowd, instanced (one draw for the bodies, one for the shadows), kept on the track, in the
         // theme's shape and the skin's tint, with the camera rig on the main camera.
+        /// <summary>Share of a unit's blob shadow lost at the top of its step: none (the feet stay on the ground).</summary>
+        public const float CrowdShadowShrink = 0f;
+
         private static RunCrowd CreateCrowd(GameObject cameraObject, ClaybreakTheme theme, ClaybreakCatalog catalog)
         {
             var crowdObject = new GameObject("Crowd");
@@ -369,6 +372,9 @@ namespace Claybreak.Editor
             so.FindProperty("initialCount").intValue = 0;
             so.FindProperty("laneHalfWidth").floatValue = TrackWidth * 0.5f;
             so.FindProperty("tint").colorValue = theme.CrowdColor;
+            // The heavy stride never leaves the ground: the shadow under a unit keeps its size (before, 35% smaller at the top
+            // of the hop).
+            so.FindProperty("unitAnimation.ShadowShrink").floatValue = CrowdShadowShrink;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var rig = cameraObject.AddComponent<SwarmCameraRig>();
@@ -386,6 +392,8 @@ namespace Claybreak.Editor
             leaderSo.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             leaderSo.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
             leaderSo.FindProperty("outlineMaterial").objectReferenceValue = Load<Material>(StickerArt.OutlineMaterialPath);
+            leaderSo.FindProperty("ringMaterial").objectReferenceValue = Load<Material>(StickerArt.RingMaterialPath);
+            leaderSo.FindProperty("ringMesh").objectReferenceValue = Load<Mesh>(StickerArt.RingMeshPath);
             // It bounces and leans like the crowd: the swarm's own motion and animation settings, copied.
             leaderSo.CopyFromSerializedProperty(so.FindProperty("motion"));
             leaderSo.CopyFromSerializedProperty(so.FindProperty("unitAnimation"));

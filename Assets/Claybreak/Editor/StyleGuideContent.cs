@@ -133,6 +133,7 @@ namespace Claybreak.Editor
 
             Add(StyleClass.Unit, ProfileVinyl, "CrowdToon");
             Add(StyleClass.Unit, ProfileContactShadow, "CrowdShadow");
+            Add(StyleClass.Leader, ProfileContactShadow, "LeaderRing"); // the ground ring of LeaderMark.GroundRing: the shadow's shader, the team's color
             Add(StyleClass.Leader, ProfileLeaderOutline, "LeaderOutline");
             Add(StyleClass.Unit, ProfileSticker, "CrowdSticker");
             Add(StyleClass.Leader, ProfileSticker, "LeaderStickerOutline", "LeaderSticker");

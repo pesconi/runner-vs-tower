@@ -1034,6 +1034,9 @@ MonoBehaviour:
   - material: CrowdShadow
     styleClass: 0
     profile: contact-shadow
+  - material: LeaderRing
+    styleClass: 1
+    profile: contact-shadow
   - material: LeaderOutline
     styleClass: 1
     profile: leader-outline

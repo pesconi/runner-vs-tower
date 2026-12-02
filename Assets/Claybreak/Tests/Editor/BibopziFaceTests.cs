@@ -163,14 +163,19 @@ namespace Claybreak.Tests
         }
 
         [Test]
-        public void TheBibopziHopSquashesOnLandingAndStretchesRising()
+        public void TheBibopziStrideSinksAtEachFootfallAndNeverLeavesTheGround()
         {
             CrowdShapeOptionAssert(out SwarmMotionSettings hop);
             Assert.AreEqual(WorldContent.BibopziLandSquash, hop.LandSquash);
             Assert.AreEqual(WorldContent.BibopziRiseStretch, hop.RiseStretch);
             float cycle = math.PI / hop.Frequency;
             Assert.AreEqual(hop.SquashBase - hop.LandSquash, SwarmMotion.ScaleY(cycle * 1e-4f, 0f, hop), 1e-3f, "squashed at the landing");
-            Assert.Greater(SwarmMotion.ScaleY(cycle * 0.3f, 0f, hop), SwarmMotion.ScaleY(cycle * 0.7f, 0f, hop), "stretched on the rise");
+            // 2026-12-02 (user: "robô é algo pesado e não saltitante"): the feet stay on the ground, the body is lowest at the
+            // footfall and never taller than the figure itself.
+            Assert.AreEqual(0f, hop.HopHeight, "a heavy stride does not hop");
+            Assert.AreEqual(0f, hop.RiseStretch, "nothing stretches");
+            Assert.Less(SwarmMotion.ScaleY(cycle * 1e-4f, 0f, hop), SwarmMotion.ScaleY(cycle * 0.5f, 0f, hop), "lowest at the footfall");
+            Assert.LessOrEqual(SwarmMotion.ScaleY(cycle * 0.5f, 0f, hop), 1f + 1e-5f, "never taller than itself");
             for (int i = 0; i < 64; i++)
             {
                 float sy = SwarmMotion.ScaleY(cycle * i / 64f, 0f, hop);

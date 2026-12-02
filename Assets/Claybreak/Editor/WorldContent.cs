@@ -879,17 +879,24 @@ namespace Claybreak.Editor
         /// <summary>
         /// D41.1 (the user: "o robô pula como se fosse uma bola"): a lower, slower trot with little give. Before: 8 rad/s
         /// (~2.5 hops a second), 0.24 m, squash 0.86–1.10 plus 12% at each landing and 10% while rising (rubber ball).
-        /// Now: 6.5 rad/s (~2 hops a second), 0.12 m, 0.95–1.02 plus 4% and 3%.
+        /// Then: 6.5 rad/s (~2 hops a second), 0.12 m, 0.95–1.02 plus 4% and 3%.
+        /// User, 2026-12-02 ("ele continua pulando muito, robô é algo pesado e não saltitante"): no hop at all, a heavy stride -
+        /// the feet never leave the ground (height 0), the body sinks at each footfall (0.93 at the contact, back to full height
+        /// between steps, plus 5% of impact that is gone in a fifth of the step) and nothing stretches; a slower cadence
+        /// (5.8 rad/s, ~1.85 steps a second) and a little more lean into the run.
         /// </summary>
-        private static SwarmMotionSettings BibopziHop => Hop(6.5f, 0.12f, 0.95f, 0.07f, 0.06f, BibopziLandSquash, BibopziRiseStretch);
+        private static SwarmMotionSettings BibopziHop => Hop(5.8f, BibopziStepHeight, 0.93f, 0.07f, 0.08f, BibopziLandSquash, BibopziRiseStretch);
+
+        /// <summary>How high a Bibopzi leaves the ground at each step (meters): never (the heavy stride).</summary>
+        public const float BibopziStepHeight = 0f;
 
         /// <summary>
         /// RT-6v3.4b (D36, "estica e achata no pulo"): the Bibopzi squashes a little more at each landing and stretches a
         /// little more while rising, the volume kept (<see cref="SwarmMotion.ScaleY"/>). D41.1: 12% → 4% and 10% → 3%.
         /// </summary>
-        public const float BibopziLandSquash = 0.04f;
+        public const float BibopziLandSquash = 0.05f;
 
-        public const float BibopziRiseStretch = 0.03f;
+        public const float BibopziRiseStretch = 0f;
 
         private static SwarmMotionSettings Hop(float frequency, float height, float squashBase, float squashAmount, float lean,
             float landSquash = 0f, float riseStretch = 0f)

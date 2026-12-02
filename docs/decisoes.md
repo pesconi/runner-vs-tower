@@ -3416,3 +3416,37 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   desenvolvedor (ajuste feito por ele; pode desligar quando quiser). A sessão não mudou nenhum ajuste nem conta.
 - **Instalação:** segue à mão (copiar para Download com `adb push` e tocar no arquivo), com `RT2_SKIP_INSTALL=1` no gate.
 - **Atenção:** a GPU fica a 1,5 ms do limite neste aparelho; desenho novo (mais contorno, efeitos, resolução) pede gate antes de aprovar.
+
+## 2026-12-02 — Andar pesado do Bibopzi — técnica, decidida pela sessão (direção do usuário, trazida pelo maestro)
+
+**Palavras do usuário:** "Eu gostei, ta muito melhor, porém essa borda amarela ao redor ainda faz parecer bem simplistico, e ele continua pulando muito, robo é algo pesado e não saltitante."
+
+- **Decisão:** o passo deixa de ser um pulo. Altura 0 (os pés não saem do chão), o corpo afunda a cada passo (escala 0,93
+  no contato, 1,0 no meio do passo, mais 5% de impacto que some num quinto do passo), nada estica na subida, cadência
+  5,8 rad/s (antes 6,5), um pouco mais de inclinação para a frente. Vale para a multidão, o líder e as unidades do assalto
+  (o mesmo dado, `WorldContent.BibopziHop`). A sombra não encolhe mais a cada passo (`CrowdShadowShrink` 0).
+- **Inércia:** a inclinação lateral do líder segue o volante com atraso (`CrowdLeader.LeanSharpness` 5/s): entra tarde e
+  demora a sair. A multidão já segue o líder com atraso pelo próprio enxame do kit.
+- **Gigante e comemoração:** a dança do gigante fica plantada (balanço e gingado, sem sair do chão); o golpe final é um bote
+  baixo (`VictoryShowcase.BlowArc` 0,22 da altura; antes 0,45) e a volta é andando (antes, um segundo pulo).
+- **Não feito:** pó nos passos do líder. Com o que há hoje sairia um disco chapado no chão (o shader de sombra não tem
+  borda macia nem transparência por instância); fica para quando houver um efeito de partícula próprio.
+- **Sem mudança no kit:** tudo é dado e código do jogo.
+
+## 2026-12-02 — D48 — Como destacar o líder sem a borda amarela — **PENDENTE (usuário)**
+
+**Contexto:** o líder é um Bibopzi maior (1,9x a 2,6x) à frente da multidão. Hoje leva uma borda amarela em volta, que o
+usuário achou simplista. As alternativas estão no jogo como opção (`LeaderMark`), a borda amarela continua padrão até a
+escolha. Imagem lado a lado, câmara do jogo, mundo 1, 300 robôs: `docs/art/d48/lider-destaque.png`.
+
+- **A — linha de tinta escura.** A mesma borda, na cor escura do guia de estilo e 50% mais grossa: vira peso de traço, não
+  uma segunda cor. Custo de GPU: igual ao de hoje. Risco: em pistas escuras (mundos futuros) a linha some; continua sendo
+  uma borda.
+- **B — anel no chão na cor da equipa.** Sem borda; um anel largo no chão sob o líder, como o marcador de jogador de jogos
+  de ação. Custo de GPU: menor que hoje (sai a borda, que lê a textura 9 vezes por pixel; entra uma faixa de cor chapada).
+  Risco: a multidão cobre a parte de trás do anel; com pintura parecida com a pista o anel perde contraste.
+- **C — só o tamanho.** Sem borda e sem anel. Custo de GPU: o menor. Risco: com 300 robôs em volta o líder pode se perder
+  (hoje ele fica à frente e é 2,6x maior, o que ajuda).
+- **Recomendação da sessão:** B, e C como plano B. Visor ou núcleo do peito brilhando ficou de fora desta rodada: pede
+  redesenhar a folha de figurinhas do líder (arte), não só código.
+- **Gate:** as três custam o mesmo ou menos que hoje; o gate 3x confirma depois da escolha.

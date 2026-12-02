@@ -328,7 +328,7 @@ namespace Claybreak
             {
                 float k = leap / BlowLeap;
                 Vector3 at = Vector3.Lerp(giantGround, target, k * k);
-                at.y += Mathf.Sin(Mathf.PI * k) * GiantHeight * 0.45f;
+                at.y += Mathf.Sin(Mathf.PI * k) * GiantHeight * BlowArc;
                 leader.Stage(at, giantScale, 0f, 0f);
                 return;
             }
@@ -341,7 +341,7 @@ namespace Claybreak
 
             float back = Mathf.Clamp01((leap - BlowLeap) / BlowReturn);
             Vector3 place = Vector3.Lerp(target, giantGround, Mathf.SmoothStep(0f, 1f, back));
-            place.y += Mathf.Sin(Mathf.PI * back) * GiantHeight * 0.3f;
+            // The way back is walked, feet on the ground (2026-12-02: nothing bouncy left; before, a second hop).
             leader.Stage(place, giantScale, back < 0.4f ? 0f : FacingCamera, back >= 1f ? 1f : 0f);
         }
 
@@ -376,6 +376,12 @@ namespace Claybreak
                 motions[i] = ToonInstanceMotion.Pack(face.Cell, PieceRestPhase, 0f, 0f);
             }
         }
+
+        /// <summary>
+        /// The top of the giant's leap at the target, in giant heights: a low, heavy lunge (2026-12-02, user: "robô é algo
+        /// pesado e não saltitante"; before 0.45).
+        /// </summary>
+        public const float BlowArc = 0.22f;
 
         /// <summary>D41.1: the hop phase a flying piece is held at: |sin| = 0.5, the hands in their middle place.</summary>
         public const float PieceRestPhase = math.PI / 6f;

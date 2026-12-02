@@ -167,7 +167,7 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] Perfil `ui-effect` (v3): v3: unlit UI and effects (RT-6v3.8/3.10). Sem shader ainda.
 
 - [ ] **Unit** usa só: CrowdToon (vinyl), CrowdShadow (contact-shadow), CrowdSticker (sticker).
-- [ ] **Leader** usa só: LeaderOutline (leader-outline), LeaderStickerOutline (sticker), LeaderSticker (sticker).
+- [ ] **Leader** usa só: LeaderRing (contact-shadow), LeaderOutline (leader-outline), LeaderStickerOutline (sticker), LeaderSticker (sticker).
 - [ ] **Enemy** usa só: Iron (enemy), IronWarm (enemy), Soot (enemy), Steel (enemy), Wall (enemy), ShieldCore (enemy), ShieldDome (unlit-overlay), Danger (unlit-overlay).
 - [ ] **Tower** usa só: ScrapVault (sticker), ScrapPress (sticker), ScrapCrane (sticker), ScrapFurnace (sticker), ScrapFreezer (sticker), Stone (structure), StoneDark (structure), StoneLight (structure), StoneWarm (structure), Wood (structure), Banner (structure), Terracotta (structure), ClayDark (structure), Moss (structure), Bone (structure), Health (structure), Glow (structure), GlowHot (structure), WoodDark (structure), Thatch (structure), Lantern (structure), Brick (structure), Frost (structure), Basalt (structure), Ice (structure).
 - [ ] **Boss** usa só: ScrapRei1 (sticker), ScrapRei2 (sticker), ScrapRei3 (sticker), ScrapRei4 (sticker).

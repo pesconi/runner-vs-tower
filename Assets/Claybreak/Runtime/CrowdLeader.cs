@@ -24,8 +24,35 @@ namespace Claybreak
     /// flashing white, as the smooth giant of a victory or alone and sad at a defeat; the run's placement waits until
     /// <see cref="Unstage"/>.
     /// </summary>
+    /// <summary>
+    /// How the leader is told from its crowd besides its size (user, 2026-12-02: the gold rim "faz parecer bem simplístico";
+    /// the alternatives are drawn side by side for the choice, the rim stays the default until it is made).
+    /// </summary>
+    public enum LeaderMark
+    {
+        /// <summary>The rim in a color of its own (gold, cyan on a gold-like crowd): the look until now.</summary>
+        GoldRim,
+        /// <summary>The same rim in the style guide's dark ink: a heavier line of the drawing, no second color.</summary>
+        InkLine,
+        /// <summary>No rim: a light ring on the ground under the leader.</summary>
+        GroundRing,
+        /// <summary>No rim, no ring: the size alone.</summary>
+        SizeOnly,
+    }
+
     public sealed class CrowdLeader : MonoBehaviour
     {
+        /// <summary>
+        /// How fast the sideways lean follows the steering (1/s): the lean comes in late and lingers after the leader stops,
+        /// the weight of a robot (user, 2026-12-02: "robô é algo pesado e não saltitante").
+        /// </summary>
+        public const float LeanSharpness = 5f;
+
+        /// <summary>How opaque the ground ring is (<see cref="LeaderMark.GroundRing"/>).</summary>
+        public const float RingOpacity = 0.9f;
+
+        private static readonly int RingColor = Shader.PropertyToID("_ShadowColor");
+
         /// <summary>
         /// The leader's size against a crowd unit with a small army: 1.6× with the crown (RT-6t.13), 1.9× without it
         /// (universo-bibopzi), so the size alone keeps it apart from the front row. D40: bigger armies step it up
@@ -80,11 +107,17 @@ namespace Claybreak
         [SerializeField] private Mesh shadowMesh;
         [Tooltip("Claybreak/LeaderOutline with the instances keyword and the body material's layout (animated or not).")]
         [SerializeField] private Material outlineMaterial;
+        [SerializeField] private LeaderMark mark = LeaderMark.GoldRim;
+        [Tooltip("StudioKit/BlobShadowInstanced in a light color, with the body material's layout (the ring of LeaderMark.GroundRing).")]
+        [SerializeField] private Material ringMaterial;
+        [SerializeField] private Mesh ringMesh;
         [SerializeField] private SwarmMotionSettings motion = SwarmMotionSettings.Default;
         [SerializeField] private SwarmAnimationSettings unitAnimation = SwarmAnimationSettings.Default;
 
         private ToonInstanceDraw bodyDraw;
         private ToonInstanceDraw outlineDraw;
+        private ToonInstanceDraw ringDraw;
+        private float lean;
         private NativeArray<ToonInstance> body;
         private NativeArray<ToonInstance> outline;
         private NativeArray<float4> bodyMotion;
@@ -103,6 +136,16 @@ namespace Claybreak
         private float stageScale = Scale;
         private float stageYaw;
         private float stageDance;
+
+        /// <summary>How the leader is marked now (<see cref="LeaderMark"/>).</summary>
+        public LeaderMark Mark
+        {
+            get => mark;
+            set => mark = value;
+        }
+
+        /// <summary>The sideways lean drawn now (radians): the steering's, late (<see cref="LeanSharpness"/>).</summary>
+        public float Lean => lean;
 
         /// <summary>The hop the leader draws with now (the worn shape's, RT-6t.20).</summary>
         public SwarmMotionSettings Motion => motion;
@@ -216,6 +259,7 @@ namespace Claybreak
             ground = position;
             if (snap || !placed)
             {
+                lean = 0f;
                 lastX = position.x;
                 placed = true;
             }
@@ -245,8 +289,10 @@ namespace Claybreak
         {
             bodyDraw?.Dispose();
             outlineDraw?.Dispose();
+            ringDraw?.Dispose();
             bodyDraw = null;
             outlineDraw = null;
+            ringDraw = null;
             if (body.IsCreated)
             {
                 body.Dispose();
@@ -276,11 +322,12 @@ namespace Claybreak
                 return;
             }
 
-            if (bodyDraw.Stale || outlineDraw.Stale)
+            if (bodyDraw.Stale || outlineDraw.Stale || (ringDraw != null && ringDraw.Stale))
             {
                 // A route was forced (tests, measurement builds): the other route's draws.
                 bodyDraw.Dispose();
                 outlineDraw.Dispose();
+                ringDraw?.Dispose();
                 CreateDraws();
             }
 
@@ -295,7 +342,8 @@ namespace Claybreak
             float acrossSpeed = (ground.x - lastX) / deltaTime;
             lastX = ground.x;
             float scale = CurrentScale;
-            Compose(Time.time, acrossSpeed, scale);
+            lean = JungleDegree.StudioKit.Swarm.SwarmCameraMath.Smooth(lean, SwarmAnimation.Tilt(acrossSpeed, unitAnimation), LeanSharpness, deltaTime);
+            Compose(Time.time, lean, scale);
             bodyDraw.Upload(body, bodyMotion, 1);
             float extent = unitHeight * scale;
             var drawBounds = new Bounds(ground + new Vector3(0f, extent, 0f), new Vector3(extent + 3f, extent * 2f + 2f, extent + 3f));
@@ -307,10 +355,29 @@ namespace Claybreak
                 calls++;
             }
 
-            if (outlineMesh != null)
+            if (outlineMesh != null && (mark == LeaderMark.GoldRim || mark == LeaderMark.InkLine))
             {
                 outlineDraw.Upload(outline, bodyMotion, 1);
                 outlineDraw.Draw(outlineMesh, 1, drawBounds);
+                calls++;
+            }
+
+            if (mark == LeaderMark.GroundRing && ringDraw != null && !staged)
+            {
+                // The body's own instance: the ring stands under the feet at the leader's size.
+                if (ringDraw.Layout == ToonInstanceLayout.Animated)
+                {
+                    ringDraw.Upload(body, bodyMotion, 1);
+                }
+                else
+                {
+                    ringDraw.Upload(body, 1);
+                }
+
+                // The team's color (the crowd's paint): a white ring would vanish on a light track.
+                Color team = swarm.Tint.linear;
+                ringDraw.SetVector(RingColor, new Vector4(team.r, team.g, team.b, RingOpacity));
+                ringDraw.Draw(ringMesh, 1, drawBounds);
                 calls++;
             }
 
@@ -319,14 +386,13 @@ namespace Claybreak
 
         // Body: the unit's bounce, squash, lean and tilt at the leader's scale; outline: the same transform and motion, its own
         // color as the tint (the shader pushes the hull out on screen).
-        private void Compose(float time, float acrossSpeed, float scale)
+        private void Compose(float time, float tilt, float scale)
         {
             float bounce = SwarmMotion.Bounce(time, 0f, motion.Frequency);
             float sy = SwarmMotion.ScaleY(time, 0f, motion);
             SwarmExpression face = swarm.Expression;
             bodyMotion[0] = ToonInstanceMotion.Hop(face.Cell, time, 0f, motion.Frequency, face.HandsOpen);
             float sxz = SwarmMotion.SquashXZ(sy);
-            float tilt = SwarmAnimation.Tilt(acrossSpeed, unitAnimation);
             Color skin = Color.Lerp(swarm.Tint, Color.white, Mathf.Clamp01(Flash)).linear;
             var instance = new ToonInstance
             {
@@ -352,7 +418,7 @@ namespace Claybreak
 
             body[0] = instance;
 
-            outlineColor = OutlineColorFor(swarm.Tint);
+            outlineColor = mark == LeaderMark.InkLine ? UiColors.Ink : OutlineColorFor(swarm.Tint);
             Color accent = outlineColor.linear;
             instance.Tint = new float4(accent.r, accent.g, accent.b, 0f);
             outline[0] = instance;
@@ -375,6 +441,7 @@ namespace Claybreak
             int layer = swarm.gameObject.layer;
             bodyDraw = new ToonInstanceDraw(bodyMaterial, shadowMaterial, 1, layer);
             outlineDraw = new ToonInstanceDraw(outlineMaterial, null, 1, layer);
+            ringDraw = ringMaterial != null && ringMesh != null ? new ToonInstanceDraw(ringMaterial, null, 1, layer) : null;
         }
     }
 }

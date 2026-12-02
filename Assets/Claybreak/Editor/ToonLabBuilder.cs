@@ -32,6 +32,7 @@ namespace Claybreak.Editor
         public const string GroundPath = GeneratedFolder + "/LabGround.asset";
         public const string SwarmMaterialPath = UnitShapeAssets.Folder + "/CrowdToon.mat";
         public const string StaticMaterialPath = GeneratedFolder + "/ToonLitStatic.mat";
+        public const string ShadowShaderName = "StudioKit/BlobShadowInstanced";
         public const string ShadowMaterialPath = UnitShapeAssets.Folder + "/CrowdShadow.mat";
         public const string LookPath = Root + "/ToonLookPastel.asset";
         public const string CameraProfilePath = Root + "/SwarmCameraLab.asset";
@@ -70,7 +71,7 @@ namespace Claybreak.Editor
                 material.DisableKeyword(ToonShaderIds.InstancesKeyword);
                 material.SetColor(ToonShaderIds.TintColor, Color.white);
             });
-            SaveMaterial(ShadowMaterialPath, Find("StudioKit/BlobShadowInstanced"), material =>
+            SaveMaterial(ShadowMaterialPath, Find(ShadowShaderName), material =>
             {
                 material.SetColor("_ShadowColor", new Color(0x2b / 255f, 0x22 / 255f, 0x33 / 255f, 0.18f));
                 material.enableInstancing = true;
