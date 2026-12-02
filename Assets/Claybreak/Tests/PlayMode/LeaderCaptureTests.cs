@@ -83,7 +83,7 @@ namespace Claybreak.Tests
             sheet.Put(column, 0, shot.Panel);
             CrowdLeader leader = flow.Crowd.Leader;
             Debug.Log($"[LeaderCapture] {label} state={flow.State} army={flow.Crowd.Army} leader=({leader.Ground.x:0.0}, {leader.Ground.z:0.0}) "
-                + $"formation z={flow.Crowd.FormationCenter.z:0.0} outline={leader.OutlineColor} draws={leader.DrawCalls}");
+                + $"formation z={flow.Crowd.FormationCenter.z:0.0} body={leader.BodyColor} draws={leader.DrawCalls}");
         }
 
         private static IEnumerator WaitFor(Func<bool> condition, float seconds)

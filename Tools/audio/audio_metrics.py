@@ -46,6 +46,8 @@ EVENTS = {
     "ButtonBack": "voltar (tique grave)",
     "CueNumberPop": "número do portão bom pulando",
     "CueKeyWind": "chave de corda girando ao começar a fase",
+    "CueDock": "peça do Gigabolt encaixando (clunk)",
+    "CueDockHeavy": "cabeça do Gigabolt encaixando e pisão do gigante (clunk forte)",
     "MenuLoop": "música do menu (motivo em dó maior)",
     "RunLoop": "música do mundo 1",
     "RunLoopW2": "música do mundo 2 (lá menor)",

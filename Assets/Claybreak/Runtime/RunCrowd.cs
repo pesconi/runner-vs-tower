@@ -201,7 +201,7 @@ namespace Claybreak
         {
             swarm.SetUnitMesh(shape.mesh);
             SwarmMotionBridge.Apply(swarm, shape.motion);
-            leader.UseShape(shape.motion, shape.leaderMesh, shape.leaderOutline);
+            leader.UseShape(shape.motion, shape.leaderMesh);
         }
 
         /// <summary>Shakes the run camera (a bad gate).</summary>

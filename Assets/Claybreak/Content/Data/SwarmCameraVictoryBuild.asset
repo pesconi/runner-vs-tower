@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 007be8353124d494696351373a19c8a8, type: 3}
   m_Name: SwarmCameraVictoryBuild
   m_EditorClassIdentifier: JungleDegree.StudioKit.Swarm::JungleDegree.StudioKit.Swarm.SwarmCameraShot
-  Offset: {x: 0, y: 4.5, z: -12}
+  Offset: {x: 0, y: 0, z: 0}
   Focus: 1
-  VerticalFov: 50
-  BlendSeconds: 0.7
+  VerticalFov: 60
+  BlendSeconds: 0.45

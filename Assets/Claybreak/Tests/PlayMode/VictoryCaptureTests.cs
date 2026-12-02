@@ -42,7 +42,7 @@ namespace Claybreak.Tests
             Camera view = crowd.CameraRig.GetComponent<Camera>();
             using var shot = capture ? new ShapeSkinCaptureTests.Shot(view, Width, Height) : null;
             using var tiers = capture ? new ShapeSkinCaptureTests.Sheet(3, 1, Width, Height) : null;
-            using var build = capture ? new ShapeSkinCaptureTests.Sheet(6, 1, Width, Height) : null;
+            using var build = capture ? new ShapeSkinCaptureTests.Sheet(9, 1, Width, Height) : null;
 
             yield return new WaitForSeconds(1f);
             Assert.AreEqual(CrowdLeader.Scale, crowd.Leader.TargetScale, 1e-4f, "a small army: the run size");
@@ -58,7 +58,7 @@ namespace Claybreak.Tests
 
             yield return WaitFor(() => flow.State == FlowState.Assault, 60f);
             Assert.AreEqual(FlowState.Assault, flow.State, "the run never reached the firing line");
-            crowd.SetArmy(90);
+            crowd.SetArmy(crowd.MaximumArmy);
             yield return new WaitForSeconds(1.2f);
             int survivors = crowd.Army + flow.Field.InFlight;
             flow.EditorEndLevel(true);
@@ -73,12 +73,14 @@ namespace Claybreak.Tests
                 StoreCaptureTestsUi.OnCamera(view);
             }
 
-            float[] moments = { 0.55f, 1.0f, 1.55f, 2.1f, 2.45f, 3.6f };
-            string[] labels = { "launch", "half", "built", "flash", "giant", "result" };
-            float start = Time.time;
+            // D49: the call, the six parts, the legs, the torso, the arms, the head, the flash, the pose, the result card.
+            float[] moments = { 0.3f, 0.85f, 1.3f, 1.85f, 2.4f, 3.1f, 3.4f, 3.9f, 5.2f };
+            string[] labels = { "call", "parts", "legs", "torso", "arms", "head", "flash", "pose", "result" };
+            int[] docked = { 0, 0, 0, 2, 3, 5, 6, 6, 6 };
             for (int i = 0; i < moments.Length; i++)
             {
-                yield return WaitFor(() => Time.time - start >= moments[i], 10f);
+                yield return WaitFor(() => showcase.Time >= moments[i], 10f);
+                Assert.GreaterOrEqual(showcase.Docked, docked[i], $"parts docked at {labels[i]}");
                 yield return Take(shot, build, i, labels[i], flow);
             }
 

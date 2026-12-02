@@ -167,7 +167,7 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] Perfil `ui-effect` (v3): v3: unlit UI and effects (RT-6v3.8/3.10). Sem shader ainda.
 
 - [ ] **Unit** usa só: CrowdToon (vinyl), CrowdShadow (contact-shadow), CrowdSticker (sticker).
-- [ ] **Leader** usa só: LeaderRing (contact-shadow), LeaderOutline (leader-outline), LeaderStickerOutline (sticker), LeaderSticker (sticker).
+- [ ] **Leader** usa só: LeaderOutline (leader-outline), LeaderStickerOutline (sticker), LeaderSticker (sticker).
 - [ ] **Enemy** usa só: Iron (enemy), IronWarm (enemy), Soot (enemy), Steel (enemy), Wall (enemy), ShieldCore (enemy), ShieldDome (unlit-overlay), Danger (unlit-overlay).
 - [ ] **Tower** usa só: ScrapVault (sticker), ScrapPress (sticker), ScrapCrane (sticker), ScrapFurnace (sticker), ScrapFreezer (sticker), Stone (structure), StoneDark (structure), StoneLight (structure), StoneWarm (structure), Wood (structure), Banner (structure), Terracotta (structure), ClayDark (structure), Moss (structure), Bone (structure), Health (structure), Glow (structure), GlowHot (structure), WoodDark (structure), Thatch (structure), Lantern (structure), Brick (structure), Frost (structure), Basalt (structure), Ice (structure).
 - [ ] **Boss** usa só: ScrapRei1 (sticker), ScrapRei2 (sticker), ScrapRei3 (sticker), ScrapRei4 (sticker).
@@ -175,7 +175,7 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] **Obstacle** usa só: ObstacleToon (enemy).
 - [ ] **Floor** usa só: GroundToon (matte-plastic), Line (matte-plastic), StripedTrack (track), LaneMarker (unlit-overlay), RailsOutline (ink-outline).
 - [ ] **Scenery** usa só: PropsToon (matte-plastic), PropsOutline (ink-outline), SkyGradient (sky).
-- [ ] **Effect** usa só: Shadow (legacy-translucent), Baloo2 Float (legacy-text).
+- [ ] **Effect** usa só: Shadow (legacy-translucent), GigaboltPart (unlit-overlay), Baloo2 Float (legacy-text).
 - [ ] **Screen** usa só: Baloo2 Counter (legacy-text), Baloo2 Ink (legacy-text), Baloo2 Ui (legacy-text), Baloo2-ExtraBold SDF (legacy-text), GameIcons (legacy-text), Baloo2-ExtraBold (legacy-ui-text).
 
 ## Efeitos (limite de ativos ao mesmo tempo)
@@ -228,6 +228,8 @@ Atlas de 8 células; base = fica até outra base; reação aparece sobre base e 
 - [ ] `CueTowerHit`: cue TowerHit; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueKeyWind`: cue KeyWind: the wind-up key turns as a level starts; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueNumberPop`: cue NumberPop: the number of a good gate jumps; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `CueDock`: cue Dock: a part of the giant snaps into place (D49); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `CueDockHeavy`: cue DockHeavy: the giant's head snaps in, and its stomp (D49); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `MenuLoop`: music: menus (the motif in C major, marimba and bell); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
 - [ ] `RunLoop`: music: run and assault, world 1 (C major, 124 BPM, bell lead); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
 - [ ] `RunLoopW2`: music: run and assault, world 2 (A minor, 132 BPM, pluck lead); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.

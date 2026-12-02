@@ -1034,9 +1034,6 @@ MonoBehaviour:
   - material: CrowdShadow
     styleClass: 0
     profile: contact-shadow
-  - material: LeaderRing
-    styleClass: 1
-    profile: contact-shadow
   - material: LeaderOutline
     styleClass: 1
     profile: leader-outline
@@ -1220,6 +1217,9 @@ MonoBehaviour:
   - material: Shadow
     styleClass: 9
     profile: legacy-translucent
+  - material: GigaboltPart
+    styleClass: 9
+    profile: unlit-overlay
   - material: Baloo2 Float
     styleClass: 9
     profile: legacy-text
@@ -1431,6 +1431,22 @@ MonoBehaviour:
     maxSeconds: 1.5
   - clip: CueNumberPop
     playedBy: 'cue NumberPop: the number of a good gate jumps'
+    peakDb: -1
+    peakToleranceDb: 1.5
+    loudnessDb: -15
+    loudnessToleranceDb: 5
+    minSeconds: 0.05
+    maxSeconds: 1.5
+  - clip: CueDock
+    playedBy: 'cue Dock: a part of the giant snaps into place (D49)'
+    peakDb: -1
+    peakToleranceDb: 1.5
+    loudnessDb: -15
+    loudnessToleranceDb: 5
+    minSeconds: 0.05
+    maxSeconds: 1.5
+  - clip: CueDockHeavy
+    playedBy: 'cue DockHeavy: the giant''s head snaps in, and its stomp (D49)'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15

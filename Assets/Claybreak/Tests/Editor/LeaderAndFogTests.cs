@@ -98,9 +98,9 @@ namespace Claybreak.Tests
         }
 
         [Test]
-        public void TheOutlineStandsOutAgainstEveryCrowdColor()
+        public void TheCaptainStandsOutAgainstEveryCrowdColor()
         {
-            // Every world's crowd color and every paid skin: the rim is gold or cyan, and never close to the units around it.
+            // Every world's crowd color and every paid skin: the captain's body is slate, or gold on a dark crowd, never close to the units around it.
             var crowds = new System.Collections.Generic.List<Color>();
             foreach (PaletteDefinition palette in PaletteContent.Palettes)
             {
@@ -114,13 +114,15 @@ namespace Claybreak.Tests
 
             foreach (Color crowd in crowds)
             {
-                Color rim = CrowdLeader.OutlineColorFor(crowd);
-                Assert.That(rim == CrowdLeader.OutlineGold || rim == CrowdLeader.OutlineCyan);
-                Vector3 gap = new Vector3(rim.r - crowd.r, rim.g - crowd.g, rim.b - crowd.b);
-                Assert.GreaterOrEqual(gap.sqrMagnitude, CrowdLeader.GoldClearance, $"the rim melts into the crowd {crowd}");
+                Color body = CrowdLeader.CaptainColorFor(crowd);
+                Assert.That(body == CrowdLeader.CaptainGold || body == CrowdLeader.CaptainSlate);
+                Vector3 gap = new Vector3(body.r - crowd.r, body.g - crowd.g, body.b - crowd.b);
+                Assert.GreaterOrEqual(gap.sqrMagnitude, CrowdLeader.PaintClearance, $"the captain melts into the crowd {crowd}");
             }
 
-            Assert.AreEqual(CrowdLeader.OutlineGold, CrowdLeader.OutlineColorFor(Hex("#ff2e9a")), "the pink world keeps the gold");
+            Assert.AreEqual(CrowdLeader.CaptainSlate, CrowdLeader.CaptainColorFor(Hex("#ff2e9a")), "the pink world keeps the slate captain");
+            Assert.AreEqual(CrowdLeader.CaptainGold, CrowdLeader.CaptainColorFor(Hex("#3b2f4a")), "a dark crowd gets the gold captain");
+            Assert.AreEqual(CrowdLeader.CaptainSlate, CrowdLeader.CaptainColorFor(Hex("#ffc61f"), CrowdLeader.CaptainGold), "a paint near the crowd falls back to the slate");
         }
 
         private static Color Hex(string hex)

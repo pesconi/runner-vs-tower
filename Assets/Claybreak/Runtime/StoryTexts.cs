@@ -12,6 +12,9 @@ namespace Claybreak
         /// <summary>The captions of the opening's panels, in order (null = a panel without words).</summary>
         public static readonly string[] OpeningCaptions = { null, "SCRAP KING!", "GET THEM BACK!" };
 
+        /// <summary>D49 (user, 2026-12-02): the title as the giant strikes its pose.</summary>
+        public const string GiantPose = "GIGA!";
+
         /// <summary>Result card, the title of a victory over a machine, and over the Scrap King (a world's boss).</summary>
         public const string MachineDown = "MACHINE DOWN!", KingDown = "KING DOWN!";
 

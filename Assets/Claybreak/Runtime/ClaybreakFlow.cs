@@ -1171,12 +1171,9 @@ namespace Claybreak
                         break;
                     }
 
-                    // D42.4: a tap ends the short victory show at once (the full one, first time and bosses, plays through).
-                    if (!resultShown && state == FlowState.Won && showcase.Building && showcase.Short && stateTime > 0.25f
-                        && PointerInput.WasPressedThisFrame)
+                    if (!resultShown && state == FlowState.Won && showcase.Building)
                     {
-                        showcase.Skip();
-                        stateTime = ResultDelay;
+                        FollowVictoryShow();
                     }
 
                     if (!resultShown && stateTime >= ResultDelay)
@@ -1494,12 +1491,14 @@ namespace Claybreak
             {
                 fitting = true;
                 fittingCamera.enabled = true;
+                crowd.Leader.Captain = false; // the fitting room shows the paint tried on, not the captain's own
                 crowd.Leader.Stage(FittingRoom.Spot, FittingRoom.Scale, Time.time * FittingRoom.Spin, 0.3f);
             }
             else if (fitting)
             {
                 fitting = false;
                 fittingCamera.enabled = false;
+                crowd.Leader.Captain = true;
                 crowd.Leader.Unstage();
             }
         }
@@ -1607,13 +1606,47 @@ namespace Claybreak
         {
             Vector3 ground = new Vector3(track.bounds.center.x, track.bounds.max.y, activeLevel.FiringLineZ + VictoryShowcase.GiantAhead);
             // D42.4 (D43 X): the full show the first time on this device and at every boss; short and skippable otherwise.
-            bool brief = !activeLevel.IsBoss && !VictoryShowcase.Unseen && !deviceGate;
+            // D49: afterwards the same choreography in three beats, and a tap skips either.
+            bool seen = !VictoryShowcase.Unseen && !deviceGate;
+            bool brief = seen && !activeLevel.IsBoss;
 #if UNITY_EDITOR
             brief = brief && EditorShortensVictory; // the Editor and its tests play the full show unless asked
+            seen = seen && EditorShortensVictory;
 #endif
-            showcase.Build(ground, brief);
-            crowd.FrameWithCamera(victoryBuildShot, ground, ground + Vector3.up * (showcase.GiantHeight * 0.55f));
+            showcase.Build(ground, brief, seen);
+            victoryShot = showcase.Shot;
+            victoryTitled = false;
+            showcase.ShotPose(victoryShot, out Vector3 from, out Vector3 at);
+            crowd.FrameWithCamera(victoryBuildShot, from, at);
         }
+
+        // D49: the show's camera goes from one of its shots to the next, its title shows at the pose, and a tap ends it
+        // once the full show was seen on this device (the first time it plays through).
+        private void FollowVictoryShow()
+        {
+            if (showcase.Skippable && PointerInput.WasPressedThisFrame)
+            {
+                showcase.Skip();
+                stateTime = ResultDelay;
+                return;
+            }
+
+            if (showcase.Shot != victoryShot)
+            {
+                victoryShot = showcase.Shot;
+                showcase.ShotPose(victoryShot, out Vector3 from, out Vector3 at);
+                crowd.FrameWithCamera(victoryBuildShot, from, at);
+            }
+
+            if (showcase.Posed && !victoryTitled)
+            {
+                victoryTitled = true;
+                hud.Banner(StoryTexts.GiantPose);
+            }
+        }
+
+        private int victoryShot;
+        private bool victoryTitled;
 
         // D40: a result framing: the camera's shot from `ground`, looking low enough that `ground` sits at
         // ResultGroundFromTop of the screen (the card below it).

@@ -179,7 +179,8 @@ namespace Claybreak.Editor
             // D40: the end-of-level framings, data from here (rewritten on every build). Focus 1: the flow gives the point
             // looked at. The build looks at the giant's middle from 12 m back; the result shots keep the giant (up to 6x a
             // unit, ~4.7 m) or the sad leader on the top quarter of the screen, above the result card (tall phones included).
-            WriteShot(VictoryBuildShotPath, new Vector3(0f, 4.5f, -12f), 50f, 0.7f);
+            // D49: the show's camera stands where the showcase says (the anchor is the camera's place), blending between its shots.
+            WriteShot(VictoryBuildShotPath, Vector3.zero, VictoryShowcase.ResultFov, 0.45f);
             WriteShot(VictoryResultShotPath, new Vector3(0f, VictoryShowcase.ResultCameraHeight, -VictoryShowcase.ResultCameraBack),
                 VictoryShowcase.ResultFov, 0.6f);
             WriteShot(DefeatShotPath, new Vector3(0f, VictoryShowcase.DefeatCameraHeight, -VictoryShowcase.DefeatCameraBack),
@@ -322,6 +323,8 @@ namespace Claybreak.Editor
             SetRef(showcase, "field", field);
             SetRef(showcase, "tower", tower);
             SetRef(showcase, "bodyMaterial", Load<Material>(StickerArt.MaterialPath));
+            SetRef(showcase, "plateMaterial", Load<Material>(StickerArt.PartMaterialPath));
+            SetRef(showcase, "plateMesh", Resources.GetBuiltinResource<Mesh>("Quad.fbx"));
             SetRef(flow, "showcase", showcase);
             SetRef(flow, "victoryBuildShot", Load<SwarmCameraShot>(VictoryBuildShotPath));
             SetRef(flow, "victoryResultShot", Load<SwarmCameraShot>(VictoryResultShotPath));
@@ -391,9 +394,7 @@ namespace Claybreak.Editor
             leaderSo.FindProperty("bodyMaterial").objectReferenceValue = Load<Material>(StickerArt.LeaderMaterialPath); // D42.7: the sharper sheet
             leaderSo.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             leaderSo.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
-            leaderSo.FindProperty("outlineMaterial").objectReferenceValue = Load<Material>(StickerArt.OutlineMaterialPath);
-            leaderSo.FindProperty("ringMaterial").objectReferenceValue = Load<Material>(StickerArt.RingMaterialPath);
-            leaderSo.FindProperty("ringMesh").objectReferenceValue = Load<Mesh>(StickerArt.RingMeshPath);
+            leaderSo.FindProperty("captainPaint").colorValue = CrowdLeader.CaptainSlate; // D48 = C: no rim, the captain's own paint
             // It bounces and leans like the crowd: the swarm's own motion and animation settings, copied.
             leaderSo.CopyFromSerializedProperty(so.FindProperty("motion"));
             leaderSo.CopyFromSerializedProperty(so.FindProperty("unitAnimation"));

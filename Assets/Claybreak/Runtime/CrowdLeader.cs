@@ -11,35 +11,19 @@ namespace Claybreak
     /// The crowd's leader (RT-6t.13, user decision 2026-11-22): one unit of the crowd's shape and color, <see cref="Scale"/>
     /// times bigger, drawn at the front of the formation. Since universo-bibopzi (2026-11-29, user's direction: "ao invés do
     /// player ter uma coroa, talvez só por ele ser maior, talvez ter um contorno diferente") it wears no crown: it is told from
-    /// the crowd by its size and an outline in a color of its own (<see cref="OutlineColorFor"/>), an inverted hull of its own mesh (shader
-    /// <c>Claybreak/LeaderOutline</c>, constant thickness on screen). Everything is drawn through the crowd's instanced
-    /// pipeline (<see cref="ToonInstanceDraw"/>: one instance for the body and its blob shadow, one for the outline), so
+    /// the crowd by its size and, since D48 = C (2026-12-02), by the captain's own body paint with the team's color on its trim
+    /// (<see cref="CaptainColorFor(Color)"/>; before, a rim in gold). Everything is drawn through the crowd's instanced
+    /// pipeline (<see cref="ToonInstanceDraw"/>: one instance for the body and its blob shadow), so
     /// there is no object per unit and nothing is created while playing. It bounces and leans like the units
     /// (<see cref="SwarmMotion"/>, <see cref="SwarmAnimation"/>). Where it stands is decided by <see cref="RunCrowd"/>
     /// (<see cref="Place"/>); it is not part of the army. RT-6v3.4b: with the crowd's animated material it also sends its
     /// motion vector (hop phase and speed, the crowd's face and hands, <see cref="SwarmRenderer.Expression"/>), so its
-    /// spring, hands, key and face move like the crowd's; the outline gets the same vector and moves with them.
+    /// spring, hands, key and face move like the crowd's.
     /// D40 (user decision 2026-11-29): its size steps up with the army (<see cref="LeaderTiers"/>, eased, <see cref="SetTier"/>),
     /// and the flow can put it on a stage (<see cref="Stage"/>): anywhere, at any size, turned toward the camera, dancing and
     /// flashing white, as the smooth giant of a victory or alone and sad at a defeat; the run's placement waits until
     /// <see cref="Unstage"/>.
     /// </summary>
-    /// <summary>
-    /// How the leader is told from its crowd besides its size (user, 2026-12-02: the gold rim "faz parecer bem simplístico";
-    /// the alternatives are drawn side by side for the choice, the rim stays the default until it is made).
-    /// </summary>
-    public enum LeaderMark
-    {
-        /// <summary>The rim in a color of its own (gold, cyan on a gold-like crowd): the look until now.</summary>
-        GoldRim,
-        /// <summary>The same rim in the style guide's dark ink: a heavier line of the drawing, no second color.</summary>
-        InkLine,
-        /// <summary>No rim: a light ring on the ground under the leader.</summary>
-        GroundRing,
-        /// <summary>No rim, no ring: the size alone.</summary>
-        SizeOnly,
-    }
-
     public sealed class CrowdLeader : MonoBehaviour
     {
         /// <summary>
@@ -47,11 +31,6 @@ namespace Claybreak
         /// the weight of a robot (user, 2026-12-02: "robô é algo pesado e não saltitante").
         /// </summary>
         public const float LeanSharpness = 5f;
-
-        /// <summary>How opaque the ground ring is (<see cref="LeaderMark.GroundRing"/>).</summary>
-        public const float RingOpacity = 0.9f;
-
-        private static readonly int RingColor = Shader.PropertyToID("_ShadowColor");
 
         /// <summary>
         /// The leader's size against a crowd unit with a small army: 1.6× with the crown (RT-6t.13), 1.9× without it
@@ -69,26 +48,32 @@ namespace Claybreak
         /// <summary>D41.1: the staged dance's side rock at full dance (radians, ~6°), with the sway.</summary>
         public const float DanceRock = 0.1f;
 
-        /// <summary>The leader's outline color: a warm gold, apart from every world's track and from most crowd colors.</summary>
-        public static readonly Color OutlineGold = new Color(1f, 0.82f, 0.25f);
-
-        /// <summary>The outline color on a yellowish crowd (gold would melt into it): a light cyan.</summary>
-        public static readonly Color OutlineCyan = new Color(0.45f, 0.95f, 1f);
-
         /// <summary>
-        /// Squared sRGB distance under which a crowd counts as gold-like (orange and lime worlds, the coral and mango skins): the
-        /// pink, violet, blue and teal crowds keep the gold at 0.37 or more.
+        /// D48 = C (user, 2026-12-02: "colocar algo que diferencie o robô chefe, a crowd não precisa necessariamente ser igual
+        /// a ele"): no rim. The leader is the captain: its body in a paint of its own (the dark slate: the user's pick of four, "4"; a white one melts into the pale track), its trim (band, joints,
+        /// antenna) in the team's color, so it belongs to its crowd and is never one of it.
         /// </summary>
-        public const float GoldClearance = 0.3f;
+        public static readonly Color CaptainSlate = new Color(0.29f, 0.25f, 0.36f);
 
-        /// <summary>
-        /// The outline color for a crowd of <paramref name="crowd"/> (sRGB): gold, the leader's own color, unless the crowd is
-        /// gold-like (<see cref="GoldClearance"/>); then cyan, so the rim always stands out against the units around the leader.
-        /// </summary>
-        public static Color OutlineColorFor(Color crowd)
+        /// <summary>The captain's body on a crowd that is itself dark, near the slate: gold.</summary>
+        public static readonly Color CaptainGold = new Color(1f, 0.77f, 0.16f);
+
+        /// <summary>Squared sRGB distance under which a crowd counts as near the captain's paint (it would melt into it).</summary>
+        public const float PaintClearance = 0.12f;
+
+        /// <summary>The captain's body color for a crowd of <paramref name="crowd"/> (sRGB) and a wanted <paramref name="paint"/>.</summary>
+        public static Color CaptainColorFor(Color crowd, Color paint)
         {
-            return Distance(crowd, OutlineGold) >= GoldClearance ? OutlineGold : OutlineCyan;
+            if (Distance(crowd, paint) >= PaintClearance)
+            {
+                return paint;
+            }
+
+            return Distance(crowd, CaptainSlate) >= PaintClearance ? CaptainSlate : CaptainGold;
         }
+
+        /// <summary>The captain's body color for a crowd of <paramref name="crowd"/> (sRGB): slate, gold on a dark crowd.</summary>
+        public static Color CaptainColorFor(Color crowd) => CaptainColorFor(crowd, CaptainSlate);
 
         private static float Distance(Color a, Color b)
         {
@@ -98,6 +83,8 @@ namespace Claybreak
             return r * r + g * g + bl * bl;
         }
 
+        private static readonly int AccentColor = Shader.PropertyToID("_AccentColor");
+
         [Tooltip("The crowd: the leader wears its shape and tint and draws on its layer.")]
         [SerializeField] private SwarmRenderer swarm;
         [Tooltip("StudioKit/ToonVinyl with the instances keyword (the crowd's material).")]
@@ -105,31 +92,24 @@ namespace Claybreak
         [Tooltip("StudioKit/BlobShadowInstanced (the crowd's shadow).")]
         [SerializeField] private Material shadowMaterial;
         [SerializeField] private Mesh shadowMesh;
-        [Tooltip("Claybreak/LeaderOutline with the instances keyword and the body material's layout (animated or not).")]
-        [SerializeField] private Material outlineMaterial;
-        [SerializeField] private LeaderMark mark = LeaderMark.GoldRim;
-        [Tooltip("StudioKit/BlobShadowInstanced in a light color, with the body material's layout (the ring of LeaderMark.GroundRing).")]
-        [SerializeField] private Material ringMaterial;
-        [SerializeField] private Mesh ringMesh;
+        [Tooltip("The captain's body paint (its trim takes the team's color).")]
+        [SerializeField] private Color captainPaint = new Color(1f, 0.96f, 0.9f);
         [SerializeField] private SwarmMotionSettings motion = SwarmMotionSettings.Default;
         [SerializeField] private SwarmAnimationSettings unitAnimation = SwarmAnimationSettings.Default;
 
         private ToonInstanceDraw bodyDraw;
-        private ToonInstanceDraw outlineDraw;
-        private ToonInstanceDraw ringDraw;
         private float lean;
         private NativeArray<ToonInstance> body;
-        private NativeArray<ToonInstance> outline;
         private NativeArray<float4> bodyMotion;
         private bool headless;
         private Vector3 ground;
         private float lastX;
         private bool placed;
-        private Color outlineColor = OutlineGold;
+        private Color bodyColor = Color.white;
+        private Color ownAccent = Color.white;
         private Mesh measuredMesh;
         private float unitHeight = 1f;
         private Mesh leaderMesh;
-        private Mesh outlineMesh;
         private float currentScale = Scale;
         private float targetScale = Scale;
         private bool staged;
@@ -137,12 +117,21 @@ namespace Claybreak
         private float stageYaw;
         private float stageDance;
 
-        /// <summary>How the leader is marked now (<see cref="LeaderMark"/>).</summary>
-        public LeaderMark Mark
+        /// <summary>
+        /// True (the default): the captain's look. False: the crowd's own paint on the leader (the shop's fitting room shows
+        /// a paint on it).
+        /// </summary>
+        public bool Captain { get; set; } = true;
+
+        /// <summary>The captain's body paint (data; <see cref="CaptainColorFor(Color, Color)"/> keeps it apart from the crowd).</summary>
+        public Color CaptainPaint
         {
-            get => mark;
-            set => mark = value;
+            get => captainPaint;
+            set => captainPaint = value;
         }
+
+        /// <summary>The body color drawn last (sRGB, before the flash).</summary>
+        public Color BodyColor => bodyColor;
 
         /// <summary>The sideways lean drawn now (radians): the steering's, late (<see cref="LeanSharpness"/>).</summary>
         public float Lean => lean;
@@ -151,30 +140,22 @@ namespace Claybreak
         public SwarmMotionSettings Motion => motion;
 
         /// <summary>
-        /// The worn shape's hop (RT-6t.20): the leader hops like its crowd. RT-6v3.4a: <paramref name="mesh"/> is the shape's
-        /// detailed level (null = the crowd's mesh); <paramref name="outlineCopy"/> its outline copy (smoothed normals, null =
-        /// no outline: the size still tells the leader apart).
+        /// The worn shape's hop (RT-6t.20): the leader steps like its crowd. RT-6v3.4a: <paramref name="mesh"/> is the shape's
+        /// detailed level (null = the crowd's mesh).
         /// </summary>
-        public void UseShape(in SwarmMotionSettings hop, Mesh mesh, Mesh outlineCopy)
+        public void UseShape(in SwarmMotionSettings hop, Mesh mesh)
         {
             motion = hop;
             leaderMesh = mesh;
-            outlineMesh = outlineCopy;
         }
 
         /// <summary>The mesh the leader draws now: the worn shape's detailed level, or the crowd's.</summary>
         public Mesh BodyMesh => leaderMesh != null ? leaderMesh : swarm.UnitMesh;
 
-        /// <summary>The outline copy drawn now (null = none).</summary>
-        public Mesh OutlineMesh => outlineMesh;
-
         /// <summary>Where the leader stands on the ground now.</summary>
         public Vector3 Ground => ground;
 
-        /// <summary>The outline color drawn last (<see cref="OutlineColorFor"/> of the crowd's tint).</summary>
-        public Color OutlineColor => outlineColor;
-
-        /// <summary>Instanced draws of the last frame (body, shadow, outline).</summary>
+        /// <summary>Instanced draws of the last frame (body, shadow).</summary>
         public int DrawCalls { get; private set; }
 
         /// <summary>The size drawn now against a crowd unit (the step's, eased; the stage's while staged).</summary>
@@ -229,22 +210,17 @@ namespace Claybreak
 
         public string Validate()
         {
-            if (swarm == null || bodyMaterial == null || outlineMaterial == null)
+            if (swarm == null || bodyMaterial == null)
             {
-                return "CrowdLeader needs the crowd, its material and the outline material.";
+                return "CrowdLeader needs the crowd and its material.";
             }
 
-            if (!bodyMaterial.IsKeywordEnabled(ToonShaderIds.InstancesKeyword) || !outlineMaterial.IsKeywordEnabled(ToonShaderIds.InstancesKeyword))
+            if (!bodyMaterial.IsKeywordEnabled(ToonShaderIds.InstancesKeyword))
             {
-                return $"CrowdLeader: the body and outline materials must have {ToonShaderIds.InstancesKeyword} on.";
+                return $"CrowdLeader: the body material must have {ToonShaderIds.InstancesKeyword} on.";
             }
 
-            if (ToonInstanceMotion.LayoutOf(bodyMaterial) != ToonInstanceMotion.LayoutOf(outlineMaterial))
-            {
-                return "CrowdLeader: the outline material must have the body material's instance layout (the animated keyword on both or neither).";
-            }
-
-            return ToonInstanceDraw.ValidateMaterial(bodyMaterial) ?? ToonInstanceDraw.ValidateMaterial(outlineMaterial)
+            return ToonInstanceDraw.ValidateMaterial(bodyMaterial)
                 ?? (shadowMaterial != null ? ToonInstanceDraw.ValidateMaterial(shadowMaterial) : null);
         }
 
@@ -277,7 +253,7 @@ namespace Claybreak
 
             body = new NativeArray<ToonInstance>(1, Allocator.Persistent);
             bodyMotion = new NativeArray<float4>(1, Allocator.Persistent);
-            outline = new NativeArray<ToonInstance>(1, Allocator.Persistent);
+            ownAccent = bodyMaterial.HasProperty(AccentColor) ? bodyMaterial.GetColor(AccentColor) : Color.white;
             headless = SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null;
             if (!headless)
             {
@@ -288,11 +264,7 @@ namespace Claybreak
         private void OnDisable()
         {
             bodyDraw?.Dispose();
-            outlineDraw?.Dispose();
-            ringDraw?.Dispose();
             bodyDraw = null;
-            outlineDraw = null;
-            ringDraw = null;
             if (body.IsCreated)
             {
                 body.Dispose();
@@ -301,11 +273,6 @@ namespace Claybreak
             if (bodyMotion.IsCreated)
             {
                 bodyMotion.Dispose();
-            }
-
-            if (outline.IsCreated)
-            {
-                outline.Dispose();
             }
 
             DrawCalls = 0;
@@ -322,12 +289,10 @@ namespace Claybreak
                 return;
             }
 
-            if (bodyDraw.Stale || outlineDraw.Stale || (ringDraw != null && ringDraw.Stale))
+            if (bodyDraw.Stale)
             {
                 // A route was forced (tests, measurement builds): the other route's draws.
                 bodyDraw.Dispose();
-                outlineDraw.Dispose();
-                ringDraw?.Dispose();
                 CreateDraws();
             }
 
@@ -344,6 +309,9 @@ namespace Claybreak
             float scale = CurrentScale;
             lean = JungleDegree.StudioKit.Swarm.SwarmCameraMath.Smooth(lean, SwarmAnimation.Tilt(acrossSpeed, unitAnimation), LeanSharpness, deltaTime);
             Compose(Time.time, lean, scale);
+            // The captain's trim in the team's color; the crowd's own look keeps the material's trim.
+            Color trim = Captain ? swarm.Tint : ownAccent;
+            bodyDraw.SetVector(AccentColor, new Vector4(trim.r, trim.g, trim.b, 1f));
             bodyDraw.Upload(body, bodyMotion, 1);
             float extent = unitHeight * scale;
             var drawBounds = new Bounds(ground + new Vector3(0f, extent, 0f), new Vector3(extent + 3f, extent * 2f + 2f, extent + 3f));
@@ -355,37 +323,10 @@ namespace Claybreak
                 calls++;
             }
 
-            if (outlineMesh != null && (mark == LeaderMark.GoldRim || mark == LeaderMark.InkLine))
-            {
-                outlineDraw.Upload(outline, bodyMotion, 1);
-                outlineDraw.Draw(outlineMesh, 1, drawBounds);
-                calls++;
-            }
-
-            if (mark == LeaderMark.GroundRing && ringDraw != null && !staged)
-            {
-                // The body's own instance: the ring stands under the feet at the leader's size.
-                if (ringDraw.Layout == ToonInstanceLayout.Animated)
-                {
-                    ringDraw.Upload(body, bodyMotion, 1);
-                }
-                else
-                {
-                    ringDraw.Upload(body, 1);
-                }
-
-                // The team's color (the crowd's paint): a white ring would vanish on a light track.
-                Color team = swarm.Tint.linear;
-                ringDraw.SetVector(RingColor, new Vector4(team.r, team.g, team.b, RingOpacity));
-                ringDraw.Draw(ringMesh, 1, drawBounds);
-                calls++;
-            }
-
             DrawCalls = calls;
         }
 
-        // Body: the unit's bounce, squash, lean and tilt at the leader's scale; outline: the same transform and motion, its own
-        // color as the tint (the shader pushes the hull out on screen).
+        // Body: the unit's stride, squash, lean and tilt at the leader's scale, in the captain's paint.
         private void Compose(float time, float tilt, float scale)
         {
             float bounce = SwarmMotion.Bounce(time, 0f, motion.Frequency);
@@ -393,7 +334,8 @@ namespace Claybreak
             SwarmExpression face = swarm.Expression;
             bodyMotion[0] = ToonInstanceMotion.Hop(face.Cell, time, 0f, motion.Frequency, face.HandsOpen);
             float sxz = SwarmMotion.SquashXZ(sy);
-            Color skin = Color.Lerp(swarm.Tint, Color.white, Mathf.Clamp01(Flash)).linear;
+            bodyColor = Captain ? CaptainColorFor(swarm.Tint, captainPaint) : swarm.Tint;
+            Color skin = Color.Lerp(bodyColor, Color.white, Mathf.Clamp01(Flash)).linear;
             var instance = new ToonInstance
             {
                 Tint = new float4(skin.r, skin.g, skin.b, scale * SwarmAnimation.ShadowScale(bounce, 1f, unitAnimation)),
@@ -417,11 +359,6 @@ namespace Claybreak
             }
 
             body[0] = instance;
-
-            outlineColor = mark == LeaderMark.InkLine ? UiColors.Ink : OutlineColorFor(swarm.Tint);
-            Color accent = outlineColor.linear;
-            instance.Tint = new float4(accent.r, accent.g, accent.b, 0f);
-            outline[0] = instance;
         }
 
         /// <summary>
@@ -440,8 +377,6 @@ namespace Claybreak
         {
             int layer = swarm.gameObject.layer;
             bodyDraw = new ToonInstanceDraw(bodyMaterial, shadowMaterial, 1, layer);
-            outlineDraw = new ToonInstanceDraw(outlineMaterial, null, 1, layer);
-            ringDraw = ringMaterial != null && ringMesh != null ? new ToonInstanceDraw(ringMaterial, null, 1, layer) : null;
         }
     }
 }

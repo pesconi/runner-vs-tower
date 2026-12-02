@@ -49,6 +49,8 @@ estiver nesta lista ou se houver arquivo de áudio sem uso na pasta.
 | `MenuLoop.wav` | música do menu, 96 BPM, 20 s em laço, motivo em dó maior | menus |
 | `CueKeyWind.wav` | chave de corda girando (ticks que desaceleram + clunk) | início de cada fase |
 | `CueNumberPop.wav` | número do portão pulando (pop subindo + sino) | portão bom |
+| `CueDock.wav` | peça grande encaixando (baque grave + anel de lata + tique de trava) | cada peça do Gigabolt que encaixa (D49) |
+| `CueDockHeavy.wav` | encaixe forte (baque mais grave, ronco curto, dois tiques) | cabeça do Gigabolt e pisão do gigante (D49) |
 | `RunLoop.wav` | música do mundo 1: dó maior, 124 BPM, 15 s em laço, líder em sino | corrida e assalto, mundo 1 |
 | `RunLoopW2.wav` | música do mundo 2: lá menor, 132 BPM, 15 s em laço, líder pluck | corrida e assalto, mundo 2 |
 | `RunLoopW3.wav` | música do mundo 3: fá maior, 112 BPM com balanço, 17 s em laço, líder metal | corrida e assalto, mundo 3 |

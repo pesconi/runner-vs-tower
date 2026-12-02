@@ -3433,7 +3433,9 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   borda macia nem transparência por instância); fica para quando houver um efeito de partícula próprio.
 - **Sem mudança no kit:** tudo é dado e código do jogo.
 
-## 2026-12-02 — D48 — Como destacar o líder sem a borda amarela — **PENDENTE (usuário)**
+## 2026-12-02 — D48 — Como destacar o líder sem a borda amarela — **DECIDIDA: C, com ajuste (usuário, 2026-12-02)**
+
+**Resposta do usuário:** "D48 C - colocar algo que diferencie o robo chefe, a crowd nao precisa necessariamente ser igual a ele." Aplicação (técnica, da sessão): a borda sai por inteiro (e com ela a segunda passagem de desenho do líder: fica mais barato na GPU, de 3 para 2 desenhos); o líder passa a ser o **capitão**: maior, com o corpo numa pintura própria e a faixa, as juntas e a antena na cor da tropa. **Pintura escolhida pelo usuário** olhando as 4 versões de `docs/art/d48/capitao.png` (só tamanho, branco, dourado, escuro; câmara do jogo, 300 robôs): **"4"**, o capitão escuro (ardósia). Se a tropa for ela mesma escura, o capitão fica dourado. No provador da loja o líder continua a mostrar a pintura experimentada, não a do capitão.
 
 **Contexto:** o líder é um Bibopzi maior (1,9x a 2,6x) à frente da multidão. Hoje leva uma borda amarela em volta, que o
 usuário achou simplista. As alternativas estão no jogo como opção (`LeaderMark`), a borda amarela continua padrão até a
@@ -3451,7 +3453,9 @@ escolha. Imagem lado a lado, câmara do jogo, mundo 1, 300 robôs: `docs/art/d48
   redesenhar a folha de figurinhas do líder (arte), não só código.
 - **Gate:** as três custam o mesmo ou menos que hoje; o gate 3x confirma depois da escolha.
 
-## 2026-12-02 — D49 — Nova montagem do Gigabolt (coreografia em etapas) — **PENDENTE (usuário)**
+## 2026-12-02 — D49 — Nova montagem do Gigabolt (coreografia em etapas) — **DECIDIDA: A, a proposta completa (usuário, 2026-12-02)**
+
+**Resposta do usuário:** "D49 A". Implementa-se depois da D48; aceite só com o gate 3x no Mi 9T Pro. Implementada em 2026-12-02 como proposta (quadros do jogo em `docs/art/d49/montagem-nova.png`; o esboço de teste foi removido). Decisões técnicas da sessão: o gigante montado veste a pintura da tropa (não a do capitão); "pode pular" vale para quem já viu a montagem completa neste aparelho, a partir de 0,8 s; a câmara lenta da cabeça é o tempo próprio da etapa (0,7 s), sem mexer no relógio do jogo.
 
 **Palavras do usuário:** "o se unir para construir o Gigabolt ainda ta bem simples e ruim."
 
@@ -3461,7 +3465,7 @@ bonecos sem silhueta de robô; (4) a câmara fica parada a 24 m, com o gigante n
 faísca nem tremor por encaixe; (6) o gigante final só dança, sem pose nem título.
 
 **Proposta** (storyboard em `docs/art/d49/gigabolt-storyboard.png`; esboço só de teste em
-`Assets/Claybreak/Tests/PlayMode/GigaboltStoryboardTests.cs`, nada mudou no jogo): 8 etapas, 4,4 s.
+`GigaboltStoryboardTests.cs`, removido depois da implementação): 8 etapas, 4,4 s.
 1. Chamada (0,4 s): o líder chama, a multidão corre para 6 pontos, a câmara desce.
 2. Blocos (0,5 s): os robôs travam ombro a ombro em 6 peças sólidas (2 pernas, tronco, 2 braços, cabeça, nas proporções do
    desenho do gigante), cada uma numa placa na cor da equipa com contorno de tinta.

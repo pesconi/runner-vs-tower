@@ -133,7 +133,6 @@ namespace Claybreak.Editor
 
             Add(StyleClass.Unit, ProfileVinyl, "CrowdToon");
             Add(StyleClass.Unit, ProfileContactShadow, "CrowdShadow");
-            Add(StyleClass.Leader, ProfileContactShadow, "LeaderRing"); // the ground ring of LeaderMark.GroundRing: the shadow's shader, the team's color
             Add(StyleClass.Leader, ProfileLeaderOutline, "LeaderOutline");
             Add(StyleClass.Unit, ProfileSticker, "CrowdSticker");
             Add(StyleClass.Leader, ProfileSticker, "LeaderStickerOutline", "LeaderSticker");
@@ -158,6 +157,7 @@ namespace Claybreak.Editor
             Add(StyleClass.Floor, ProfileInkOutline, "RailsOutline");
             Add(StyleClass.Scenery, ProfileSkyV3, "SkyGradient");
             Add(StyleClass.Effect, ProfileTranslucent, "Shadow");
+            Add(StyleClass.Effect, ProfileOverlay, "GigaboltPart"); // D49: the plates of the giant's parts, their border, the sparks
             Add(StyleClass.Effect, ProfileText, "Baloo2 Float");
             // Sub-assets of the font atlas and of the icon sprite sheet count too.
             Add(StyleClass.Screen, ProfileText, "Baloo2 Counter", "Baloo2 Ink", "Baloo2 Ui", "Baloo2-ExtraBold SDF", "GameIcons");
@@ -299,6 +299,8 @@ namespace Claybreak.Editor
                 case "ButtonBack": return "role ButtonBack: back (lower tick)";
                 case "CueKeyWind": return "cue KeyWind: the wind-up key turns as a level starts";
                 case "CueNumberPop": return "cue NumberPop: the number of a good gate jumps";
+                case "CueDock": return "cue Dock: a part of the giant snaps into place (D49)";
+                case "CueDockHeavy": return "cue DockHeavy: the giant's head snaps in, and its stomp (D49)";
             }
 
             return clip.StartsWith("Cue") ? "cue " + clip.Substring(3) : "role " + clip;

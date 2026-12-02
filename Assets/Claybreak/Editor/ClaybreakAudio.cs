@@ -72,6 +72,8 @@ namespace Claybreak.Editor
             { ClaybreakSfx.Cue.Boss, new Mix(0.85f, 0f, 1f, 90, 220, 1f) },
             { ClaybreakSfx.Cue.KeyWind, new Mix(0.5f, 0.03f, 0.3f) },
             { ClaybreakSfx.Cue.NumberPop, new Mix(0.45f, 0.05f, 0.08f) },
+            { ClaybreakSfx.Cue.Dock, new Mix(0.7f, 0.04f, 0.08f, 15, 100, 0.2f) },
+            { ClaybreakSfx.Cue.DockHeavy, new Mix(0.85f, 0.02f, 0.2f, 50, 200, 0.3f) },
         };
 
         public static string RoleClip(GameSound sound) => sound.ToString();

@@ -195,7 +195,7 @@ namespace Claybreak.Tests
 
         private static IEnumerator WaitForResult(ClaybreakFlow flow)
         {
-            float deadline = Time.realtimeSinceStartup + 5f;
+            float deadline = Time.realtimeSinceStartup + 12f; // D49: the full show takes 4.4 s
             while (Time.realtimeSinceStartup < deadline && !flow.Screens.ResultShown)
             {
                 yield return null;

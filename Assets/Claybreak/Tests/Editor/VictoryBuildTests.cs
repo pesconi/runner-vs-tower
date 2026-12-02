@@ -33,32 +33,59 @@ namespace Claybreak.Tests
         public void EverySurvivorBecomesOnePieceInsideTheGiant(
             [Values(1, 2, 5, 13, 25, 60, 100, 187, 300)] int survivors)
         {
+            // D49: every survivor stands in one of the six parts of the giant, and no part is left empty.
             using var slots = new NativeArray<float3>(ArmyLimit.Units, Allocator.Temp);
-            int written = VictoryBuild.Fill(survivors, Unit, slots, out float piece);
-            Assert.AreEqual(survivors, written, "one piece per survivor");
+            using var parts = new NativeArray<byte>(ArmyLimit.Units, Allocator.Temp);
             float giant = VictoryBuild.GiantScale(survivors);
             Assert.That(giant, Is.InRange(VictoryBuild.MinimumGiant, VictoryBuild.MaximumGiant));
             Assert.Greater(giant, LeaderTiers.Largest, "the giant is bigger than any run leader");
+            float unitFigure = Unit.y * VictoryBuild.FigureInCell;
+            float figure = giant * unitFigure;
+            int written = VictoryBuild.Fill(survivors, figure, unitFigure, slots, parts, out float piece);
+            Assert.AreEqual(survivors, written, "one piece per survivor");
             Assert.Greater(piece, 0.3f, "pieces stay readable as little robots");
-            float3 radius = Unit * giant * 0.5f;
-            float previousY = -1f;
+            var inPart = new int[VictoryBuild.Parts];
             for (int i = 0; i < written; i++)
             {
+                int part = parts[i];
+                inPart[part]++;
+                float4 box = VictoryBuild.Box(part, figure);
                 float3 slot = slots[i];
-                Assert.GreaterOrEqual(slot.y, previousY - 1e-4f, "bottom layer first");
-                previousY = slot.y;
-                float3 center = new float3(slot.x, slot.y + Unit.y * piece * 0.5f - radius.y, slot.z) / radius;
-                Assert.LessOrEqual(math.lengthsq(center), 1.0001f, $"piece {i} inside the egg");
-                Assert.GreaterOrEqual(slot.y, 0f);
+                Assert.That(slot.x, Is.InRange(box.x - box.w * 0.5f - 1e-3f, box.x + box.w * 0.5f + 1e-3f), $"piece {i} beside its part");
+                Assert.That(slot.y, Is.InRange(box.y - 1e-3f, box.z), $"piece {i} above or below its part");
+            }
+
+            if (survivors >= 60)
+            {
+                for (int part = 0; part < VictoryBuild.Parts; part++)
+                {
+                    Assert.Greater(inPart[part], 0, $"part {part} is empty");
+                }
             }
         }
 
         [Test]
-        public void ThePiecesLandBeforeTheFlashAndTheGiantBeforeTheCard()
+        public void ThePartsDockInOrderBeforeTheFlashAndTheGiantPosesBeforeTheCard([Values(false, true)] bool brief)
         {
-            Assert.Less(VictoryBuild.LastLanding(ArmyLimit.Units) + VictoryBuild.Land, VictoryBuild.FlashStart);
-            Assert.LessOrEqual(VictoryBuild.GiantAppears, VictoryBuild.ResultDelay);
-            Assert.AreEqual(VictoryBuild.LaunchStart, VictoryBuild.LaunchTime(0, 1));
+            float previous = VictoryBuild.LockEnd(brief);
+            Assert.Less(VictoryBuild.GatherEnd(brief), previous);
+            for (int part = 0; part < VictoryBuild.Parts; part++)
+            {
+                Assert.GreaterOrEqual(VictoryBuild.DockStart(part, brief), VictoryBuild.LockEnd(brief), "a part leaves once it is locked");
+                Assert.Greater(VictoryBuild.DockEnd(part, brief), VictoryBuild.DockStart(part, brief));
+                Assert.GreaterOrEqual(VictoryBuild.DockEnd(part, brief), previous, "legs, torso, arms, head");
+                previous = VictoryBuild.DockEnd(part, brief);
+                Assert.AreEqual(0f, math.length(VictoryBuild.PartOffset(part, 1f, 5f)), 1e-5f, "a docked part is in its place");
+                Assert.Greater(math.length(VictoryBuild.PartOffset(part, 0f, 5f).xz), 0.5f, "a part musters away from its place");
+                Assert.AreEqual(0f, VictoryBuild.Box(part, 5f).y + VictoryBuild.PartOffset(part, 0f, 5f).y, 1e-5f, "a part musters on the ground");
+            }
+
+            Assert.AreEqual(previous, VictoryBuild.FlashStart(brief), "the flash follows the head");
+            Assert.Less(VictoryBuild.FlashStart(brief), VictoryBuild.GiantAppears(brief));
+            Assert.LessOrEqual(VictoryBuild.GiantAppears(brief), VictoryBuild.PoseStart(brief));
+            Assert.Less(VictoryBuild.PoseStart(brief), VictoryBuild.ResultDelay(brief));
+            Assert.AreEqual(brief ? 1.8f : 4.4f, VictoryBuild.ResultDelay(brief), "D49: 4.4 s in full, 1.8 s in three beats");
+            Assert.Less(VictoryShowcase.SkipAfter, VictoryBuild.ResultDelay(true));
         }
 
         // The run's obstacles are hidden during the show (RunObstacleCourse.Hidden); the gates stay, so they must be behind

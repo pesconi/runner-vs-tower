@@ -398,7 +398,7 @@ namespace Claybreak.Tests
             Assert.AreEqual(FlowState.Won, flow.State);
             Assert.AreEqual(1, flow.Progress.LevelIndex, "the win did not move the world forward");
             Assert.Greater(flow.Progress.Save.coins, 0, "the win paid nothing");
-            deadline = Time.realtimeSinceStartup + 5f;
+            deadline = Time.realtimeSinceStartup + 12f; // D49: the full show takes 4.4 s
             GameObject primary = null;
             while (Time.realtimeSinceStartup < deadline && (primary = GameObject.Find("Primary")) == null)
             {

@@ -133,6 +133,33 @@ def toy_key_wind():
     return key_wind()
 
 
+def dock(body=150.0, ring=1900.0, seconds=0.26, weight=1.0, seed=520):
+    """A big toy part snapping into its socket (D49): a low thud, a tin ring over it and one latch tick."""
+    out = np.zeros(int(seconds * SR))
+    thud = np.sin(sweep_phase(body * 1.9, body * 0.7, 0.14, 2.0)) * env_ad(0.14, 0.001, 26.0)
+    place(out, thud, 0.0, 0.9 * weight)
+    knock = lowpass(noise(0.05, seed), 900.0) * env_ad(0.05, 0.001, 70.0)
+    place(out, knock, 0.0, 0.5 * weight)
+    place(out, short_bell(ring, seconds - 0.03, 22.0), 0.004, 0.22)
+    place(out, click(3000.0, seed + 1, 0.03, 150.0), 0.035, 0.4)
+    return out
+
+
+def toy_dock():
+    return dock()
+
+
+def toy_dock_heavy():
+    """The last part (the head) and the giant's stomp: lower and longer, two latch ticks and a short rumble."""
+    seconds = 0.5
+    out = np.zeros(int(seconds * SR))
+    place(out, dock(95.0, 1250.0, 0.42, 1.0, 530), 0.0, 1.0)
+    rumble = lowpass(noise(0.3, 531), 220.0) * env_ad(0.3, 0.01, 11.0)
+    place(out, rumble, 0.02, 0.6)
+    place(out, click(2400.0, 532, 0.03, 150.0), 0.09, 0.35)
+    return out
+
+
 TOY_SOUNDS = {
     "Coin": toy_coin,
     "GateGood": toy_gate_good,
@@ -142,6 +169,8 @@ TOY_SOUNDS = {
     "ButtonBack": toy_button_back,
     "CueNumberPop": toy_number_pop,
     "CueKeyWind": toy_key_wind,
+    "CueDock": toy_dock,
+    "CueDockHeavy": toy_dock_heavy,
 }
 
 # ---------------------------------------------------------------- world music

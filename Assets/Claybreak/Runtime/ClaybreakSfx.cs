@@ -24,7 +24,9 @@ namespace Claybreak
             StoneImpact,
             TowerHit,
             KeyWind,
-            NumberPop
+            NumberPop,
+            Dock,
+            DockHeavy
         }
 
         private static readonly int[] Indices = CreateIndices();
