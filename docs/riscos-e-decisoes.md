@@ -207,12 +207,12 @@ uma antes da entrega indicada.
 | **D32** | **Preços das formas** | Economia da loja (D19), tempo para comprar tudo | RT-6t.20 (sem resposta: A provisório) | A: 300 · 1.000 · 1.600 · 2.400 (loja ~55–56 min) — ficha em `plano-telas-obstaculos-loja.md` seção 5 — **decidido em 2026-11-23: A** |
 | **D33** | **Proteger o nome "Stampeep": marca e domínio** (gasto; não bloqueia) | Marca e domínio do nome escolhido na D29 | antes da RT-9; **vale do SME Fund 2026 só até 04/12/2026** | C agora + pedir o vale já; marca PT (9 e 41) e UE só com opinião de agente — ficha abaixo, escrita na RT-6t.21 (2026-11-23) — **pendente** |
 | **D36** | **Imagem-alvo da direção visual v3** (telas-conceito A, B, C e a mistura M, feitas no Unity e medidas no OPPO), com o tema das torres (D17/D28) e o ícone (D25) | Sem alvo, a crítica das capturas não tem referência | RT-6v3.3 (trava 8 das 13 entregas do jogo na série) | Recomendação: M + torre fábrica nas cores de cada mundo + ícone 2 — ficha completa abaixo (RT-6v3.2, imagens em `docs/art/v3/alvo/`) — **decidido em 2026-11-25: personagem A, contraste da C, cenário da fábrica noturna, torres fábrica, ícone A1** (resposta do usuário com 6 diretrizes; `decisoes.md` e `direcao-visual-v3.md` seção 10) |
-| **D37** | **Imagem e música geradas por IA (vidIQ)**: gasto de créditos e licença | Regra de Custo; licença do que entra no build | RT-6v3.2 (conceito) e RT-6v3.9 (música); não trava nada (sem resposta: C) | C agora (nada por IA); A depois de 15/12 com os termos lidos; música na RT-6v3.9 — ficha abaixo (2026-11-25) — **decidido em 2026-11-25: C** (usuário) |
+| **D37** | **Imagem e música geradas por IA (vidIQ)**: gasto de créditos e licença | Regra de Custo; licença do que entra no build | RT-6v3.2 (conceito) e RT-6v3.9 (música); não trava nada (sem resposta: C) | C agora (nada por IA); A depois de 15/12 com os termos lidos; música na RT-6v3.9 — ficha abaixo (2026-11-25) — **decidido em 2026-11-25: C** (usuário) — **revogada pelo usuário em 2026-12-02: IA liberada como base** (personagem, vilão, arte, história, voz/som) com as assinaturas que ele já tem; gasto além delas continua pedindo ok; regras, termos e diário em `docs/ia/uso-de-ia.md` |
 | **D38** | **Momentos de anúncio premiado**: ampliar de 2 para mais momentos? | Receita vs. economia e medição limpa no soft launch | Pós RT-7; não trava nada | E (em etapas) — **decidido em 2026-11-29: C** (usuário: manter 2 momentos, intersticial desligado pela D6) |
 | **D39** | **Skins da loja no universo do Bibopzi** (pinturas de vinil e acessórios no lugar das formas antigas) | Pedido do usuário de 2026-11-29: as formas e cores da loja "não conversam" com o personagem | Não trava nada (a RT-6v3.4c, refazer as formas antigas, fica em espera dela) | B (6 pinturas + 3 acessórios, em etapas) — ficha D39 abaixo, imagens em `docs/art/universo-bibopzi/` — **decidido em 2026-11-29: B** (usuário) |
 | **D40** | **Destaque das skins e do líder** (câmera, merge da multidão, vitrine) | Pedido do usuário de 2026-11-29: as skins novas e o líder precisam aparecer na tela | Não trava nada (vem depois das pinturas e acessórios da D39) | A (vitrine + líder por patamar + merge só na vitória; merge na corrida e câmera mais perto ficam para depois) — ficha D40 abaixo, imagens em `docs/art/destaque-crowd/` — **decidido em 2026-11-29: A** (usuário), com ajuste: na vitória os robozinhos voam e se encaixam como peças de montar num Bibopzi gigante (a soma deles, visível), que com um brilho vira o gigante liso com a skin; nada de multidão correndo para um ponto nem líder inflando |
 | **D41** | **Direção de arte "engraçado e alegre"** (música, movimento, cores, personagem, vontade de jogar mais uma) | O usuário jogou o APK da D40 e achou a arte macabra e cansativa depois da fase 1 | Não trava nada; vira a prioridade de conteúdo | A (5 entregas pequenas, aceite "jogaria a fase 2?" em cada uma) — ficha D41 abaixo — **decidido em 2026-11-30: A** (usuário); revoga a "direção adulta" do GDD 2 e atualiza o R8 |
-| **D42** | **Caminho de produção da arte** (sair do "low cost"; padrão do estúdio reaproveitável entre jogos, modos e vídeos) | Crítica principal do usuário em 2026-12-02; trava a arte da D43 e da D44 | Antes de qualquer arte nova (trava D43/D44 no desenho) | Fatia-alvo feita em casa (A, 0 €, 2–3 entregas) + pedido de orçamento da folha de personagem a ilustradores (C pequena); A não vira padrão definitivo agora — ficha D42 abaixo, guia em `guia-de-estilo-estudio.md`, imagens em `docs/art/d42/` — **decidido em 2026-12-02: A** (usuário: tudo feito em casa, 0 €; C descartada — "não vamos contratar ilustrador", empresa sem renda; B não aprovada: nenhuma compra sem novo ok; D37 = C continua), com nova diretriz de personagem (menos fofo, todas as idades) que abre a D45 |
+| **D42** | **Caminho de produção da arte** (sair do "low cost"; padrão do estúdio reaproveitável entre jogos, modos e vídeos) | Crítica principal do usuário em 2026-12-02; trava a arte da D43 e da D44 | Antes de qualquer arte nova (trava D43/D44 no desenho) | Fatia-alvo feita em casa (A, 0 €, 2–3 entregas) + pedido de orçamento da folha de personagem a ilustradores (C pequena); A não vira padrão definitivo agora — ficha D42 abaixo, guia em `guia-de-estilo-estudio.md`, imagens em `docs/art/d42/` — **decidido em 2026-12-02: A** (usuário: tudo feito em casa, 0 €; C descartada — "não vamos contratar ilustrador", empresa sem renda; B não aprovada: nenhuma compra sem novo ok; D37 = C continuava nesta resposta; foi revogada pelo usuário no mesmo dia: IA liberada como base), com nova diretriz de personagem (menos fofo, todas as idades) que abre a D45 |
 | **D43** | **Vilão robótico e vitória montando um robô gigante** (no lugar da "torre com olhos" e da pilha de bonecos) | Duas das três críticas do usuário em 2026-12-02 | Escolha pode sair já; desenho depois da D42 | A + X (Rei Sucata como alvo do assalto; o robô gigante dá o golpe final) — ficha D43 abaixo — **decidido em 2026-12-02: A + X** (usuário: "seguir recomendação do fable" — Rei Sucata como alvo, uma família de máquinas por mundo, ele mesmo no chefe; o robô gigante dá o golpe final, versão completa na 1ª vez e nos chefes, 1,5 s nas outras, sempre pulável) |
 | **D44** | **Objetivo do jogo: por que o Bibopzi corre** (motivo e meta) | Terceira crítica do usuário em 2026-12-02 | Depois da D43 (vilão); desenho depois da D42 | A (resgate) agora; meta de verdade (fábrica/hangar) em ficha própria depois da D42 — ficha D44 abaixo — **decidido em 2026-12-02: A** (usuário: "seguir recomendação do fable" — resgate; a meta de verdade, fábrica ou hangar, vira ficha própria depois do padrão de arte) |
 | **D45** | **Bibopzi redesenhado: robô com partes, menos fofo, para todas as idades** | Diretriz do usuário ao responder a D42 (2026-12-02): o "corpo único fofinho que fica pulando" foi erro de direção | Antes da parte de personagem da fatia-alvo da D42 (botões, painéis e cenário seguem sem ela) | B (robô atleta), com busca de semelhança e silhueta/cor próprias antes da fatia-alvo — ficha D45 abaixo, imagens em `docs/art/d45/` — **pendente** |
@@ -251,6 +251,14 @@ Contexto que você precisa saber:
 - Feitos em casa, sem IA e sem compra (fato): modelos montados por script e "fotografados"
   com contorno escuro e sombra em 2 tons — o caminho A que você aprovou na D42. A foto
   funciona; ainda NÃO rodou dentro do jogo nem no celular.
+- IA agora liberada por você (2026-12-02, no lugar da D37): serve de BASE, não de peça
+  final. Se quiser ver os três com traço de ilustração antes de escolher, há 3 textos
+  prontos para colar no gerador de imagem da sua assinatura (ChatGPT), em
+  docs/ia/pacote-01-bibopzi.md, com o nome e a pasta onde salvar. É opcional: dá para
+  escolher já pelas pranchas. Em qualquer caso o boneco do jogo é modelado por nós a
+  partir da folha escolhida, porque na União Europeia obra feita só por IA tende a não
+  ter direito de autor (inferência de resumos jurídicos; textos oficiais não lidos).
+  Esta sessão não conseguiu gerar: a ferramenta de imagem está barrada para ela.
 - Desempenho com 300: não medimos (o celular de teste estava bloqueado). No jogo cada
   boneco vira uma figurinha dessas fotos, com a corrida em vários quadros. Os três conceitos
   custam parecido para desenhar; o que pode pesar é a sobreposição de 300 figurinhas com
@@ -314,7 +322,8 @@ busca de semelhança como condição, a linha do público declarado, e "não med
 da estimativa de desempenho.
 Se você não responder: a fatia-alvo avança só em botões, painéis e cenário.
 
-Responda: A, B ou C, ou letra + ajuste, ou "explica melhor".
+Responda: A, B ou C, ou letra + ajuste, ou "pacote 01 pronto" (se rodou os textos de IA e
+quer escolher pelas folhas), ou "explica melhor".
 ```
 
 ### Fichas D42, D43 e D44 — padrão de arte do estúdio, vilão/robô gigante e objetivo do jogo (sessão padrão-de-arte, 2026-12-02; **D42 decidida em 2026-12-02: A**, com diretriz de personagem que abre a D45; **D43 decidida em 2026-12-02: A + X; D44 decidida em 2026-12-02: A**)
@@ -1153,10 +1162,11 @@ https://ipoi.gov.ie/en/news-events/news-categories-/announcements/sme-fund-2026-
 · .com https://investor.verisign.com/news-releases/news-release-details/verisign-reports-first-quarter-2026-results ·
 RDAP https://rdap.verisign.com/com/v1/domain/stampeep.com (404 = livre). Busca completa em `decisoes.md` (2026-11-23).
 
-### Fichas D36 e D37 (D36 completada na RT-6v3.2, 2026-11-25; D37 do planejamento da série)
+### Fichas D36 e D37 (D36 completada na RT-6v3.2, 2026-11-25; D37 do planejamento da série; **D37 revogada pelo usuário em 2026-12-02**)
 
 **D36 completa** (RT-6v3.2): telas feitas no Unity e medidas no OPPO; duas revisões independentes (fable) incorporadas —
-uma das telas, outra da ficha. A D37 já foi respondida (C).
+uma das telas, outra da ficha. A D37 foi respondida (C) em 2026-11-25 e **revogada pelo usuário em 2026-12-02**: IA liberada como base, com as
+assinaturas que ele já tem (regras em `docs/ia/uso-de-ia.md`; registro em `decisoes.md`). A ficha abaixo fica como histórico.
 
 ```text
 DECISÃO D36 — Qual imagem-alvo o visual novo do Stampeep deve perseguir?

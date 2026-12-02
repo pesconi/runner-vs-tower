@@ -1423,7 +1423,7 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
 
 ## D42 — Padrão de arte do estúdio: fatia-alvo (pedido do usuário de 2026-12-02; D42 = A, D43 = A + X, D44 = A)
 
-Tudo feito em casa, 0 € (sem ilustrador, sem compra, sem IA: D37 = C). Guia em `guia-de-estilo-estudio.md`; fichas em
+Tudo feito em casa, 0 € (sem ilustrador, sem compra; IA liberada como base desde a revogação da D37 em 2026-12-02: `ia/uso-de-ia.md`). Guia em `guia-de-estilo-estudio.md`; fichas em
 `riscos-e-decisoes.md` seção 2. Antes de converter o jogo inteiro, uma **fatia-alvo** da fase 1 que o usuário vê no OPPO
 e responde **"saiu do low cost?"**. Cada entrega que mexe no jogo passa o gate 3x.
 

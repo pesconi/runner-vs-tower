@@ -3202,3 +3202,41 @@ saem e o contador de resgatados sobe; mundos = bairros tomados; chefes = a pris�
 Primeiro a D45 (qual Bibopzi novo); depois a fatia-alvo em 3 entregas (plano, seção "D42"): botões/painéis/cenário, o
 Bibopzi novo como figurinha com 300 medidos no OPPO, e o Rei Sucata com a montagem do robô gigante e a abertura do
 resgate. O resto do jogo só é convertido depois do aceite da fatia pelo usuário.
+
+## 2026-12-02 — D37 revogada — IA liberada para personagem, arte, história e som — usuário (trazida pelo maestro)
+
+**Palavras do usuário:** "Sobre o uso ou não de IA, para construção da arte do personagem, bem como todos os detalhes
+temos diversas LLM disponíveis, como aqui no claude, Runway, OpenAi, ElevenLabs, então podemos usar todos os recursos
+para ter realmente um personagem e uma história."
+
+**O que fica valendo:** a D37 = C (2026-11-25, "nada gerado por IA") deixa de valer. IA pode ser usada para personagem,
+vilão, arte, história e voz/som, **com as assinaturas que o usuário já tem**. Gasto além do que elas cobrem continua
+precisando do ok dele (regra de Custo). Onde a D42 dizia "D37 = C continua", passa a valer isto; o caminho A da D42
+(tudo feito em casa, 0 €) continua.
+
+Cuidados técnicos, decididos pelo maestro (detalhe em `docs/ia/uso-de-ia.md`):
+- **T-IA-1:** IA é base, não peça final — o que entra no jogo passa pelas nossas mãos (modelado no Blender, redesenhado
+  ou editado por script). Motivo: direito de autor na UE (inferência de resumos jurídicos; textos oficiais não lidos).
+- **T-IA-2:** prova de autoria — guardar prompt, ferramenta, data, bruto e o que mudamos. Brutos fora do repositório
+  (`..\_privado\runner-vs-tower\ia-entrada\`); prompts e diário em `docs/ia/`.
+- **T-IA-3:** consistência — folha de referência por personagem (frente, lado, costas, corrida, expressões) como âncora
+  de toda geração seguinte.
+- **T-IA-4:** semelhança com marcas (R2) e apelo a crianças (R8) continuam valendo; prompt não cita marca, jogo nem
+  artista; as referências do usuário não são enviadas a geradores.
+- **T-IA-5:** termos comerciais lidos antes do uso e registrados. Lido hoje: vidIQ (termos de 19/10/2026, seção 14, por
+  inteiro); OpenAI, Runway e ElevenLabs só por trechos de busca — Runway e ElevenLabs ficam "a confirmar" no plano do
+  usuário antes do primeiro uso.
+- **T-IA-6:** nenhuma chave de API, senha ou token no repositório nem nos prompts; as ferramentas rodam na conta do
+  usuário e a sessão recebe só os arquivos.
+
+**Feito nesta sessão:** `docs/ia/uso-de-ia.md` (regras, termos, diário), `docs/historia.md` (história do resgate,
+personagens, abertura em 3 quadros, textos de tela — proposta, o que vai para a tela precisa do ok do usuário),
+`docs/ia/pacote-01-bibopzi.md` (3 prompts da folha do Bibopzi novo, para a D45) e
+`docs/ia/pacote-02-vilao-robo-abertura.md` (Rei Sucata, robô gigante, abertura, cenário, guia de corrida, efeitos; só
+depois da folha escolhida). **Nada foi gerado por IA:** a sessão tentou 1 imagem pelo conector vidIQ (prompt só de
+texto; saldo 18 de 150 créditos, 1 imagem = 12) e a chamada foi barrada pelo controle de permissões do modo automático;
+nenhum crédito gasto. Sem acesso direto a OpenAI, Runway e ElevenLabs.
+
+**Precisa do usuário:** rodar o pacote 01 (ou liberar a ferramenta de imagem do vidIQ para a sessão) e responder a D45;
+confirmar o plano do Runway e do ElevenLabs antes do pacote 02. A ficha D45 ganhou uma linha sobre isto; a recomendação
+(B) não mudou, por isso não houve nova segunda opinião.

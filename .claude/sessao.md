@@ -296,4 +296,7 @@
   Tools/blender/bibopzi_conceitos.py -- <pasta>` (EEVEE, Shader-to-RGB em 3 faixas, contorno por casca invertida, fundo
   transparente; ~1 min para 12 imagens) e `python -X utf8 Tools/art/d45_pranchas.py <pasta>` monta as pranchas em
   `docs/art/d45/`. Diretriz do usuário (2026-12-02): personagem menos fofo, para todas as idades; sem ilustrador, sem
-  compra, sem IA. Conceito novo de personagem passa por busca de semelhança (R2) antes de ir ao jogo.
+  compra. IA liberada como base (D37 revogada pelo usuário em 2026-12-02): regras, termos e diário em
+  `docs/ia/uso-de-ia.md`, história em `docs/historia.md`, pacotes de prompts em `docs/ia/pacote-*.md`, brutos fora do
+  repositório (`..\_privado\runner-vs-tower\ia-entrada\`). A geração de imagem pelo vidIQ é barrada pelo modo
+  automático da sessão: o usuário roda os pacotes ou libera a ferramenta. Conceito novo de personagem passa por busca de semelhança (R2) antes de ir ao jogo.
