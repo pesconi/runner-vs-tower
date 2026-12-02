@@ -1421,6 +1421,22 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
 - **Opção C da ficha** (material CC0 de terceiros para cenário/música) fica de reserva dentro da D41.2/D41.3 se as nossas
   opções não agradarem.
 
+## D42 — Padrão de arte do estúdio: fatia-alvo (pedido do usuário de 2026-12-02; D42 = A, D43 = A + X, D44 = A)
+
+Tudo feito em casa, 0 € (sem ilustrador, sem compra, sem IA: D37 = C). Guia em `guia-de-estilo-estudio.md`; fichas em
+`riscos-e-decisoes.md` seção 2. Antes de converter o jogo inteiro, uma **fatia-alvo** da fase 1 que o usuário vê no OPPO
+e responde **"saiu do low cost?"**. Cada entrega que mexe no jogo passa o gate 3x.
+
+| Entrega | O que é | Onde | Exige o usuário |
+|---|---|---|---|
+| D45 | Qual Bibopzi novo (robô com partes, menos fofo, todas as idades): 3 conceitos em `docs/art/d45/` | docs | ficha D45 (**pendente**) |
+| D42.1 | Fatia-alvo 1: kit de botões, painéis, faixa de título e barra de recursos por código (menu e resultado); pista e cenário da fase 1 com contorno, textura simples e sombra de contato. Não depende da D45 | jogo (o kit de UI sobe ao studiokit depois do aceite) | olhar no celular |
+| D42.2 | Fatia-alvo 2: o Bibopzi da D45 como figurinha (fotos do Blender, corrida em quadros, frente e costas) na corrida e no menu; 300 medidos no OPPO | jogo; desenho de figurinhas na multidão pode ser entrega K no studiokit | jogar + gate |
+| D42.3 | Fatia-alvo 3: Rei Sucata como alvo do assalto da fase 1 (D43 = A), montagem do robô gigante com golpe final (D43 = X) e abertura do resgate em 3 quadros + contador de resgatados (D44 = A); busca de semelhança (R2) antes | jogo | jogar: "saiu do low cost?" |
+| D42.4+ | Converter mundos, máquinas por mundo, chefes, loja e vitrine; meta de verdade (fábrica/hangar) em ficha própria | jogo + studiokit | só depois do aceite da fatia |
+
+- **Status:** D42, D43 e D44 decididas em 2026-12-02 (usuário); D45 pendente. Nenhum código do jogo mudou ainda.
+
 ## Folga e riscos de prazo
 
 - **Série RT-6v3 + K.v3 (2026-11-25) [I]:** ~16,5 semanas com a margem (caminho crítico ~15,3) + ~1 de espera da D36 + ~1

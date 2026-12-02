@@ -212,11 +212,112 @@ uma antes da entrega indicada.
 | **D39** | **Skins da loja no universo do Bibopzi** (pinturas de vinil e acessórios no lugar das formas antigas) | Pedido do usuário de 2026-11-29: as formas e cores da loja "não conversam" com o personagem | Não trava nada (a RT-6v3.4c, refazer as formas antigas, fica em espera dela) | B (6 pinturas + 3 acessórios, em etapas) — ficha D39 abaixo, imagens em `docs/art/universo-bibopzi/` — **decidido em 2026-11-29: B** (usuário) |
 | **D40** | **Destaque das skins e do líder** (câmera, merge da multidão, vitrine) | Pedido do usuário de 2026-11-29: as skins novas e o líder precisam aparecer na tela | Não trava nada (vem depois das pinturas e acessórios da D39) | A (vitrine + líder por patamar + merge só na vitória; merge na corrida e câmera mais perto ficam para depois) — ficha D40 abaixo, imagens em `docs/art/destaque-crowd/` — **decidido em 2026-11-29: A** (usuário), com ajuste: na vitória os robozinhos voam e se encaixam como peças de montar num Bibopzi gigante (a soma deles, visível), que com um brilho vira o gigante liso com a skin; nada de multidão correndo para um ponto nem líder inflando |
 | **D41** | **Direção de arte "engraçado e alegre"** (música, movimento, cores, personagem, vontade de jogar mais uma) | O usuário jogou o APK da D40 e achou a arte macabra e cansativa depois da fase 1 | Não trava nada; vira a prioridade de conteúdo | A (5 entregas pequenas, aceite "jogaria a fase 2?" em cada uma) — ficha D41 abaixo — **decidido em 2026-11-30: A** (usuário); revoga a "direção adulta" do GDD 2 e atualiza o R8 |
-| **D42** | **Caminho de produção da arte** (sair do "low cost"; padrão do estúdio reaproveitável entre jogos, modos e vídeos) | Crítica principal do usuário em 2026-12-02; trava a arte da D43 e da D44 | Antes de qualquer arte nova (trava D43/D44 no desenho) | Fatia-alvo feita em casa (A, 0 €, 2–3 entregas) + pedido de orçamento da folha de personagem a ilustradores (C pequena); A não vira padrão definitivo agora — ficha D42 abaixo, guia em `guia-de-estilo-estudio.md`, imagens em `docs/art/d42/` — **pendente** |
-| **D43** | **Vilão robótico e vitória montando um robô gigante** (no lugar da "torre com olhos" e da pilha de bonecos) | Duas das três críticas do usuário em 2026-12-02 | Escolha pode sair já; desenho depois da D42 | A + X (Rei Sucata como alvo do assalto; o robô gigante dá o golpe final) — ficha D43 abaixo — **pendente** |
-| **D44** | **Objetivo do jogo: por que o Bibopzi corre** (motivo e meta) | Terceira crítica do usuário em 2026-12-02 | Depois da D43 (vilão); desenho depois da D42 | A (resgate) agora; meta de verdade (fábrica/hangar) em ficha própria depois da D42 — ficha D44 abaixo — **pendente** |
+| **D42** | **Caminho de produção da arte** (sair do "low cost"; padrão do estúdio reaproveitável entre jogos, modos e vídeos) | Crítica principal do usuário em 2026-12-02; trava a arte da D43 e da D44 | Antes de qualquer arte nova (trava D43/D44 no desenho) | Fatia-alvo feita em casa (A, 0 €, 2–3 entregas) + pedido de orçamento da folha de personagem a ilustradores (C pequena); A não vira padrão definitivo agora — ficha D42 abaixo, guia em `guia-de-estilo-estudio.md`, imagens em `docs/art/d42/` — **decidido em 2026-12-02: A** (usuário: tudo feito em casa, 0 €; C descartada — "não vamos contratar ilustrador", empresa sem renda; B não aprovada: nenhuma compra sem novo ok; D37 = C continua), com nova diretriz de personagem (menos fofo, todas as idades) que abre a D45 |
+| **D43** | **Vilão robótico e vitória montando um robô gigante** (no lugar da "torre com olhos" e da pilha de bonecos) | Duas das três críticas do usuário em 2026-12-02 | Escolha pode sair já; desenho depois da D42 | A + X (Rei Sucata como alvo do assalto; o robô gigante dá o golpe final) — ficha D43 abaixo — **decidido em 2026-12-02: A + X** (usuário: "seguir recomendação do fable" — Rei Sucata como alvo, uma família de máquinas por mundo, ele mesmo no chefe; o robô gigante dá o golpe final, versão completa na 1ª vez e nos chefes, 1,5 s nas outras, sempre pulável) |
+| **D44** | **Objetivo do jogo: por que o Bibopzi corre** (motivo e meta) | Terceira crítica do usuário em 2026-12-02 | Depois da D43 (vilão); desenho depois da D42 | A (resgate) agora; meta de verdade (fábrica/hangar) em ficha própria depois da D42 — ficha D44 abaixo — **decidido em 2026-12-02: A** (usuário: "seguir recomendação do fable" — resgate; a meta de verdade, fábrica ou hangar, vira ficha própria depois do padrão de arte) |
+| **D45** | **Bibopzi redesenhado: robô com partes, menos fofo, para todas as idades** | Diretriz do usuário ao responder a D42 (2026-12-02): o "corpo único fofinho que fica pulando" foi erro de direção | Antes da parte de personagem da fatia-alvo da D42 (botões, painéis e cenário seguem sem ela) | B (robô atleta), com busca de semelhança e silhueta/cor próprias antes da fatia-alvo — ficha D45 abaixo, imagens em `docs/art/d45/` — **pendente** |
 
-### Fichas D42, D43 e D44 — padrão de arte do estúdio, vilão/robô gigante e objetivo do jogo (sessão padrão-de-arte, 2026-12-02; **pendentes**; D42 primeiro: ela trava a arte das outras duas)
+### Ficha D45 — Bibopzi redesenhado: robô com partes, menos fofo (sessão padrão-de-arte, 2026-12-02; **pendente**; trava só a parte de personagem da fatia-alvo da D42)
+
+Nasce da resposta do usuário à D42 (2026-12-02, trazida pelo maestro): "o personagem em algum momento virou um corpo
+único fofinho que fica pulando, isso foi um erro de direção minha, o quanto menos fofinho melhor [...] temos que voltar a
+ter um que atenda a todos os públicos". Imagens próprias em `docs/art/d45/` (modelos feitos por script no Blender,
+`Tools/blender/bibopzi_conceitos.py` + `Tools/art/d45_pranchas.py`; sem IA). Segunda opinião (fable) incorporada: os
+conceitos B e C foram redesenhados depois dela (cor e rosto) para se afastarem de personagens conhecidos.
+
+```text
+DECISÃO D45 — Qual Bibopzi novo: robô com partes, menos fofo, para todas as idades
+
+O que você está aprovando: o Bibopzi deixa de ser "corpo único fofinho que quica" e passa a
+ser o robô do conceito <A, B ou C> abaixo — com tronco, braços e pernas que dobram, que
+corre de verdade, com atitude e rosto expressivo sem cara de bebê. O escolhido passa por uma
+busca de semelhança com personagens famosos, é lapidado e entra na "fatia-alvo" (a fase 1
+refeita no padrão novo: menu, corrida, assalto e vitória), que você vê no celular antes de
+o resto do jogo ser convertido. O nome Bibopzi continua.
+
+Por que agora: você pediu o personagem reaberto ao responder a D42. Botões, painéis e
+cenário da fatia-alvo andam sem esta resposta; o personagem, não.
+
+Imagens (abrem no GitHub pelo celular):
+https://github.com/pesconi/runner-vs-tower/tree/main/docs/art/d45
+- conceitos.jpg — o Bibopzi de hoje (captura real) × os 3 conceitos: parado, correndo de
+  frente e correndo de costas (a vista da corrida)
+- corrida-300.jpg — MONTAGEM com 300 de cada um sobre a pista real. Não é captura do jogo:
+  todos estão no mesmo quadro (sem movimento), em grade arrumada e só de costas.
+São conceitos para escolher a direção, não o modelo final. A cor verde é só da prancha: as
+pinturas da loja continuam trocando a cor.
+
+Contexto que você precisa saber:
+- Feitos em casa, sem IA e sem compra (fato): modelos montados por script e "fotografados"
+  com contorno escuro e sombra em 2 tons — o caminho A que você aprovou na D42. A foto
+  funciona; ainda NÃO rodou dentro do jogo nem no celular.
+- Desempenho com 300: não medimos (o celular de teste estava bloqueado). No jogo cada
+  boneco vira uma figurinha dessas fotos, com a corrida em vários quadros. Os três conceitos
+  custam parecido para desenhar; o que pode pesar é a sobreposição de 300 figurinhas com
+  transparência e a memória das imagens (quadros × pinturas × chapéus). Medimos na
+  fatia-alvo, antes de você aprovar o resto; se não couber, a ficha volta.
+- O que muda no que já existe (fato): o Bibopzi atual em 3 níveis de detalhe, o líder e o
+  provador (D39/D40) são refeitos para o corpo novo; as pinturas são troca de cor e valem;
+  os chapéus são reencaixados; as expressões de rosto são redesenhadas. Isto desfaz o
+  "personagem fofo" que entrou com a D41 (cenário de dia e música ficam).
+- Na corrida a câmera fica atrás: o rosto não aparece em nenhum dos três. O rosto conta no
+  menu, na abertura da fase, na vitória, na loja e na vitrine da loja do Google.
+- "Atender a todos os públicos" aqui é APARÊNCIA (agradar criança, adolescente e jovem). O
+  público declarado na loja do Google continua "13 anos ou mais, não destinado a crianças"
+  (decisão D25). Declarar o jogo também para crianças é outra decisão: traz regras mais
+  duras de anúncios e de dados de menores (risco R8). Se você quiser isso, peça a ficha.
+- Semelhança com personagens famosos (risco R2 do projeto) é o maior risco aqui: robô de
+  brinquedo é um tipo muito usado. A segunda opinião reconheceu, na primeira versão dos
+  desenhos, parecença do B com o Astro Bot e o Mega Man e do C com o robô Gundam; os dois
+  foram mudados (cor, rosto, crista), mas isso não substitui a busca antes de fechar.
+- Ligação com o robô gigante da vitória (D43 = A + X, decidida hoje): um boneco com ombros,
+  joelhos e cabeça separados faz o robô gigante parecer "ele mesmo em tamanho grande".
+
+Opções:
+A) Cápsula com pernas — o corpo de sempre (rosto no corpo, mola na cabeça), com joelhos,
+   cotovelos, olhar decidido e placa no peito no lugar da barriga.
+   + Continua reconhecível como o Bibopzi de hoje; é a menor mudança.
+   - Riscos: continua um "ovo com carinha": cara brava num ovo ainda é fofo (chance: alta;
+     impacto: alto, é o que você pediu para deixar). "Feijão com pernas" lembra os bonecos
+     de Fall Guys e Stumble Guys e, de costas, o de Among Us (chance: média; impacto:
+     alto). Robô gigante feito dele volta a parecer pilha.
+   Custo: 0 € ; ~2 entregas dentro da fatia-alvo. Voltar atrás: sim.
+B) Robô atleta — cabeça e tronco separados; rosto numa placa clara (olhos e sobrancelhas
+   que mudam de expressão); ombros, mãos e tênis; a mola da cabeça fica como assinatura.
+   + É o único que junta "robô com partes", corrida de verdade e rosto expressivo; serve a
+     criança (brinquedo), adolescente e jovem (mascote), sem cara de bebê.
+   + Cabeça chata recebe chapéus; ombros e joelhos amarelos repetem no robô gigante.
+   - Riscos: é o mais "robozinho genérico" dos três; precisa de assinatura própria
+     (silhueta da cabeça, mola, cor de vitrine) e da busca de semelhança ANTES da
+     fatia-alvo (chance: alta; impacto: alto). "Atitude" hoje é só sobrancelha: pose e
+     animação é que vão dar (chance: média; impacto: médio). De costas mostra pouco
+     (chance: média; impacto: médio) — mochila ou número nas costas.
+   Custo: 0 € ; ~2–3 entregas dentro da fatia-alvo. Voltar atrás: sim.
+C) Mini mecha — boneco de ação: ombreiras, núcleo no peito, antebraços e canelas grossos,
+   cabeça pequena com crista e visor estreito.
+   + O mais "adolescente" e o que mais combina com montar um robô gigante; de longe é o
+     que mais se distingue na multidão.
+   - Riscos: visor estreito quase não mostra expressão: perde o humor (chance: alta;
+     impacto: médio). Robô de ombreiras e visor é território dos robôs de anime (chance:
+     alta; impacto: alto: risco de marca). Afasta-se das crianças menores.
+   Custo: 0 € ; ~3 entregas dentro da fatia-alvo. Voltar atrás: sim.
+Você pode misturar (ex.: "B com as ombreiras do C").
+Adiar: viável; a fatia-alvo sai com o Bibopzi atual, que é o que você pediu para mudar.
+
+Recomendação: B, com uma condição — antes de entrar na fatia-alvo ele passa pela busca de
+semelhança e ganha silhueta de cabeça e cor de vitrine próprias. É o que melhor cumpre
+"menos fofo, para todas as idades" e empresta as peças ao robô gigante.
+Segunda opinião (fable): concorda com ressalva — "B é a melhor direção das três, mas a
+ficha subestimava a semelhança de B com o Astro Bot e de C com o Gundam, e 'atender
+crianças' é decisão de público, não só de desenho". Entraram: os dois desenhos mudados, a
+busca de semelhança como condição, a linha do público declarado, e "não medimos" no lugar
+da estimativa de desempenho.
+Se você não responder: a fatia-alvo avança só em botões, painéis e cenário.
+
+Responda: A, B ou C, ou letra + ajuste, ou "explica melhor".
+```
+
+### Fichas D42, D43 e D44 — padrão de arte do estúdio, vilão/robô gigante e objetivo do jogo (sessão padrão-de-arte, 2026-12-02; **D42 decidida em 2026-12-02: A**, com diretriz de personagem que abre a D45; **D43 decidida em 2026-12-02: A + X; D44 decidida em 2026-12-02: A**)
 
 Pedido do usuário em 2026-12-02, depois de jogar a D41.5c: o jogo "ainda tem cara de jogo low cost"; o objetivo é um
 motor que gere jogos relevantes, com a arte decidida uma vez e espelhada em outros jogos, modos e vídeos; "low poly

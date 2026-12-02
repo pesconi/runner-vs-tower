@@ -3136,3 +3136,69 @@ vitória "parece uma torre de personagens e não a construção de um megazord";
   versionadas (30/11–02/12; menu de 26/11), não captura nova do aparelho. Preços e leis vêm de pesquisa web de
   2026-12-02; o que não foi conferido na fonte oficial está marcado "não verificado" nas fichas.
 - **Nada gasto, nada gerado por IA (D37 = C mantida).**
+
+## 2026-12-02 — D42 — Caminho de produção da arte — **A** — usuário (resposta trazida pelo maestro)
+
+**Texto aprovado:** o estúdio Jungle Degree passa a buscar o padrão de arte pelo caminho A (tudo feito em casa, em 2D
+onde dá: botões, painéis, ícones e efeitos por código; personagens como "figurinhas" fotografadas no Blender com contorno
+e sombra em 2 tons; pista e cenário 3D com contorno e textura simples), seguindo o guia de estilo, começando por uma
+fatia-alvo (menu + corrida + assalto ao vilão + vitória da fase 1) que o usuário vê no celular antes de o resto ser
+convertido.
+
+**Palavras do usuário:** "Não vamos contratar ilustrador, a intenção é encontrarmos um ponto que tenha um
+custo/benefício bom e possamos prosseguir só, lembre-se que é uma empresa sem renda alguma, então artistas e trabalhos
+maiores estão bloqueados pelo custo, o personagem em algum momento virou um corpo único fofinho que fica pulando, isso
+foi um erro de direção minha, o quanto menos fofinho melhor, o público infantil é gigantesco, mas adolescente e jovem
+também consome. então temos que voltar a ter um que atenda a todos os públicos."
+
+- **Ajustes:** opção C (ilustrador) descartada, e com ela o pedido de orçamento que a recomendação propunha; opção B
+  (peças compradas) não aprovada — nenhuma compra sem novo ok; D37 = C continua (nada gerado por IA).
+- **Nova diretriz de personagem (usuário):** menos fofo; apelo a todas as idades (crianças, adolescentes e jovens); o
+  Bibopzi deixa de ser "corpo único fofinho que fica pulando". Isso revê a direção de personagem da D36/D41.3 e abre a
+  **D45** (qual Bibopzi novo), que trava só a parte de personagem da fatia-alvo.
+- **D45 aberta (pendente):** 3 conceitos próprios (cápsula com pernas, robô atleta, mini mecha) modelados por script no
+  Blender e renderizados com contorno e 2 tons — `Tools/blender/bibopzi_conceitos.py`, pranchas por
+  `Tools/art/d45_pranchas.py`, imagens em `docs/art/d45/`. Recomendação levada: B (robô atleta), com busca de semelhança antes da fatia-alvo. Segunda opinião (fable):
+  concorda com ressalva (semelhança de B e C com personagens conhecidos; "todas as idades" como aparência, não público declarado); B e C foram redesenhados e a ficha ajustada.
+- **T-D45-1 — técnica, decidida pelo maestro:** a "foto do Blender" (EEVEE, Shader-to-RGB em 3 faixas, contorno por
+  casca invertida, fundo transparente) é o fluxo das figurinhas da opção A; testado nesta sessão. Com figurinhas, o
+  custo no celular não depende da complexidade do modelo.
+- **T-D45-2 — técnica:** desempenho das 300 figurinhas é estimativa (OPPO bloqueado nesta sessão); a medição é parte do
+  aceite da fatia-alvo.
+- **D43 e D44 seguem pendentes** (o maestro traz as respostas).
+
+## 2026-12-02 — D43 — Vilão robótico e vitória montando um robô gigante — **A + X** — usuário (resposta trazida pelo maestro)
+
+**Texto aprovado:** (1) o inimigo do Stampeep deixa de ser "torre com olhos" e passa a ser o vilão robótico A, o Rei
+Sucata (nome de trabalho): robô de ferro-velho que é o próprio alvo do assalto — nas fases comuns, máquinas dele (uma
+família por mundo); no chefe, ele mesmo, maior e com um acessório do mundo; (2) na vitória, a multidão monta um robô
+gigante — pernas, tronco, braços, cabeça — com as peças encaixando e o líder entrando na cabine, no formato X: é o robô
+que dá o golpe final no vilão; versão completa na primeira vez e nos chefes, 1,5 s nas outras, sempre pulável com um
+toque. Nome de trabalho do robô: "Mega Bibopzi"; a palavra "megazord" nunca aparece no jogo nem na loja.
+
+**Palavras do usuário:** "D43: seguir recomendação do fable." (a segunda opinião recomendou A e o golpe final; a ficha já
+trazia A + X como recomendação.)
+
+- O Mega Sombrio (opção C) fica só anotado como ideia de chefe final, sem decisão nem custo.
+- O desenho final segue a D42 = A (figurinhas feitas em casa) e o Bibopzi novo da D45; busca de semelhança (R2) antes de
+  fechar vilão e robô; nomes finais passam por busca de marca.
+
+## 2026-12-02 — D44 — Objetivo do jogo: por que o Bibopzi corre — **A** — usuário (resposta trazida pelo maestro)
+
+**Texto aprovado:** o Stampeep ganha a premissa A, o resgate: "O vilão levou os Bibopzis da fábrica para dentro das
+máquinas dele. Cada máquina derrubada solta a turma." — contada na tela por imagens (abertura de 3 quadros que dá para
+pular, objetos nas fases, tela de resultado e mapa), sem texto longo. Corrida = juntar quem escapou; portões = portais da
+fábrica (os bons chamam reforço, os ruins são armadilhas do vilão); assalto = quebrar a prisão; recompensa = os presos
+saem e o contador de resgatados sobe; mundos = bairros tomados; chefes = a prisão grande de cada bairro.
+
+**Palavras do usuário:** "D44: seguir recomendação do fable." (a segunda opinião: aprovar só o resgate agora.)
+
+- A meta de verdade (reconstruir a fábrica com moedas, ou o hangar das partes do robô) vira ficha própria depois de o
+  padrão de arte existir e de o usuário jogar o resgate.
+- Não mexe em preços nem moedas (D19 intacta).
+
+## 2026-12-02 — Ordem de trabalho depois da D42–D44 — técnica, decidida pelo maestro
+
+Primeiro a D45 (qual Bibopzi novo); depois a fatia-alvo em 3 entregas (plano, seção "D42"): botões/painéis/cenário, o
+Bibopzi novo como figurinha com 300 medidos no OPPO, e o Rei Sucata com a montagem do robô gigante e a abertura do
+resgate. O resto do jogo só é convertido depois do aceite da fatia pelo usuário.
