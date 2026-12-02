@@ -212,6 +212,329 @@ uma antes da entrega indicada.
 | **D39** | **Skins da loja no universo do Bibopzi** (pinturas de vinil e acessórios no lugar das formas antigas) | Pedido do usuário de 2026-11-29: as formas e cores da loja "não conversam" com o personagem | Não trava nada (a RT-6v3.4c, refazer as formas antigas, fica em espera dela) | B (6 pinturas + 3 acessórios, em etapas) — ficha D39 abaixo, imagens em `docs/art/universo-bibopzi/` — **decidido em 2026-11-29: B** (usuário) |
 | **D40** | **Destaque das skins e do líder** (câmera, merge da multidão, vitrine) | Pedido do usuário de 2026-11-29: as skins novas e o líder precisam aparecer na tela | Não trava nada (vem depois das pinturas e acessórios da D39) | A (vitrine + líder por patamar + merge só na vitória; merge na corrida e câmera mais perto ficam para depois) — ficha D40 abaixo, imagens em `docs/art/destaque-crowd/` — **decidido em 2026-11-29: A** (usuário), com ajuste: na vitória os robozinhos voam e se encaixam como peças de montar num Bibopzi gigante (a soma deles, visível), que com um brilho vira o gigante liso com a skin; nada de multidão correndo para um ponto nem líder inflando |
 | **D41** | **Direção de arte "engraçado e alegre"** (música, movimento, cores, personagem, vontade de jogar mais uma) | O usuário jogou o APK da D40 e achou a arte macabra e cansativa depois da fase 1 | Não trava nada; vira a prioridade de conteúdo | A (5 entregas pequenas, aceite "jogaria a fase 2?" em cada uma) — ficha D41 abaixo — **decidido em 2026-11-30: A** (usuário); revoga a "direção adulta" do GDD 2 e atualiza o R8 |
+| **D42** | **Caminho de produção da arte** (sair do "low cost"; padrão do estúdio reaproveitável entre jogos, modos e vídeos) | Crítica principal do usuário em 2026-12-02; trava a arte da D43 e da D44 | Antes de qualquer arte nova (trava D43/D44 no desenho) | Fatia-alvo feita em casa (A, 0 €, 2–3 entregas) + pedido de orçamento da folha de personagem a ilustradores (C pequena); A não vira padrão definitivo agora — ficha D42 abaixo, guia em `guia-de-estilo-estudio.md`, imagens em `docs/art/d42/` — **pendente** |
+| **D43** | **Vilão robótico e vitória montando um robô gigante** (no lugar da "torre com olhos" e da pilha de bonecos) | Duas das três críticas do usuário em 2026-12-02 | Escolha pode sair já; desenho depois da D42 | A + X (Rei Sucata como alvo do assalto; o robô gigante dá o golpe final) — ficha D43 abaixo — **pendente** |
+| **D44** | **Objetivo do jogo: por que o Bibopzi corre** (motivo e meta) | Terceira crítica do usuário em 2026-12-02 | Depois da D43 (vilão); desenho depois da D42 | A (resgate) agora; meta de verdade (fábrica/hangar) em ficha própria depois da D42 — ficha D44 abaixo — **pendente** |
+
+### Fichas D42, D43 e D44 — padrão de arte do estúdio, vilão/robô gigante e objetivo do jogo (sessão padrão-de-arte, 2026-12-02; **pendentes**; D42 primeiro: ela trava a arte das outras duas)
+
+Pedido do usuário em 2026-12-02, depois de jogar a D41.5c: o jogo "ainda tem cara de jogo low cost"; o objetivo é um
+motor que gere jogos relevantes, com a arte decidida uma vez e espelhada em outros jogos, modos e vídeos; "low poly
+não vai conseguir atingir isso"; os vilões "são torres com olhos"; a vitória "parece uma torre de personagens e não a
+construção de um megazord"; e "o objetivo do jogo tá fraco, por que ele tá correndo?". Guia de estilo (rascunho) em
+`docs/guia-de-estilo-estudio.md`; imagens próprias em `docs/art/d42/` (feitas por código, `Tools/art/d42_d44_esbocos.py`,
+sem IA; as 10 referências do usuário ficam fora do repositório e nada delas foi copiado). Uma segunda opinião
+independente (fable) leu as três fichas e as imagens: **discordou das três recomendações do rascunho**; as fichas
+abaixo já estão ajustadas (o que mudou está na linha "Segunda opinião" de cada uma).
+
+```text
+DECISÃO D42 — Como o estúdio vai produzir a arte para sair do "low cost"
+
+O que você está aprovando: o estúdio Jungle Degree passa a buscar o padrão de arte pelo
+caminho <A, B, C ou D> abaixo, seguindo o guia de estilo (contorno escuro, sombra em 2
+tons, personagem cabeçudo com atitude, botões e painéis com volume, efeito em todo prêmio).
+Em qualquer letra, primeiro fazemos UMA "fatia-alvo": menu + corrida + assalto ao vilão +
+vitória da fase 1 no padrão novo. Você olha no celular e só então o resto do jogo é
+convertido. O padrão aprovado vira peça do motor do estúdio (o "studiokit", o pacote de
+código que os nossos jogos compartilham) para os próximos jogos.
+
+Por que agora: é a sua crítica principal ao jogo de hoje e trava a arte das fichas D43
+(vilão e robô gigante) e D44 (objetivo). Sem ela, toda arte nova nasce no padrão que você
+reprovou. Não há prazo externo.
+
+Imagens (abrem no GitHub pelo celular):
+https://github.com/pesconi/runner-vs-tower/tree/main/docs/art/d42
+- diagnostico.jpg — o jogo hoje, com os 12 pontos que deixam "low cost"
+- estilo-regras.jpg — as regras do guia num personagem e num botão. É desenho por código do
+  maestro: os BOTÕES estão perto das suas referências; o PERSONAGEM saiu "limpo mas
+  genérico" (perdeu a sobrancelha e o sorriso do Bibopzi). É uma amostra honesta de até
+  onde o desenho por código vai sem artista.
+
+Contexto que você precisa saber:
+- O que as suas 10 referências têm em comum (observação nossa): nada é forma "padrão do
+  programa" (plano liso, cubo, cone); uma linguagem de luz repetida (contorno + 2 tons, ou
+  luz suave com material); personagem com pose e expressão; fundo menos saturado que os
+  bonecos; botões e painéis com volume e dourado; número e brilho em todo prêmio; e telas de
+  coleção onde a arte fica grande. Duas delas (corrida de multidão) são 3D: o problema não
+  é ser 3D, é a falta de acabamento e de mão de artista.
+- O jogo hoje (capturas reais): o Bibopzi é o que temos mais perto do padrão. O que derruba:
+  pista e chão lisos, árvores de cone, torres de caixas, contorno só no líder, botões de cor
+  chapada, menu sem personagem e vitória sem "encaixe". Ou seja: o maior buraco é CENÁRIO,
+  VILÃO e BOTÕES, não o personagem.
+- Histórico que pesa (fato): em 2026-11-25 você já tinha dito "não quero esse visual low
+  poly". A resposta foi a série "vinil premium" (D36), toda feita por scripts nossos, sem
+  artista. É essa série que você acabou de achar "low cost". Esta seria a segunda tentativa
+  feita só em casa.
+- Quem produz a arte hoje: scripts nossos (Blender e Python). Você proibiu arte gerada por
+  IA até reabrir o assunto (D37, 2026-11-25). Não há orçamento aprovado.
+- O que já existe: o Bibopzi em 3 níveis de detalhe, pinturas e chapéus (D39), líder e
+  provador (D40), 4 mundos de dia e chefes com rosto (D41), e a medição no celular de
+  teste (OPPO) com 300 bonecos dentro do limite.
+- Preços pesquisados em 2026-12-02 estão dentro de cada opção, em dólar, sem IVA e sem
+  conversão. As contas de "entregas" são inferência nossa (1 entrega ≈ 1 sessão de
+  trabalho com medição no celular).
+- Apelo a crianças (risco já registrado, R8): quanto mais fofo e colorido, maior a chance
+  de a loja do Google ler o jogo como infantil, o que traz regras mais duras de anúncio e de
+  dados. Vale para todas as letras; a defesa é atitude de adolescente/adulto no personagem
+  e na vitrine.
+
+Opções:
+A) Tudo feito em casa, em 2D onde dá — botões, painéis, ícones e efeitos desenhados por
+   código (como no estilo-regras.jpg); os personagens viram "figurinhas": o Blender
+   fotografa os modelos que já temos, já com contorno e sombra em 2 tons, e a figurinha é
+   usada no jogo, no menu, na loja e em vídeo. Pista e cenário continuam 3D, ganhando
+   contorno e textura simples.
+   + Custo zero, respeita a D37, e as mesmas imagens servem a outros jogos e vídeos.
+   + Os botões e painéis por código já chegam perto das referências.
+   - Riscos: é a mesma receita (script sem artista) que já falhou uma vez; o personagem
+     tende a sair "limpo mas genérico" (chance: alta; impacto: alto). Na corrida a câmera
+     fica atrás: a figurinha mostra as costas e a "atitude" some onde mais se joga (chance:
+     alta; impacto: médio). O cenário, que é o maior buraco, continua 3D caseiro (chance:
+     alta; impacto: alto). A "foto do Blender" ainda não foi testada (o esboço é desenho à
+     mão em código). 300 figurinhas transparentes sobrepostas podem pesar na placa de vídeo
+     em vez de aliviar (chance: média; impacto: médio; medir no celular).
+   Custo: 0 € ; fatia-alvo ~2–3 entregas; jogo inteiro ~7–9. Voltar atrás: sim, o 3D
+   atual fica guardado.
+B) 3D com acabamento + peças compradas prontas — tudo continua 3D; todo objeto ganha
+   contorno, chanfro, textura e sombra de contato; e compramos na loja da Unity um kit de
+   botões/painéis e um pacote de cenário para não desenhar tudo do zero.
+   + Ataca direto o cenário e os botões; aproveita tudo que existe; linha das suas
+     referências 9 e 10.
+   - Riscos: peça comprada é usada por outros jogos (cara de "jogo de pacote") e não combina
+     sozinha com o Bibopzi (chance: alta; impacto: médio). Arquivo comprado não pode ir
+     para repositório público, e se a licença vale para vários jogos do estúdio não
+     conseguimos confirmar: ler a licença de cada pacote antes de pagar (não verificado).
+     Sem artista, o nível das refs. 9–10 é improvável (chance: alta; impacto: alto).
+   Custo: kit de botões US$ 20–40, ou US$ 90 o pacote com 3 kits (assetstore.unity.com,
+   Layer Lab "GUI Pro"); pacotes 3D de robôs/cenário US$ 5–15 cada (mesma loja); total
+   provável US$ 50–150. ~8–10 entregas. Voltar atrás: o dinheiro não; o resto sim.
+C) Um ilustrador humano define o padrão, nós replicamos — pagar uma vez por uma "folha de
+   estilo": o Bibopzi, o vilão, 1 tela de menu, 1 de corrida e o jogo de botões. Os nossos
+   scripts replicam o resto seguindo a folha. Dá para começar pequeno: só a folha do
+   personagem e do vilão.
+   + É o único caminho que traz olho de artista (pose, expressão, traço), que é o que as
+     suas referências 1 a 8 têm e os nossos scripts não.
+   + Desenho feito por pessoa, com contrato de cessão, é nosso por direito de autor: mais
+     seguro para registrar marca e para um motor que vai repetir os personagens.
+   - Riscos: pagar e não gostar (chance: média; impacto: médio) — começar pela folha
+     pequena e ver o portfólio antes. Contrato de cessão mal feito (chance: baixa; impacto:
+     alto) — exigir cessão total por escrito. Os scripts não conseguirem replicar o traço
+     do artista no resto do jogo (chance: média; impacto: alto) — pedir a folha já em
+     peças separadas e vetoriais (desenho que aumenta sem borrar).
+   Custo (inferência nossa a partir de anúncios de US$ 25–35 por hora no upwork.com): folha
+   pequena (personagem + vilão), 10–20 horas ≈ US$ 250–700; folha completa, 60–120 horas ≈
+   US$ 1.500–4.200. Orçamento de verdade só pedindo a 2 ou 3 ilustradores. Mais ~6–8
+   entregas nossas para aplicar. Voltar atrás: o dinheiro não.
+D) Arte gerada por IA, limpa por nós (exige você revogar a D37) — gerar personagens,
+   cenário e botões por IA e ajustar por script.
+   + Maior salto de "encanto" por euro; rápido para testar estilos.
+   - Riscos: na União Europeia, imagem feita só por IA tende a não ter direito de autor
+     (resolução do Parlamento Europeu de março de 2026, segundo resumo do escritório Jones
+     Day; texto oficial não lido por nós): outro estúdio poderia copiar o personagem
+     (chance: média; impacto: alto para um motor de marca); nome e logotipo continuam
+     registráveis. Manter o MESMO personagem em dezenas de imagens é o ponto fraco da IA
+     (chance: alta; impacto: médio). Parte do público rejeita "arte de IA" (chance: média;
+     impacto: médio). Não achamos regra da loja do Google que obrigue a declarar arte de IA
+     em jogo (não verificado a fundo).
+   Custo: Midjourney US$ 10–120 por mês, planos pagos com uso comercial (resumos de
+   terceiros; termos oficiais não lidos), ou os créditos vidIQ que você já tem. ~6–8
+   entregas. Voltar atrás: com custo.
+Descartada sem virar opção: pixel art moderna. Boa pixel art é desenho ponto a ponto (por
+script sai pior que A), joga fora o Bibopzi que você aprovou e "treme" numa corrida 3D com
+perspectiva. Se você quiser mesmo assim, responda "pixel".
+Adiar: viável; custo de adiar = vilão, robô e história nascem no padrão reprovado.
+
+Recomendação: A só como FATIA-ALVO (2–3 entregas, 0 €), e em paralelo o maestro prepara o
+pedido de orçamento da folha pequena da opção C para você enviar a 2 ou 3 ilustradores
+(pedir orçamento não custa nada). A fatia mostra em dias até onde chegamos sozinhos —
+botões e painéis já ficam no padrão — e você decide o gasto com o personagem com a fatia
+e os orçamentos na mão. Não recomendamos adotar A como padrão definitivo do estúdio agora.
+Segunda opinião (fable): discordou do rascunho, que recomendava A como caminho do estúdio:
+"não ataca o cenário, mostra as costas na corrida e o esboço não prova o personagem; é a
+segunda tentativa caseira". Concorda com a fatia-alvo a 0 € e pediu orçamento do ilustrador
+já, o assalto dentro da fatia e a opção de peças compradas — os três pontos entraram.
+Se você não responder: nada de arte nova é feito; o jogo fica como está.
+
+Responda: A, B, C ou D, ou "recomendada" (fatia-alvo + pedido de orçamento), ou letra +
+ajuste, ou "explica melhor".
+```
+
+```text
+DECISÃO D43 — Vilão robótico no lugar da torre com olhos, e vitória montando um robô gigante
+(duas respostas curtas: 1 o vilão, 2 a montagem)
+
+O que você está aprovando: (1) o inimigo do Stampeep deixa de ser "torre com olhos" e passa
+a ser o vilão robótico <A, B ou C>; (2) na vitória, a multidão deixa de se empilhar e MONTA
+um robô gigante — pernas, tronco, braços, cabeça — com as peças encaixando e o líder (com a
+pintura e o chapéu comprados) entrando na cabine, no formato <X ou Y>. Nome de trabalho do
+robô: "Mega Bibopzi". A palavra "megazord" nunca aparece no jogo nem na loja (é marca dos
+Power Rangers).
+
+Por que agora: são duas das suas três críticas de 2026-12-02. A escolha pode sair já e
+alimenta a D44 (história); o desenho final espera a D42 (como a arte é produzida), que
+também decide se vilão e robô serão modelos 3D ou figurinhas 2D.
+
+Imagens (https://github.com/pesconi/runner-vs-tower/tree/main/docs/art/d42):
+- vilao-conceitos.jpg — os 3 vilões, com o Bibopzi ao lado em escala
+- megazord-montagem.jpg — hoje (captura real) × a montagem em 5 quadros
+São esboços por código do maestro (sem IA), com acabamento desigual entre si: julgue a
+IDEIA de cada um, não o capricho do desenho.
+
+Contexto que você precisa saber:
+- Hoje (fato): cada fase termina num assalto a uma torre parada, com barra de vida e
+  defesas; a 10ª fase de cada mundo é um chefe. Na D41 os chefes ganharam olhos e
+  sobrancelhas, mas continuam sendo prédios. São 4 mundos × 10 fases = 40 alvos.
+- O assalto precisa de um alvo alto e parado para a multidão atingir (fato do código). Um
+  vilão que é uma MÁQUINA GRANDE mantém o assalto; um vilão pequeno que corre exigiria
+  refazer essa parte do jogo (inferência).
+- Vitória hoje (fato, D40): os sobreviventes voam e formam uma pilha com a forma do
+  Bibopzi; depois aparece o líder. Roda dentro do limite no celular de teste com 300 peças.
+- Semelhança com personagens famosos é risco de verdade para nós (risco R2 do projeto):
+  vale para o vilão e para o robô gigante, que tem de ser original — feito de Bibopzis, sem
+  as cores, os animais e as poses da série de TV.
+- Os nomes "Rei Sucata", "Dr. Engrenagem" e "Mega Bibopzi" são de trabalho; o jogo é em
+  inglês e os nomes finais passam por busca de marca antes da loja.
+- Robô contra robô, sem sangue, não deve mudar a classificação etária (inferência); vilão
+  com cara de bravo ajuda a afastar a leitura "jogo de bebê" (risco R8).
+- Contas de entregas são inferência nossa; trocar 40 alvos é o grosso do trabalho.
+
+1) O vilão:
+A) Rei Sucata — robô de ferro-velho sobre esteiras, olho vermelho único, garra de guindaste
+   e coroa de parafusos. O ALVO do assalto passa a ser ele ou uma máquina dele: nas fases
+   comuns, máquinas menores (uma família por mundo); no chefe, ele mesmo, maior e com um
+   acessório do mundo.
+   + É o único em que você ataca o próprio vilão, com rosto e corpo: responde direto a
+     "torre com olhos". Um vilão só, fácil de pôr no ícone, na loja e nos vídeos.
+   + Mantém o assalto como é.
+   - Riscos: 40 fases contra "o mesmo robô" cansarem (chance: média; impacto: médio) — uma
+     família de máquinas por mundo. Parecer "robô genérico" (chance: média; impacto:
+     médio) — a coroa e os remendos são a assinatura; passa pela busca de semelhança.
+   Custo: 0 € ; ~4–5 entregas. Voltar atrás: com custo.
+B) Dr. Engrenagem — um primo malvado do Bibopzi (mesma forma, escuro, monóculo vermelho)
+   que PILOTA as máquinas de dentro de uma cúpula de vidro; a torre vira o robô dele.
+   + Vilão do mesmo "povo" do herói; é a menor mudança no jogo (a torre continua).
+   - Riscos: vilão em forma de ovo pilotando máquinas numa cúpula lembra demais o Dr.
+     Eggman, do Sonic (chance: alta; impacto: alto: risco de marca). Como a torre
+     continua, pode seguir parecendo "torre com olhos", agora com um piloto minúsculo que
+     some na tela (chance: alta; impacto: médio).
+   Custo: 0 € ; ~3–4 entregas. Voltar atrás: com custo.
+C) Mega Sombrio — o inimigo é um robô gigante cinza feito de Bibopzis capturados; vencer
+   solta os capturados.
+   + Liga com a história de resgate (D44) e faz espelho com o seu robô gigante.
+   - Riscos: 40 fases contra o mesmo gigante gastam a surpresa (chance: alta; impacto:
+     médio). Bonecos tristes presos pesam no clima "alegre" da D41 (chance: média; impacto:
+     médio). É o mais caro de desenhar.
+   Custo: 0 € ; ~5–6 entregas. Voltar atrás: com custo.
+
+2) A montagem da vitória (vale com qualquer vilão; ~2–3 entregas, 0 €):
+Os grupos viram peças — 2 pernas, tronco com emblema, 2 braços, cabeça com cabine — e cada
+encaixe tem clarão, tremor curto e som. As peças mostram as carinhas dos Bibopzis (não
+viram metal liso). Exército maior = robô maior e mais enfeitado; com poucos sobreviventes
+monta-se um robô pequeno (nunca fica "faltando peça").
+X) O robô dá o golpe final — a barra de vida do alvo chega ao fim, a multidão monta o robô
+   e é ELE que derruba o vilão com um soco; depois, o cartão de resultado.
+   + A montagem vira o clímax da fase, não um enfeite depois dela.
+   - Riscos: mexe no fim do assalto (chance: média; impacto: médio; mais 1 entrega). Ver a
+     mesma cena toda fase cansa (chance: alta; impacto: médio) — versão completa só na
+     primeira vez e nos chefes; nas outras, 1,5 segundo, e sempre dá para pular com um toque.
+Y) O robô só comemora — a montagem acontece depois da queda do alvo, no lugar da pilha.
+   + Mais barata e sem mexer no assalto.
+   - Riscos: continua sendo enfeite (chance: média; impacto: médio); mesmo cuidado de
+     encurtar e pular.
+Adiar: viável; as "torres com olhos" e a pilha ficam.
+
+Recomendação: A + X — o Rei Sucata é o único que troca de verdade "prédio com olhos" por
+"vilão que eu enfrento", e o golpe final dá ao robô gigante uma função. O Mega Sombrio (C)
+fica anotado como ideia para um chefe final, a decidir depois, sem custo agora.
+Segunda opinião (fable): discordou do rascunho, que recomendava B: "mantém a torre, esconde
+o vilão e lembra o Dr. Eggman"; recomendou A e pediu a opção do golpe final — a ficha foi
+mudada para A + X. Avisou também que eram duas decisões numa ficha: ficaram como duas
+respostas curtas.
+Se você não responder: vilão e vitória ficam como estão; nada é desenhado antes da D42.
+
+Responda: letra do vilão + letra da montagem (ex.: "A X"), ou com ajuste, ou "explica
+melhor".
+```
+
+```text
+DECISÃO D44 — Por que o Bibopzi corre: o motivo e a meta do jogo
+
+O que você está aprovando: o Stampeep ganha a premissa <A, B ou C> abaixo — um motivo de
+1–2 frases que explica a corrida, os portões, o assalto, a recompensa, os 4 mundos e os
+chefes — contado na tela por imagens (abertura de 3 quadros que dá para pular, objetos nas
+fases, tela de resultado e mapa), sem texto longo.
+
+Por que agora: é a sua terceira crítica de 2026-12-02 ("o objetivo tá fraco, por que ele tá
+correndo?"). Usa o vilão da D43; o desenho final espera a D42.
+
+Imagem (https://github.com/pesconi/runner-vs-tower/tree/main/docs/art/d42):
+- premissas.jpg — as premissas A, B e C em 3 quadros cada (esboço por código, sem IA)
+
+Contexto que você precisa saber:
+- Hoje (fato): o jogo não conta nada. O subtítulo é "Storm the tower" e o documento de
+  desenho do jogo só descreve a mecânica. O jogador corre, passa por portões que somam,
+  multiplicam ou tiram bonecos, derruba uma torre e ganha moedas e estrelas. Meta de longo
+  prazo hoje: completar 4 mundos × 10 fases e comprar pinturas e chapéus.
+- "Objetivo fraco" pode ser duas coisas diferentes (leitura nossa da sua frase): falta de
+  MOTIVO (por que corro?) e falta de META (o que eu construo com o que ganho?). Suas
+  referências 9 e 10 mostram uma base em que o jogador gasta o que ganhou. As opções A e B
+  resolvem o motivo; só a C mexe na meta de verdade.
+- O que já existe e carrega o motivo sem muito código (fato): faixas "NEW:" no começo da
+  fase, baú no resultado, mapa de mundos, líder com a roupa comprada e chefes por mundo.
+- Texto do jogo é só em inglês: quanto menos texto, menos tradução depois.
+- A e B não mexem em preços nem moedas. A C mexe: a tabela de preços que você aprovou
+  (D19) teria de ser refeita e medida.
+
+Opções:
+A) Resgate — "O vilão levou os Bibopzis da fábrica para dentro das máquinas dele. Cada
+   máquina derrubada solta a turma."
+   Corrida = juntar quem escapou; portões = portais da fábrica (os bons chamam reforço, os
+   ruins são armadilhas do vilão que sugam bonecos); assalto = quebrar a prisão; recompensa
+   = os presos pulam para fora e o contador "resgatados" sobe; mundos = bairros que o vilão
+   tomou; chefes = a prisão grande de cada bairro; meta = o total de resgatados.
+   + Motivo que se entende em 3 segundos e termina feliz em toda fase (combina com a D41).
+   + Cabe quase todo no que já existe.
+   - Riscos: uma história por cima pode não mudar a sensação de "objetivo fraco" se a meta
+     continuar a mesma (chance: média; impacto: alto) — por isso a C fica como passo
+     seguinte. Contador que só sobe é meta fraca depois de alguns dias (chance: média;
+     impacto: médio). Presos parecerem tristes (chance: baixa; impacto: baixo) — fazem
+     careta, não choram.
+   Custo: 0 € ; ~3 entregas. Voltar atrás: sim, custo baixo.
+B) Partes do Mega Bibopzi — "O vilão desmontou o Mega Bibopzi e deu uma parte a cada chefe.
+   Recupere as 4 e monte o robô."
+   Cada mundo = 1 parte (pernas, tronco, braços, cabeça), guardada pelo chefe; as 9 fases
+   antes dele enchem uma barra até o chefe; no menu, o robô aparece crescendo num hangar
+   (a garagem do robô). O robô que a multidão monta em cada vitória (D43) é o "ensaio":
+   feito de bonecos, some no fim da fase; o do hangar é o de verdade.
+   + Põe um objeto de desejo no menu e uma barra de progresso clara (ex.: 3/4).
+   - Riscos: o robô fica pronto no mundo 4 e a meta acaba (chance: alta; impacto: médio).
+     É meta só de olhar, não de gastar (chance: média; impacto: médio). "Ensaio" × "de
+     verdade" pode confundir (chance: média; impacto: baixo). O hangar é tela nova.
+   Custo: 0 € ; ~4 entregas. Voltar atrás: com custo.
+C) Resgate + reconstruir a fábrica (meta de verdade) — a história da A, e as moedas passam
+   a servir também para reconstruir a fábrica dos Bibopzis, ala por ala, numa tela própria
+   (como a "base" das suas referências 9 e 10). Cada ala pronta dá uma vantagem pequena ou
+   um enfeite.
+   + É a única que responde "o que eu construo com o que ganho".
+   - Riscos: mexe na economia aprovada (D19): preços e ritmo de moedas refeitos e medidos
+     (chance: alta; impacto: alto). É a mais cara e chega antes de existir o padrão de arte
+     (D42): a tela da fábrica nasceria no visual reprovado (chance: alta; impacto: médio).
+   Custo: 0 € ; ~7–9 entregas. Voltar atrás: com custo alto (mexe no jogo salvo).
+Adiar: viável; o jogo segue sem motivo, que é a crítica.
+
+Recomendação: A agora (3 entregas, quase tudo com o que já existe). A meta de verdade
+(fábrica da C, ou o hangar da B) vira ficha própria depois da D42, quando houver padrão de
+arte para a tela nova e depois de você jogar o resgate e dizer se o "objetivo fraco" sumiu.
+Segunda opinião (fable): discordou em parte do rascunho, que recomendava resgate + hangar
+juntos em 5 entregas: "aprovar só o resgate agora; o hangar só com meta de verdade". Apontou
+que "objetivo fraco" pode ser falta de meta e não de história — entrou no contexto e virou
+a opção C — e duas incoerências (quantas peças; por que montar o robô se ele foi
+desmontado), corrigidas na B. A opção "devolver a cor ao parque" saiu: fases cinzas iam
+contra a D41 e ela não explicava portões nem robô.
+Se você não responder: o jogo fica sem história; nada é escrito na tela.
+
+Responda: A, B ou C, ou letra + ajuste, ou "explica melhor".
+```
 
 ### Ficha D39 — Skins da loja no universo do Bibopzi (sessão universo-bibopzi, 2026-11-29; não bloqueia nenhuma entrega)
 

@@ -3109,3 +3109,30 @@ principal p95 ≤ 11 ms, quadro p95 ≤ 33 ms, PSS ≤ 450 MB):
 
 APK do jogo instalado no OPPO e app fechado. Aceite do usuário pendente: jogar (faixas "NEW: …", dourados no mundo 1
 fases 7 e 9, turbo/mistério/vento a partir do mundo 2).
+
+## 2026-12-02 — D42, D43, D44 abertas: padrão de arte do estúdio, vilão/robô gigante e objetivo do jogo — **pendentes** (usuário)
+
+Pedido do usuário depois de jogar a D41.5c: "cara de jogo low cost"; quer um motor que gere jogos relevantes com a arte
+espelhada entre jogos, modos e vídeos; "low poly não vai conseguir atingir isso"; vilões "são torres com olhos"; a
+vitória "parece uma torre de personagens e não a construção de um megazord"; "o objetivo do jogo tá fraco".
+
+- **Entregue (só documentos, imagens próprias e script; nenhum código do jogo):** `docs/guia-de-estilo-estudio.md`
+  (rascunho: padrão comum das 10 referências, diagnóstico do jogo em 8 regras, regras propostas, o que sobe ao
+  studiokit); `docs/art/d42/` (diagnóstico com capturas reais, regras num personagem e num botão, 3 vilões, montagem
+  do robô gigante em 5 quadros, 3 premissas); `Tools/art/d42_d44_esbocos.py` (desenha tudo por código, sem IA); fichas
+  D42, D43 e D44 em `riscos-e-decisoes.md`.
+- **Recomendações levadas ao usuário:** D42 = fatia-alvo feita em casa (0 €) + pedido de orçamento da folha de
+  personagem a ilustradores; D43 = Rei Sucata + robô gigante que dá o golpe final; D44 = resgate agora, meta de verdade
+  em ficha própria depois da D42.
+- **Segunda opinião (fable):** discordou das três recomendações do rascunho (A como padrão do estúdio; Dr. Engrenagem;
+  resgate + hangar juntos) e as três foram mudadas; detalhes na linha "Segunda opinião" de cada ficha.
+- **T-D42-1 — técnica, decidida pelo maestro:** as referências do usuário ficam fora do repositório
+  (`..\_privado\runner-vs-tower\referencias-arte-2026-12-02\`); o guia só as descreve.
+- **T-D42-2 — técnica:** "megazord" é apelido interno; nunca em texto do jogo ou da loja (marca de terceiros). Nome de
+  trabalho: "Mega Bibopzi".
+- **T-D42-3 — técnica:** pixel art saiu das opções da D42 (protocolo pede 2–4 opções) e ficou como linha "descartada"
+  com o motivo; o usuário pode pedi-la respondendo "pixel".
+- **Limite desta sessão:** o OPPO estava bloqueado (Dozing, com senha): o diagnóstico usa as capturas reais já
+  versionadas (30/11–02/12; menu de 26/11), não captura nova do aparelho. Preços e leis vêm de pesquisa web de
+  2026-12-02; o que não foi conferido na fonte oficial está marcado "não verificado" nas fichas.
+- **Nada gasto, nada gerado por IA (D37 = C mantida).**

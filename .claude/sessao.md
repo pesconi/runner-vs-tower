@@ -288,3 +288,7 @@
 - 2026-12-02 (D41.5c): reviravolta de fase (`LevelTwist`, aplicada em `WorldContent.ApplyTwists`) não pode acelerar a
   corrida (o validador exige 3 s para ler números e 1,6 s entre obstáculo e portões) nem subir a "maior promessa" de
   exército (fases 6–9 já estão no teto de 300). Mexer no assalto ou nos rótulos é seguro.
+- 2026-12-02 (padrão-de-arte, D42–D44): pranchas de ficha desenhadas por código (personagens com contorno, storyboard, botões)
+  saem de `python -X utf8 Tools/art/d42_d44_esbocos.py` (PIL, só lê capturas versionadas; regrava `docs/art/d42/`). As
+  referências de arte do usuário ficam em `..\_privado\runner-vs-tower\referencias-arte-*` e nunca entram no repositório.
+  "Megazord" é só apelido interno (marca de terceiros): no jogo e na loja, "Mega Bibopzi" (nome de trabalho).
