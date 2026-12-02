@@ -3036,3 +3036,18 @@ runtime; gate 3x no OPPO em cada entrega.
 - **R8:** vilão emburrado de desenho, sem bochecha rosada, sem olhos enormes, sem sorriso fofo. Captura:
   `docs/art/d41/chefes-rosto.jpg`.
 
+## 2026-12-02 — Gate 3x no OPPO: D41.3 (dias) + D41.5a (baú) + D41.5b (chefe engraçado) — passou
+
+APK de medição do main 24f8edd (OPPO CPH2791, Mali-G1-Ultra; limite: GPU e CPU principal p95 ≤ 11 ms, quadro p95 ≤ 33 ms,
+PSS ≤ 450 MB):
+
+| Rodada | GPU p95 | CPU principal p95 | Quadros | PSS |
+|---|---|---|---|---|
+| Assalto mundo 4 (chefe com rosto, 300 em voo), Vulkan | 5,4–7,0 ms | ≤ 4,1 ms | 62,5 fps, 0 perdidos | 320 MB |
+| Vitória com 300 peças, mundo 4, Vulkan | 5,6–6,3 ms | ≤ 5,0 ms | 62,5 fps, 0 perdidos | 316 MB |
+| Assalto mundo 4, GLES em blocos | 7,1–9,3 ms | ≤ 6,0 ms | 62,5 fps, 0 perdidos | 324 MB |
+| Corrida mundo 1 (parque de manhã), Vulkan | 5,8–7,0 ms | ≤ 2,3 ms | 62,5 fps, 0 perdidos | 316 MB |
+
+APK do jogo instalado no OPPO e app fechado. Aceite do usuário pendente: jogar (o baú abre na 1ª vitória; o chefe
+de cada mundo tem rosto).
+
