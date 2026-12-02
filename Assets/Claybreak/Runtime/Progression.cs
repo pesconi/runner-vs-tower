@@ -7,9 +7,10 @@ namespace Claybreak
     public readonly struct LevelOutcome
     {
         public LevelOutcome(bool won, int stars, int coins, UnitType unlockedUnit, bool clearedWorld, ClaybreakWorld openedWorld,
-            ChestOutcome chest = default)
+            ChestOutcome chest = default, int rescued = 0)
         {
             Chest = chest;
+            Rescued = rescued;
             Won = won;
             Stars = stars;
             Coins = coins;
@@ -19,6 +20,8 @@ namespace Claybreak
         }
 
         public bool Won { get; }
+        /// <summary>D42.5: the Bibopzis this win set free (0 on a loss).</summary>
+        public int Rescued { get; }
         public int Stars { get; }
         public int Coins { get; }
         /// <summary>The special unit type this win unlocked (null if none).</summary>
@@ -191,6 +194,18 @@ namespace Claybreak
             return reward + armyLeft + stars * reward / 4;
         }
 
+        /// <summary>D42.5: the most the rescued count shows.</summary>
+        public const int MaximumRescued = 999999;
+
+        /// <summary>
+        /// D42.5 (D44 = A): how many Bibopzis are trapped in a level's machine - the bigger the machine, the more it holds
+        /// (a tenth of its health, at least 5). Beating it sets them free.
+        /// </summary>
+        public static int RescuedIn(ClaybreakLevel level)
+        {
+            return level == null ? 0 : Mathf.Max(5, level.TowerHealth / 10);
+        }
+
         /// <summary>Records the result of the current level and moves the world forward on a win.</summary>
         public LevelOutcome Complete(bool won, int armyAtLine, int armyLeft)
         {
@@ -207,6 +222,8 @@ namespace Claybreak
             }
 
             Save.levelsWon = Mathf.Min(Save.levelsWon + 1, MaximumCount);
+            int rescued = RescuedIn(CurrentLevel);
+            Save.rescued = Mathf.Min(Save.rescued + rescued, MaximumRescued);
             progress.stars[index] = Mathf.Max(progress.stars[index], stars);
             ChestOutcome chest = CountChest(reward);
             UnitType unlocked = UnlockUnitsAt(worldIndex, index);
@@ -227,7 +244,7 @@ namespace Claybreak
                 progress.nextLevel++;
             }
 
-            return new LevelOutcome(true, stars, coins, unlocked, cleared, opened, chest);
+            return new LevelOutcome(true, stars, coins, unlocked, cleared, opened, chest, rescued);
         }
 
         /// <summary>Scales a level health (tower, wall) by the replay loop.</summary>

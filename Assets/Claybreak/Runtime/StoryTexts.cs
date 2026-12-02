@@ -12,6 +12,9 @@ namespace Claybreak
         /// <summary>The captions of the opening's panels, in order (null = a panel without words).</summary>
         public static readonly string[] OpeningCaptions = { null, "SCRAP KING!", "GET THEM BACK!" };
 
+        /// <summary>Result card, the title of a victory over a machine, and over the Scrap King (a world's boss).</summary>
+        public const string MachineDown = "MACHINE DOWN!", KingDown = "KING DOWN!";
+
         /// <summary>Result card, a victory: the crew set free in this level ({0} = how many).</summary>
         public const string RescuedNow = "+{0} RESCUED";
 

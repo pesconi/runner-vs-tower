@@ -302,7 +302,8 @@ namespace Claybreak
             homeCoins.text = UiIcons.Coins(progression.Save.coins);
             string loop = save.loop > 0 ? $"  ·  TOUGHER x{progression.HealthMultiplier:0.##}" : string.Empty;
             worldText.text = $"{world.WorldName}  ·  {progression.CurrentLevel.Title}{loop}";
-            starsText.text = $"{UiIcons.Star} {progression.WorldStars(progression.WorldIndex)} / {progression.MaximumWorldStars(progression.WorldIndex)}";
+            starsText.text = $"{UiIcons.Star} {progression.WorldStars(progression.WorldIndex)} / {progression.MaximumWorldStars(progression.WorldIndex)}"
+                + "   ·   " + string.Format(StoryTexts.RescuedTotal, progression.Save.rescued); // D42.5
             int levelCount = world.LevelCount;
             levelMeterText.text = LevelMeterLine(save.nextLevel, levelCount);
             for (int i = 0; i < levelDots.Length; i++)
@@ -649,7 +650,7 @@ namespace Claybreak
         {
             HideAll();
             result.SetActive(true);
-            resultTitle.text = outcome.Won ? (outcome.ClearedWorld ? "BOSS DOWN!" : "TOWER DOWN!") : "ARMY LOST";
+            resultTitle.text = outcome.Won ? (outcome.ClearedWorld ? StoryTexts.KingDown : StoryTexts.MachineDown) : "ARMY LOST";
             for (int i = 0; i < stars.Length; i++)
             {
                 stars[i].gameObject.SetActive(outcome.Won);

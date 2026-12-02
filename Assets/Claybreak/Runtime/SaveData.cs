@@ -76,6 +76,9 @@ namespace Claybreak
         public int chestWins;
         [Tooltip("Chests opened so far (the first opens at the first win; every third gives a paint or hat).")]
         public int chestsOpened;
+        // D42.5 (additive, so it stays version 7: a save without it reads 0, the count starts at the next win).
+        [Tooltip("Bibopzis set free so far (D44 = A, the rescue): every machine beaten frees the ones trapped in it.")]
+        public int rescued;
 
         public SaveData Clone()
         {
@@ -517,6 +520,7 @@ namespace Claybreak
         {
             save.coins = Mathf.Max(0, save.coins);
             save.levelsWon = Mathf.Max(0, save.levelsWon);
+            save.rescued = Mathf.Max(0, save.rescued);
             save.levelsLost = Mathf.Max(0, save.levelsLost);
             save.firstDay = Mathf.Max(0, save.firstDay);
             save.dailyLastDay = Mathf.Max(0, save.dailyLastDay);

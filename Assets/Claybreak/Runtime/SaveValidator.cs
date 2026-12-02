@@ -25,6 +25,7 @@ namespace Claybreak
             Check(save.coins >= 0 && save.coins <= Progression.MaximumCoins, $"coins {save.coins} out of range.", problems);
             Check(save.levelsWon >= 0 && save.levelsLost >= 0 && save.levelsWon <= Progression.MaximumCount
                 && save.levelsLost <= Progression.MaximumCount, "win or loss count out of range.", problems);
+            Check(save.rescued >= 0 && save.rescued <= Progression.MaximumRescued, $"rescued {save.rescued} out of range.", problems);
             Check(save.firstDay >= 0 && save.dailyLastDay >= 0 && save.dailyClaims >= 0 && save.dailyClaims <= Progression.MaximumCount,
                 "first day or daily reward fields out of range.", problems);
 

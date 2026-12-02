@@ -1694,7 +1694,7 @@ namespace Claybreak
             WriteSave();
             hud.SetCoins(progression.Save.coins);
             lastOutcome = outcome;
-            lastDetail = won ? armyLeft + " left standing" : "the tower holds";
+            lastDetail = won ? string.Format(StoryTexts.RescuedNow, outcome.Rescued) + "  ·  " + armyLeft + " left standing" : "the machine holds";
             // D41.5a: the next real novelty of the world, from the level the next PLAY starts.
             lastNext = won ? NextNovelty.Describe(progression.Catalog.Worlds, progression.WorldIndex, progression.LevelIndex, progression.WorldProgress.loop) : null;
             Debug.Log($"[Claybreak] Result: {outcome.Stars} stars, +{outcome.Coins} coins (total {progression.Save.coins}), "
