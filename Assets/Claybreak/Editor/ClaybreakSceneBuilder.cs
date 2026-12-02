@@ -382,7 +382,7 @@ namespace Claybreak.Editor
             CrowdLeader leader = leaderObject.AddComponent<CrowdLeader>();
             var leaderSo = new SerializedObject(leader);
             leaderSo.FindProperty("swarm").objectReferenceValue = swarm;
-            leaderSo.FindProperty("bodyMaterial").objectReferenceValue = Load<Material>(StickerArt.MaterialPath);
+            leaderSo.FindProperty("bodyMaterial").objectReferenceValue = Load<Material>(StickerArt.LeaderMaterialPath); // D42.7: the sharper sheet
             leaderSo.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             leaderSo.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
             leaderSo.FindProperty("outlineMaterial").objectReferenceValue = Load<Material>(StickerArt.OutlineMaterialPath);

@@ -162,18 +162,19 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] Perfil `unlit-overlay` (v3): v3: unlit translucent overlays of the play area (lane marker, danger strip, shield dome). Shaders: Universal Render Pipeline/Unlit.
 - [ ] Perfil `leader-outline` (v3): v3: the leader's outline, an unlit inverted hull in the world's accent (universo-bibopzi, replaces the crown). Shaders: Claybreak/LeaderOutline.
 - [ ] Perfil `sticker` (v3): D42.2: figures drawn as stickers - frames photographed with the outline and the 2-tone shading in them, cut out by alpha, facing the camera (the crowd, the leader and its rim). Shaders: Claybreak/StickerCrowd, Claybreak/StickerBoard.
+- [ ] Perfil `ink-outline` (v3): D42.6: the ink line of the scenery, an unlit inverted hull around the trees, the rocks and the rails. Shaders: StudioKit/ToonOutline.
 - [ ] Perfil `gate-glow` (v3): v3: translucent gate with a lit edge, no depth write (RT-6v3.6). Sem shader ainda.
 - [ ] Perfil `ui-effect` (v3): v3: unlit UI and effects (RT-6v3.8/3.10). Sem shader ainda.
 
 - [ ] **Unit** usa só: CrowdToon (vinyl), CrowdShadow (contact-shadow), CrowdSticker (sticker).
-- [ ] **Leader** usa só: LeaderOutline (leader-outline), LeaderStickerOutline (sticker).
+- [ ] **Leader** usa só: LeaderOutline (leader-outline), LeaderStickerOutline (sticker), LeaderSticker (sticker).
 - [ ] **Enemy** usa só: Iron (enemy), IronWarm (enemy), Soot (enemy), Steel (enemy), Wall (enemy), ShieldCore (enemy), ShieldDome (unlit-overlay), Danger (unlit-overlay).
 - [ ] **Tower** usa só: ScrapVault (sticker), ScrapPress (sticker), ScrapCrane (sticker), ScrapFurnace (sticker), ScrapFreezer (sticker), Stone (structure), StoneDark (structure), StoneLight (structure), StoneWarm (structure), Wood (structure), Banner (structure), Terracotta (structure), ClayDark (structure), Moss (structure), Bone (structure), Health (structure), Glow (structure), GlowHot (structure), WoodDark (structure), Thatch (structure), Lantern (structure), Brick (structure), Frost (structure), Basalt (structure), Ice (structure).
 - [ ] **Boss** usa só: ScrapRei1 (sticker), ScrapRei2 (sticker), ScrapRei3 (sticker), ScrapRei4 (sticker).
 - [ ] **Gate** usa só: GateGood (legacy-translucent), GateBad (legacy-translucent), GateGoodLit (legacy-translucent), GateBadLit (legacy-translucent), GateOff (legacy-translucent), GateGold (legacy-translucent), GatePostToon (matte-plastic), Crate (matte-plastic), Baloo2 Gate Good (legacy-text), Baloo2 Gate Bad (legacy-text).
 - [ ] **Obstacle** usa só: ObstacleToon (enemy).
-- [ ] **Floor** usa só: GroundToon (matte-plastic), Line (matte-plastic), StripedTrack (track), LaneMarker (unlit-overlay).
-- [ ] **Scenery** usa só: PropsToon (matte-plastic), SkyGradient (sky).
+- [ ] **Floor** usa só: GroundToon (matte-plastic), Line (matte-plastic), StripedTrack (track), LaneMarker (unlit-overlay), RailsOutline (ink-outline).
+- [ ] **Scenery** usa só: PropsToon (matte-plastic), PropsOutline (ink-outline), SkyGradient (sky).
 - [ ] **Effect** usa só: Shadow (legacy-translucent), Baloo2 Float (legacy-text).
 - [ ] **Screen** usa só: Baloo2 Counter (legacy-text), Baloo2 Ink (legacy-text), Baloo2 Ui (legacy-text), Baloo2-ExtraBold SDF (legacy-text), GameIcons (legacy-text), Baloo2-ExtraBold (legacy-ui-text).
 

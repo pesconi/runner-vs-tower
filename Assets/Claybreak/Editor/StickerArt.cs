@@ -23,6 +23,12 @@ namespace Claybreak.Editor
         public const string Folder = "Assets/Claybreak/Content/Generated/Stickers";
         public const string MaterialPath = Folder + "/CrowdSticker.mat";
         public const string OutlineMaterialPath = Folder + "/LeaderStickerOutline.mat";
+
+        // D42.7: the leader is seen close (the opening shot, the fitting room), so it reads the same sheet at twice the size.
+        public const string LeaderAtlasPath = "Assets/Claybreak/Content/Style/BibopziStickersLeader.png";
+        public const string LeaderMaskPath = "Assets/Claybreak/Content/Style/BibopziStickersLeaderMask.png";
+        public const string LeaderMaterialPath = Folder + "/LeaderSticker.mat";
+        public const int LeaderScale = 2;
         public const string ShaderName = "Claybreak/StickerCrowd";
         public const string SilhouetteKeyword = "STICKER_SILHOUETTE";
         public const string AtlasScript = "Tools/art/bibopzi_atlas.py";
@@ -132,6 +138,8 @@ namespace Claybreak.Editor
             ToonLabBuilder.EnsureFolder(Folder);
             ConfigureImporter(AtlasPath, true);
             ConfigureImporter(MaskPath, false);
+            ConfigureImporter(LeaderAtlasPath, true, 2048 * LeaderScale);
+            ConfigureImporter(LeaderMaskPath, false, 2048 * LeaderScale);
             Layout layout = ReadLayout();
             string problem = LayoutProblem(layout);
             if (problem != null)
@@ -145,8 +153,9 @@ namespace Claybreak.Editor
             }
 
             Shader shader = Shader.Find(ShaderName) ?? throw new InvalidOperationException("missing " + ShaderName);
-            SaveMaterial(MaterialPath, shader, layout, false);
-            SaveMaterial(OutlineMaterialPath, shader, layout, true);
+            SaveMaterial(MaterialPath, shader, layout, false, AtlasPath, MaskPath);
+            SaveMaterial(LeaderMaterialPath, shader, layout, false, LeaderAtlasPath, LeaderMaskPath);
+            SaveMaterial(OutlineMaterialPath, shader, layout, true, LeaderAtlasPath, LeaderMaskPath);
             AssetDatabase.SaveAssets();
         }
 
@@ -205,12 +214,13 @@ namespace Claybreak.Editor
                 return problems;
             }
 
-            foreach (string path in new[] { AtlasPath, MaskPath })
+            foreach ((string path, int scale) in new[] { (AtlasPath, 1), (MaskPath, 1), (LeaderAtlasPath, LeaderScale), (LeaderMaskPath, LeaderScale) })
             {
                 var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-                if (texture == null || texture.width != layout.size || texture.height != layout.size)
+                int size = layout.size * scale;
+                if (texture == null || texture.width != size || texture.height != size)
                 {
-                    problems.Add($"{path} must be imported at {layout.size} x {layout.size} (run Claybreak > Build Scene)");
+                    problems.Add($"{path} must be imported at {size} x {size} (run Claybreak > Build Scene)");
                 }
             }
 
@@ -224,7 +234,7 @@ namespace Claybreak.Editor
                 }
             }
 
-            foreach ((string path, bool silhouette) in new[] { (MaterialPath, false), (OutlineMaterialPath, true) })
+            foreach ((string path, bool silhouette) in new[] { (MaterialPath, false), (LeaderMaterialPath, false), (OutlineMaterialPath, true) })
             {
                 var material = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (material == null || material.shader == null || material.shader.name != ShaderName)
@@ -255,7 +265,7 @@ namespace Claybreak.Editor
             return problems;
         }
 
-        private static void SaveMaterial(string path, Shader shader, Layout layout, bool silhouette)
+        private static void SaveMaterial(string path, Shader shader, Layout layout, bool silhouette, string atlas, string mask)
         {
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
@@ -276,8 +286,8 @@ namespace Claybreak.Editor
                 material.DisableKeyword(SilhouetteKeyword);
             }
 
-            material.SetTexture(MainTex, AssetDatabase.LoadAssetAtPath<Texture2D>(AtlasPath));
-            material.SetTexture(MaskTex, AssetDatabase.LoadAssetAtPath<Texture2D>(MaskPath));
+            material.SetTexture(MainTex, AssetDatabase.LoadAssetAtPath<Texture2D>(atlas));
+            material.SetTexture(MaskTex, AssetDatabase.LoadAssetAtPath<Texture2D>(mask));
             material.SetColor(AccentColor, Accent);
             // The shader steps one column per frame: the atlas is a hair wider than its columns (2048 against 10 x 204).
             material.SetVector(Grid, new Vector4(layout.size / (float)layout.cellWidth, layout.size / (float)layout.cellHeight, RunFrames, StandColumn));
@@ -288,7 +298,7 @@ namespace Claybreak.Editor
             EditorUtility.SetDirty(material);
         }
 
-        private static void ConfigureImporter(string path, bool colour)
+        private static void ConfigureImporter(string path, bool colour, int size = 2048)
         {
             if (!File.Exists(path))
             {
@@ -301,9 +311,9 @@ namespace Claybreak.Editor
             TextureImporterFormat format = colour ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_8x8;
             if (importer.textureType == TextureImporterType.Default && importer.sRGBTexture == colour && importer.mipmapEnabled
                 && importer.wrapMode == TextureWrapMode.Clamp && importer.filterMode == FilterMode.Trilinear
-                && importer.npotScale == TextureImporterNPOTScale.None && importer.maxTextureSize == 2048
+                && importer.npotScale == TextureImporterNPOTScale.None && importer.maxTextureSize == size
                 && importer.alphaIsTransparency == colour && android.overridden && android.format == format
-                && android.maxTextureSize == 2048)
+                && android.maxTextureSize == size)
             {
                 return;
             }
@@ -320,10 +330,10 @@ namespace Claybreak.Editor
             importer.filterMode = FilterMode.Trilinear;
             importer.anisoLevel = 1;
             importer.npotScale = TextureImporterNPOTScale.None;
-            importer.maxTextureSize = 2048;
+            importer.maxTextureSize = size;
             importer.textureCompression = TextureImporterCompression.Compressed;
             android.overridden = true;
-            android.maxTextureSize = 2048;
+            android.maxTextureSize = size;
             android.format = format;
             importer.SetPlatformTextureSettings(android);
             importer.SaveAndReimport();

@@ -218,7 +218,7 @@ namespace Claybreak.Editor
         }
 
         /// <summary>Most draw calls of the side scenery (ground with rails, trees, rocks): direction item 14, RT-6t.8.</summary>
-        public const int MaximumSideSceneryDraws = 3;
+        public const int MaximumSideSceneryDraws = 6; // D42.6: the ground, the rails' ink line, and the trees and the rocks each with theirs
 
         // RT-6t.8: one scenery set for every world, room for the densest world's trees and rocks, the side scenery in at most
         // three draws, the props off the track and out of the towers' reach, and nothing left of the per-world prop sets.
@@ -249,7 +249,7 @@ namespace Claybreak.Editor
 
             // RT-6v3.3: the fog is back (D36: colored fog, not white); the style validator checks its color and range per world.
 
-            int draws = 1 + props.LayerCount;
+            int draws = 2 + props.LayerCount * (props.Outline != null ? 2 : 1); // the ground, the rails' line, every kind of prop (and its line)
             if (draws > MaximumSideSceneryDraws)
             {
                 failures.Add($"scenery: the side scenery takes {draws} draws (at most {MaximumSideSceneryDraws})");
@@ -261,9 +261,9 @@ namespace Claybreak.Editor
                 failures.Add("scenery: the widest prop reaches the track or its rails");
             }
 
-            if (scenery.GetComponentsInChildren<Renderer>(true).Length != 2)
+            if (scenery.GetComponentsInChildren<Renderer>(true).Length != 3)
             {
-                failures.Add("scenery: only the track and the ground draw as renderers (the props are instanced)");
+                failures.Add("scenery: only the track, the ground and the rails' ink line draw as renderers (the props are instanced)");
             }
         }
 
@@ -906,10 +906,10 @@ namespace Claybreak.Editor
                 failures.Add("the run crowd's leader: " + leaderError);
             }
             else if (leader.GetComponentInChildren<Renderer>(true) != null
-                || new SerializedObject(leader).FindProperty("bodyMaterial").objectReferenceValue
-                != new SerializedObject(swarm).FindProperty("unitMaterial").objectReferenceValue)
+                || AssetDatabase.GetAssetPath(new SerializedObject(leader).FindProperty("bodyMaterial").objectReferenceValue)
+                != StickerArt.LeaderMaterialPath)
             {
-                failures.Add("the leader is drawn instanced with the crowd's own material (no renderer of its own)");
+                failures.Add("the leader is drawn instanced with the crowd's sticker on its sharper sheet (no renderer of its own)");
             }
 
             ClaybreakCatalog shapeCatalog = AssetDatabase.LoadAssetAtPath<ClaybreakCatalog>(WorldContent.CatalogPath);

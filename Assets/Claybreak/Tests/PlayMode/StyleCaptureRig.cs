@@ -325,12 +325,13 @@ namespace Claybreak.Tests
             // profile), light and look; a copy without the instancing keyword, so a plain renderer draws it.
             var model = new GameObject("StyleCaptureLeader");
             Material crowdMaterial = null;
-            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("CrowdSticker t:Material"))
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("LeaderSticker t:Material"))
             {
-                crowdMaterial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                Material found = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                crowdMaterial = found != null && found.name == "LeaderSticker" ? found : crowdMaterial;
             }
 
-            Assert.IsNotNull(crowdMaterial, "CrowdSticker material is missing");
+            Assert.IsNotNull(crowdMaterial, "LeaderSticker material is missing"); // D42.7: the leader's own sheet
             var material = new Material(crowdMaterial);
             material.DisableKeyword(ToonShaderIds.InstancesKeyword);
             material.SetColor("_TintColor", worldColor);

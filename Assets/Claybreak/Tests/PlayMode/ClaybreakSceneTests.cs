@@ -474,7 +474,8 @@ namespace Claybreak.Tests
                 Assert.AreEqual(data.Look.rocks, props.Layer(WorldScenery.RockLayer).Count, $"world {world}: rock density");
                 Assert.AreEqual(data.Look.palette.FoliageDark, props.Layer(WorldScenery.TreeLayer).Slot1, $"world {world}: foliage color");
                 Assert.AreEqual(data.Look.palette.Rock, props.Layer(WorldScenery.RockLayer).Slot0, $"world {world}: rock color");
-                Assert.LessOrEqual(flow.Scenery.SideDrawCalls, 3, $"world {world}: side scenery draws");
+                Assert.LessOrEqual(flow.Scenery.SideDrawCalls, 5, // D42.6: the ground, and the trees and the rocks each with their ink line
+                    $"world {world}: side scenery draws");
                 Assert.AreEqual(data.Levels[data.LevelCount - 1].Tower, flow.ActiveLevel.Tower, "the gate runs the world's boss tower");
                 // RT-6t.6a: the world's palette is on screen and the default skin wears its crowd color.
                 ToonPalette palette = data.Look.palette;

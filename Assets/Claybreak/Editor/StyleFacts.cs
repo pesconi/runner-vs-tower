@@ -183,7 +183,7 @@ namespace Claybreak.Editor
 
             if (path.StartsWith(GeneratedFolder + "/Scenery/", StringComparison.Ordinal))
             {
-                return name == "GroundAndRails" ? StyleClass.Floor : StyleClass.Scenery;
+                return name.StartsWith("GroundAndRails", StringComparison.Ordinal) ? StyleClass.Floor : StyleClass.Scenery;
             }
 
             if (name == "GatePost")

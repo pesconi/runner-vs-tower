@@ -72,6 +72,7 @@ namespace Claybreak.Editor
         public const string ProfileOverlay = "unlit-overlay";
         public const string ProfileLeaderOutline = "leader-outline";
         public const string ProfileSticker = "sticker";
+        public const string ProfileInkOutline = "ink-outline";
 
         /// <summary>The threat color of the enemies' rim (warm red, against the cool night of every world).</summary>
         public static readonly Color ThreatRim = new Color(1f, 0.42f, 0.34f);
@@ -103,6 +104,7 @@ namespace Claybreak.Editor
             Profile(ProfileOverlay, false, "v3: unlit translucent overlays of the play area (lane marker, danger strip, shield dome).", "Universal Render Pipeline/Unlit"),
             Profile(ProfileLeaderOutline, false, "v3: the leader's outline, an unlit inverted hull in the world's accent (universo-bibopzi, replaces the crown).", LeaderArt.OutlineShader),
             Profile(ProfileSticker, false, "D42.2: figures drawn as stickers - frames photographed with the outline and the 2-tone shading in them, cut out by alpha, facing the camera (the crowd, the leader and its rim).", StickerArt.ShaderName, ScrapKingArt.ShaderName),
+            Profile(ProfileInkOutline, false, "D42.6: the ink line of the scenery, an unlit inverted hull around the trees, the rocks and the rails.", ToonShaderIds.ToonOutlineShader),
             Profile("gate-glow", false, "v3: translucent gate with a lit edge, no depth write (RT-6v3.6)."),
             Profile("ui-effect", false, "v3: unlit UI and effects (RT-6v3.8/3.10)."),
         };
@@ -133,7 +135,7 @@ namespace Claybreak.Editor
             Add(StyleClass.Unit, ProfileContactShadow, "CrowdShadow");
             Add(StyleClass.Leader, ProfileLeaderOutline, "LeaderOutline");
             Add(StyleClass.Unit, ProfileSticker, "CrowdSticker");
-            Add(StyleClass.Leader, ProfileSticker, "LeaderStickerOutline");
+            Add(StyleClass.Leader, ProfileSticker, "LeaderStickerOutline", "LeaderSticker");
             foreach (string sheet in ScrapKingArt.Sheets) // D42.4: the Scrap King and his machines, standing stickers
             {
                 Add(sheet.StartsWith("rei", System.StringComparison.Ordinal) ? StyleClass.Boss : StyleClass.Tower, ProfileSticker, ScrapKingArt.MaterialName(sheet));
@@ -151,6 +153,8 @@ namespace Claybreak.Editor
             Add(StyleClass.Floor, ProfileTrackV3, "StripedTrack");
             Add(StyleClass.Floor, ProfileOverlay, "LaneMarker");
             Add(StyleClass.Scenery, ProfileMatte, "PropsToon");
+            Add(StyleClass.Scenery, ProfileInkOutline, "PropsOutline");
+            Add(StyleClass.Floor, ProfileInkOutline, "RailsOutline");
             Add(StyleClass.Scenery, ProfileSkyV3, "SkyGradient");
             Add(StyleClass.Effect, ProfileTranslucent, "Shadow");
             Add(StyleClass.Effect, ProfileText, "Baloo2 Float");

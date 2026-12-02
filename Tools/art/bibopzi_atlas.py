@@ -49,27 +49,33 @@ def bleed(image, rounds=8):
     return Image.fromarray(out)
 
 
-def main():
-    colour = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-    mask = Image.new("RGB", (SIZE, SIZE), (0, 0, 0))
+def pack(size, cell):
+    """The colour atlas, the mask and the boxes (per hat) of the frames at this size (the same layout at any size)."""
+    colour = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    mask = Image.new("RGB", (size, size), (0, 0, 0))
     boxes = []
     for h, hat in enumerate(HATS):
-        drawn = np.zeros((CELL[1], CELL[0]), bool)
+        drawn = np.zeros((cell[1], cell[0]), bool)
         for v, view in enumerate(VIEWS):
             row = h * 2 + v
             for col in range(COLUMNS):
                 stem = os.path.join(SRC, f"{hat}_{view}_{col:02d}_")
-                tint = Image.open(stem + "tint.png").convert("RGBA").resize(CELL, Image.LANCZOS)
-                m = Image.open(stem + "mask.png").convert("RGBA").resize(CELL, Image.LANCZOS)
-                box = (col * CELL[0], row * CELL[1])
+                tint = Image.open(stem + "tint.png").convert("RGBA").resize(cell, Image.LANCZOS)
+                m = Image.open(stem + "mask.png").convert("RGBA").resize(cell, Image.LANCZOS)
+                box = (col * cell[0], row * cell[1])
                 colour.paste(bleed(tint), box)
                 drawn |= np.asarray(tint.getchannel("A")) > 8
                 mask.paste(bleed(m).convert("RGB"), box)
         ys, xs = np.nonzero(drawn)
         pad = 3  # pixels around everything drawn in any frame of this hat: the quad the game draws
-        x0, x1 = max(0, xs.min() - pad), min(CELL[0], xs.max() + 1 + pad)
-        y0, y1 = max(0, ys.min() - pad), min(CELL[1], ys.max() + 1 + pad)
-        boxes += [x0 / CELL[0], 1 - y1 / CELL[1], x1 / CELL[0], 1 - y0 / CELL[1]]  # u0, v0, u1, v1 (v from the bottom)
+        x0, x1 = max(0, xs.min() - pad), min(cell[0], xs.max() + 1 + pad)
+        y0, y1 = max(0, ys.min() - pad), min(cell[1], ys.max() + 1 + pad)
+        boxes += [x0 / cell[0], 1 - y1 / cell[1], x1 / cell[0], 1 - y0 / cell[1]]  # u0, v0, u1, v1 (v from the bottom)
+    return colour, mask, boxes
+
+
+def main():
+    colour, mask, boxes = pack(SIZE, CELL)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "BibopziStickers.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"size": SIZE, "cellWidth": CELL[0], "cellHeight": CELL[1], "columns": COLUMNS, "rows": len(HATS) * 2,
@@ -77,6 +83,11 @@ def main():
         f.write("\n")
     colour.save(os.path.join(OUT, "BibopziStickers.png"))
     mask.save(os.path.join(OUT, "BibopziStickersMask.png"))
+    # D42.7: the leader is seen close (the opening shot, the fitting room): the same sheet at twice the size, the frames as
+    # they were photographed. Same layout in UV, so the same quads and the same shader read it.
+    big, big_mask, _ = pack(SIZE * 2, (CELL[0] * 2, CELL[1] * 2))
+    big.save(os.path.join(OUT, "BibopziStickersLeader.png"))
+    big_mask.save(os.path.join(OUT, "BibopziStickersLeaderMask.png"))
     print("[atlas]", OUT)
 
     # The shop figures (three layers per shape: body to tint with the paint, accent parts to tint with its second colour,

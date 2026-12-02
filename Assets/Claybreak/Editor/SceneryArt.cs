@@ -22,6 +22,20 @@ namespace Claybreak.Editor
         public const string GroundMaterialPath = Folder + "/GroundToon.mat";
         public const string TrackMaterialPath = Folder + "/StripedTrack.mat";
 
+        // D42.6: the scenery in the stickers' drawing - an ink line around the trees, the rocks and the rails (the kit's
+        // inverted hull, one more draw of the same instances) and along both sides of the track.
+        public const string TreeHullPath = Folder + "/TreeHull.asset";
+        public const string RockHullPath = Folder + "/RockHull.asset";
+        public const string PropsOutlineMaterialPath = Folder + "/PropsOutline.mat";
+        public const string RailsOutlineMaterialPath = Folder + "/RailsOutline.mat";
+
+        /// <summary>The ink line of the scenery (m, in the world: the same on a small and a large tree) and of the track's sides.</summary>
+        public const float OutlineWidth = 0.06f;
+        public const float TrackEdgeWidth = 0.14f;
+
+        /// <summary>The ink of the drawing (the screens' <see cref="UiColors.Ink"/>).</summary>
+        public static Color Ink => UiColors.Ink;
+
         /// <summary>Layers of the props, in this order (<see cref="WorldScenery"/> maps the palette onto them).</summary>
         public const int TreeLayer = 0;
         public const int RockLayer = 1;
@@ -63,13 +77,17 @@ namespace Claybreak.Editor
         /// cone above it (slot 2, the light foliage). The reference trunk tapers from 0.2 to 0.15; a straight 0.18 here
         /// (the kit's cylinder has one radius). 7-sided cones, 6-sided trunk: 50 triangles.
         /// </summary>
-        public static Mesh Tree()
+        public static Mesh Tree() => TreeShape().ToMesh("Tree");
+
+        /// <summary>D42.6: the tree again with smooth normals, so its ink hull stays closed at the cones' edges.</summary>
+        public static Mesh TreeHull() => TreeShape().SmoothNormals(0, 180f).ToMesh("TreeHull");
+
+        private static LowPolyMeshBuilder TreeShape()
         {
             return new LowPolyMeshBuilder()
                 .AddCylinder(LowPolyMeshBuilder.Place(new Vector3(0f, 0.35f, 0f), new Vector3(0.18f, 0.7f, 0.18f)), 6, Slot0)
                 .AddCone(LowPolyMeshBuilder.Place(new Vector3(0f, 0.5f, 0f), new Vector3(1f, 1.8f, 1f)), 7, Slot1)
-                .AddCone(LowPolyMeshBuilder.Place(new Vector3(0f, 1.5f, 0f), new Vector3(0.75f, 1.4f, 0.75f)), 7, Slot2)
-                .ToMesh("Tree");
+                .AddCone(LowPolyMeshBuilder.Place(new Vector3(0f, 1.5f, 0f), new Vector3(0.75f, 1.4f, 0.75f)), 7, Slot2);
         }
 
         /// <summary>
@@ -77,12 +95,16 @@ namespace Claybreak.Editor
         /// one at its side (slot 1, the light foliage, like moss), both split once and flat-shaded: 160 triangles. The
         /// reference's side stone is at z = +0.3 behind its front; −0.3 here (the mirror of three.js −Z front).
         /// </summary>
-        public static Mesh Rock()
+        public static Mesh Rock() => RockShape().ToMesh("Rock");
+
+        /// <summary>D42.6: the rock again with smooth normals (the hull of a faceted shape opens at every edge).</summary>
+        public static Mesh RockHull() => RockShape().SmoothNormals(0, 180f).ToMesh("RockHull");
+
+        private static LowPolyMeshBuilder RockShape()
         {
             return new LowPolyMeshBuilder()
                 .AddIcosahedron(LowPolyMeshBuilder.Place(new Vector3(0f, 0.3f, 0f), new Vector3(0.6f, 0.36f, 0.6f)), Slot0, 1)
-                .AddIcosahedron(LowPolyMeshBuilder.Place(new Vector3(0.6f, 0.2f, -0.3f), new Vector3(0.4f, 0.24f, 0.4f)), Slot1, 1)
-                .ToMesh("Rock");
+                .AddIcosahedron(LowPolyMeshBuilder.Place(new Vector3(0.6f, 0.2f, -0.3f), new Vector3(0.4f, 0.24f, 0.4f)), Slot1, 1);
         }
 
         /// <summary>
@@ -104,12 +126,28 @@ namespace Claybreak.Editor
             return builder.ToMesh("GroundAndRails");
         }
 
+        /// <summary>D42.6: the two rails alone with smooth normals: the mesh their ink hull draws (the ground has no line).</summary>
+        public static Mesh RailsHull(float trackHalfWidth, float trackStart, float trackEnd)
+        {
+            var builder = new LowPolyMeshBuilder();
+            float railX = trackHalfWidth + RailOffset;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                builder.AddBox(LowPolyMeshBuilder.Place(new Vector3(side * railX, RailSize * 0.5f, (trackStart + trackEnd) * 0.5f),
+                    new Vector3(RailSize, RailSize, trackEnd - trackStart)), Slot1);
+            }
+
+            return builder.SmoothNormals(0, 180f).ToMesh("RailsHull");
+        }
+
         /// <summary>Writes the prop meshes and the three materials (instanced props, static ground, striped track).</summary>
         public static void BuildAssets()
         {
             EnsureFolder(Folder);
             SaveMesh(Tree(), TreePath);
             SaveMesh(Rock(), RockPath);
+            SaveMesh(TreeHull(), TreeHullPath);
+            SaveMesh(RockHull(), RockHullPath);
             Shader toon = Find(ToonShaderIds.ToonLitShader);
             SaveMaterial(PropsMaterialPath, toon, material =>
             {
@@ -125,6 +163,22 @@ namespace Claybreak.Editor
             SaveMaterial(TrackMaterialPath, Find(ToonShaderIds.StripedTrackShader), material =>
             {
                 material.SetFloat(ToonShaderIds.StripePeriod, StripePeriod);
+                material.SetColor(ToonShaderIds.EdgeColor, Ink);
+                material.SetFloat(ToonShaderIds.EdgeWidth, TrackEdgeWidth);
+            });
+            Shader hull = Find(ToonShaderIds.ToonOutlineShader);
+            SaveMaterial(PropsOutlineMaterialPath, hull, material =>
+            {
+                material.EnableKeyword(ToonShaderIds.InstancesKeyword);
+                material.enableInstancing = true; // the fallback route, as the props
+                material.SetColor(ToonShaderIds.OutlineColor, Ink);
+                material.SetFloat(ToonShaderIds.OutlineWidth, OutlineWidth);
+            });
+            SaveMaterial(RailsOutlineMaterialPath, hull, material =>
+            {
+                material.DisableKeyword(ToonShaderIds.InstancesKeyword);
+                material.SetColor(ToonShaderIds.OutlineColor, Ink);
+                material.SetFloat(ToonShaderIds.OutlineWidth, OutlineWidth);
             });
             AssetDatabase.SaveAssets();
         }
@@ -141,6 +195,9 @@ namespace Claybreak.Editor
         {
             BuildAssets();
             float length = trackEnd - trackStart;
+            Material trackMaterial = Load<Material>(TrackMaterialPath);
+            trackMaterial.SetFloat(ToonShaderIds.EdgeHalfWidth, trackHalfWidth); // where the sides of this track are
+            EditorUtility.SetDirty(trackMaterial);
             Renderer track = Prim.Box(parent, "Track", new Vector3(0f, -0.1f, (trackStart + trackEnd) * 0.5f),
                 new Vector3(trackHalfWidth * 2f, 0.2f, length), Load<Material>(TrackMaterialPath));
 
@@ -162,12 +219,31 @@ namespace Claybreak.Editor
             ground.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             ground.receiveShadows = false;
 
+            Mesh railsHull = RailsHull(trackHalfWidth, trackStart, trackEnd);
+            if (groundMeshPath != null)
+            {
+                railsHull = SaveMesh(railsHull, groundMeshPath.Replace(".asset", "RailsHull.asset"));
+            }
+            else
+            {
+                railsHull.hideFlags = HideFlags.DontSave;
+            }
+
+            var railsObject = new GameObject("RailsOutline", typeof(MeshFilter), typeof(MeshRenderer));
+            railsObject.transform.SetParent(parent, false);
+            railsObject.GetComponent<MeshFilter>().sharedMesh = railsHull;
+            var rails = railsObject.GetComponent<MeshRenderer>();
+            rails.sharedMaterial = Load<Material>(RailsOutlineMaterialPath);
+            rails.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            rails.receiveShadows = false;
+
             var propsObject = new GameObject("SideProps");
             propsObject.transform.SetParent(parent, false);
             InstancedProps props = propsObject.AddComponent<InstancedProps>();
             var so = new SerializedObject(props);
             so.FindProperty("anchor").objectReferenceValue = anchor;
             so.FindProperty("material").objectReferenceValue = Load<Material>(PropsMaterialPath);
+            so.FindProperty("outline").objectReferenceValue = Load<Material>(PropsOutlineMaterialPath);
             so.FindProperty("boundsHeight").floatValue = PropHeight + 1f;
             SerializedProperty scatter = so.FindProperty("scatter");
             scatter.FindPropertyRelative("Behind").floatValue = PropScatterSettings.Default.Behind;
@@ -177,15 +253,16 @@ namespace Claybreak.Editor
             scatter.FindPropertyRelative("BandWidth").floatValue = PropScatterSettings.Default.BandWidth;
             SerializedProperty layers = so.FindProperty("layers");
             layers.arraySize = 2;
-            SetLayer(layers.GetArrayElementAtIndex(TreeLayer), Load<Mesh>(TreePath), treeCapacity);
-            SetLayer(layers.GetArrayElementAtIndex(RockLayer), Load<Mesh>(RockPath), rockCapacity);
+            SetLayer(layers.GetArrayElementAtIndex(TreeLayer), Load<Mesh>(TreePath), Load<Mesh>(TreeHullPath), treeCapacity);
+            SetLayer(layers.GetArrayElementAtIndex(RockLayer), Load<Mesh>(RockPath), Load<Mesh>(RockHullPath), rockCapacity);
             so.ApplyModifiedPropertiesWithoutUndo();
             return new SceneryParts(track, ground, props);
         }
 
-        private static void SetLayer(SerializedProperty layer, Mesh mesh, int capacity)
+        private static void SetLayer(SerializedProperty layer, Mesh mesh, Mesh hull, int capacity)
         {
             layer.FindPropertyRelative("Mesh").objectReferenceValue = mesh;
+            layer.FindPropertyRelative("OutlineMesh").objectReferenceValue = hull;
             layer.FindPropertyRelative("Capacity").intValue = capacity;
             layer.FindPropertyRelative("Count").intValue = 0;
             layer.FindPropertyRelative("Scale").vector2Value = PropScale;

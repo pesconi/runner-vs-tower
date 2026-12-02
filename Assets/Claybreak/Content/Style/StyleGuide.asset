@@ -978,6 +978,23 @@ MonoBehaviour:
       fogAmount: 0
       translucent: 0
       alpha: 0
+  - id: ink-outline
+    legacy: 0
+    shaders:
+    - StudioKit/ToonOutline
+    note: 'D42.6: the ink line of the scenery, an unlit inverted hull around the trees, the rocks and the rails.'
+    vinyl: 0
+    surface:
+      gloss: 0
+      specSize: 0
+      rim: 0
+      rimTint: {r: 0, g: 0, b: 0, a: 0}
+      topGloss: 0
+      darken: 0
+      emission: 0
+      fogAmount: 0
+      translucent: 0
+      alpha: 0
   - id: gate-glow
     legacy: 0
     shaders: []
@@ -1024,6 +1041,9 @@ MonoBehaviour:
     styleClass: 0
     profile: sticker
   - material: LeaderStickerOutline
+    styleClass: 1
+    profile: sticker
+  - material: LeaderSticker
     styleClass: 1
     profile: sticker
   - material: ScrapVault
@@ -1185,6 +1205,12 @@ MonoBehaviour:
   - material: PropsToon
     styleClass: 8
     profile: matte-plastic
+  - material: PropsOutline
+    styleClass: 8
+    profile: ink-outline
+  - material: RailsOutline
+    styleClass: 7
+    profile: ink-outline
   - material: SkyGradient
     styleClass: 8
     profile: sky
