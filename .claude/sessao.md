@@ -15,8 +15,8 @@
   `-runTests -testPlatform EditMode` e `-runTests -testPlatform PlayMode`,
   `-executeMethod Claybreak.Editor.ClaybreakBuild.BuildAndroidAndQuit [-claybreakMeasure]`. Tudo isso de uma
   vez (mais a tabela de economia e de fases `docs/rt6-economia.md` e as capturas de arte, que regravam
-  `docs/art/telas/` e `docs/art/rt6/`): `Tools/rt4-check.sh [/c/temp/rt4] ["passos"]`. E o gate 3x no OPPO
-  CPH2791 com `Tools/rt2-gate.sh <rótulo> 60 20 <apk de medição> [mundo]` (decisão do usuário 2026-11-20: o gate roda UMA vez por entrega, no fim, no mundo/nível mais pesado;
+  `docs/art/telas/` e `docs/art/rt6/`): `Tools/rt4-check.sh [/c/temp/rt4] ["passos"]`. E o gate 3x no aparelho do gate
+  (D46, 2026-12-02: Xiaomi Mi 9T Pro, serial `1a4c333f`; o OPPO CPH2791 `3B161Q017KU00000` é secundário opcional) com `RT2_SERIAL=<serial> Tools/rt2-gate.sh <rótulo> 60 20 <apk de medição> [mundo]` (decisão do usuário 2026-11-20: o gate roda UMA vez por entrega, no fim, no mundo/nível mais pesado;
   repetir só se sair do limite; ao terminar, fechar o app no celular com `adb shell am force-stop com.jungledegree.stampeep` (D34; antes da RT-9b.1 era `com.jungledegree.runnervstower`)) (aparelho conectado e desbloqueado;
   passo a passo em `docs/rt4-fatia.md` seção 4).
 - **Custo:** liberado pesquisa web gratuita e edição de documentos. Qualquer gasto pago, upload
@@ -28,8 +28,8 @@
 - **Decisões:** registro em `docs/decisoes.md`; pendentes na tabela da seção 2 de
   `docs/riscos-e-decisoes.md` (marcar "decidido em <data>: <opção>").
 - **Revisor:** fable.
-- **Qualidade:** padrão do maestro (limpo, escalável, seguro) + gate 3x de desempenho no OPPO
-  CPH2791 + regra 2.2.1 (nada de Instantiate/Destroy em runtime).
+- **Qualidade:** padrão do maestro (limpo, escalável, seguro) + gate 3x de desempenho no aparelho do gate
+  (D46: Mi 9T Pro; OPPO CPH2791 opcional) + regra 2.2.1 (nada de Instantiate/Destroy em runtime).
 - **Canal:** o usuário responde pelo celular; toda decisão em ficha autossuficiente, com push.
 
 ## Aprendizados
@@ -300,3 +300,4 @@
   `docs/ia/uso-de-ia.md`, história em `docs/historia.md`, pacotes de prompts em `docs/ia/pacote-*.md`, brutos fora do
   repositório (`..\_privado\runner-vs-tower\ia-entrada\`). A geração de imagem pelo vidIQ é barrada pelo modo
   automático da sessão: o usuário roda os pacotes ou libera a ferramenta. Conceito novo de personagem passa por busca de semelhança (R2) antes de ir ao jogo.
+- 2026-12-02 (D46): o Mi 9T Pro (MIUI, Android 10) recusa `adb install` com `INSTALL_FAILED_USER_RESTRICTED` até o usuário ligar "Instalar via USB" nas opções do desenvolvedor; o `rt2-gate.sh` agora se recusa a medir com aparelho bloqueado, bateria < 50% ou quente, e escolhe o aparelho por `RT2_SERIAL`. É o celular do filho do usuário: nada de mexer em contas, dados ou ajustes de sistema sem desfazer.

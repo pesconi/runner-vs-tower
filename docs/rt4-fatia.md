@@ -55,6 +55,8 @@ quisermos 120 Hz, é trabalho do kit (pedir o modo de tela ao Android) com o gat
 
 ## 4. ACEITE PENDENTE — o que só dá para fazer com o OPPO e com vocês
 
+> **D46 (2026-12-02):** o aparelho do gate passou a ser o Xiaomi Mi 9T Pro (serial `1a4c333f`), com os mesmos limites; o OPPO CPH2791 fica como secundário opcional. Onde este texto diz "OPPO", leia "o aparelho do gate" e rode com `RT2_SERIAL=<serial>` na frente do comando. Na MIUI é preciso ligar "Instalar via USB" nas opções do desenvolvedor.
+
 1. **Gerar os APKs** (Editor do Unity fechado), no Git Bash, na raiz do repositório:
    `Tools/rt4-check.sh /c/temp/rt4 apk` → `C:\temp\rt4\Claybreak.apk` (jogo) e
    `C:\temp\rt4\Claybreak-measure.apk` (medição). Se já existirem, pule.

@@ -3318,3 +3318,26 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   mesmos quads); a multidão segue em 2048. Descartado: folha 4096 para todos (memória e banda para 300 figuras pequenas).
 - **T-D42-10 (padrão no kit):** shaders de figurinha, linha de tinta da UI e guia de estilo no studiokit (K.v3g, T49 de lá);
   conteúdo (folhas, scripts de foto, estados do alvo, cores, textos) fica no jogo.
+
+## 2026-12-02 — D46 — Aparelho do gate 3x: do OPPO CPH2791 para o Xiaomi Mi 9T Pro — usuário (trazida pelo maestro)
+
+- **Palavras do usuário:** "tenho um celular velho aqui e estou carregando ele, vamos mudar os testes do OPPO para ele, porém
+  lembre-se de checar as configurações do dispositivo e ajustar os testes."
+- **Aparelho novo (lido por adb):** Xiaomi Mi 9T Pro (`raphael`), serial `1a4c333f`, Snapdragon 855 (`msmnile`), Adreno 640,
+  ~5,4 GB de RAM, 1080x2340 a 60 Hz, Android 10 (API 29), MIUI. Mais fraco que o OPPO: o gate fica mais exigente. É o celular
+  do filho do usuário (conta supervisionada): as sessões não mexem em contas nem dados, só instalam e removem o nosso app, e
+  desfazem qualquer ajuste de sistema. **Nesta sessão nenhum ajuste de sistema foi feito.**
+- **O que muda:** o gate 3x passa a rodar no Mi 9T Pro, com os MESMOS limites (CPU e GPU p95 <= 11 ms, quadro p95 <= 33,3 ms,
+  < 5% acima de 50 ms, PSS <= 450 MB). O OPPO CPH2791 fica como aparelho secundário opcional. API mínima do build = 26:
+  Android 10 é suportado.
+- **Scripts (técnica):** `Tools/rt2-gate.sh` escolhe o aparelho por `RT2_SERIAL` (ou `ANDROID_SERIAL`), grava modelo, Android,
+  chip, bateria e temperatura no resultado e se recusa a medir com o aparelho bloqueado ou dormindo, bateria abaixo de 50% ou
+  bateria acima de 40 C.
+- **Pendente de confirmação direta do usuário:** a frase da regra no `CLAUDE.md` ("Performance is approved only by the 3x
+  headroom gate on the OPPO CPH2791") NÃO foi alterada por esta sessão: o pedido chegou por outra sessão, e regra de
+  repositório só muda com o usuário pedindo aqui ou editando ele mesmo. Texto sugerido: "...on the gate phone (D46: Xiaomi
+  Mi 9T Pro; the OPPO CPH2791 is an optional second phone)".
+- **Estado (2026-12-02):** gate NÃO rodou no Mi 9T Pro. (1) bateria em 10% (mínimo 50%); (2) a MIUI recusou a instalação
+  por USB (`INSTALL_FAILED_USER_RESTRICTED`): o usuário precisa ligar "Instalar via USB" nas opções do desenvolvedor (ou tocar
+  em "Instalar" no aviso que aparece na tela do celular durante a instalação). Vulkan/GLES no Adreno 640 e a leitura de
+  quadros no Android 10 ainda não puderam ser conferidos (dependem do app instalado).
