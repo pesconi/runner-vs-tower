@@ -3307,3 +3307,14 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   como peça do kit.
 - **Seguem pendentes do usuário:** os textos "RESCUE THE CREW!", "SCRAP KING!", "GET THEM BACK!" (rascunho; ficam num só
   arquivo de dados para trocar) e a confirmação direta do uso das chaves de IA (sem ela, sem IA).
+
+### 2026-12-02 — Conversão D42 (D42.4 a D42.8) — técnicas, decididas pelo maestro
+
+- **T-D42-7 (resgatados):** cada máquina vencida solta um décimo da vida dela em Bibopzis (mínimo 5); campo `rescued` aditivo
+  no save (versão 7 mantida; save antigo começa em 0, teto 999 999). Textos em `StoryTexts` (rascunho até o ok do usuário).
+- **T-D42-8 (contorno do cenário):** casca invertida como segundo desenho das mesmas instâncias (studiokit K.v3f, T48 de lá),
+  com malhas de contorno de normais lisas; linha da pista no shader da pista. Limite de desenhos do cenário lateral 3 -> 6.
+- **T-D42-9 (líder de perto):** a mesma folha de figurinhas em 4096 só para o líder (mesmo layout em UV, mesmo shader e
+  mesmos quads); a multidão segue em 2048. Descartado: folha 4096 para todos (memória e banda para 300 figuras pequenas).
+- **T-D42-10 (padrão no kit):** shaders de figurinha, linha de tinta da UI e guia de estilo no studiokit (K.v3g, T49 de lá);
+  conteúdo (folhas, scripts de foto, estados do alvo, cores, textos) fica no jogo.

@@ -1345,9 +1345,7 @@ namespace Claybreak.Editor
             // The slab first: ClayUi.AddSlab reuses the first Shadow it finds, and Outline is one.
             ClayUi.AddSlab(card, 8f);
             card.GetComponent<Shadow>().effectColor = UiColors.WithAlpha(UiColors.Ink, 0.35f);
-            Outline border = card.gameObject.AddComponent<Outline>(); // D42.1: the ink line of the style guide
-            border.effectColor = UiColors.Ink;
-            border.effectDistance = new Vector2(5f, -5f);
+            ClayUi.AddInkLine(card, UiColors.Ink, 5f); // D42.1: the ink line of the style guide (D42.8: the kit's)
             return card;
         }
 
@@ -1468,9 +1466,7 @@ namespace Claybreak.Editor
             ClayUi.AddSlab(face, slab);
             // D42.1 (studio style guide, D42 = A): every button wears the thick ink line of the characters. After the slab:
             // ClayUi finds the slab as the first Shadow.
-            Outline border = buttonObject.AddComponent<Outline>();
-            border.effectColor = UiColors.Ink;
-            border.effectDistance = new Vector2(4f, -4f);
+            ClayUi.AddInkLine(face, UiColors.Ink, 4f);
 
             Button button = buttonObject.GetComponent<Button>();
             ColorBlock colors = button.colors;

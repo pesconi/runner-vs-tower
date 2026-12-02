@@ -13,7 +13,7 @@ namespace Claybreak.Editor
     /// (<c>Tools/blender/bibopzi_figurinhas.py</c>) and packed by <c>Tools/art/bibopzi_atlas.py</c> into an atlas, a paint mask
     /// and a layout file; here they are imported, and each shop shape (the hats) gets one quad whose UVs point at its rows.
     /// The crowd, the leader, the units in flight and the victory pieces draw those quads with one material on
-    /// <c>Claybreak/StickerCrowd</c>, through the kit's instanced draws, unchanged.
+    /// <c>StudioKit/StickerInstanced</c>, through the kit's instanced draws, unchanged.
     /// </summary>
     public static class StickerArt
     {
@@ -29,7 +29,7 @@ namespace Claybreak.Editor
         public const string LeaderMaskPath = "Assets/Claybreak/Content/Style/BibopziStickersLeaderMask.png";
         public const string LeaderMaterialPath = Folder + "/LeaderSticker.mat";
         public const int LeaderScale = 2;
-        public const string ShaderName = "Claybreak/StickerCrowd";
+        public const string ShaderName = ToonShaderIds.StickerInstancedShader; // D42.8: the shader lives in the kit
         public const string SilhouetteKeyword = "STICKER_SILHOUETTE";
         public const string AtlasScript = "Tools/art/bibopzi_atlas.py";
 

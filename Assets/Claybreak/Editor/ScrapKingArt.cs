@@ -8,14 +8,14 @@ namespace Claybreak.Editor
 {
     /// <summary>
     /// D42.3/D42.4: the sheets of the Scrap King and of his machines as game assets - per sheet the texture import, one
-    /// quad per drawing (its cell of the sheet) and the material (Claybreak/StickerBoard). The sheets and their layouts
+    /// quad per drawing (its cell of the sheet) and the material (StudioKit/StickerBoard). The sheets and their layouts
     /// come from Tools/art/rei_atlas.py (our own Blender photos, Tools/blender/sucata_maquinas.py); the scene builder
     /// stands the quads up as the body of each <see cref="TowerKind"/> (<see cref="SheetFor"/>).
     /// </summary>
     public static class ScrapKingArt
     {
         public const string SheetFolder = "Assets/Claybreak/Content/Style/Scrap";
-        public const string ShaderName = "Claybreak/StickerBoard";
+        public const string ShaderName = JungleDegree.StudioKit.Toon.ToonShaderIds.StickerBoardShader; // D42.8: the shader lives in the kit
 
         /// <summary>The sheets, in the atlas script's names: a machine family per world, and the King wearing each world's scrap.</summary>
         public static readonly string[] Sheets = { "vault", "press", "crane", "furnace", "freezer", "rei1", "rei2", "rei3", "rei4" };

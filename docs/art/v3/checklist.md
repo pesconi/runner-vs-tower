@@ -161,7 +161,7 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] Perfil `contact-shadow` (v3): v3: the contact shadow, a round blob under each figure (D36). Shaders: StudioKit/BlobShadowInstanced.
 - [ ] Perfil `unlit-overlay` (v3): v3: unlit translucent overlays of the play area (lane marker, danger strip, shield dome). Shaders: Universal Render Pipeline/Unlit.
 - [ ] Perfil `leader-outline` (v3): v3: the leader's outline, an unlit inverted hull in the world's accent (universo-bibopzi, replaces the crown). Shaders: Claybreak/LeaderOutline.
-- [ ] Perfil `sticker` (v3): D42.2: figures drawn as stickers - frames photographed with the outline and the 2-tone shading in them, cut out by alpha, facing the camera (the crowd, the leader and its rim). Shaders: Claybreak/StickerCrowd, Claybreak/StickerBoard.
+- [ ] Perfil `sticker` (v3): D42.2: figures drawn as stickers - frames photographed with the outline and the 2-tone shading in them, cut out by alpha, facing the camera (the crowd, the leader and its rim). Shaders: StudioKit/StickerInstanced, StudioKit/StickerBoard.
 - [ ] Perfil `ink-outline` (v3): D42.6: the ink line of the scenery, an unlit inverted hull around the trees, the rocks and the rails. Shaders: StudioKit/ToonOutline.
 - [ ] Perfil `gate-glow` (v3): v3: translucent gate with a lit edge, no depth write (RT-6v3.6). Sem shader ainda.
 - [ ] Perfil `ui-effect` (v3): v3: unlit UI and effects (RT-6v3.8/3.10). Sem shader ainda.

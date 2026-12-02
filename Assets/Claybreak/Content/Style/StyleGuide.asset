@@ -963,8 +963,8 @@ MonoBehaviour:
   - id: sticker
     legacy: 0
     shaders:
-    - Claybreak/StickerCrowd
-    - Claybreak/StickerBoard
+    - StudioKit/StickerInstanced
+    - StudioKit/StickerBoard
     note: 'D42.2: figures drawn as stickers - frames photographed with the outline and the 2-tone shading in them, cut out by alpha, facing the camera (the crowd, the leader and its rim).'
     vinyl: 0
     surface:
