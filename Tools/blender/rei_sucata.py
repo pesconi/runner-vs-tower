@@ -52,9 +52,12 @@ def limb(p0, p1, r, mat):
     sphere(p1, r * 1.25, mat)
 
 
-def king(state):
+def king(state, kit=1):
+    """kit: the world whose scrap he wears as a boss (1 plain, 2 the docks' hook and anchor, 3 the foundry's furnace,
+    4 the cold store's frost and drill)."""
     slate, dark = K.toon("slate", SLATE), K.toon("slate_dark", SLATE_DARK)
-    rust, olive, plate = K.toon("rust", RUST), K.toon("olive", OLIVE), K.toon("plate", PLATE)
+    patch = {1: OLIVE, 2: K.hexc("3f8fa8"), 3: K.hexc("e0842e"), 4: K.hexc("a9dcec")}[kit]
+    rust, olive, plate = K.toon("rust", RUST), K.toon("olive", patch), K.toon("plate", PLATE)
     gold, red, cream, smoke = K.toon("gold", GOLD), K.toon("red", RED), K.toon("cream", CREAM), K.toon("smoke", SMOKE)
     ink, glow = K.flat("eye", K.INK), K.flat("glow", (1.0, 0.85, 0.6))
     hurt = {"hurt1": 1, "hurt2": 2, "down": 3}.get(state, 0)
@@ -149,6 +152,30 @@ def king(state):
         box(hand2 + Vector((sx * 0.3, -0.15, -0.95)), (0.26, 0.32, 0.22), cream, bevel=0.06)
     box(hand2 + Vector((0, -0.15, -0.15)), (0.84, 0.3, 0.26), red, bevel=0.08)
 
+    if kit == 2:  # the docks: an anchor on a chain across his chest, a buoy ring on the chimney
+        limb((-1.3, -1.3, bz + 1.4), (0.2, -1.42, bz - 0.2), 0.07, plate)
+        box((0.25, -1.45, bz - 0.55), (0.16, 0.12, 0.8), plate, bevel=0.05)
+        box((0.25, -1.45, bz - 0.95), (0.8, 0.12, 0.18), plate, bevel=0.06)
+        for sx in (-1, 1):
+            box((0.25 + sx * 0.4, -1.45, bz - 0.8), (0.16, 0.12, 0.4), plate, bevel=0.05, rot=(0, sx * 0.5, 0))
+        cylinder((-1.15, 0.7, top + 0.3), 0.5, 0.22, red)
+    elif kit == 3:  # the foundry: a glowing furnace door in his belly, a second stack
+        ember = K.flat("ember", (1.0, 0.55, 0.15))
+        box((-0.9, -1.22, bz - 0.95), (0.9, 0.12, 0.7), ember, bevel=0.1, outline=0.05)
+        for i in range(3):
+            box((-1.2 + i * 0.3, -1.3, bz - 0.95), (0.08, 0.06, 0.74), dark, bevel=0.02, outline=0)
+        cylinder((1.2, 0.7, top + 0.3), 0.28, 0.8, rust)
+        cylinder((1.2, 0.7, top + 0.72), 0.34, 0.14, dark)
+        sphere((1.3, 0.7, top + 1.15), 0.3, smoke, outline=0.04)
+    elif kit == 4:  # the cold store: a cap of frost with icicles, a drill on his shoulder
+        ice = K.toon("ice", K.hexc("e8f6fb"))
+        for x in (-1.3, -0.5, 0.4, 1.3):
+            sphere((x, -0.6, top + 0.02), (0.55, 0.7, 0.3), ice, outline=0.04)
+        for x, ln in ((-1.5, 0.5), (-0.8, 0.8), (0.1, 0.45), (0.9, 0.7), (1.5, 0.4)):
+            K.box((x, -1.2, top - 0.1 - ln / 2), (0.2, 0.2, ln), ice, bevel=0.03, taper=0.15, outline=0.04)
+        cylinder((2.0, -0.2, bz + 1.5), 0.34, 0.5, plate, rot=(math.pi / 2, 0, 0))
+        K.box((2.0, -0.85, bz + 1.5), (0.5, 0.5, 0.9), ice, bevel=0.03, taper=0.1, rot=(-math.pi / 2, 0, 0), outline=OUTLINE)
+
     # a cage hanging at his side, with a padlock
     cz = bz - 0.6
     cage = Vector((-2.55, -0.4, cz - 0.7)) if hurt < 3 else Vector((-2.7, -0.4, 0.75))
@@ -161,7 +188,7 @@ def king(state):
         limb(cage + Vector((0, 0, 0.7)), Vector((-1.9, -0.2, bz + 0.2)), 0.05, dark)
 
 
-def render(state):
+def render(state, build=None, name="rei"):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     K._mats.clear()
     scene = bpy.context.scene
@@ -172,7 +199,7 @@ def render(state):
     scene.render.resolution_x, scene.render.resolution_y = 1024, 1024
     scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_mode = 'RGBA'
-    king(state)
+    (build or king)(state)
     pivot = bpy.data.objects.new("pivot", None)
     scene.collection.objects.link(pivot)
     bpy.context.view_layer.update()
@@ -197,7 +224,7 @@ def render(state):
     sun.rotation_euler = (-Vector((-3, -4, 6))).to_track_quat('-Z', 'Y').to_euler()
     if hasattr(scene, 'eevee') and hasattr(scene.eevee, 'taa_render_samples'):
         scene.eevee.taa_render_samples = 64
-    scene.render.filepath = os.path.join(OUT, f"rei_{state}.png")
+    scene.render.filepath = os.path.join(OUT, f"{name}_{state}.png")
     bpy.ops.render.render(write_still=True)
     print("[rei]", scene.render.filepath)
 

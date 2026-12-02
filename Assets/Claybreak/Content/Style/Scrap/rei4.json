@@ -1,0 +1,17 @@
+{
+ "size": 2048,
+ "columns": 3,
+ "rows": 2,
+ "states": [
+  "idle0",
+  "idle1",
+  "hit",
+  "hurt1",
+  "hurt2",
+  "down"
+ ],
+ "u1": 1.0,
+ "v1": 0.74121,
+ "ground": 0.05899,
+ "aspect": 0.89855
+}

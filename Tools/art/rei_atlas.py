@@ -1,10 +1,12 @@
 """D42.3: packs the Scrap King states (Tools/blender/rei_sucata.py) into the sheet the game reads, and draws the three
 panels of the rescue opening (D44 = A) from our own Blender photos (the Scrap King and the Bibopzi frames).
 
-Run: python -X utf8 Tools/art/rei_atlas.py <folder with rei_<state>.png> <folder with the Bibopzi frames>
-Writes Assets/Claybreak/Content/Style/ScrapKing.png (2048 x 2048, 3 columns x 2 rows from the top: idle0, idle1, hit /
-hurt1, hurt2, down; every state cut by the same box, so the wheels never slide between states), ScrapKing.json (the
-layout: the drawn part of a cell and where the ground is in it) and Assets/Claybreak/Content/Style/Opening1..3.png.
+Run: python -X utf8 Tools/art/rei_atlas.py <folder with <machine>_<state>.png> <folder with the Bibopzi frames>
+(the machines are the photos of Tools/blender/sucata_maquinas.py: vault, press, crane, furnace, freezer, rei1..rei4).
+Writes, per machine, Assets/Claybreak/Content/Style/Scrap/<machine>.png (2048 x 2048, 3 columns x 2 rows from the top:
+idle0, idle1, hit / hurt1, hurt2, down; every state cut by the same box, so the wheels never slide between states) and
+<machine>.json (the layout: the drawn part of a cell and where the ground is in it), and
+Assets/Claybreak/Content/Style/Opening1..3.png.
 Nothing here comes from a generator or from a third party's image.
 """
 
@@ -21,7 +23,7 @@ OUT = os.path.join(ROOT, "Assets", "Claybreak", "Content", "Style")
 STATES = ("idle0", "idle1", "hit", "hurt1", "hurt2", "down")
 SIZE, COLUMNS, ROWS = 2048, 3, 2
 CELL = (SIZE // COLUMNS, SIZE // ROWS)
-GROUND_Y = 890  # the wheels' lowest pixel row in the 1024 photos of the standing states
+MACHINES = ("vault", "press", "crane", "furnace", "freezer", "rei1", "rei2", "rei3", "rei4")
 INK = (38, 30, 58)
 NEUTRAL = 0.8
 
@@ -44,12 +46,17 @@ def bleed(image, rounds=8):
     return Image.fromarray(np.dstack([rgb, alpha]).round().clip(0, 255).astype(np.uint8))
 
 
+def shot(machine, state):
+    return Image.open(os.path.join(KING, f"{machine}_{state}.png")).convert("RGBA")
+
+
 def king(state):
-    return Image.open(os.path.join(KING, f"rei_{state}.png")).convert("RGBA")
+    return shot("rei1", state)
 
 
-def sheet():
-    photos = [king(s) for s in STATES]
+def sheet(machine):
+    photos = [shot(machine, s) for s in STATES]
+    ground = int(np.nonzero(np.asarray(photos[0].getchannel("A")) > 128)[0].max()) + 1  # where the standing machine ends
     drawn = np.zeros((1024, 1024), bool)
     for photo in photos:
         drawn |= np.asarray(photo.getchannel("A")) > 8
@@ -62,14 +69,15 @@ def sheet():
     for i, photo in enumerate(photos):
         cut = bleed(photo.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS))
         atlas.paste(cut, ((i % COLUMNS) * CELL[0], (i // COLUMNS) * CELL[1] + CELL[1] - h))
-    atlas.save(os.path.join(OUT, "ScrapKing.png"))
+    os.makedirs(os.path.join(OUT, "Scrap"), exist_ok=True)
+    atlas.save(os.path.join(OUT, "Scrap", machine + ".png"))
     layout = {"size": SIZE, "columns": COLUMNS, "rows": ROWS, "states": list(STATES),
               "u1": round(w / CELL[0], 5), "v1": round(h / CELL[1], 5),
-              "ground": round((y1 - GROUND_Y) * scale / CELL[1], 5), "aspect": round(w / h, 5)}
-    with open(os.path.join(OUT, "ScrapKing.json"), "w", encoding="utf-8", newline="\n") as f:
+              "ground": round(float((y1 - ground) * scale / CELL[1]), 5), "aspect": round(w / h, 5)}
+    with open(os.path.join(OUT, "Scrap", machine + ".json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(layout, f, indent=1)
         f.write("\n")
-    print("[rei]", layout)
+    print("[rei]", machine, layout)
 
 
 def crew(name, paint, accent=(255, 196, 40)):
@@ -186,5 +194,6 @@ def openings():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    sheet()
+    for each in MACHINES:
+        sheet(each)
     openings()

@@ -222,7 +222,7 @@ namespace Claybreak.Editor
             // 1: learn the run and the hold-to-launch. Cannon only, slow. Good path: 10>20>60>80.
             fixedLevels[0] = Spec("LEVEL 1", 10, 5f, 78f,
                 new[] { Pair(20f, Add(10), Mul(2)), Pair(40f, Mul(3), Sub(8)), Pair(60f, Sub(15), Add(20)) }, null,
-                Row(Mul(2), Div(2), Mul(2)), TowerKind.ScrapKing, 110, 1, 30f, 40,
+                Row(Mul(2), Div(2), Mul(2)), TowerKind.Keep, 110, 1, 30f, 40,
                 s => { Wall(s, false, 2, 18f, 40); Cannon(s, 3f, 1f, 1f, 2); });
 
             // 2: the RT-2 level (tested on the OPPO): the wall guards the x3 lane.

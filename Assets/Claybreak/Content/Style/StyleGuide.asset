@@ -1026,7 +1026,31 @@ MonoBehaviour:
   - material: LeaderStickerOutline
     styleClass: 1
     profile: sticker
-  - material: ScrapKing
+  - material: ScrapVault
+    styleClass: 3
+    profile: sticker
+  - material: ScrapPress
+    styleClass: 3
+    profile: sticker
+  - material: ScrapCrane
+    styleClass: 3
+    profile: sticker
+  - material: ScrapFurnace
+    styleClass: 3
+    profile: sticker
+  - material: ScrapFreezer
+    styleClass: 3
+    profile: sticker
+  - material: ScrapRei1
+    styleClass: 4
+    profile: sticker
+  - material: ScrapRei2
+    styleClass: 4
+    profile: sticker
+  - material: ScrapRei3
+    styleClass: 4
+    profile: sticker
+  - material: ScrapRei4
     styleClass: 4
     profile: sticker
   - material: Stone

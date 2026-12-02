@@ -134,7 +134,10 @@ namespace Claybreak.Editor
             Add(StyleClass.Leader, ProfileLeaderOutline, "LeaderOutline");
             Add(StyleClass.Unit, ProfileSticker, "CrowdSticker");
             Add(StyleClass.Leader, ProfileSticker, "LeaderStickerOutline");
-            Add(StyleClass.Boss, ProfileSticker, "ScrapKing"); // D42.3: the Scrap King, a standing sticker
+            foreach (string sheet in ScrapKingArt.Sheets) // D42.4: the Scrap King and his machines, standing stickers
+            {
+                Add(sheet.StartsWith("rei", System.StringComparison.Ordinal) ? StyleClass.Boss : StyleClass.Tower, ProfileSticker, ScrapKingArt.MaterialName(sheet));
+            }
             Add(StyleClass.Tower, ProfileStructure, "Stone", "StoneDark", "StoneLight", "StoneWarm", "Wood", "Banner", "Terracotta", "ClayDark",
                 "Moss", "Bone", "Health", "Glow", "GlowHot", "WoodDark", "Thatch", "Lantern", "Brick", "Frost", "Basalt", "Ice");
             Add(StyleClass.Enemy, ProfileEnemy, "Iron", "IronWarm", "Soot", "Steel", "Wall", "ShieldCore");

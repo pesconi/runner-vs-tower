@@ -173,6 +173,9 @@ namespace Claybreak
         /// <summary>Editor only (PlayMode tests): lets the opening story play in the Editor (it never does otherwise).</summary>
         public static bool EditorPlaysOpening { get; set; }
 
+        /// <summary>Editor only (PlayMode tests): lets a victory after the first play its short show (the Editor plays the full one otherwise).</summary>
+        public static bool EditorShortensVictory { get; set; }
+
         /// <summary>Editor only (PlayMode tests): the device-gate level measures the victory build (D40) in a loop, the army at its cap.</summary>
         public static bool EditorUsesDeviceGateVictory { get; set; }
 
@@ -1168,6 +1171,14 @@ namespace Claybreak
                         break;
                     }
 
+                    // D42.4: a tap ends the short victory show at once (the full one, first time and bosses, plays through).
+                    if (!resultShown && state == FlowState.Won && showcase.Building && showcase.Short && stateTime > 0.25f
+                        && PointerInput.WasPressedThisFrame)
+                    {
+                        showcase.Skip();
+                        stateTime = ResultDelay;
+                    }
+
                     if (!resultShown && stateTime >= ResultDelay)
                     {
                         resultShown = true;
@@ -1595,7 +1606,12 @@ namespace Claybreak
         private void BeginVictoryShow()
         {
             Vector3 ground = new Vector3(track.bounds.center.x, track.bounds.max.y, activeLevel.FiringLineZ + VictoryShowcase.GiantAhead);
-            showcase.Build(ground);
+            // D42.4 (D43 X): the full show the first time on this device and at every boss; short and skippable otherwise.
+            bool brief = !activeLevel.IsBoss && !VictoryShowcase.Unseen && !deviceGate;
+#if UNITY_EDITOR
+            brief = brief && EditorShortensVictory; // the Editor and its tests play the full show unless asked
+#endif
+            showcase.Build(ground, brief);
             crowd.FrameWithCamera(victoryBuildShot, ground, ground + Vector3.up * (showcase.GiantHeight * 0.55f));
         }
 

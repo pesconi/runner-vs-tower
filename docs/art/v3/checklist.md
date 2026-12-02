@@ -168,8 +168,8 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] **Unit** usa só: CrowdToon (vinyl), CrowdShadow (contact-shadow), CrowdSticker (sticker).
 - [ ] **Leader** usa só: LeaderOutline (leader-outline), LeaderStickerOutline (sticker).
 - [ ] **Enemy** usa só: Iron (enemy), IronWarm (enemy), Soot (enemy), Steel (enemy), Wall (enemy), ShieldCore (enemy), ShieldDome (unlit-overlay), Danger (unlit-overlay).
-- [ ] **Tower** usa só: Stone (structure), StoneDark (structure), StoneLight (structure), StoneWarm (structure), Wood (structure), Banner (structure), Terracotta (structure), ClayDark (structure), Moss (structure), Bone (structure), Health (structure), Glow (structure), GlowHot (structure), WoodDark (structure), Thatch (structure), Lantern (structure), Brick (structure), Frost (structure), Basalt (structure), Ice (structure).
-- [ ] **Boss** usa só: ScrapKing (sticker).
+- [ ] **Tower** usa só: ScrapVault (sticker), ScrapPress (sticker), ScrapCrane (sticker), ScrapFurnace (sticker), ScrapFreezer (sticker), Stone (structure), StoneDark (structure), StoneLight (structure), StoneWarm (structure), Wood (structure), Banner (structure), Terracotta (structure), ClayDark (structure), Moss (structure), Bone (structure), Health (structure), Glow (structure), GlowHot (structure), WoodDark (structure), Thatch (structure), Lantern (structure), Brick (structure), Frost (structure), Basalt (structure), Ice (structure).
+- [ ] **Boss** usa só: ScrapRei1 (sticker), ScrapRei2 (sticker), ScrapRei3 (sticker), ScrapRei4 (sticker).
 - [ ] **Gate** usa só: GateGood (legacy-translucent), GateBad (legacy-translucent), GateGoodLit (legacy-translucent), GateBadLit (legacy-translucent), GateOff (legacy-translucent), GateGold (legacy-translucent), GatePostToon (matte-plastic), Crate (matte-plastic), Baloo2 Gate Good (legacy-text), Baloo2 Gate Bad (legacy-text).
 - [ ] **Obstacle** usa só: ObstacleToon (enemy).
 - [ ] **Floor** usa só: GroundToon (matte-plastic), Line (matte-plastic), StripedTrack (track), LaneMarker (unlit-overlay).

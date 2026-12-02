@@ -744,7 +744,7 @@ namespace Claybreak.Editor
             var kings = new UnityEngine.Object[kinds];
             for (int k = 0; k < kinds; k++)
             {
-                TowerParts parts = TowerArt.Build(TowerArt.StyleFor((TowerKind)k), root.transform, palette);
+                TowerParts parts = TowerArt.Machine((TowerKind)k, root.transform); // D42.4: every target is a machine of the Scrap King
                 parts.Body.name = ((TowerKind)k) + "Body";
                 bodies[k] = parts.Body;
                 muzzles[k] = parts.Muzzle;
@@ -754,10 +754,6 @@ namespace Claybreak.Editor
                     blocks[k * AssaultTower.BlocksPerBody + b] = parts.Tiers[b];
                 }
 
-                if (((TowerKind)k).ToString().EndsWith("Boss"))
-                {
-                    faces[k] = BossFaceArt(parts, palette);
-                }
 
                 kings[k] = parts.Body.GetComponentInChildren<ScrapKingBody>(true);
                 parts.Body.gameObject.SetActive(k == (int)level.Tower);
@@ -1079,7 +1075,7 @@ namespace Claybreak.Editor
             title.text = ProjectConfiguration.GameName.ToUpperInvariant();
             TMP_Text tagline = Caption("Tagline", home, new Vector2(0.5f, 1f), new Vector2(0f, -410f), new Vector2(900f, 70f), 44,
                 Color.white, false);
-            tagline.text = "RESCUE THE CREW!"; // D44 = A (docs/historia.md section 6; draft until the user approves the texts)
+            tagline.text = StoryTexts.Tagline; // D44 = A: a draft until the user approves the texts (StoryTexts)
             Image worldCard = Card("WorldCard", home, pill, new Vector2(0.5f, 1f), new Vector2(0f, -570f), new Vector2(820f, 190f));
             TMP_Text world = Caption("World", worldCard.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -55f), new Vector2(760f, 70f),
                 46, UiColors.Ink, true);
@@ -1602,7 +1598,7 @@ namespace Claybreak.Editor
             var sheet = page.gameObject.AddComponent<Image>();
             sheet.color = new Color(0.15f, 0.12f, 0.23f, 1f);
             sheet.raycastTarget = true; // taps do not reach the game under the page
-            string[] captions = { null, "SCRAP KING!", "GET THEM BACK!" };
+            string[] captions = StoryTexts.OpeningCaptions;
             var panels = new UnityEngine.Object[ScrapKingArt.OpeningPaths.Length];
             for (int i = 0; i < panels.Length; i++)
             {

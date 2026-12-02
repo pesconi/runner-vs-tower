@@ -65,8 +65,15 @@ namespace Claybreak
         /// <summary>How far short of the target the leap ends (meters): the punch lands in front of it.</summary>
         public const float BlowShort = 5f;
 
+        /// <summary>D42.4 (D43 X): seconds the whole show takes in its short version (every victory after the first, bosses aside).</summary>
+        public const float ShortSeconds = 1.5f;
+
+        /// <summary>The key of the device setting that remembers the full show was seen once.</summary>
+        public const string SeenKey = "claybreak.blow.seen";
+
         private bool blow;
         private bool blowLanded;
+        private float speed = 1f;
         private NativeArray<float3> slots;
         private NativeArray<float3> starts;
         private NativeArray<ToonInstance> instances;
@@ -109,7 +116,16 @@ namespace Claybreak
         public bool BlowLanded => blowLanded;
 
         /// <summary>Seconds from the build's start to the result card: the build, plus the final blow when there is one.</summary>
-        public float ResultDelay => VictoryBuild.ResultDelay + (blow ? BlowWindup + BlowLeap + BlowReturn : 0f);
+        public float ResultDelay => FullSeconds / speed;
+
+        /// <summary>Seconds the show takes at its own pace: the build, plus the final blow when there is one.</summary>
+        public float FullSeconds => VictoryBuild.ResultDelay + (blow ? BlowWindup + BlowLeap + BlowReturn : 0f);
+
+        /// <summary>True when this build plays its short version (it can be skipped with a tap).</summary>
+        public bool Short => speed > 1f;
+
+        /// <summary>True until the full show was seen once on this device.</summary>
+        public static bool Unseen => PlayerPrefs.GetInt(SeenKey, 0) == 0;
 
         /// <summary>Pieces drawn in the last frame (0 once the smooth giant replaced them).</summary>
         public int PiecesDrawn { get; private set; }
@@ -139,7 +155,7 @@ namespace Claybreak
         /// their places for the giant; the crowd and the flyers are emptied (their units are the pieces now) and the leader
         /// waits, hidden, to appear as the smooth giant.
         /// </summary>
-        public void Build(Vector3 ground)
+        public void Build(Vector3 ground, bool brief = false)
         {
             SwarmRenderer swarm = crowd.Swarm;
             Mesh unit = swarm.UnitMesh;
@@ -177,6 +193,13 @@ namespace Claybreak
             building = true;
             blow = tower != null && tower.AwaitingBlow;
             blowLanded = false;
+            // D42.4: the full show the first time and at a boss (the flow decides); after that it plays in ShortSeconds.
+            speed = brief ? Mathf.Max(1f, FullSeconds / ShortSeconds) : 1f;
+            if (!brief)
+            {
+                PlayerPrefs.SetInt(SeenKey, 1);
+            }
+
             Debug.Log($"[Victory] Build: {pieces} pieces of {pieceScale:0.00}x into a {giantScale:0.00}x giant at z={ground.z:0.0}.", this);
         }
 
@@ -187,12 +210,22 @@ namespace Claybreak
             leader.Stage(leader.Ground, leader.CurrentScale, FacingCamera, 0f);
         }
 
+        /// <summary>D42.4: jumps to the end of the show (a tap on its short version): the giant in place, the blow landed.</summary>
+        public void Skip()
+        {
+            if (building)
+            {
+                time = Mathf.Max(time, FullSeconds);
+            }
+        }
+
         /// <summary>Ends the show: no pieces, the leader back to the run.</summary>
         public void Clear()
         {
             building = false;
             blow = false;
             blowLanded = false;
+            speed = 1f;
             pieces = 0;
             PiecesDrawn = 0;
             DrawCalls = 0;
@@ -240,7 +273,7 @@ namespace Claybreak
                 return;
             }
 
-            time += UnityEngine.Time.deltaTime;
+            time += UnityEngine.Time.deltaTime * speed;
             CrowdLeader leader = crowd.Leader;
             float appear = VictoryBuild.GiantAppears;
             if (time >= appear)
