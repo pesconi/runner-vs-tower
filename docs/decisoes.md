@@ -3450,3 +3450,47 @@ escolha. Imagem lado a lado, câmara do jogo, mundo 1, 300 robôs: `docs/art/d48
 - **Recomendação da sessão:** B, e C como plano B. Visor ou núcleo do peito brilhando ficou de fora desta rodada: pede
   redesenhar a folha de figurinhas do líder (arte), não só código.
 - **Gate:** as três custam o mesmo ou menos que hoje; o gate 3x confirma depois da escolha.
+
+## 2026-12-02 — D49 — Nova montagem do Gigabolt (coreografia em etapas) — **PENDENTE (usuário)**
+
+**Palavras do usuário:** "o se unir para construir o Gigabolt ainda ta bem simples e ruim."
+
+**Diagnóstico da montagem de hoje** (quadros em `docs/art/d49/montagem-atual.png`): (1) dura 2,5 s e, da segunda vitória
+em diante, 1,5 s; (2) as peças voam num fluxo contínuo, sem etapas nem encaixes; (3) enchem uma forma de ovo, uma pilha de
+bonecos sem silhueta de robô; (4) a câmara fica parada a 24 m, com o gigante no quarto de cima da tela; (5) não há som,
+faísca nem tremor por encaixe; (6) o gigante final só dança, sem pose nem título.
+
+**Proposta** (storyboard em `docs/art/d49/gigabolt-storyboard.png`; esboço só de teste em
+`Assets/Claybreak/Tests/PlayMode/GigaboltStoryboardTests.cs`, nada mudou no jogo): 8 etapas, 4,4 s.
+1. Chamada (0,4 s): o líder chama, a multidão corre para 6 pontos, a câmara desce.
+2. Blocos (0,5 s): os robôs travam ombro a ombro em 6 peças sólidas (2 pernas, tronco, 2 braços, cabeça, nas proporções do
+   desenho do gigante), cada uma numa placa na cor da equipa com contorno de tinta.
+3. Pernas (0,6 s): cravam no chão com clunk, faísca e tremor leve.
+4. Tronco (0,5 s): encaixa; a câmara aproxima, de baixo.
+5. Braços (0,6 s): sobem e entram de lado, dois clunks.
+6. Cabeça (0,7 s, câmara lenta): desce devagar; o último clunk é o mais forte.
+7. Flash (0,3 s): as juntas acendem e o flash vira o gigante liso (o fecho que o usuário já tinha escolhido, mantido).
+8. Pose (0,8 s): o visor acende, pisão e punhos, título "GIGA!" (texto novo, entra na aprovação).
+
+**Regras:** completa na primeira vez e nos chefes; depois, a mesma coreografia em 3 batidas (pernas e tronco, braços,
+cabeça e flash), 1,8 s, e o ovo de hoje é aposentado; toque pula depois de 0,8 s. Com exército pequeno as peças são as
+mesmas, com robôs maiores dentro.
+
+**Opções:** A — a proposta como está; B — a proposta sem a câmara lenta e sem o título (3,6 s, mais seca); C — manter a de
+hoje e só acrescentar som, tremor e pose (remendo barato, não resolve a forma de ovo).
+
+**Riscos:** (1) os blocos ainda podem parecer paredes de bonecos nos quadros 2 a 5 - a placa colorida com contorno é o que
+os torna peça; se não bastar, o passo seguinte é arte (peças desenhadas); (2) GPU: a câmara chega perto com 300 figurinhas
+cobrindo boa parte da tela, e a folga no Mi 9T Pro é de 1,5 ms - só o gate 3x diz; plano de recuo: câmara menos próxima;
+(3) ritmo e som não se julgam em quadro parado: o ajuste fino é no celular; (4) 4,4 s é longo para um jogo rápido, por
+isso a versão de 1,8 s e o toque que pula; (5) marca: sequência comum do gênero com desenho próprio, risco baixo; nada de
+cores diferentes por peça, sons imitados ou comparação no texto da loja.
+
+**Custo:** nenhum gasto. Trabalho: uma entrega (código do jogo, 2 sons novos pelo gerador próprio, faísca instanciada);
+nenhuma mudança prevista no studiokit.
+
+**Recomendação da sessão:** A. **Segunda opinião (agente fable, só leitura):** a ordem em etapas responde em parte; a
+maior fraqueza era manter a versão curta antiga (corrigido: a curta passa a ser a nova em 3 batidas); pediu blocos com
+cor e contorno, câmara frontal baixa em vez de órbita (os adesivos são planos), câmara lenta pelo relógio do show e não
+pelo do jogo, o caso de exército pequeno e o "hoje" ao lado na folha (tudo aplicado); pediu também um vídeo, que não há:
+o ritmo fica para o ajuste no celular.
