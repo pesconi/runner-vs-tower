@@ -3297,3 +3297,13 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   nesta; não foi usada (aguarda confirmação direta).
 - **Limite conhecido:** as figurinhas têm 204x256 px por quadro; o líder de perto (abertura da fase, provador) fica um
   pouco mole. Se o usuário aprovar o caminho, o líder ganha folha própria em resolução maior.
+
+### 2026-12-02 — Fatia-alvo da D42 aceita (usuário)
+
+- **Aceite:** o usuário viu a fatia no OPPO e respondeu **"Sim, converter tudo"**. O padrão da fatia (figurinhas com traço,
+  Rei Sucata, golpe final do gigante, abertura do resgate, traço na UI) passa a ser o do jogo.
+- **Conversão (planejada pela sessão, seção D42 do plano):** D42.4 máquinas do Rei por mundo e o Rei nos chefes; D42.5
+  contador de resgatados; D42.6 contorno de cenário/pista no studiokit; D42.7 telas restantes e líder nítido; D42.8 padrão
+  como peça do kit.
+- **Seguem pendentes do usuário:** os textos "RESCUE THE CREW!", "SCRAP KING!", "GET THEM BACK!" (rascunho; ficam num só
+  arquivo de dados para trocar) e a confirmação direta do uso das chaves de IA (sem ela, sem IA).
