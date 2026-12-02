@@ -52,6 +52,9 @@ namespace Claybreak
         /// <summary>Forward speed along the track (m/s); 0 stands still.</summary>
         public float Speed { get; set; }
 
+        /// <summary>D41.5c2: a sideways push on the steering (meters per second, right positive; 0 = calm).</summary>
+        public float Wind { get; set; }
+
         /// <summary>True while a drag steers the crowd (run and assault).</summary>
         public bool Steering
         {
@@ -250,6 +253,7 @@ namespace Claybreak
             if (steering)
             {
                 ReadDrag();
+                Blow(Time.deltaTime);
             }
 
             leaderZ += Speed * Time.deltaTime;
@@ -265,6 +269,19 @@ namespace Claybreak
         {
             leader.SetTier(LeaderTiers.ScaleFor(Army));
             leader.Place(Position);
+        }
+
+        // D41.5c2: the wind moves the steering target (and the press point of a drag, so the finger fights it), kept on the track.
+        private void Blow(float seconds)
+        {
+            if (Wind == 0f)
+            {
+                return;
+            }
+
+            float push = Wind * seconds;
+            targetAtPress += push;
+            swarm.SteerTo(SwarmSteering.Clamp(swarm.TargetX + push, drag, TrackCenterX, TrackHalfWidth));
         }
 
         private void ReadDrag()

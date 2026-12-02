@@ -172,7 +172,8 @@ namespace Claybreak
         public IReadOnlyList<CratePlacement> Crates => crates;
         public IReadOnlyList<ObstaclePlacement> Obstacles => obstacles ?? System.Array.Empty<ObstaclePlacement>();
         public float FiringLineZ => firingLineZ;
-        public float LaunchRate => launchRate;
+        /// <summary>Units launched per second at the tower (D41.5c2: a turbo level launches <see cref="LevelDebuts.TurboFactor"/> faster).</summary>
+        public float LaunchRate => twist == LevelTwist.Turbo ? launchRate * LevelDebuts.TurboFactor : launchRate;
         public float UnitSpeed => unitSpeed;
         public float LaneSpread => laneSpread;
         public int MaximumUnitsInFlight => maximumUnitsInFlight;

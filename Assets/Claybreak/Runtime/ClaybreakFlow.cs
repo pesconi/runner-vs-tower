@@ -1087,6 +1087,7 @@ namespace Claybreak
                     }
 
                     gates.Track(center);
+                    crowd.Wind = activeLevel.Twist == LevelTwist.Wind && state == FlowState.Run ? LevelDebuts.WindAt(stateTime) : 0f;
                     if (state == FlowState.Run && center.z >= activeLevel.FiringLineZ)
                     {
                         Enter(FlowState.Assault);

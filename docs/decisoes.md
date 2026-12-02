@@ -3074,3 +3074,17 @@ de cada mundo tem rosto).
   vira "+5", painéis dourados; a melhor rota continua a do curso, então nenhum rótulo promete além de 300. Fase de
   respiro no meio do mundo; a torre mantém a vida.
 
+## 2026-12-02 — D41.5c2 feita: turbo, portões misteriosos e vento nos mundos 2–4 — técnicas do maestro
+
+- **T-D41-20 — Turbo virou "turbo no lançamento":** a primeira versão acelerava a corrida 30% e quebrou a regra de tempo
+  de reação (obstáculo a 1,3 s de um par de portões, mínimo 1,6 s; números lidos 2,7 s antes, mínimo 3 s). Agora o
+  assalto lança o exército 50% mais rápido (`ClaybreakLevel.LaunchRate`); a corrida mantém o ritmo.
+- **T-D41-21 — Portões misteriosos:** os rótulos mostram "?" até a multidão chegar a 14 m; as cores continuam dizendo
+  bom ou ruim (a escolha não vira sorteio cego).
+- **T-D41-22 — Vento:** rajadas empurram a mira da multidão de lado (até 1,6 m/s, vira de lado a cada ~3,5 s); o dedo
+  luta contra ele; sempre dentro da pista.
+- **T-D41-23 — Onde:** mundo 1 fases 7 e 9 dourados; mundo 2 turbo estreia na 5 (volta na 8), dourado na 7; mundo 3
+  dourado na 4, mistério estreia na 5 (volta na 8), turbo na 7; mundo 4 mistério na 4, vento estreia na 5 (volta na 8),
+  dourado na 7, turbo na 9. 14 das 40 fases têm reviravolta; somadas às estreias de armadilhas, defesas e torres,
+  quase toda fase traz algo para anunciar.
+

@@ -52,6 +52,8 @@ namespace Claybreak
         /// <summary>Raised when the leader crosses a gate: the gate taken.</summary>
         public event Action<GateSpec> GateCrossed;
 
+        private int nextReveal = int.MaxValue;
+
         /// <summary>Raised when the leader takes a crate: its index in the level and the special units it holds.</summary>
         public event Action<int, int> CratePicked;
 
@@ -105,6 +107,7 @@ namespace Claybreak
         public void ResetCourse()
         {
             next = 0;
+            nextReveal = Mystery ? 0 : int.MaxValue;
             nextCrate = 0;
             for (int i = 0; i < Capacity; i++)
             {
@@ -127,6 +130,15 @@ namespace Claybreak
         /// <summary>Called by the flow during the run with the leader's position (<see cref="RunCrowd.Position"/>).</summary>
         public void Track(Vector3 leader)
         {
+            // D41.5c2: a mystery gate shows its number when the crowd is close.
+            while (level != null && nextReveal < level.RunGates.Count && leader.z >= level.RunGates[nextReveal].z - LevelDebuts.RevealDistance)
+            {
+                RunGatePair reveal = level.RunGates[nextReveal];
+                WriteLabel(leftLabels[nextReveal], reveal.left);
+                WriteLabel(rightLabels[nextReveal], reveal.right);
+                nextReveal++;
+            }
+
             while (level != null && next < level.RunGates.Count && leader.z >= level.RunGates[next].z)
             {
                 RunGatePair pair = level.RunGates[next];
@@ -162,11 +174,28 @@ namespace Claybreak
         private void Dress(TMP_Text label, Renderer panel, GateSpec spec)
         {
             GateSpec gate = Boost(spec);
-            label.SetCharArray(labelBuffer, 0, gate.WriteLabel(labelBuffer));
+            if (Mystery)
+            {
+                labelBuffer[0] = '?';
+                label.SetCharArray(labelBuffer, 0, 1);
+            }
+            else
+            {
+                WriteLabel(label, spec);
+            }
+
             label.fontSharedMaterial = gate.IsGood ? goodLabelMaterial : badLabelMaterial;
             label.alpha = 1f;
             bool gold = goldMaterial != null && level != null && level.Twist == LevelTwist.GoldGates && gate.IsGood;
             panel.sharedMaterial = gold ? goldMaterial : gate.IsGood ? goodMaterial : badMaterial;
+        }
+
+        private bool Mystery => level != null && level.Twist == LevelTwist.MysteryGates;
+
+        private void WriteLabel(TMP_Text label, GateSpec spec)
+        {
+            GateSpec gate = Boost(spec);
+            label.SetCharArray(labelBuffer, 0, gate.WriteLabel(labelBuffer));
         }
 
         // The side taken lights up in its color, the other goes out (grey panel, faded label).

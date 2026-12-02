@@ -25,8 +25,8 @@ MonoBehaviour:
       value: 30
   - z: 38
     left:
-      operation: 3
-      value: 2
+      operation: 0
+      value: 5
     right:
       operation: 2
       value: 2
@@ -109,4 +109,4 @@ MonoBehaviour:
   shieldHealth: 90
   shieldBlock: 0.6
   coinReward: 295
-  twist: 0
+  twist: 1

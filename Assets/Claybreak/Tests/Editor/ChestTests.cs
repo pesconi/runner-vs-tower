@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using Claybreak.Editor;
 using UnityEditor;
+using UnityEngine;
 
 namespace Claybreak.Tests
 {
@@ -127,6 +128,31 @@ namespace Claybreak.Tests
 
             Assert.Greater(turned, 0, "the gold level turns its bad gates good");
             Assert.LessOrEqual(GateMath.HighestPromise(gold.startCount, gold.runGates, gold.crates, ArmyLimit.Units, out _), ArmyLimit.Units);
+        }
+
+        [Test]
+        public void EachOfTheFourTwistsDebutsInItsWorldAndComesBack()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ClaybreakCatalog>("Assets/Claybreak/Content/Data/Catalog.asset");
+            Assert.AreEqual("TURBO LAUNCH", LevelDebuts.RunDebut(catalog.Worlds, 1, 4));
+            Assert.AreEqual("MYSTERY GATES", LevelDebuts.RunDebut(catalog.Worlds, 2, 4));
+            Assert.AreEqual("THE WIND", LevelDebuts.RunDebut(catalog.Worlds, 3, 4));
+            ClaybreakLevel turbo = catalog.Worlds[1].world.Levels[4];
+            Assert.AreEqual(LevelTwist.Turbo, turbo.Twist);
+            Assert.AreNotEqual("TURBO LAUNCH", LevelDebuts.RunDebut(catalog.Worlds, 1, 7), "the second turbo is no debut");
+            Assert.LessOrEqual(Mathf.Abs(LevelDebuts.WindAt(1.7f)), LevelDebuts.WindSpeed);
+            int twisted = 0, total = 0;
+            foreach (WorldEntry entry in catalog.Worlds)
+            {
+                foreach (ClaybreakLevel level in entry.world.Levels)
+                {
+                    total++;
+                    twisted += level.Twist != LevelTwist.None ? 1 : 0;
+                }
+            }
+
+            Assert.AreEqual(40, total);
+            Assert.AreEqual(14, twisted, "the twists fill the levels that only mixed");
         }
     }
 }

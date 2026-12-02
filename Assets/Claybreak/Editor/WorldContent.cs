@@ -371,6 +371,12 @@ namespace Claybreak.Editor
             return new WorldDefinition
             {
                 Id = "world2",
+                // D41.5c2: the turbo run debuts on level 5; gold gates come back on level 7.
+                Twists = new[]
+                {
+                    LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.Turbo,
+                    LevelTwist.None, LevelTwist.GoldGates, LevelTwist.Turbo, LevelTwist.None, LevelTwist.None,
+                },
                 Name = "WORLD 2",
                 StarsToUnlock = 10,
                 LookNames = new[] { "night mire (teal, lantern green)", "amber bog (ochre, orange lamps)" },
@@ -449,6 +455,12 @@ namespace Claybreak.Editor
             return new WorldDefinition
             {
                 Id = "world3",
+                // D41.5c2: the mystery gates debut on level 5; the other twists come back in the levels that only mixed.
+                Twists = new[]
+                {
+                    LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.GoldGates, LevelTwist.MysteryGates,
+                    LevelTwist.None, LevelTwist.Turbo, LevelTwist.MysteryGates, LevelTwist.None, LevelTwist.None,
+                },
                 Name = "WORLD 3",
                 StarsToUnlock = 25,
                 LookNames = new[] { "soot and ember (black-red, molten orange)", "smog (yellow haze, white-blue lamps)" },
@@ -531,6 +543,12 @@ namespace Claybreak.Editor
             return new WorldDefinition
             {
                 Id = "world4",
+                // D41.5c2: the wind debuts on level 5; every twist comes back before the boss.
+                Twists = new[]
+                {
+                    LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.MysteryGates, LevelTwist.Wind,
+                    LevelTwist.None, LevelTwist.GoldGates, LevelTwist.Wind, LevelTwist.Turbo, LevelTwist.None,
+                },
                 Name = "WORLD 4",
                 StarsToUnlock = 45,
                 LookNames = new[] { "frost night (blue snow, ice light)", "ash peaks (black-violet, magenta glow)" },

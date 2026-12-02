@@ -11,6 +11,12 @@ namespace Claybreak
         None,
         /// <summary>Gold gates: no bad gate in the run, every "-" and "/" is a small "+" (written into the gate values).</summary>
         GoldGates,
+        /// <summary>Turbo launch: the assault launches the army faster (<see cref="LevelDebuts.TurboFactor"/>); the run keeps its pace (the reaction times hold).</summary>
+        Turbo,
+        /// <summary>Mystery gates: every label shows "?" until the crowd is close (<see cref="LevelDebuts.RevealDistance"/>); the colors still say good or bad.</summary>
+        MysteryGates,
+        /// <summary>Wind: gusts push the crowd sideways, turning every few seconds (<see cref="LevelDebuts.WindSpeed"/>).</summary>
+        Wind,
     }
 
     /// <summary>
@@ -21,6 +27,21 @@ namespace Claybreak
     /// </summary>
     public static class LevelDebuts
     {
+        /// <summary>D41.5c2: how much faster a turbo level launches its army.</summary>
+        public const float TurboFactor = 1.5f;
+
+        /// <summary>D41.5c2: how close (meters) the crowd gets before a mystery gate shows its number.</summary>
+        public const float RevealDistance = 14f;
+
+        /// <summary>D41.5c2: the wind's strongest sideways push (meters per second).</summary>
+        public const float WindSpeed = 1.6f;
+
+        /// <summary>D41.5c2: how fast the wind turns (radians per second: a full left-right cycle in about 7 s).</summary>
+        public const float WindTurn = 0.9f;
+
+        /// <summary>D41.5c2: the wind's push at <paramref name="seconds"/> into the run (left negative, right positive).</summary>
+        public static float WindAt(float seconds) => WindSpeed * System.MathF.Sin(seconds * WindTurn);
+
         /// <summary>The banner of a twist (with "NEW: " the first time).</summary>
         public static string TwistBanner(LevelTwist twist, bool debut)
         {
@@ -28,6 +49,9 @@ namespace Claybreak
             switch (twist)
             {
                 case LevelTwist.GoldGates: text = "GOLD GATES! NO BAD GATES THIS RUN"; break;
+                case LevelTwist.Turbo: text = "TURBO LAUNCH! THE ARMY FLIES FASTER"; break;
+                case LevelTwist.MysteryGates: text = "MYSTERY GATES! NUMBERS SHOW UP CLOSE"; break;
+                case LevelTwist.Wind: text = "WINDY! THE CROWD DRIFTS SIDEWAYS"; break;
                 default: return null;
             }
 
@@ -40,6 +64,9 @@ namespace Claybreak
             switch (twist)
             {
                 case LevelTwist.GoldGates: return "GOLD GATES";
+                case LevelTwist.Turbo: return "TURBO LAUNCH";
+                case LevelTwist.MysteryGates: return "MYSTERY GATES";
+                case LevelTwist.Wind: return "THE WIND";
                 default: return null;
             }
         }

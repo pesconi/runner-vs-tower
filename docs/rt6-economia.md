@@ -110,7 +110,7 @@ não desvia corre reto pelo meio); a vida da torre é calibrada sobre o exércit
 | LEVEL 1 | World3Tower | 1 | 140 | 18 | 7,75 m/s, 10,1 s | 98 | 184 | T3,5 | 8% / 28% | M30 C1.9s/5 V3.1s | 170 |
 | LEVEL 2 | World3Tower | 1 | 200 | 19 | 7,75 m/s, 10,1 s | 141 | 258 | B | 8% / 75% | M40 C1.85s/5 V3.0s | 180 |
 | LEVEL 3 | World3Tower | 1 | 310 | 19 | 7,75 m/s, 10,1 s | 129 | 369 | B | 2% / 75% | C1.75s/6 | 185 |
-| LEVEL 4 | World2Tower | 2 | 350 | 20 | 8,5 m/s, 11,7 s | 179 | 417 | B | 2% / 70% | M60 C1.7s/6 V2.9s | 195 |
+| LEVEL 4 | World2Tower | 2 | 350 | 20 | 8,5 m/s, 11,7 s | 184 | 507 | B | 7% / 63% | M60 C1.7s/6 V2.9s | 195 |
 | LEVEL 5 | World3Tower | 2 | 430 | 21 | 8,5 m/s, 12,9 s | 188 | 531 | Ma2,45 T3,3 | 10% / 33% | C1.65s/6 | 200 |
 | LEVEL 6 | World3Tower | 2 | 440 | 21 | 8,5 m/s, 12,6 s | 184 | 498 | S2,8 Ma2,4 | 4% / 33% | M80 C1.55s/7 V2.8s E60/55% | 210 |
 | LEVEL 7 | World3Tower | 3 | 490 | 22 | 8,5 m/s, 15,1 s | 224 | 594 | B S2,75 | 11% / 84% | C1.5s/7 V2.7s E70/55% | 215 |
