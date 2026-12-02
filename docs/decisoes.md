@@ -3341,3 +3341,11 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   por USB (`INSTALL_FAILED_USER_RESTRICTED`): o usuário precisa ligar "Instalar via USB" nas opções do desenvolvedor (ou tocar
   em "Instalar" no aviso que aparece na tela do celular durante a instalação). Vulkan/GLES no Adreno 640 e a leitura de
   quadros no Android 10 ainda não puderam ser conferidos (dependem do app instalado).
+
+## 2026-12-02 — D33 decidida: nada de marca, vale ou domínio agora (usuário)
+
+- **Opção:** D (adiar tudo), decidida pelo usuário: o foco agora é resultado (chegar a um jogo publicado), não proteção
+  preventiva do nome.
+- **Efeito:** nenhum registo de marca, nenhum pedido do vale SME Fund 2026 (fecha em 04/12/2026) e nenhum domínio. A RT-9
+  não traz a D33 de volta por precaução.
+- **Nome:** o usuário acha "Stampeep" fofinho e infantil para o Bibopzi robô (D45); a troca do nome fica em aberto.
