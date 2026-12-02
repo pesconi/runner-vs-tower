@@ -1,4 +1,4 @@
-# Store listing — Stampeep — English (en-US)
+# Store listing — Gigabolt — English (en-US)
 
 Copy each block into Play Console > Grow users > Store presence > Main store listing. Character counts were checked by
 `Tools/store/check_listing.py` (limits: title 30, short description 80, full description 4000).
@@ -6,7 +6,7 @@ Copy each block into Play Console > Grow users > Store presence > Main store lis
 ## App name (title)
 
 ```text
-Stampeep: Storm the Tower
+Gigabolt: Storm the Tower
 ```
 
 ## Short description
@@ -41,7 +41,7 @@ PLAY YOUR WAY
 - No account and no login: your progress stays on your phone.
 - Optional rewarded ads: watch one only if you want double coins or a second chance.
 
-Stampeep contains ads. Privacy policy and data choices are in the game's Settings screen.
+Gigabolt contains ads. Privacy policy and data choices are in the game's Settings screen.
 ```
 
 ## Notes for the reviewer (not for the store)

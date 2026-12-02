@@ -130,7 +130,7 @@ Direção visual (referência: `docs/reference/crowd-proto.html` e as 4 paletas 
 - **Texto:** todo rótulo de menu passa para TextMeshPro com o atlas estático Baloo 2 ExtraBold e contorno (o mesmo do
   HUD, `GameFonts`), texto branco com contorno escuro sobre botão, escuro (#3b2f4a) sobre cartão claro.
 - **Cartões** claros (creme #fff4ea com borda #f4b4c8) em vez de pretos; véu do fundo mais leve (o nível atrás aparece).
-- **Hierarquia da home:** nome do jogo (Stampeep, quando a troca do nome entrar) → mundo e estrelas → mostrador de fase
+- **Hierarquia da home:** nome do jogo (Gigabolt, quando a troca do nome entrar) → mundo e estrelas → mostrador de fase
   compacto → JOGAR grande no alcance do polegar → SHOP e WORLDS lado a lado → presente diário como selo, não botão
   cheio. Forma e elites saem da home para a loja (a forma vira compra, 6t.20; até lá, botão pequeno).
 - **Loja legível em retrato estreito:** Canvas casa pela largura (`matchWidthOrHeight = 0`, decisão técnica T-6t16-1);

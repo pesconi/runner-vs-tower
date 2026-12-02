@@ -339,12 +339,12 @@ def main():
 
 def write_page(rows):
     out = ["<!doctype html><html lang='pt'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
-           "<title>Stampeep — música alegre (D41.2)</title>",
+           "<title>Gigabolt — música alegre (D41.2)</title>",
            "<style>body{font:16px system-ui;margin:16px;max-width:760px;background:#fff;color:#111}"
            "@media(prefers-color-scheme:dark){body{background:#111;color:#eee}}"
            ".c{border:1px solid #8886;border-radius:10px;padding:10px 12px;margin:10px 0}"
            "h2{font-size:17px;margin:0 0 4px}small{opacity:.75}audio{width:100%;margin:4px 0}</style></head><body>",
-           "<h1>Música do Stampeep: qual é a alegre?</h1>",
+           "<h1>Música do Gigabolt: qual é a alegre?</h1>",
            "<p><b>1. O que soa macabro hoje?</b> Ouça os sons atuais e diga qual (ou quais) te incomodam.</p>"]
     for name, about in CURRENT_SOUNDS.items():
         out.append(f"<div class='c'><h2>Atual: {html.escape(about)}</h2>"

@@ -2,11 +2,11 @@
 
 Rascunho escrito pela sessão "padrão de arte" a pedido do usuário, que jogou a versão D41.5c e achou que o jogo
 "ainda tem cara de jogo low cost". O objetivo dele: um **motor que gere jogos relevantes**; decidida a arte, ela é
-espelhada em outros jogos, modos e vídeos, reaproveitando sprites, artes e menus. O Stampeep é o teste desse padrão.
+espelhada em outros jogos, modos e vídeos, reaproveitando sprites, artes e menus. O Gigabolt é o teste desse padrão.
 
 Este guia **não está aprovado**: vira regra quando o usuário responder a D42 (caminho de produção), a D43 (vilão e
 megazord) e a D44 (objetivo do jogo), em `riscos-e-decisoes.md`. Depois de aprovado, a parte comum a todos os jogos
-vai para o `studiokit` (sem nome de jogo nem tema) e a parte do Stampeep fica aqui.
+vai para o `studiokit` (sem nome de jogo nem tema) e a parte do Gigabolt fica aqui.
 
 Marcas de origem: **[F]** fato com fonte, **[I]** inferência nossa, **[O]** observação direta das imagens.
 
@@ -51,13 +51,13 @@ O que **não** é o padrão: quantidade de polígonos, 2D contra 3D, realismo. A
 refs. 1–6 são 2D simples e passam. **[I]** "Low poly" incomoda porque, do jeito que fizemos, ele vem junto com
 as faltas da lista abaixo — não por ser 3D.
 
-## 3. O Stampeep hoje, lado a lado (`docs/art/d42/diagnostico.jpg`)
+## 3. O Gigabolt hoje, lado a lado (`docs/art/d42/diagnostico.jpg`)
 
 Capturas reais já versionadas (corrida e chefes de 30/11–02/12; montagem da vitória de 30/11; menu de 26/11, antes
 das cores de dia da D41 — a estrutura dos botões é a mesma). O OPPO estava bloqueado nesta sessão, por isso não há
 captura nova do aparelho.
 
-| Regra | Hoje no Stampeep [O] | Nota |
+| Regra | Hoje no Gigabolt [O] | Nota |
 |---|---|---|
 | 1 Desenhado | Pista e chão são planos lisos; árvores são cones; torres são caixas empilhadas | ✗ |
 | 2 Luz | Vinil suave no Bibopzi (bom); cenário e torres sem sombra nem material; contorno só no líder | ½ |

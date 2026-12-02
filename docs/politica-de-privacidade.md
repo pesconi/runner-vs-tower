@@ -1,4 +1,4 @@
-# Política de privacidade — Stampeep (versão final da RT-9a, para publicar)
+# Política de privacidade — Gigabolt (versão final da RT-9a, para publicar)
 
 **Versão final (RT-9a, 2026-11-24)** para publicar em **https://jungledegree.com/stampeep/privacy/** (endereço que o
 jogo já abre no botão da política, `MonetizationContent.PrivacyPolicyUrl`, e que vai no Play Console). A mesma
@@ -22,7 +22,7 @@ e-mail preenchidos; morada da sede informada pelo usuário no mesmo dia. Nenhum 
 
 ## Português (Portugal)
 
-**Stampeep** é um jogo da Jungle Degree. Esta política explica o que acontece aos seus dados quando joga.
+**Gigabolt** é um jogo da Jungle Degree. Esta política explica o que acontece aos seus dados quando joga.
 
 **Responsável pelo tratamento.** JUNGLE DEGREE, LDA ("Jungle Degree"), NIPC 519469771, com sede em
 Rua Fernando Namora, 10, 3.º Dto., 2675-487 Odivelas, Portugal. Contacto para assuntos de privacidade: pesconi@jungledegree.com.
@@ -101,7 +101,7 @@ pesconi@jungledegree.com.
 
 ## English
 
-**Stampeep** is a game by Jungle Degree. This policy explains what happens to your data when you play.
+**Gigabolt** is a game by Jungle Degree. This policy explains what happens to your data when you play.
 
 **Controller.** JUNGLE DEGREE, LDA ("Jungle Degree"), company number (NIPC) 519469771, registered at
 Rua Fernando Namora, 10, 3.º Dto., 2675-487 Odivelas, Portugal. Privacy contact: pesconi@jungledegree.com.

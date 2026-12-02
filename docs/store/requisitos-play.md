@@ -1,15 +1,15 @@
-# Regras vigentes da Google Play para o Stampeep (pesquisa da RT-9a, 2026-11-24)
+# Regras vigentes da Google Play para o Gigabolt (pesquisa da RT-9a, 2026-11-24)
 
 Pesquisa nas páginas oficiais do Google em **2026-11-24** (data do acesso; nenhuma das páginas mostra data de
 atualização, só "©2026 Google"). Confiança: **[A]** = dito com essas palavras na página oficial; **[M]** = oficial
 mas indireto ou deduzido por nós; **[B]** = só fonte secundária, conferir no Console. Não é parecer jurídico.
 
 Conta: **organização** JUNGLE DEGREE, LDA, já verificada pelo Google e usada pelo Wild Pack (que já passou pelo
-teste interno em 2026-11-21). A ficha D7 confirma se o Stampeep vai na mesma conta.
+teste interno em 2026-11-21). A ficha D7 confirma se o Gigabolt vai na mesma conta.
 
 ## 1. Resumo: números e datas
 
-| Item | Regra hoje | O Stampeep | Fonte |
+| Item | Regra hoje | O Gigabolt | Fonte |
 |---|---|---|---|
 | Teste fechado antes da produção (12 testadores durante 14 dias seguidos) | só para contas **pessoais** criadas depois de 13/11/2023 [A]; contas de organização não são citadas, logo a regra não se aplica a elas [M] | **não se aplica** (conta de organização) — conferir se o Console mostra alguma exigência ao pedir produção | [14151465](https://support.google.com/googleplay/android-developer/answer/14151465) |
 | Teste interno | até **100** testadores; disponível em minutos; pode não passar pela revisão normal [A] | faixa usada na RT-9b | [9845334](https://support.google.com/googleplay/android-developer/answer/9845334) |
@@ -60,7 +60,7 @@ longa [M]. Se o Console avisar, trocar para "Pick the right gate" etc.
   aplica, **mas** se a ficha parecer feita para crianças (animação juvenil, personagens novos) a Play pode recusar e
   pedir para mudar os gráficos ou declarar menores de 13 (e então só SDKs de anúncio certificados para Famílias). A
   revisão pode levar 7 dias ou mais [A]. [9867159](https://support.google.com/googleplay/android-developer/answer/9867159)
-  — **ponto de atenção do Stampeep** (visual fofo, D25 A): ver `declaracoes.md` seção 3.
+  — **ponto de atenção do Gigabolt** (visual fofo, D25 A): ver `declaracoes.md` seção 3.
 - **Acesso ao app ("Dados de início de sessão"):** só se alguma função exigir login; sem login, declarar que tudo
   está disponível sem acesso especial [A]. [9859455](https://support.google.com/googleplay/android-developer/answer/9859455)
 - **Anúncios:** declaração própria; qualquer anúncio (premiado, intersticial, banner) = "Sim"; mentir é violação [A].
@@ -84,7 +84,7 @@ Número D-U-N-S obrigatório; e-mail e telefone de contacto e de programador ver
 perfil de pagamentos iguais aos da D&B; **na Play aparecem publicamente:** nome legal, D-U-N-S, morada legal, e-mail
 e telefone do programador; estatuto de **comerciante** obrigatório na UE/EEE e no Reino Unido [A].
 [13628312](https://support.google.com/googleplay/android-developer/answer/13628312). Tudo isto já foi feito na conta
-(Wild Pack, P1, 2026-11-19); vale para o Stampeep se a D7 ficar na mesma conta.
+(Wild Pack, P1, 2026-11-19); vale para o Gigabolt se a D7 ficar na mesma conta.
 
 ## 6. AdMob e Firebase
 

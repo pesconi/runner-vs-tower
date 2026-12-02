@@ -24,9 +24,9 @@ Responda com "aprovado" ou com o que mudar (ex.: "olhos menores", "chave mais de
 
 ## APK
 
-`Stampeep-RT-6v3.4b.apk` (build de jogo, chave de depuração, não vai para a Play): fica em `C:\temp\rt64b\Stampeep-RT-6v3.4b.apk`
+`Gigabolt-RT-6v3.4b.apk` (build de jogo, chave de depuração, não vai para a Play): fica em `C:\temp\rt64b\Gigabolt-RT-6v3.4b.apk`
 na máquina (não entra no repositório). Para instalar à mão com o OPPO desbloqueado e no cabo:
 
 ```powershell
-& "C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe" install -r C:\temp\rt64b\Stampeep-RT-6v3.4b.apk
+& "C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe" install -r C:\temp\rt64b\Gigabolt-RT-6v3.4b.apk
 ```

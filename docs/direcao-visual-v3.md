@@ -1,4 +1,4 @@
-# Stampeep — Direção visual e sonora v3 ("acabamento premium")
+# Gigabolt — Direção visual e sonora v3 ("acabamento premium")
 
 Data: 2026-11-25. Autor: maestro (sessão do Runner vs Tower), a pedido do usuário. Revisor: fable (seção 9).
 Estado: **plano**; nada implementado. Entregas: série **RT-6v3.x** (e as entregas **K.v3a–c** do `studiokit`) em

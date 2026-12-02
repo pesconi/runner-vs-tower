@@ -291,7 +291,7 @@
 - 2026-12-02 (padrão-de-arte, D42–D44): pranchas de ficha desenhadas por código (personagens com contorno, storyboard, botões)
   saem de `python -X utf8 Tools/art/d42_d44_esbocos.py` (PIL, só lê capturas versionadas; regrava `docs/art/d42/`). As
   referências de arte do usuário ficam em `..\_privado\runner-vs-tower\referencias-arte-*` e nunca entram no repositório.
-  "Megazord" é só apelido interno (marca de terceiros): no jogo e na loja, "Mega Bibopzi" (nome de trabalho).
+  "Megazord" é só apelido interno (marca de terceiros): no jogo e na loja, "Giga Bibopzi" (nome de trabalho).
 - 2026-12-02 (D45): figurinhas de personagem = "foto do Blender": `blender -b --factory-startup -P
   Tools/blender/bibopzi_conceitos.py -- <pasta>` (EEVEE, Shader-to-RGB em 3 faixas, contorno por casca invertida, fundo
   transparente; ~1 min para 12 imagens) e `python -X utf8 Tools/art/d45_pranchas.py <pasta>` monta as pranchas em

@@ -25,7 +25,7 @@ namespace Claybreak.Editor
         /// </summary>
         public const string RetiredApplicationId = "com.jungledegree.runnervstower";
         /// <summary>The name the player sees (launcher, home title, credits): D29.</summary>
-        public const string GameName = "Stampeep";
+        public const string GameName = "Gigabolt"; // D47 (2026-12-02): it was "Stampeep" (D29); the application ID keeps the old word
         private const string AdsSettingsPath = "Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset";
         // Google's public sample AdMob app ID (not an account of the studio). The ads SDK the kit depends on
         // stops the app at launch without an app ID; RT-7 shows Google test ads with it; the real app ID comes with RT-9 (D7).

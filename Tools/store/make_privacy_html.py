@@ -15,7 +15,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "politica-de-privacidade.md"
-TARGET = ROOT / "docs" / "store" / "site" / "stampeep" / "privacy" / "index.html"
+TARGET = ROOT / "docs" / "store" / "site" / "gigabolt" / "privacy" / "index.html"
 PLACEHOLDER = re.compile(r"`(<[^`>]+>)`")
 
 
@@ -66,7 +66,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stampeep — Privacy Policy</title>
+<title>Gigabolt — Privacy Policy</title>
 <meta name="robots" content="index, follow">
 <style>
 :root {{ --bg: #fbf6f1; --ink: #2b2433; --soft: #6b6275; --accent: #f08a2c; --line: #eadfd6; --fill: #ffe08a; }}
@@ -90,7 +90,7 @@ footer {{ margin-top: 48px; color: var(--soft); font-size: .9rem; }}
 </head>
 <body>
 <main>
-<h1>Stampeep — Privacy Policy</h1>
+<h1>Gigabolt — Privacy Policy</h1>
 <nav><a href="#en">English</a> · <a href="#pt">Português (Portugal)</a></nav>
 <section id="en" lang="en">
 <h2>English</h2>
@@ -100,7 +100,7 @@ footer {{ margin-top: 48px; color: var(--soft); font-size: .9rem; }}
 <h2>Português (Portugal) — Política de privacidade</h2>
 {portuguese}
 </section>
-<footer>Jungle Degree · Stampeep</footer>
+<footer>Jungle Degree · Gigabolt</footer>
 </main>
 </body>
 </html>

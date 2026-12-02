@@ -1,4 +1,4 @@
-# Stampeep — história e personagens (rascunho 1, 2026-12-02)
+# Gigabolt — história e personagens (rascunho 1, 2026-12-02)
 
 Base decidida pelo usuário: **D44 = A (resgate)**, **D43 = A + X (Rei Sucata; o robô gigante dá o golpe final)**, diretriz
 de personagem "menos fofo, para todas as idades" (D42/D45). Texto escrito pela sessão (Claude) como proposta; **o que
@@ -20,7 +20,7 @@ correndo, junta quem encontra pelo caminho e derruba máquina por máquina para 
 | Portões ruins (−, ÷) | Armadilhas do Rei: ímãs de sucata que sugam a turma | Portal enferrujado com o olho vermelho |
 | Obstáculos | Sucata viva: prensas, serras, braços | Mesmo metal e remendos do Rei |
 | Assalto | Quebrar a máquina para abrir as gaiolas | A barra de vida é o cadeado da gaiola |
-| Vitória | A turma monta o Mega Bibopzi e dá o golpe final | Montagem em 5 encaixes (D43 X) |
+| Vitória | A turma monta o Giga Bibopzi e dá o golpe final | Montagem em 5 encaixes (D43 X) |
 | Recompensa | Os presos pulam para fora | "+42 RESCUED" e o contador total |
 | Mundos | Quatro bairros da cidade-fábrica | Mapa com o bairro cinza que volta a funcionar |
 | Chefe | O próprio Rei Sucata, com a sucata do bairro | Entrada com faixa e pose |
@@ -37,7 +37,7 @@ tudo que brilha e desmonta o resto. Vaidoso e resmungão, mais ridículo que ass
 se irrita, tenta remendar-se durante a luta. Quer os Bibopzis porque são as únicas peças novas da cidade. Nunca fere
 ninguém na tela: prende, suga, amassa sucata.
 
-**Mega Bibopzi (o robô gigante).** Não é outro personagem: é a turma inteira encaixada. Quanto mais gente chega ao fim da
+**Giga Bibopzi (o robô gigante).** Não é outro personagem: é a turma inteira encaixada. Quanto mais gente chega ao fim da
 corrida, maior e mais enfeitado ele fica. O líder (com a pintura e o chapéu do jogador) entra na cabine. Um soco, uma
 pose, e desmonta em festa.
 
@@ -70,15 +70,15 @@ Final: a fábrica religa, a turma inteira no pátio. Gancho para depois: o Rei, 
 - Vitória: "MACHINE DOWN!" · "+42 RESCUED" · total "RESCUED 1,284"
 - Chefe: "SCRAP KING ARRIVES!" / vitória: "KING DOWN!"
 - Derrota: "THEY NEED YOU — TRY AGAIN"
-- Montagem: sem texto, só o estouro "MEGA!"
+- Montagem: sem texto, só o estouro "GIGA!"
 
 ## 7. Som e voz (para depois; nada gerado ainda)
 
 Bibopzi: apitos e assobios curtos (sem palavras, não precisa tradução). Rei Sucata: resmungos metálicos, risada de
-lata. Montagem: 5 "clanks" subindo de tom e um acorde no "MEGA!". O som do jogo hoje é síntese própria (D22); qualquer
+lata. Montagem: 5 "clanks" subindo de tom e um acorde no "GIGA!". O som do jogo hoje é síntese própria (D22); qualquer
 áudio de IA entra só com o plano e os termos confirmados (`docs/ia/uso-de-ia.md`) e registro em `audio-licenses.md`.
 
 ## 8. O que ainda é do usuário decidir
 
-Nomes finais (Scrap King, Mega Bibopzi) depois da busca de marca; o subtítulo novo; se o chefe final é o gigante de
+Nomes finais (Scrap King, Giga Bibopzi) depois da busca de marca; o subtítulo novo; se o chefe final é o gigante de
 sucata; e a meta de verdade (fábrica ou hangar), em ficha própria depois da fatia-alvo.

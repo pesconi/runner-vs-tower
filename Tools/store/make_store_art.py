@@ -1,4 +1,4 @@
-"""RT-9a: Google Play graphics of Stampeep, made only from frames the game drew (StoreCaptureTests), no mock-ups.
+"""RT-9a: Google Play graphics of Gigabolt, made only from frames the game drew (StoreCaptureTests), no mock-ups.
 
 Input: the folder written by
   Unity -batchmode -runTests -testPlatform PlayMode -testFilter Claybreak.Tests.StoreCaptureTests -storeCaptureDir <folder>
@@ -83,7 +83,7 @@ def feature(folder):
     band = band.filter(ImageFilter.GaussianBlur(1.5))
     image = Image.alpha_composite(base.convert("RGBA"), band)
     draw = ImageDraw.Draw(image)
-    title(draw, (228, 228), "STAMPEEP", 82, 6)
+    title(draw, (228, 228), "GIGABOLT", 82, 6)
     font = ImageFont.truetype(str(FONT), 30)
     sub = "STORM THE TOWER"
     box = draw.textbbox((0, 0), sub, font=font)

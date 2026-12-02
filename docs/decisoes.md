@@ -3370,3 +3370,21 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   gigabolts.com e gigaboltgame.com livres (nada comprado, D33 adiada). Sem estudo de marca.
 - **Técnica — decidida pelo maestro:** o identificador interno do app (`com.jungledegree.stampeep`) NÃO muda nesta troca:
   é invisível ao jogador e trocá-lo pode quebrar configurações de AdMob/Play já feitas com ele. Revisar antes da RT-9 se for preciso.
+
+## 2026-12-02 — Textos da conversão D42 aprovados (usuário, trazida pelo maestro)
+
+- **Palavras do usuário:** "Aprovo os 5 citados acima." Os 5: "MACHINE DOWN!", "KING DOWN!", "+N RESCUED", "RESCUED N" e
+  "the machine holds". Deixam de ser rascunho; todos os textos de `StoryTexts.cs` estão aprovados.
+
+## 2026-12-02 — D47 aplicada: troca do nome para Gigabolt — técnica, decidida pela sessão
+
+- Trocado: `ProjectConfiguration.GameName` (nome do app, título da tela inicial e créditos saem dele), política de
+  privacidade (texto e página gerada), ficha e documentos da loja, documentos vivos, ferramentas que escrevem o nome
+  (arte da loja, páginas de escuta). "MEGA!" -> "GIGA!" e "Mega Bibopzi" -> "Giga Bibopzi" em `historia.md`.
+- NÃO trocado, de propósito: `com.jungledegree.stampeep`; o endereço `https://jungledegree.com/stampeep/privacy/` e a pasta
+  `docs/store/site/stampeep/` (o endereço já está gravado no jogo e nas declarações da loja; trocar é decisão à parte);
+  nomes de arquivos (`stampeep_toy_audio.py`), do keystore e do AAB; o histórico em `decisoes.md`, `riscos-e-decisoes.md` e no
+  plano. Lista de isolamento: "gigabolt" acrescentado, "stampeep" mantido.
+- **Ficam para o usuário/uma entrega de loja:** as imagens da loja já geradas ainda mostram "STAMPEEP" (o gerador já escreve
+  o nome novo; falta gerar de novo com capturas novas); o título da loja segue "Gigabolt: Storm the Tower" (a D47 só
+  sugeriu "Gigabolt: Robot Crowd Run").

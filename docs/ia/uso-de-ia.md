@@ -1,4 +1,4 @@
-# Uso de IA generativa no Stampeep — regras e registro (2026-12-02)
+# Uso de IA generativa no Gigabolt — regras e registro (2026-12-02)
 
 **Decisão do usuário (2026-12-02), que revoga a D37 = C:** "Sobre o uso ou não de IA, para construção da arte do
 personagem, bem como todos os detalhes temos diversas LLM disponíveis, como aqui no claude, Runway, OpenAi, ElevenLabs,

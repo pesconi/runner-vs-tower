@@ -1,4 +1,4 @@
-# Loja (Google Play) — Stampeep
+# Loja (Google Play) — Gigabolt
 
 Material da RT-9a (2026-11-24). **Nada foi enviado ao Play Console nem ao AdMob**: quem envia é o usuário, na RT-9b,
 seguindo [`passo-a-passo-console.md`](passo-a-passo-console.md).
