@@ -988,6 +988,28 @@ namespace Claybreak
                 + $"sweeper {(level.SweeperEnabled ? "on" : "off")}, wall {(level.WallEnabled ? "on" : "off")}.", this);
             Enter(FlowState.Run);
             MaybeBeginIntro();
+            if (!intro)
+            {
+                ShowRunNews();
+            }
+        }
+
+        // D41.5c: the level's twist (every time, "NEW: " the first time) or its first trap never seen before.
+        private void ShowRunNews()
+        {
+            if (deviceGate || obstacleLabMode)
+            {
+                return;
+            }
+
+            bool fresh = progression.WorldProgress.loop == 0;
+            string debut = fresh ? LevelDebuts.RunDebut(progression.Catalog.Worlds, progression.WorldIndex, progression.LevelIndex) : null;
+            string twist = LevelDebuts.TwistBanner(activeLevel.Twist, debut != null && debut == LevelDebuts.TwistName(activeLevel.Twist));
+            string text = twist ?? (debut != null ? $"NEW: {debut}!" : null);
+            if (text != null)
+            {
+                hud.Banner(text);
+            }
         }
 
         private void Update()
@@ -1506,6 +1528,7 @@ namespace Claybreak
             crowd.FollowWithCamera();
             crowd.Speed = activeLevel.RunSpeed;
             crowd.Steering = true;
+            ShowRunNews();
         }
 
         private float ResultDelay => state == FlowState.Won ? (showcase.Building ? VictoryBuild.ResultDelay : WonResultDelay) : LostResultDelay;
@@ -1560,6 +1583,15 @@ namespace Claybreak
                 hud.Banner(BossRules.Intro(activeLevel.BossRule));
                 ClaybreakSfx.Play(ClaybreakSfx.Cue.Boss);
             }
+            else if (!deviceGate && !obstacleLabMode && progression.WorldProgress.loop == 0)
+            {
+                // D41.5c: a defense or a tower the player has never met.
+                string debut = LevelDebuts.AssaultDebut(progression.Catalog.Worlds, progression.WorldIndex, progression.LevelIndex);
+                if (debut != null)
+                {
+                    hud.Banner($"NEW: {debut}!");
+                }
+            }
         }
 
         private void EndLevel(bool won)
@@ -1590,7 +1622,7 @@ namespace Claybreak
             lastOutcome = outcome;
             lastDetail = won ? armyLeft + " left standing" : "the tower holds";
             // D41.5a: the next real novelty of the world, from the level the next PLAY starts.
-            lastNext = won ? NextNovelty.Describe(progression.World.Levels, progression.LevelIndex, progression.WorldProgress.loop) : null;
+            lastNext = won ? NextNovelty.Describe(progression.Catalog.Worlds, progression.WorldIndex, progression.LevelIndex, progression.WorldProgress.loop) : null;
             Debug.Log($"[Claybreak] Result: {outcome.Stars} stars, +{outcome.Coins} coins (total {progression.Save.coins}), "
                 + $"next {progression.World.WorldId}/{progression.CurrentLevel.name}, loop {progression.WorldProgress.loop}, stars {progression.TotalStars}"
                 + (outcome.UnlockedUnit != null ? ", UNIT UNLOCKED " + outcome.UnlockedUnit.id : string.Empty)

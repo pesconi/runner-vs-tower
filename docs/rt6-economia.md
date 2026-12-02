@@ -3,68 +3,63 @@
 Preços e curvas **[P]** do catálogo (`WorldContent.WriteCatalog`), jogados por um jogador simulado com as
 regras reais (`Progression`). Premissas **[I]** (sem analytics ainda, D4):
 
-- corrida = pista até a linha de tiro ÷ velocidade da fase (ritmo x1,3, RT-6t.15; média 13,0 s por fase jogada); depois dela, assalto + resultado em 39 s na vitória e 19 s na derrota;
+- corrida = pista até a linha de tiro ÷ velocidade da fase (ritmo x1,3, RT-6t.15; média 13,2 s por fase jogada); depois dela, assalto + resultado em 39 s na vitória e 19 s na derrota;
 - 80% de vitórias; 60 unidades na linha de tiro, 40% sobrevivem (2 estrelas);
 - compra o mais barato que puder, upgrades antes de elites, skins e formas; joga os 4 mundos em ordem (40 fases)
   e, depois do último, fica nas voltas dele (cada volta 25% mais forte e 25% mais rica).
 
-Média: **368 moedas por minuto** de jogo.
+Média: **302 moedas por minuto** de jogo.
 
 | Mundo | Primeira passada termina em | Fases jogadas | Moedas ganhas até ali |
 |---|---|---|---|
 | world1 | 10,7 min | 13 | 1693 |
 | world2 | 20,5 min | 25 | 4333 |
 | world3 | 30,7 min | 38 | 8110 |
-| world4 | 40,2 min | 50 | 13186 |
 
 | # | Compra | Preço | Fases jogadas | Minutos de jogo | Volta do mundo |
 |---|---|---|---|---|---|
 | 1 | ARMY 1 | 60 | 2 | 1,4 | 0 |
-| 2 | LAUNCH SPEED 1 | 70 | 3 | 2,3 | 0 |
-| 3 | DAMAGE 1 | 80 | 4 | 3,1 | 0 |
-| 4 | GATE BOOST 1 | 100 | 5 | 4,0 | 0 |
+| 2 | LAUNCH SPEED 1 | 70 | 2 | 1,4 | 0 |
+| 3 | DAMAGE 1 | 80 | 3 | 2,3 | 0 |
+| 4 | GATE BOOST 1 | 100 | 4 | 3,1 | 0 |
 | 5 | ARMY 2 | 120 | 5 | 4,0 | 0 |
-| 6 | LAUNCH SPEED 2 | 130 | 7 | 5,5 | 0 |
-| 7 | DAMAGE 2 | 150 | 8 | 6,4 | 0 |
-| 8 | GATE BOOST 2 | 180 | 9 | 7,4 | 0 |
-| 9 | ARMY 3 | 200 | 10 | 8,3 | 0 |
-| 10 | LAUNCH SPEED 3 | 220 | 12 | 9,8 | 0 |
-| 11 | DAMAGE 3 | 250 | 13 | 10,7 | 0 |
-| 12 | GATE BOOST 3 | 300 | 14 | 11,5 | 0 |
-| 13 | ARMY 4 | 320 | 17 | 13,7 | 0 |
-| 14 | LAUNCH SPEED 4 | 350 | 19 | 15,4 | 0 |
-| 15 | DAMAGE 4 | 400 | 20 | 16,3 | 0 |
-| 16 | GATE BOOST 4 | 450 | 23 | 18,7 | 0 |
-| 17 | ARMY 5 | 480 | 25 | 20,5 | 0 |
-| 18 | LAUNCH SPEED 5 | 520 | 27 | 21,8 | 0 |
-| 19 | DAMAGE 5 | 600 | 29 | 23,5 | 0 |
-| 20 | GATE BOOST 5 | 650 | 32 | 25,7 | 0 |
-| 21 | ARMY 6 | 700 | 34 | 27,5 | 0 |
-| 22 | LAUNCH SPEED 6 | 750 | 37 | 29,8 | 0 |
-| 23 | DAMAGE 6 | 900 | 38 | 30,7 | 0 |
-| 24 | GATE BOOST 6 | 950 | 42 | 33,6 | 0 |
-| 25 | SPRINTER | 600 | 43 | 34,5 | 0 |
-| 26 | WARDEN | 900 | 45 | 36,2 | 0 |
-| 27 | skin MINT CHIP | 150 | 45 | 36,2 | 0 |
-| 28 | skin BLUEPRINT | 300 | 47 | 37,6 | 0 |
-| 29 | skin GRAPE | 500 | 48 | 38,5 | 0 |
-| 30 | skin SORBET | 800 | 50 | 40,2 | 1 |
-| 31 | skin BANANA | 1200 | 52 | 41,5 | 1 |
-| 32 | skin BUBBLE POP | 1600 | 55 | 44,0 | 1 |
-| 33 | shape CHEF BOP | 300 | 57 | 45,4 | 1 |
-| 34 | shape HELI BOP | 1000 | 58 | 46,2 | 1 |
-| 35 | shape FIREBOP | 1600 | 62 | 49,4 | 1 |
+| 6 | LAUNCH SPEED 2 | 130 | 5 | 4,0 | 0 |
+| 7 | DAMAGE 2 | 150 | 5 | 4,0 | 0 |
+| 8 | GATE BOOST 2 | 180 | 7 | 5,5 | 0 |
+| 9 | ARMY 3 | 200 | 8 | 6,4 | 0 |
+| 10 | LAUNCH SPEED 3 | 220 | 10 | 8,3 | 0 |
+| 11 | DAMAGE 3 | 250 | 12 | 9,8 | 0 |
+| 12 | GATE BOOST 3 | 300 | 13 | 10,7 | 0 |
+| 13 | ARMY 4 | 320 | 13 | 10,7 | 0 |
+| 14 | LAUNCH SPEED 4 | 350 | 13 | 10,7 | 0 |
+| 15 | DAMAGE 4 | 400 | 15 | 12,4 | 0 |
+| 16 | GATE BOOST 4 | 450 | 17 | 13,7 | 0 |
+| 17 | ARMY 5 | 480 | 19 | 15,4 | 0 |
+| 18 | LAUNCH SPEED 5 | 520 | 22 | 17,8 | 0 |
+| 19 | DAMAGE 5 | 600 | 24 | 19,6 | 0 |
+| 20 | GATE BOOST 5 | 650 | 25 | 20,5 | 0 |
+| 21 | ARMY 6 | 700 | 27 | 21,8 | 0 |
+| 22 | LAUNCH SPEED 6 | 750 | 28 | 22,6 | 0 |
+| 23 | DAMAGE 6 | 900 | 32 | 25,7 | 0 |
+| 24 | GATE BOOST 6 | 950 | 35 | 28,4 | 0 |
+| 25 | SPRINTER | 600 | 35 | 28,4 | 0 |
+| 26 | WARDEN | 900 | 38 | 30,7 | 0 |
+| 27 | skin GRAPE | 500 | 38 | 30,7 | 0 |
+| 28 | skin SORBET | 800 | 39 | 31,5 | 0 |
+| 29 | skin BANANA | 1200 | 42 | 33,6 | 0 |
+| 30 | skin BUBBLE POP | 1600 | 47 | 37,6 | 0 |
+| 31 | shape FIREBOP | 1600 | 48 | 38,5 | 0 |
 
-Total: **17880 moedas**, tudo comprado em **49 minutos** (62 fases).
+Total: **16130 moedas**, tudo comprado em **38 minutos** (48 fases).
 
 ## Sensibilidade
 
-- Primeira passada do world1 (10 fases, sem comprar): **1663 moedas** = 9% da loja (17880).
-- Primeira passada do world2 (10 fases, sem comprar): **2607 moedas** = 15% da loja (17880).
-- Primeira passada do world3 (10 fases, sem comprar): **3703 moedas** = 21% da loja (17880).
-- Primeira passada do world4 (10 fases, sem comprar): **5008 moedas** = 28% da loja (17880).
-- Preços x0,75: tudo comprado em **42 minutos** (53 fases, volta 1).
-- Preços x1,5: tudo comprado em **59 minutos** (74 fases, volta 2).
+- Primeira passada do world1 (10 fases, sem comprar): **2593 moedas** = 15% da loja (17880).
+- Primeira passada do world2 (10 fases, sem comprar): **3487 moedas** = 20% da loja (17880).
+- Primeira passada do world3 (10 fases, sem comprar): **4923 moedas** = 28% da loja (17880).
+- Primeira passada do world4 (10 fases, sem comprar): **8708 moedas** = 49% da loja (17880).
+- Preços x0,75: tudo comprado em **32 minutos** (39 fases, volta 0).
+- Preços x1,5: tudo comprado em **46 minutos** (58 fases, volta 1).
 
 Vieses conhecidos: a taxa de vitória e os sobreviventes não mudam com os upgrades nem com as voltas mais
 fortes, e a renda futura de anúncio recompensado e recompensa diária (RT-7) não entra.

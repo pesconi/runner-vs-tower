@@ -70,6 +70,7 @@ namespace Claybreak
         public float shieldBlock = 0.5f;
 
         public int coinReward = 40;
+        public LevelTwist twist;
 
         public float TowerZ => firingLineZ + towerDistance;
 

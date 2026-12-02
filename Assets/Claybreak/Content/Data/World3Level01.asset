@@ -86,3 +86,4 @@ MonoBehaviour:
   shieldHealth: 20
   shieldBlock: 0.45000002
   coinReward: 170
+  twist: 0

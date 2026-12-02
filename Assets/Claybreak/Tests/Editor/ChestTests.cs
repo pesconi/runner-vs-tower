@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using Claybreak.Editor;
 using UnityEditor;
 
 namespace Claybreak.Tests
@@ -78,10 +79,54 @@ namespace Claybreak.Tests
             var catalog = AssetDatabase.LoadAssetAtPath<ClaybreakCatalog>("Assets/Claybreak/Content/Data/Catalog.asset");
             ClaybreakWorld world = catalog.Worlds[0].world;
             int last = world.LevelCount - 1;
-            Assert.AreEqual("NEXT: THE BOSS!", NextNovelty.Describe(world.Levels, last, 0));
-            Assert.AreEqual("IN 2 LEVELS: THE BOSS!", NextNovelty.Describe(world.Levels, last - 1, 1), "a replay only announces the boss");
-            Assert.IsNotNull(NextNovelty.Describe(world.Levels, 1, 0));
-            Assert.IsNull(NextNovelty.Describe(world.Levels, 0, 0), "nothing after a cleared world");
+            Assert.AreEqual("NEXT: THE BOSS!", NextNovelty.Describe(catalog.Worlds, 0, last, 0));
+            Assert.AreEqual("IN 2 LEVELS: THE BOSS!", NextNovelty.Describe(catalog.Worlds, 0, last - 1, 1), "a replay only announces the boss");
+            Assert.AreEqual("NEXT: GOLD GATES!", NextNovelty.Describe(catalog.Worlds, 0, 6, 0), "D41.5c: the gold gates debut on level 7");
+            Assert.IsNull(NextNovelty.Describe(catalog.Worlds, 0, 0, 0), "nothing after a cleared world");
+        }
+
+        [Test]
+        public void EachDebutIsShownOnceInPlayOrder()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ClaybreakCatalog>("Assets/Claybreak/Content/Data/Catalog.asset");
+            Assert.IsNull(LevelDebuts.RunDebut(catalog.Worlds, 0, 0), "level 1 teaches by hints, not banners");
+            Assert.AreEqual(LevelTwist.GoldGates, catalog.Worlds[0].world.Levels[6].Twist);
+            Assert.AreEqual("GOLD GATES", LevelDebuts.RunDebut(catalog.Worlds, 0, 6));
+            Assert.AreEqual(LevelTwist.GoldGates, catalog.Worlds[0].world.Levels[8].Twist);
+            Assert.AreNotEqual("GOLD GATES", LevelDebuts.RunDebut(catalog.Worlds, 0, 8), "the second gold level is no debut");
+            Assert.AreEqual("THE SWINGING LOG", LevelDebuts.RunDebut(catalog.Worlds, 0, 2));
+            Assert.AreEqual("A WALL", LevelDebuts.AssaultDebut(catalog.Worlds, 0, 1));
+            Assert.AreEqual("NEW: GOLD GATES! NO BAD GATES THIS RUN", LevelDebuts.TwistBanner(LevelTwist.GoldGates, true));
+        }
+
+        [Test]
+        public void GoldGatesTurnTheBadGatesGoodWithinTheCrowdLimit()
+        {
+            WorldDefinition world1 = WorldContent.Worlds[0];
+            LevelSpec plain = LevelGenerator.GenerateWorld(world1.Recipe, ArmyLimit.Units, world1.FixedLevels)[6];
+            LevelSpec gold = WorldContent.Specs(world1)[6];
+            Assert.AreEqual(LevelTwist.GoldGates, gold.twist);
+            int turned = 0;
+            for (int g = 0; g < gold.runGates.Length; g++)
+            {
+                foreach ((GateSpec before, GateSpec after) in new[] { (plain.runGates[g].left, gold.runGates[g].left), (plain.runGates[g].right, gold.runGates[g].right) })
+                {
+                    bool bad = before.operation == GateOperation.Subtract || before.operation == GateOperation.Divide;
+                    if (!bad)
+                    {
+                        Assert.AreEqual(before.value, after.value, "the good gates stay");
+                        Assert.AreEqual(before.operation, after.operation);
+                    }
+                    else if (after.operation == GateOperation.Add)
+                    {
+                        Assert.AreEqual(WorldContent.GoldBonus, after.value);
+                        turned++;
+                    }
+                }
+            }
+
+            Assert.Greater(turned, 0, "the gold level turns its bad gates good");
+            Assert.LessOrEqual(GateMath.HighestPromise(gold.startCount, gold.runGates, gold.crates, ArmyLimit.Units, out _), ArmyLimit.Units);
         }
     }
 }

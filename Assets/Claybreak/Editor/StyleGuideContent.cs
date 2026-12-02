@@ -134,7 +134,7 @@ namespace Claybreak.Editor
                 "Moss", "Bone", "Health", "Glow", "GlowHot", "WoodDark", "Thatch", "Lantern", "Brick", "Frost", "Basalt", "Ice");
             Add(StyleClass.Enemy, ProfileEnemy, "Iron", "IronWarm", "Soot", "Steel", "Wall", "ShieldCore");
             Add(StyleClass.Enemy, ProfileOverlay, "ShieldDome", "Danger");
-            Add(StyleClass.Gate, ProfileTranslucent, "GateGood", "GateBad", "GateGoodLit", "GateBadLit", "GateOff");
+            Add(StyleClass.Gate, ProfileTranslucent, "GateGood", "GateBad", "GateGoodLit", "GateBadLit", "GateOff", "GateGold");
             // The gate class stays legacy until RT-6v3.6; its posts and crates already wear the matte plastic of the floor.
             Add(StyleClass.Gate, ProfileMatte, "GatePostToon", "Crate");
             Add(StyleClass.Gate, ProfileText, "Baloo2 Gate Good", "Baloo2 Gate Bad");

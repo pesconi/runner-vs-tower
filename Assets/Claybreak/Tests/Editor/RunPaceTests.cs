@@ -31,7 +31,9 @@ namespace Claybreak.Tests
             int levels = 0;
             foreach (WorldDefinition world in WorldContent.Worlds)
             {
-                LevelSpec[] course = LevelGenerator.GenerateWorld(world.Recipe, ArmyLimit.Units, world.FixedLevels);
+                // D41.5c: the twists are written onto the course before pacing (they change gates, never the pace).
+                LevelSpec[] course = WorldContent.ApplyTwists(LevelGenerator.GenerateWorld(world.Recipe, ArmyLimit.Units, world.FixedLevels),
+                    world.Twists);
                 LevelSpec[] written = WorldContent.Specs(world);
                 for (int i = 0; i < written.Length; i++)
                 {

@@ -561,6 +561,7 @@ namespace Claybreak.Editor
             SetRef(course, "goodMaterial", palette.GateGood);
             SetRef(course, "badMaterial", palette.GateBad);
             SetRef(course, "goodLitMaterial", palette.GateGoodLit);
+            SetRef(course, "goldMaterial", palette.GateGold);
             SetRef(course, "badLitMaterial", palette.GateBadLit);
             SetRef(course, "offMaterial", palette.GateOff);
             SetRef(course, "goodLabelMaterial", GameFonts.Preset(GameFonts.GateGoodPath));

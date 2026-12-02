@@ -32,6 +32,8 @@ namespace Claybreak
         [SerializeField] private Material goodLitMaterial;
         [SerializeField] private Material badLitMaterial;
         [SerializeField] private Material offMaterial;
+        [Tooltip("D41.5c: the gates of a gold-gates level (all good).")]
+        [SerializeField] private Material goldMaterial;
         [Tooltip("Alpha of the label on the side not taken.")]
         [Range(0f, 1f)] [SerializeField] private float offLabelAlpha = 0.3f;
         [SerializeField] private Material goodLabelMaterial;
@@ -163,7 +165,8 @@ namespace Claybreak
             label.SetCharArray(labelBuffer, 0, gate.WriteLabel(labelBuffer));
             label.fontSharedMaterial = gate.IsGood ? goodLabelMaterial : badLabelMaterial;
             label.alpha = 1f;
-            panel.sharedMaterial = gate.IsGood ? goodMaterial : badMaterial;
+            bool gold = goldMaterial != null && level != null && level.Twist == LevelTwist.GoldGates && gate.IsGood;
+            panel.sharedMaterial = gold ? goldMaterial : gate.IsGood ? goodMaterial : badMaterial;
         }
 
         // The side taken lights up in its color, the other goes out (grey panel, faded label).

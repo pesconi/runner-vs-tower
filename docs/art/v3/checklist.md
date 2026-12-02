@@ -168,7 +168,7 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 - [ ] **Leader** usa só: LeaderOutline (leader-outline).
 - [ ] **Enemy** usa só: Iron (enemy), IronWarm (enemy), Soot (enemy), Steel (enemy), Wall (enemy), ShieldCore (enemy), ShieldDome (unlit-overlay), Danger (unlit-overlay).
 - [ ] **Tower** usa só: Stone (structure), StoneDark (structure), StoneLight (structure), StoneWarm (structure), Wood (structure), Banner (structure), Terracotta (structure), ClayDark (structure), Moss (structure), Bone (structure), Health (structure), Glow (structure), GlowHot (structure), WoodDark (structure), Thatch (structure), Lantern (structure), Brick (structure), Frost (structure), Basalt (structure), Ice (structure).
-- [ ] **Gate** usa só: GateGood (legacy-translucent), GateBad (legacy-translucent), GateGoodLit (legacy-translucent), GateBadLit (legacy-translucent), GateOff (legacy-translucent), GatePostToon (matte-plastic), Crate (matte-plastic), Baloo2 Gate Good (legacy-text), Baloo2 Gate Bad (legacy-text).
+- [ ] **Gate** usa só: GateGood (legacy-translucent), GateBad (legacy-translucent), GateGoodLit (legacy-translucent), GateBadLit (legacy-translucent), GateOff (legacy-translucent), GateGold (legacy-translucent), GatePostToon (matte-plastic), Crate (matte-plastic), Baloo2 Gate Good (legacy-text), Baloo2 Gate Bad (legacy-text).
 - [ ] **Obstacle** usa só: ObstacleToon (enemy).
 - [ ] **Floor** usa só: GroundToon (matte-plastic), Line (matte-plastic), StripedTrack (track), LaneMarker (unlit-overlay).
 - [ ] **Scenery** usa só: PropsToon (matte-plastic), SkyGradient (sky).

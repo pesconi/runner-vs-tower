@@ -90,3 +90,4 @@ MonoBehaviour:
   shieldHealth: 50
   shieldBlock: 0.5
   coinReward: 60
+  twist: 0

@@ -162,6 +162,8 @@ namespace Claybreak
 
         [Header("Reward")]
         [SerializeField, Min(0)] private int coinReward = 40;
+        [Tooltip("D41.5c: the level's twist (a short rule of its own; the generator already wrote what it changes).")]
+        [SerializeField] private LevelTwist twist;
 
         public string Title => title;
         public int StartCount => startCount;
@@ -204,6 +206,7 @@ namespace Claybreak
         public int ShieldHealth => shieldHealth;
         public float ShieldBlock => shieldBlock;
         public int CoinReward => coinReward;
+        public LevelTwist Twist => twist;
 
         /// <summary>
         /// Checks the level against what it will run on: the crowd cap of the run (<paramref name="crowdCapacity"/>, the
@@ -393,6 +396,7 @@ namespace Claybreak
             shieldHealth = spec.shieldHealth;
             shieldBlock = spec.shieldBlock;
             coinReward = spec.coinReward;
+            twist = spec.twist;
         }
 #endif
 

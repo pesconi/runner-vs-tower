@@ -49,6 +49,8 @@ namespace Claybreak.Editor
         public readonly Material GateBad = Clear("GateBad", new Color(1f, 0x6b / 255f, 0x81 / 255f, 0.45f));
         // RT-6t.13: once the leader crosses, the side taken lights (same color, nearly opaque) and the other goes out
         // (a faint grey).
+        /// <summary>D41.5c: the gates of a gold-gates level (no bad gate in the run).</summary>
+        public readonly Material GateGold = Clear("GateGold", new Color(1f, 0.8f, 0.2f, 0.55f));
         public readonly Material GateGoodLit = Clear("GateGoodLit", new Color(0x5a / 255f, 0xd1 / 255f, 0xa0 / 255f, 0.82f));
         public readonly Material GateBadLit = Clear("GateBadLit", new Color(1f, 0x6b / 255f, 0x81 / 255f, 0.82f));
         public readonly Material GateOff = Clear("GateOff", new Color(0.62f, 0.6f, 0.66f, 0.16f));

@@ -287,7 +287,7 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
-### Ficha D41.5c — Novidade a cada fase: quais novidades e quantas (sessão direção-de-arte, 2026-12-01; pendente; não bloqueia nada)
+### Ficha D41.5c — Novidade a cada fase: quais novidades e quantas (sessão direção-de-arte, 2026-12-01; **decidido em 2026-12-02: C** — usuário: "C, recomendada")
 
 ```text
 DECISÃO D41.5c — Novidade a cada fase: quais novidades e quantas

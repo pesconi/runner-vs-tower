@@ -1101,6 +1101,9 @@ MonoBehaviour:
   - material: GateOff
     styleClass: 5
     profile: legacy-translucent
+  - material: GateGold
+    styleClass: 5
+    profile: legacy-translucent
   - material: GatePostToon
     styleClass: 5
     profile: matte-plastic

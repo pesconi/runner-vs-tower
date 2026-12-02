@@ -14,6 +14,8 @@ namespace Claybreak.Editor
         public WorldRecipe Recipe;
         /// <summary>Hand-made levels by index (null entries are generated from the recipe).</summary>
         public LevelSpec[] FixedLevels;
+        /// <summary>D41.5c: each level's twist by index (missing or None = no twist).</summary>
+        public LevelTwist[] Twists;
         public int StarsToUnlock;
         public float HealthPerLoop = 0.25f;
         public float CoinsPerLoop = 0.25f;
@@ -148,7 +150,66 @@ namespace Claybreak.Editor
         /// state the course pace).
         /// </summary>
         public static LevelSpec[] Specs(WorldDefinition definition) =>
-            RunPace.Apply(LevelGenerator.GenerateWorld(definition.Recipe, ArmyLimit.Units, definition.FixedLevels));
+            ApplyTwists(RunPace.Apply(LevelGenerator.GenerateWorld(definition.Recipe, ArmyLimit.Units, definition.FixedLevels)),
+                definition.Twists);
+
+        /// <summary>
+        /// D41.5c (user decision 2026-12-02, C): writes each level's twist and what it changes. Gold gates: no bad gate in the
+        /// run, every "-" and "/" becomes a small "+" (<see cref="GoldBonus"/>), so each pair is a good choice and the level is
+        /// a breather in the middle of the world (the tower keeps its health). The best path stays the course's, so no label
+        /// promises past the crowd limit (RT-6t.14); a pair that would is kept as it was.
+        /// </summary>
+        public static LevelSpec[] ApplyTwists(LevelSpec[] specs, LevelTwist[] twists)
+        {
+            for (int i = 0; twists != null && i < specs.Length && i < twists.Length; i++)
+            {
+                LevelTwist twist = twists[i];
+                if (twist == LevelTwist.None)
+                {
+                    continue;
+                }
+
+                LevelSpec spec = specs[i].ShallowCopy();
+                spec.twist = twist;
+                if (twist == LevelTwist.GoldGates)
+                {
+                    var gates = (RunGatePair[])spec.runGates.Clone();
+                    for (int g = 0; g < gates.Length; g++)
+                    {
+                        gates[g].left = Gold(gates[g].left);
+                        gates[g].right = Gold(gates[g].right);
+                    }
+
+                    spec.runGates = gates;
+                    // Honest labels: while a pair promises past the limit, undo the last changed pair at or before it.
+                    while (GateMath.HighestPromise(spec.startCount, spec.runGates, spec.crates, ArmyLimit.Units, out int pair) > ArmyLimit.Units)
+                    {
+                        int undo = pair;
+                        while (undo >= 0 && gates[undo].Equals(specs[i].runGates[undo]))
+                        {
+                            undo--;
+                        }
+
+                        if (undo < 0)
+                        {
+                            break;
+                        }
+
+                        gates[undo] = specs[i].runGates[undo];
+                    }
+                }
+
+                specs[i] = spec;
+            }
+
+            return specs;
+        }
+
+        /// <summary>D41.5c: what a bad gate becomes on a gold-gates level.</summary>
+        public const int GoldBonus = 5;
+
+        private static GateSpec Gold(GateSpec gate) =>
+            gate.operation == GateOperation.Subtract || gate.operation == GateOperation.Divide ? new GateSpec(GateOperation.Add, GoldBonus) : gate;
 
         // ---------- world 1: the marches (RT-4 slice, 7 -> 10 levels) ----------
 
@@ -238,6 +299,12 @@ namespace Claybreak.Editor
             return new WorldDefinition
             {
                 Id = SaveMigration.V1WorldId,
+                // D41.5c: the first twist starts in the middle of world 1 (levels 7 and 9), where players who stop early are.
+                Twists = new[]
+                {
+                    LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.None, LevelTwist.None,
+                    LevelTwist.GoldGates, LevelTwist.None, LevelTwist.GoldGates, LevelTwist.None,
+                },
                 Name = "WORLD 1",
                 // Approved art (D17): bastion and citadel; the forge is the world's second tower.
                 TowerOptions = new[] { TowerArt.ChosenTower },

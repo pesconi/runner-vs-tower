@@ -1406,7 +1406,7 @@ antes da seguinte, e cada uma passa o gate 3x no OPPO quando mexe no jogo. Ficha
 | D41.5 | "Quero jogar mais uma": surpresas a cada poucas fases (recompensa, novidade de cenário, chefe engraçado); ficha própria antes de implementar | jogo | ficha (decidida: A → B → C) |
 | D41.5a | Baú: o primeiro na vitória da fase 1, depois a cada 3 vitórias (moedas, chapéu/pintura grátis por uma fase, elite emprestada), baú simples feito por código; aviso "o que vem aí" com a próxima novidade real — **feita em 2026-12-01** (T-D41-11..13) | jogo | jogar |
 | D41.5b | Chefe engraçado: rosto e reações no chefe (susto, tremedeira, queda cômica) e troféu na tela de mundos; cuidar do R8 (nada "fofo demais") — **feita em 2026-12-02** (T-D41-14..16); gate 3x no OPPO passou junto com D41.3 e D41.5a (GPU p95 ≤ 9,3 ms, 62,5 fps, PSS ≤ 324 MB), APK instalado | jogo | jogar |
-| D41.5c | Novidade a cada fase: um elemento novo por fase nas 40 fases, do catálogo existente; ficha se pedir escolha de produto — **ficha D41.5c em escolha** (2026-12-02) | jogo | ficha/jogar |
+| D41.5c | Novidade a cada fase: um elemento novo por fase nas 40 fases, do catálogo existente; ficha se pedir escolha de produto — **decidida 2026-12-02: C** (usuário), em 2 entregas: D41.5c1 estreias com faixa "NEW: …" + a 1ª reviravolta no meio do mundo 1 (**feita 2026-12-02**, T-D41-17..19; gate pendente: OPPO desconectado); D41.5c2 mais 3 reviravoltas nos mundos 2–4 | jogo | jogar |
 
 - **Status:** decidida em 2026-11-30. **D41.1 feita em 2026-11-30** (técnicas T-D41-1..3 em `decisoes.md`): dança 1 vez
   por segundo no ritmo do pulo, pulo mais baixo e lento, peças da vitória paradas; scene, validate, isolation, EditMode

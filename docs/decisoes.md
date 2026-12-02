@@ -3051,3 +3051,26 @@ PSS ≤ 450 MB):
 APK do jogo instalado no OPPO e app fechado. Aceite do usuário pendente: jogar (o baú abre na 1ª vitória; o chefe
 de cada mundo tem rosto).
 
+## 2026-12-02 — D41.5c decidida: C (usuário)
+
+- **Decisão do usuário:** "C, recomendada" — estreias com faixa "NEW: …" e 4 reviravoltas que tapam as fases vazias,
+  uma delas já no meio do mundo 1; escolha das 4 é do maestro. Duas entregas (D41.5c1, D41.5c2).
+
+## 2026-12-02 — D41.5c1 feita: estreias com faixa "NEW: …" e portões dourados no mundo 1 — técnicas do maestro
+
+- **T-D41-17 — Estreias (`LevelDebuts`):** o que a fase traz pela primeira vez no jogo (mundos em ordem, fases em ordem):
+  reviravolta, armadilha, defesa ou torre. Faixa "NEW: …" no começo da corrida (reviravolta ou armadilha) e na linha
+  de tiro (defesa ou torre; o chefe mantém a faixa dele). Nada em replays nem na fase 1 do jogo (ali as dicas ensinam).
+  O "o que vem aí" (D41.5a) passou a usar a mesma regra, então agora anuncia também armadilhas e defesas que estreiam
+  em outro mundo.
+- **T-D41-18 — Quais 4 reviravoltas (escolha do maestro):** só as que vivem no jogo, sem mexer no motor compartilhado
+  (o kit não tem escala de unidade; "exército gigante/miniatura" exigiria entrega no studiokit com aceite do Wild Pack),
+  legíveis numa frase, baratas no OPPO (nenhum objeto novo por quadro) e que não aumentam a "maior promessa" de
+  exército, para não quebrar a economia nem o limite de 300 da multidão: portões dourados, corrida turbo, portões
+  misteriosos ("?") e vento. Ficaram de fora: gigante/miniatura (kit), chuva de moedas (moeda fora da regra da
+  economia), torre que pula e piso escorregadio (mais código e risco de injustiça), "tudo ×2" (estoura o limite de 300).
+- **T-D41-19 — Portões dourados (fases 7 e 9 do mundo 1):** a primeira tentativa (dobrar todo "+") estourou o limite de
+  300 da multidão (as fases 6–9 já são afinadas no teto). Regra final: nenhum portão ruim na corrida, todo "-" e "/"
+  vira "+5", painéis dourados; a melhor rota continua a do curso, então nenhum rótulo promete além de 300. Fase de
+  respiro no meio do mundo; a torre mantém a vida.
+
