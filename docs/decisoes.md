@@ -3359,3 +3359,14 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
   (revogação da D37) fica sem efeito para a arte enquanto o usuário não disser o contrário.
 - **Nome:** troca rápida de "Stampeep" (fofinho e infantil para o Bibopzi robô). Sem estudo jurídico (D33 adiada): uma
   sessão fable propõe nomes, confere conflito óbvio no Google Play e no .com, e o usuário escolhe numa ficha curta.
+
+## 2026-12-02 — D47 decidida: o jogo passa a se chamar GIGABOLT (usuário)
+
+- **Opção:** A, "Gigabolt", decidida pelo usuário (resposta: "A, Gigabolt"). Substitui "Stampeep" (D29).
+- **Texto aprovado:** o jogo deixa de se chamar "Stampeep" e passa a se chamar "Gigabolt" no título da loja, na tela
+  inicial, no ícone e nos documentos. Bibopzi e o Rei Sucata não mudam. Como parte da opção A: o grito da montagem "MEGA!"
+  vira "GIGA!" e "Mega Bibopzi" vira "Giga Bibopzi". Título de loja sugerido: "Gigabolt: Robot Crowd Run".
+- **Checagens (sessão de nomes, fable, com segunda opinião fable):** nenhum jogo com o nome achado; gigabolt.com ocupado,
+  gigabolts.com e gigaboltgame.com livres (nada comprado, D33 adiada). Sem estudo de marca.
+- **Técnica — decidida pelo maestro:** o identificador interno do app (`com.jungledegree.stampeep`) NÃO muda nesta troca:
+  é invisível ao jogador e trocá-lo pode quebrar configurações de AdMob/Play já feitas com ele. Revisar antes da RT-9 se for preciso.
