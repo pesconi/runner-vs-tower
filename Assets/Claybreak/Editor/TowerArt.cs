@@ -35,7 +35,9 @@ namespace Claybreak.Editor
         /// <summary>World 4 boss option: a taller spire with a crown of ice shards and two ice obelisks.</summary>
         CrownSpire,
         /// <summary>World 4 boss option: a larger bone bastion with horns.</summary>
-        BoneHorns
+        BoneHorns,
+        /// <summary>D42.3: the Scrap King, a standing sticker photographed in Blender (not a tower of primitives).</summary>
+        ScrapKing
     }
 
     /// <summary>What the game needs from a built tower body.</summary>
@@ -82,6 +84,7 @@ namespace Claybreak.Editor
                 case TowerKind.World3Boss: return WorldContent.ChosenBossStyle(2);
                 case TowerKind.World4Tower: return WorldContent.ChosenTowerStyle(3);
                 case TowerKind.World4Boss: return WorldContent.ChosenBossStyle(3);
+                case TowerKind.ScrapKing: return TowerStyle.ScrapKing;
                 default: throw new System.ArgumentOutOfRangeException(nameof(kind), kind, "no art style for this tower kind");
             }
         }
@@ -94,6 +97,7 @@ namespace Claybreak.Editor
             switch (style)
             {
                 case TowerStyle.StoneBastion: StoneBastion(body, p, ref parts); break;
+                case TowerStyle.ScrapKing: ScrapKing(body, ref parts); break;
                 case TowerStyle.IronForge: IronForge(body, p, ref parts, 1f); break;
                 case TowerStyle.ClayRuin: ClayRuin(body, p, ref parts, 1f); break;
                 case TowerStyle.Citadel: Citadel(body, p, ref parts); break;
@@ -115,6 +119,55 @@ namespace Claybreak.Editor
         }
 
         // ---------- tower A: stone bastion ----------
+
+        /// <summary>The name of the holder of the Scrap King's drawings under his body.</summary>
+        public const string KingHolder = "King";
+
+        // D42.3: the Scrap King - one quad per drawing under a holder ScrapKingBody animates. The "tiers" are bare
+        // anchors (where the units are thrown off when a floor's worth of health goes); the muzzle is his eye.
+        private static void ScrapKing(Transform body, ref TowerParts parts)
+        {
+            var holder = new GameObject(KingHolder).transform;
+            holder.SetParent(body, false);
+            holder.localPosition = new Vector3(0f, 0f, 1.5f);
+            Material material = ScrapKingArt.LoadMaterial();
+            int states = ScrapKingArt.StateCount;
+            var drawings = new Renderer[states];
+            for (int state = 0; state < states; state++)
+            {
+                var quad = new GameObject(((ScrapKingState)state).ToString(), typeof(MeshFilter), typeof(MeshRenderer));
+                quad.transform.SetParent(holder, false);
+                quad.GetComponent<MeshFilter>().sharedMesh = ScrapKingArt.LoadMesh(state);
+                var renderer = quad.GetComponent<MeshRenderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                renderer.enabled = state == 0;
+                drawings[state] = renderer;
+            }
+
+            var king = holder.gameObject.AddComponent<ScrapKingBody>();
+            var so = new UnityEditor.SerializedObject(king);
+            UnityEditor.SerializedProperty array = so.FindProperty("drawings");
+            array.arraySize = states;
+            for (int state = 0; state < states; state++)
+            {
+                array.GetArrayElementAtIndex(state).objectReferenceValue = drawings[state];
+            }
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+            for (int i = 0; i < AssaultTower.BlocksPerBody; i++)
+            {
+                Transform tier = Tier(body, i, ref parts);
+                tier.localPosition = new Vector3(0f, ScrapKingArt.Height * (0.3f + 0.1f * i), 1f);
+            }
+
+            var muzzle = new GameObject("Muzzle").transform;
+            muzzle.SetParent(body, false);
+            muzzle.localPosition = new Vector3(0f, ScrapKingArt.Height * 0.4f, 0.5f);
+            parts.Muzzle = muzzle;
+            parts.BarHeight = ScrapKingArt.Height + 0.6f;
+        }
 
         private static void StoneBastion(Transform body, ArtPalette p, ref TowerParts parts)
         {

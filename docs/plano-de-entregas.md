@@ -1436,6 +1436,8 @@ e responde **"saiu do low cost?"**. Cada entrega que mexe no jogo passa o gate 3
 | D42.4+ | Converter mundos, máquinas por mundo, chefes, loja e vitrine; meta de verdade (fábrica/hangar) em ficha própria | jogo + studiokit | só depois do aceite da fatia |
 
 - **Status:** D42, D43, D44 e D45 (= B, robô atleta) decididas em 2026-12-02 (usuário). Fatia-alvo em andamento.
+- **Fatia-alvo no código (2026-12-02), falta o celular:** D42.2 (Bibopzi final em figurinhas na multidão, no líder, na vitória e na loja) e D42.3 (Rei Sucata como alvo da fase 1 do mundo 1, golpe final do robô gigante, abertura do resgate em 3 quadros) feitas e validadas no Editor: cena, validador, isolamento, EditMode 839/839, PlayMode 33/33 (PlayMode rodou antes do último ajuste de tom do traço, só de shader), APKs de jogo e de medição gerados. D42.1 parcial: botões e painéis com o traço escuro do guia.
+- **Pendente:** gate 3x no OPPO (300 figurinhas na corrida, assalto e vitória) e instalar o APK - o celular não estava ligado ao PC (adb sem aparelho). Cenário/pista com contorno (D42.1) não feito: os enfeites são instanciados pelo studiokit, entra como entrega K. Contador de resgatados (D44) não feito. Textos novos de tela ("RESCUE THE CREW!", "SCRAP KING!", "GET THEM BACK!") são rascunho de `docs/historia.md` e precisam do ok do usuário.
 
 ## Folga e riscos de prazo
 

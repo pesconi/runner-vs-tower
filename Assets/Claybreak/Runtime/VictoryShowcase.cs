@@ -52,11 +52,21 @@ namespace Claybreak
 
         [SerializeField] private RunCrowd crowd;
         [SerializeField] private AssaultField field;
+        [Tooltip("D42.3: the assault's target; a body that waits for the final blow (the Scrap King) gets it from the giant.")]
+        [SerializeField] private AssaultTower tower;
         [Tooltip("StudioKit/ToonVinyl with the instances keyword (the crowd's material: the pieces wear the skin).")]
         [SerializeField] private Material bodyMaterial;
         [Tooltip("Pieces drawn at most (the army cap).")]
         [Min(1)] [SerializeField] private int capacity = ArmyLimit.Units;
 
+        /// <summary>D42.3 (D43 X): the final blow - the giant stands a moment, leaps at the Scrap King and comes back to dance (seconds).</summary>
+        public const float BlowWindup = 0.35f, BlowLeap = 0.4f, BlowReturn = 0.5f;
+
+        /// <summary>How far short of the target the leap ends (meters): the punch lands in front of it.</summary>
+        public const float BlowShort = 5f;
+
+        private bool blow;
+        private bool blowLanded;
         private NativeArray<float3> slots;
         private NativeArray<float3> starts;
         private NativeArray<ToonInstance> instances;
@@ -92,6 +102,15 @@ namespace Claybreak
         /// <summary>The giant's height (meters).</summary>
         public float GiantHeight => giantScale * unitHeight;
 
+        /// <summary>True when this build ends with the giant's final blow on the target.</summary>
+        public bool Blow => blow;
+
+        /// <summary>True once the final blow landed.</summary>
+        public bool BlowLanded => blowLanded;
+
+        /// <summary>Seconds from the build's start to the result card: the build, plus the final blow when there is one.</summary>
+        public float ResultDelay => VictoryBuild.ResultDelay + (blow ? BlowWindup + BlowLeap + BlowReturn : 0f);
+
         /// <summary>Pieces drawn in the last frame (0 once the smooth giant replaced them).</summary>
         public int PiecesDrawn { get; private set; }
 
@@ -126,6 +145,8 @@ namespace Claybreak
             Mesh unit = swarm.UnitMesh;
             unitHeight = unit != null ? unit.bounds.size.y : 1f;
             float3 unitSize = unit != null ? (float3)unit.bounds.size : new float3(1f);
+            // D42.2: a sticker is flat; it takes the room of the figure it draws (about as deep as half its width).
+            unitSize.z = math.max(unitSize.z, unitSize.x * 0.5f);
             int army = crowd.Army;
             LooseSwarmRenderer flyers = field.Flyers;
             int flying = flyers.Count;
@@ -154,6 +175,8 @@ namespace Claybreak
             crowd.Leader.Flash = 1f;
             time = 0f;
             building = true;
+            blow = tower != null && tower.AwaitingBlow;
+            blowLanded = false;
             Debug.Log($"[Victory] Build: {pieces} pieces of {pieceScale:0.00}x into a {giantScale:0.00}x giant at z={ground.z:0.0}.", this);
         }
 
@@ -168,6 +191,8 @@ namespace Claybreak
         public void Clear()
         {
             building = false;
+            blow = false;
+            blowLanded = false;
             pieces = 0;
             PiecesDrawn = 0;
             DrawCalls = 0;
@@ -224,6 +249,11 @@ namespace Claybreak
                 leader.Flash = 1f - math.saturate((time - appear) / VictoryBuild.GiantFade);
                 PiecesDrawn = 0;
                 DrawCalls = 0;
+                if (blow)
+                {
+                    StageBlow(leader, time - appear);
+                }
+
                 return;
             }
 
@@ -247,6 +277,39 @@ namespace Claybreak
             draw.Draw(unit, pieces, bounds);
             PiecesDrawn = pieces;
             DrawCalls = ToonInstanceDraw.Calls(draw.Route, pieces);
+        }
+
+        // D42.3 (D43 X): the giant turns to the target, leaps, lands the blow (the target flies off) and hops back to face
+        // the camera and dance above the result card.
+        private void StageBlow(CrowdLeader leader, float since)
+        {
+            float leap = since - BlowWindup;
+            if (leap < 0f)
+            {
+                return;
+            }
+
+            Vector3 target = new Vector3(giantGround.x, giantGround.y,
+                Mathf.Max(giantGround.z, tower.transform.position.z - BlowShort - GiantHeight * 0.5f));
+            if (leap < BlowLeap)
+            {
+                float k = leap / BlowLeap;
+                Vector3 at = Vector3.Lerp(giantGround, target, k * k);
+                at.y += Mathf.Sin(Mathf.PI * k) * GiantHeight * 0.45f;
+                leader.Stage(at, giantScale, 0f, 0f);
+                return;
+            }
+
+            if (!blowLanded)
+            {
+                blowLanded = true;
+                tower.Knock();
+            }
+
+            float back = Mathf.Clamp01((leap - BlowLeap) / BlowReturn);
+            Vector3 place = Vector3.Lerp(target, giantGround, Mathf.SmoothStep(0f, 1f, back));
+            place.y += Mathf.Sin(Mathf.PI * back) * GiantHeight * 0.3f;
+            leader.Stage(place, giantScale, back < 0.4f ? 0f : FacingCamera, back >= 1f ? 1f : 0f);
         }
 
         // Each piece: waiting where it stood (facing the run), then an arc to its place turning to the camera, a pop as it

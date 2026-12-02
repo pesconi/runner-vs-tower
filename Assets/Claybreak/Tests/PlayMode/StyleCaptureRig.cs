@@ -321,16 +321,16 @@ namespace Claybreak.Tests
             Assert.IsTrue(flow.Progress.TryWearSkin(0));
             Color worldColor = flow.Progress.CrowdColorIn(0);
 
-            // The mesh alone high above the track (out of the props), with the crowd's own material (RT-6v3.3: the vinyl
+            // The mesh alone high above the track (out of the props), with the crowd's own material (D42.2: the sticker; RT-6v3.3: the vinyl
             // profile), light and look; a copy without the instancing keyword, so a plain renderer draws it.
             var model = new GameObject("StyleCaptureLeader");
             Material crowdMaterial = null;
-            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("CrowdToon t:Material"))
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("CrowdSticker t:Material"))
             {
                 crowdMaterial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
             }
 
-            Assert.IsNotNull(crowdMaterial, "CrowdToon material is missing");
+            Assert.IsNotNull(crowdMaterial, "CrowdSticker material is missing");
             var material = new Material(crowdMaterial);
             material.DisableKeyword(ToonShaderIds.InstancesKeyword);
             material.SetColor("_TintColor", worldColor);

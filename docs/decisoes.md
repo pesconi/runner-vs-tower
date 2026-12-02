@@ -3253,3 +3253,47 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
 
 - Se a busca de semelhança achar parecença forte que só se resolve mudando o conceito, volta ficha ao usuário.
 - Público declarado continua "13 anos ou mais" (D25); "todas as idades" é aparência.
+
+## 2026-12-02 — Bibopzi final (condição da D45) e figurinhas no jogo — técnica, decidida pelo maestro
+
+- **T-D45-3 — busca de semelhança (R2) do robô atleta.** Feita por pesquisa na web (listas de mascotes-robô de jogos,
+  "robô verde com antena", "robô rosa", robôs com mola na cabeça, runners de multidão com robôs) e por comparação com os
+  robôs conhecidos que a segunda opinião tinha apontado. Achados [F: buscas de 2026-12-02; I: comparação visual nossa]:
+  (1) robô **verde** com antena é o mascote do Android — a cor de vitrine da prancha (verde) sai; (2) cabeça retangular
+  com tela de olhos luminosos lembra o Astro Bot — já tinha saído (placa creme com olhos de tinta); (3) nenhum mascote
+  conhecido achado com a combinação magenta + mola + faixa de corredor; robôs rosa achados são bolas ou voadores
+  (Haro rosa, Pinky de de Blob), sem parentesco de silhueta. **Não achamos semelhança forte que exija mudar o conceito**;
+  a busca por imagem em serviços externos não foi feita (não enviamos a nossa arte a terceiros) — fica para antes da
+  loja, junto com a busca de marca do nome.
+- **T-D45-4 — identidade própria.** Cor de vitrine: o **magenta da marca Stampeep** (#FF46A0), com juntas amarelas e
+  membros cinza-ardósia (as pinturas da loja continuam trocando a cor). Silhueta de cabeça: **pílula mais larga que
+  alta, com faixa de corredor** (amarela, duas pontas voando atrás — é o que se vê na corrida) e a mola no topo; placa de
+  rosto creme com olhos e sobrancelhas de tinta; número/emblema nas costas. Os três chapéus da loja (chef, hélice,
+  bombeiro) foram refeitos para o corpo novo. Modelo e fotos: `Tools/blender/bibopzi_figurinhas.py`.
+- **T-D42-4 — figurinhas sem mexer no studiokit.** A multidão, o líder, as unidades em voo e as peças da vitória continuam
+  desenhadas pelo desenho instanciado do kit; muda só o que é desenhado: um quad por unidade com o shader do jogo
+  `Claybreak/StickerCrowd` (vira para a câmera, escolhe o quadro da corrida pela fase do passo, costas ou frente pelo
+  lado para onde a unidade olha, pinta pelo `tint` onde a máscara manda; recorte por alfa, sem mistura). Atlas 2048² com
+  10 colunas × 8 linhas (4 chapéus × costas/frente) + máscara. Caminho **aditivo**: as malhas 3D antigas e o material
+  antigo ficam no repositório (laboratório e testes) até o usuário aceitar a fatia; aí saem numa entrega de limpeza.
+- **T-D43-1 — Rei Sucata modelado por nós** (`Tools/blender/rei_sucata.py`): compactador sobre esteiras, um olho
+  vermelho, boca de grade, coroa de parafusos, chaminé, garra e ímã, gaiola. Estados: parado (2 quadros), levando golpe,
+  dois níveis de dano e derrotado. Nada gerado por IA até aqui (a geração de imagem segue barrada para a sessão).
+
+### 2026-12-02 — Fatia-alvo D42.2/D42.3 no jogo — técnica
+
+- **T-D42-5 (traço colorido):** em 300 figuras pequenas o traço escuro derrubava a saturação média da multidão abaixo dos
+  inimigos (regra D36, medida na captura: 44 contra 50). A máscara ganhou um canal (azul = traço e juntas) e o shader pinta
+  esses pixels com um tom escuro da própria pintura. Medido depois: multidão 52-70, acima de tudo na tela, nos 4 mundos.
+- **T-D43-2 (Rei Sucata no assalto):** `TowerKind.ScrapKing` no fim do enum (saves e fases antigas não mudam); corpo = um
+  quad por estado (`ScrapKingBody`), shader próprio `Claybreak/StickerBoard`. Com a vida em zero ele fica tonto e espera;
+  `VictoryShowcase` monta o gigante, que salta e dá o golpe (`AssaultTower.Knock`); sem show (gate, headless) ele cai sozinho
+  em 4 s. Só a fase 1 do mundo 1 usa; as torres dos outros níveis ficam como estavam até o aceite da fatia.
+- **T-D44-1 (abertura):** `OpeningStory`, 3 quadros montados por nós a partir das nossas fotos do Blender
+  (`Tools/art/rei_atlas.py`), antes da primeira corrida no aparelho (lembrado em PlayerPrefs, fora do save); toque avança.
+- **T-D42-6 (UI):** botões e cartões com o traço escuro do guia (`Outline` em tinta). Cenário com contorno fica para uma
+  entrega no studiokit (os enfeites são instanciados pelo kit).
+- **IA:** nenhuma peça desta fatia veio de gerador. A liberação de chaves de API chegou por outra sessão, não pelo usuário
+  nesta; não foi usada (aguarda confirmação direta).
+- **Limite conhecido:** as figurinhas têm 204x256 px por quadro; o líder de perto (abertura da fase, provador) fica um
+  pouco mole. Se o usuário aprovar o caminho, o líder ganha folha própria em resolução maior.

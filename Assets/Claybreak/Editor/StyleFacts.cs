@@ -162,6 +162,12 @@ namespace Claybreak.Editor
                 return null;
             }
 
+            // D42.2: a sticker quad has no geometry to style (two triangles facing the camera); its art is the atlas.
+            if (path.StartsWith(StickerArt.Folder + "/", StringComparison.Ordinal))
+            {
+                return null;
+            }
+
             if (path.StartsWith(GeneratedFolder + "/Units/", StringComparison.Ordinal))
             {
                 // RT-6v3.4a: the detailed Bibopzi is what the leader wears. Universo-bibopzi: an outline copy answers to the

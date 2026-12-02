@@ -27,6 +27,8 @@ namespace Claybreak
         [SerializeField] private TextMesh healthLabel;
         [Tooltip("D41.5b: the comic face of each boss body, in enum order (empty for the plain towers).")]
         [SerializeField] private BossFace[] faces = new BossFace[0];
+        [Tooltip("D42.3: the Scrap King's drawings, in enum order (empty for every other body).")]
+        [SerializeField] private ScrapKingBody[] kings = new ScrapKingBody[0];
         [SerializeField, Min(0.1f)] private float fallSeconds = 1.4f;
         [SerializeField, Min(0f)] private float fallDepth = 12f;
         [SerializeField, Min(0f)] private float hitShake = 0.12f;
@@ -40,6 +42,7 @@ namespace Claybreak
         private int blocksStanding = BlocksPerBody;
         private int shownHealth = -1;
         private float fallTime = -1f;
+        private float blowWait = -1f;
         private float shake;
         private Vector3[] bodyStarts;
         private Quaternion[] bodyTurns;
@@ -69,6 +72,21 @@ namespace Claybreak
 
         /// <summary>The comic face of the body shown (null for a plain tower).</summary>
         public BossFace Face => faces != null && kind < faces.Length ? faces[kind] : null;
+
+        /// <summary>The Scrap King, when he is the body shown (null for a tower).</summary>
+        public ScrapKingBody King => kings != null && kind < kings.Length ? kings[kind] : null;
+
+        /// <summary>
+        /// D42.3: true from zero health until <see cref="Knock"/>, for a body that waits for the giant robot's final blow
+        /// (the Scrap King). A tower never waits: it falls at once.
+        /// </summary>
+        public bool AwaitingBlow => blowWait >= 0f;
+
+        /// <summary>Seconds a body waits for the final blow before it falls on its own (no show: device gate, headless).</summary>
+        public const float BlowPatience = 4f;
+
+        /// <summary>How far back and how high the final blow throws the Scrap King (meters), and how much he spins (degrees).</summary>
+        public const float KnockBack = 26f, KnockUp = 9f, KnockSpin = 300f;
 
         /// <summary>Units thrown off per dropped block.</summary>
         public const int UnitsPerBlock = 6;
@@ -132,6 +150,7 @@ namespace Claybreak
             floorsStanding = floors;
             blocksStanding = BlocksPerBody;
             fallTime = -1f;
+            blowWait = -1f;
             shake = 0f;
             for (int i = 0; i < bodies.Length; i++)
             {
@@ -149,6 +168,11 @@ namespace Claybreak
             if (Face != null)
             {
                 Face.ResetFace();
+            }
+
+            if (King != null)
+            {
+                King.ResetBody();
             }
 
             healthBar.localPosition = new Vector3(healthBar.localPosition.x, barHeights[kind], healthBar.localPosition.z);
@@ -176,14 +200,30 @@ namespace Claybreak
                 face.Scare(1f - (float)health / maximumHealth);
             }
 
+            ScrapKingBody king = King;
+            if (king != null)
+            {
+                king.Hurt(1f - (float)health / maximumHealth);
+            }
+
             ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerHit);
             Refresh();
             if (health == 0)
             {
-                fallTime = 0f;
                 healthBar.gameObject.SetActive(false);
                 healthLabel.gameObject.SetActive(false);
-                ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerFall);
+                if (king != null)
+                {
+                    // D43 X: he sways, beaten, until the giant robot built by the crowd lands the final blow.
+                    blowWait = 0f;
+                    king.Stagger();
+                }
+                else
+                {
+                    fallTime = 0f;
+                    ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerFall);
+                }
+
                 if (face != null)
                 {
                     face.Faint();
@@ -200,6 +240,23 @@ namespace Claybreak
                 floorsStanding = standing;
                 DropBlocks();
                 FloorFallen?.Invoke(floorsStanding);
+            }
+        }
+
+        /// <summary>D42.3: the final blow lands on a body that was waiting for it (nothing happens otherwise).</summary>
+        public void Knock()
+        {
+            if (!AwaitingBlow)
+            {
+                return;
+            }
+
+            blowWait = -1f;
+            fallTime = 0f;
+            ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerFall);
+            if (King != null)
+            {
+                King.Fall();
             }
         }
 
@@ -226,12 +283,29 @@ namespace Claybreak
             }
 
             Vector3 start = bodyStarts[kind];
+            if (blowWait >= 0f)
+            {
+                blowWait += Time.deltaTime;
+                if (blowWait >= BlowPatience)
+                {
+                    Knock();
+                }
+
+                return;
+            }
+
             if (fallTime >= 0f && fallTime < fallSeconds)
             {
                 fallTime = Mathf.Min(fallTime + Time.deltaTime, fallSeconds);
                 float t = fallTime / fallSeconds;
                 float wobble = Mathf.Sin(t * 40f) * 0.3f * (1f - t);
-                if (Face != null)
+                if (King != null)
+                {
+                    // D43 X: punched away - up and back over the horizon, spinning.
+                    body.localPosition = start + new Vector3(0f, Mathf.Sin(Mathf.PI * Mathf.Min(1f, t * 1.15f)) * KnockUp, KnockBack * t);
+                    body.localRotation = bodyTurns[kind] * Quaternion.Euler(0f, 0f, -KnockSpin * t);
+                }
+                else if (Face != null)
                 {
                     // D41.5b: a boss falls like a cartoon: a startled hop, then it keels over sideways as it sinks.
                     float hop = Mathf.Sin(Mathf.PI * Mathf.Clamp01(t * 3f)) * BossHop;

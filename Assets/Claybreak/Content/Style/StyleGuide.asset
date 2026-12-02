@@ -960,6 +960,24 @@ MonoBehaviour:
       fogAmount: 0
       translucent: 0
       alpha: 0
+  - id: sticker
+    legacy: 0
+    shaders:
+    - Claybreak/StickerCrowd
+    - Claybreak/StickerBoard
+    note: 'D42.2: figures drawn as stickers - frames photographed with the outline and the 2-tone shading in them, cut out by alpha, facing the camera (the crowd, the leader and its rim).'
+    vinyl: 0
+    surface:
+      gloss: 0
+      specSize: 0
+      rim: 0
+      rimTint: {r: 0, g: 0, b: 0, a: 0}
+      topGloss: 0
+      darken: 0
+      emission: 0
+      fogAmount: 0
+      translucent: 0
+      alpha: 0
   - id: gate-glow
     legacy: 0
     shaders: []
@@ -1002,6 +1020,15 @@ MonoBehaviour:
   - material: LeaderOutline
     styleClass: 1
     profile: leader-outline
+  - material: CrowdSticker
+    styleClass: 0
+    profile: sticker
+  - material: LeaderStickerOutline
+    styleClass: 1
+    profile: sticker
+  - material: ScrapKing
+    styleClass: 4
+    profile: sticker
   - material: Stone
     styleClass: 3
     profile: structure

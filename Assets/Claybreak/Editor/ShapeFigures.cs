@@ -35,27 +35,21 @@ namespace Claybreak.Editor
         /// <summary>Writes (when changed) and imports the two figure sprites of every catalog shape.</summary>
         public static void Build()
         {
+            // D42.2: the three layers of each shape are cut from the sticker's own photograph (Tools/art/bibopzi_atlas.py
+            // writes them here); the software render below stays for the tests and for a shape that is still a mesh.
             EnsureFolder();
             foreach (WorldContent.ShapeDefinition shape in WorldContent.Shapes)
             {
-                Mesh mesh = UnitShapeAssets.Load(shape.LeaderAsset ?? shape.Asset);
-                if (mesh == null)
+                foreach (string path in new[] { BodyPath(shape.Id), DetailPath(shape.Id), PartsPath(shape.Id) })
                 {
-                    throw new System.InvalidOperationException($"shape '{shape.Id}': build the unit shapes first");
-                }
+                    if (!File.Exists(path))
+                    {
+                        throw new System.InvalidOperationException($"missing {path} (python -X utf8 {StickerArt.AtlasScript} <frames>)");
+                    }
 
-                Color32[] atlas = null;
-                int atlasWidth = 0;
-                int atlasHeight = 0;
-                if ((shape.LeaderAsset ?? shape.Asset).PaintedFace)
-                {
-                    atlas = BibopziFaceArt.ReadPixels(out atlasWidth, out atlasHeight);
+                    AssetDatabase.ImportAsset(path);
+                    ConfigureSprite(path);
                 }
-
-                Render(mesh, Size, out Color32[] body, out Color32[] detail, out Color32[] parts, atlas, atlasWidth, atlasHeight);
-                Write(BodyPath(shape.Id), body);
-                Write(DetailPath(shape.Id), detail);
-                Write(PartsPath(shape.Id), parts);
             }
         }
 
@@ -360,6 +354,11 @@ namespace Claybreak.Editor
                 AssetDatabase.ImportAsset(path);
             }
 
+            ConfigureSprite(path);
+        }
+
+        private static void ConfigureSprite(string path)
+        {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled
                 || importer.textureCompression != TextureImporterCompression.Uncompressed)

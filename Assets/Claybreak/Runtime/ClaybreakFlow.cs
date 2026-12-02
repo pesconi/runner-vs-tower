@@ -106,6 +106,8 @@ namespace Claybreak
         [SerializeField] private SwarmCameraShot defeatShot;
         [Tooltip("D40.2: the opening close-up: in front of the leader, looking at it and the army behind.")]
         [SerializeField] private SwarmCameraShot introShot;
+        [Tooltip("D42.3: the three panels of the rescue, played before the first run on this device.")]
+        [SerializeField] private OpeningStory opening;
         [Tooltip("D40.3: the fitting room camera (off until the shop shows the fitting room), drawing into the card's texture.")]
         [SerializeField] private Camera fittingCamera;
 
@@ -127,6 +129,7 @@ namespace Claybreak
         private bool deviceGateRun;
         private bool deviceGateVictory;
         private bool intro;
+        private bool story;
         private bool fitting;
         private int trialIndex = -1;
         private ShopTab trialTab;
@@ -166,6 +169,9 @@ namespace Claybreak
         /// (<see cref="EditorStartsWithoutTap"/>); without it those tests start running at once, as before.
         /// </summary>
         public static bool EditorPlaysIntro { get; set; }
+
+        /// <summary>Editor only (PlayMode tests): lets the opening story play in the Editor (it never does otherwise).</summary>
+        public static bool EditorPlaysOpening { get; set; }
 
         /// <summary>Editor only (PlayMode tests): the device-gate level measures the victory build (D40) in a loop, the army at its cap.</summary>
         public static bool EditorUsesDeviceGateVictory { get; set; }
@@ -987,6 +993,47 @@ namespace Claybreak
                 + $"tower {level.Tower} {tower.MaximumHealth} in {level.Floors} floor(s), projectile limit {level.MaximumProjectiles}, "
                 + $"sweeper {(level.SweeperEnabled ? "on" : "off")}, wall {(level.WallEnabled ? "on" : "off")}.", this);
             Enter(FlowState.Run);
+            if (MaybeBeginOpening())
+            {
+                return;
+            }
+
+            MaybeBeginIntro();
+            if (!intro)
+            {
+                ShowRunNews();
+            }
+        }
+
+        // D42.3 (D44 = A): the three panels of the rescue, before the first run on this device (and never on the gate, the
+        // lab, or an Editor run that starts without a tap). The run waits for it.
+        private bool MaybeBeginOpening()
+        {
+            story = false;
+            if (deviceGate || obstacleLabMode || opening == null || !OpeningStory.Unseen)
+            {
+                return false;
+            }
+#if UNITY_EDITOR
+            if (!EditorPlaysOpening)
+            {
+                return false;
+            }
+#endif
+
+            story = true;
+            crowd.Speed = 0f;
+            crowd.Steering = false;
+            opening.Play();
+            return true;
+        }
+
+        private void EndOpening()
+        {
+            story = false;
+            stateTime = 0f;
+            crowd.Speed = activeLevel.RunSpeed;
+            crowd.Steering = true;
             MaybeBeginIntro();
             if (!intro)
             {
@@ -1041,6 +1088,16 @@ namespace Claybreak
                     if (stateTime > 2.5f && progression.LevelIndex == 0)
                     {
                         hud.SetHint(null);
+                    }
+
+                    if (story)
+                    {
+                        if (!opening.Playing)
+                        {
+                            EndOpening();
+                        }
+
+                        break;
                     }
 
                     if (intro)
@@ -1532,7 +1589,7 @@ namespace Claybreak
             ShowRunNews();
         }
 
-        private float ResultDelay => state == FlowState.Won ? (showcase.Building ? VictoryBuild.ResultDelay : WonResultDelay) : LostResultDelay;
+        private float ResultDelay => state == FlowState.Won ? (showcase.Building ? showcase.ResultDelay : WonResultDelay) : LostResultDelay;
 
         // D40: the survivors build the giant ahead of the firing line, the camera on its middle.
         private void BeginVictoryShow()

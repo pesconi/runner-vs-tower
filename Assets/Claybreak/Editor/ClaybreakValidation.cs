@@ -526,7 +526,7 @@ namespace Claybreak.Editor
 
             var flyersSo = new SerializedObject(flyers);
             if (catalog == null || catalog.Shapes.Count == 0 || flyers.UnitMesh != catalog.Shapes[0].mesh
-                || AssetDatabase.GetAssetPath(flyersSo.FindProperty("unitMaterial").objectReferenceValue) != ToonLabBuilder.SwarmMaterialPath
+                || AssetDatabase.GetAssetPath(flyersSo.FindProperty("unitMaterial").objectReferenceValue) != StickerArt.MaterialPath
                 || AssetDatabase.GetAssetPath(flyersSo.FindProperty("shadowMaterial").objectReferenceValue) != ToonLabBuilder.ShadowMaterialPath
                 || AssetDatabase.GetAssetPath(flyersSo.FindProperty("shadowMesh").objectReferenceValue) != ToonLabBuilder.ShadowDiscPath)
             {
@@ -798,6 +798,17 @@ namespace Claybreak.Editor
                 }
             }
 
+            // D42.2: the sticker atlas, its quads and its materials are what the crowd draws.
+            foreach (string problem in StickerArt.Problems())
+            {
+                failures.Add("stickers: " + problem);
+            }
+
+            foreach (string problem in ScrapKingArt.Problems())
+            {
+                failures.Add("scrap king: " + problem);
+            }
+
             // RT-6v3.4b: the face atlas is the script's current output, imported for the face, and the crowd materials wear it.
             foreach (string problem in BibopziFaceArt.Problems())
             {
@@ -925,13 +936,13 @@ namespace Claybreak.Editor
                 failures.Add("the run crowd must be kept on the track (centered, half the track width)");
             }
 
-            // D25 A: every shape on offer is one of the generated shapes with eyes (the eyeless ones stay as the reserve).
-            foreach (CrowdShapeOption shape in catalog.Shapes)
+            // D42.2 (before: D25 A, a generated toon mesh with eyes): every shape on offer wears its hat's sticker quad.
+            for (int i = 0; i < catalog.Shapes.Count; i++)
             {
-                string path = AssetDatabase.GetAssetPath(shape.mesh);
-                if (System.Array.Find(UnitShapeAssets.All, entry => entry.HasEyes && entry.Path == path) == null)
+                CrowdShapeOption shape = catalog.Shapes[i];
+                if (i >= StickerArt.Hats.Length || AssetDatabase.GetAssetPath(shape.mesh) != StickerArt.MeshPath(i))
                 {
-                    failures.Add($"crowd shape '{shape.id}' must be one of the generated shapes with eyes (D25 A)");
+                    failures.Add($"crowd shape '{shape.id}' must wear its sticker quad ({StickerArt.Folder})");
                 }
             }
 
@@ -977,7 +988,7 @@ namespace Claybreak.Editor
             }
 
             var swarmSo = new SerializedObject(swarm);
-            if (AssetDatabase.GetAssetPath(swarmSo.FindProperty("unitMaterial").objectReferenceValue) != ToonLabBuilder.SwarmMaterialPath
+            if (AssetDatabase.GetAssetPath(swarmSo.FindProperty("unitMaterial").objectReferenceValue) != StickerArt.MaterialPath
                 || AssetDatabase.GetAssetPath(swarmSo.FindProperty("shadowMaterial").objectReferenceValue) != ToonLabBuilder.ShadowMaterialPath
                 || AssetDatabase.GetAssetPath(swarmSo.FindProperty("shadowMesh").objectReferenceValue) != ToonLabBuilder.ShadowDiscPath)
             {
@@ -1021,6 +1032,12 @@ namespace Claybreak.Editor
                     foreach (Material material in renderer.sharedMaterials)
                     {
                         if (material != null && material.renderQueue >= (int)UnityEngine.Rendering.RenderQueue.Transparent)
+                        {
+                            continue;
+                        }
+
+                        // D42.3: the Scrap King is a standing sticker (its outline and shading are in the drawing).
+                        if (material != null && material.shader != null && material.shader.name == ScrapKingArt.ShaderName)
                         {
                             continue;
                         }

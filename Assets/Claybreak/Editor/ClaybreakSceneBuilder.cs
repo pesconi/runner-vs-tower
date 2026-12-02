@@ -107,6 +107,8 @@ namespace Claybreak.Editor
             ShapeFigures.Build();
             // Universo-bibopzi: the leader's outline copies of the shape meshes, before the catalog points at them.
             LeaderArt.BuildAssets();
+            StickerArt.Build(); // D42.2: the Bibopzi's stickers (quads, atlas, materials) before the catalog reads them
+            ScrapKingArt.Build(); // D42.3: the Scrap King's sheet, quads and material, and the opening panels
             WorldContent.Write();
             MonetizationContent.Write();
             BuildCrowdData();
@@ -280,6 +282,8 @@ namespace Claybreak.Editor
             Transform canvas = CreateCanvas();
             ClaybreakHud hud = CreateHud(canvas, pill);
             ClaybreakScreens screens = CreateScreens(canvas, pill, star, Load<Sprite>(CrownTexturePath), Load<Sprite>(FadeTexturePath), catalog);
+            OpeningStory opening = CreateOpening(canvas);
+            SetRef(flow, "opening", opening);
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
             SetRef(flow, "catalog", catalog);
@@ -316,7 +320,8 @@ namespace Claybreak.Editor
             VictoryShowcase showcase = flowObject.AddComponent<VictoryShowcase>();
             SetRef(showcase, "crowd", crowd);
             SetRef(showcase, "field", field);
-            SetRef(showcase, "bodyMaterial", Load<Material>(ToonLabBuilder.SwarmMaterialPath));
+            SetRef(showcase, "tower", tower);
+            SetRef(showcase, "bodyMaterial", Load<Material>(StickerArt.MaterialPath));
             SetRef(flow, "showcase", showcase);
             SetRef(flow, "victoryBuildShot", Load<SwarmCameraShot>(VictoryBuildShotPath));
             SetRef(flow, "victoryResultShot", Load<SwarmCameraShot>(VictoryResultShotPath));
@@ -357,7 +362,7 @@ namespace Claybreak.Editor
             var so = new SerializedObject(swarm);
             // The scene starts with the default shape; the flow swaps in the player's pick (RT-6t.6b).
             so.FindProperty("unitMesh").objectReferenceValue = catalog.Shapes[0].mesh;
-            so.FindProperty("unitMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.SwarmMaterialPath);
+            so.FindProperty("unitMaterial").objectReferenceValue = Load<Material>(StickerArt.MaterialPath);
             so.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             so.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
             so.FindProperty("capacity").intValue = CrowdCapacity;
@@ -377,10 +382,10 @@ namespace Claybreak.Editor
             CrowdLeader leader = leaderObject.AddComponent<CrowdLeader>();
             var leaderSo = new SerializedObject(leader);
             leaderSo.FindProperty("swarm").objectReferenceValue = swarm;
-            leaderSo.FindProperty("bodyMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.SwarmMaterialPath);
+            leaderSo.FindProperty("bodyMaterial").objectReferenceValue = Load<Material>(StickerArt.MaterialPath);
             leaderSo.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             leaderSo.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
-            leaderSo.FindProperty("outlineMaterial").objectReferenceValue = Load<Material>(LeaderArt.OutlineMaterialPath);
+            leaderSo.FindProperty("outlineMaterial").objectReferenceValue = Load<Material>(StickerArt.OutlineMaterialPath);
             // It bounces and leans like the crowd: the swarm's own motion and animation settings, copied.
             leaderSo.CopyFromSerializedProperty(so.FindProperty("motion"));
             leaderSo.CopyFromSerializedProperty(so.FindProperty("unitAnimation"));
@@ -579,7 +584,7 @@ namespace Claybreak.Editor
             var deaths = deathsObject.AddComponent<LooseSwarmRenderer>();
             var so = new SerializedObject(deaths);
             so.FindProperty("unitMesh").objectReferenceValue = catalog.Shapes[0].mesh;
-            so.FindProperty("unitMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.SwarmMaterialPath);
+            so.FindProperty("unitMaterial").objectReferenceValue = Load<Material>(StickerArt.MaterialPath);
             so.FindProperty("capacity").intValue = 1;
             so.FindProperty("dyingCapacity").intValue = ObstacleDyingCapacity;
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -600,7 +605,7 @@ namespace Claybreak.Editor
             var flyers = flyersObject.AddComponent<LooseSwarmRenderer>();
             var so = new SerializedObject(flyers);
             so.FindProperty("unitMesh").objectReferenceValue = catalog.Shapes[0].mesh;
-            so.FindProperty("unitMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.SwarmMaterialPath);
+            so.FindProperty("unitMaterial").objectReferenceValue = Load<Material>(StickerArt.MaterialPath);
             so.FindProperty("shadowMesh").objectReferenceValue = Load<Mesh>(ToonLabBuilder.ShadowDiscPath);
             so.FindProperty("shadowMaterial").objectReferenceValue = Load<Material>(ToonLabBuilder.ShadowMaterialPath);
             so.FindProperty("capacity").intValue = FlightCapacity;
@@ -736,6 +741,7 @@ namespace Claybreak.Editor
             var muzzles = new UnityEngine.Object[kinds];
             var heights = new float[kinds];
             var faces = new UnityEngine.Object[kinds];
+            var kings = new UnityEngine.Object[kinds];
             for (int k = 0; k < kinds; k++)
             {
                 TowerParts parts = TowerArt.Build(TowerArt.StyleFor((TowerKind)k), root.transform, palette);
@@ -753,6 +759,7 @@ namespace Claybreak.Editor
                     faces[k] = BossFaceArt(parts, palette);
                 }
 
+                kings[k] = parts.Body.GetComponentInChildren<ScrapKingBody>(true);
                 parts.Body.gameObject.SetActive(k == (int)level.Tower);
             }
 
@@ -769,6 +776,7 @@ namespace Claybreak.Editor
             SetArray(tower, "floorBlocks", blocks);
             SetArray(tower, "muzzles", muzzles);
             SetArray(tower, "faces", faces);
+            SetArray(tower, "kings", kings);
             var so = new SerializedObject(tower);
             SerializedProperty heightArray = so.FindProperty("barHeights");
             heightArray.arraySize = kinds;
@@ -1071,7 +1079,7 @@ namespace Claybreak.Editor
             title.text = ProjectConfiguration.GameName.ToUpperInvariant();
             TMP_Text tagline = Caption("Tagline", home, new Vector2(0.5f, 1f), new Vector2(0f, -410f), new Vector2(900f, 70f), 44,
                 Color.white, false);
-            tagline.text = "STORM THE TOWER";
+            tagline.text = "RESCUE THE CREW!"; // D44 = A (docs/historia.md section 6; draft until the user approves the texts)
             Image worldCard = Card("WorldCard", home, pill, new Vector2(0.5f, 1f), new Vector2(0f, -570f), new Vector2(820f, 190f));
             TMP_Text world = Caption("World", worldCard.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -55f), new Vector2(760f, 70f),
                 46, UiColors.Ink, true);
@@ -1341,8 +1349,8 @@ namespace Claybreak.Editor
             // The slab first: ClayUi.AddSlab reuses the first Shadow it finds, and Outline is one.
             ClayUi.AddSlab(card, 8f);
             card.GetComponent<Shadow>().effectColor = UiColors.WithAlpha(UiColors.Ink, 0.35f);
-            Outline border = card.gameObject.AddComponent<Outline>();
-            border.effectColor = UiColors.CardBorder;
+            Outline border = card.gameObject.AddComponent<Outline>(); // D42.1: the ink line of the style guide
+            border.effectColor = UiColors.Ink;
             border.effectDistance = new Vector2(5f, -5f);
             return card;
         }
@@ -1462,14 +1470,11 @@ namespace Claybreak.Editor
             face.color = color;
             ClayUi.MakePill(face, pill, size.y);
             ClayUi.AddSlab(face, slab);
-            if (inkText)
-            {
-                // A light button (cancel, back, the gift seal) gets the card border, so it reads as a button on a light card
-                // too. After the slab: ClayUi finds the slab as the first Shadow.
-                Outline border = buttonObject.AddComponent<Outline>();
-                border.effectColor = UiColors.CardBorder;
-                border.effectDistance = new Vector2(4f, -4f);
-            }
+            // D42.1 (studio style guide, D42 = A): every button wears the thick ink line of the characters. After the slab:
+            // ClayUi finds the slab as the first Shadow.
+            Outline border = buttonObject.AddComponent<Outline>();
+            border.effectColor = UiColors.Ink;
+            border.effectDistance = new Vector2(4f, -4f);
 
             Button button = buttonObject.GetComponent<Button>();
             ColorBlock colors = button.colors;
@@ -1585,6 +1590,38 @@ namespace Claybreak.Editor
             SetRef(badge, "label", label);
             root.SetActive(false);
             return badge;
+        }
+
+        // D42.3 (D44 = A): the opening page - a dark sheet over everything, three comic panels down the screen and the two
+        // captions of the story (docs/historia.md section 5), each on its panel so it pops in with it.
+        private static OpeningStory CreateOpening(Transform canvas)
+        {
+            RectTransform root = Stretch("Opening", canvas);
+            var story = root.gameObject.AddComponent<OpeningStory>();
+            RectTransform page = Stretch("Page", root);
+            var sheet = page.gameObject.AddComponent<Image>();
+            sheet.color = new Color(0.15f, 0.12f, 0.23f, 1f);
+            sheet.raycastTarget = true; // taps do not reach the game under the page
+            string[] captions = { null, "SCRAP KING!", "GET THEM BACK!" };
+            var panels = new UnityEngine.Object[ScrapKingArt.OpeningPaths.Length];
+            for (int i = 0; i < panels.Length; i++)
+            {
+                Image panel = Img("Panel" + (i + 1), page, Load<Sprite>(ScrapKingArt.OpeningPaths[i]), new Vector2(0.5f, 0.5f),
+                    new Vector2(i == 1 ? 20f : -20f, 580f - i * 580f), new Vector2(960f, 560f), Color.white);
+                panel.rectTransform.localRotation = Quaternion.Euler(0f, 0f, i == 1 ? -2f : 2f);
+                panels[i] = panel.rectTransform;
+                if (captions[i] != null)
+                {
+                    TMP_Text caption = Caption("Caption", panel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 70f),
+                        new Vector2(860f, 120f), 96, i == 1 ? UiColors.Primary : Color.white, false);
+                    caption.text = captions[i];
+                }
+            }
+
+            SetRef(story, "page", page.gameObject);
+            SetArray(story, "panels", panels);
+            page.gameObject.SetActive(false);
+            return story;
         }
 
         private static TextMeshProUGUI Caption(string name, Transform parent, Vector2 anchor, Vector2 position, Vector2 size,

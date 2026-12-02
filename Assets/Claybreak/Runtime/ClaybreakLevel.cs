@@ -37,7 +37,9 @@ namespace Claybreak
         World3Tower,
         World3Boss,
         World4Tower,
-        World4Boss
+        World4Boss,
+        /// <summary>D42.3 (D43 = A + X): the Scrap King himself, a standing sticker; the giant robot lands the final blow.</summary>
+        ScrapKing
     }
 
     /// <summary>
