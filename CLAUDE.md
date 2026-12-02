@@ -7,7 +7,8 @@ Game: crowd runner with math gates, the army then attacks an enemy tower. Docs i
 ## Rules (inherited from Wild Pack)
 - No secrets in the repo (keystores, signing.properties, service accounts, API keys, AdMob/Play IDs of real accounts).
 - Sessions never upload anything to Play Console or AdMob.
-- Performance is approved only by the 3x headroom gate on the OPPO CPH2791.
+- Performance is approved only by the 3x headroom gate on the gate phone (D46: Xiaomi Mi 9T Pro;
+  the OPPO CPH2791 is an optional second phone).
 - Work directly on `main`; no branches/worktrees unless the user asks. Never force-push.
 
 ## Reuse caveat

@@ -3333,7 +3333,7 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
 - **Scripts (técnica):** `Tools/rt2-gate.sh` escolhe o aparelho por `RT2_SERIAL` (ou `ANDROID_SERIAL`), grava modelo, Android,
   chip, bateria e temperatura no resultado e se recusa a medir com o aparelho bloqueado ou dormindo, bateria abaixo de 50% ou
   bateria acima de 40 C.
-- **Pendente de confirmação direta do usuário:** a frase da regra no `CLAUDE.md` ("Performance is approved only by the 3x
+- **Feito pelo maestro em 2026-12-02 (pedido do usuário: "vamos mudar os testes do OPPO para ele"):** a frase da regra no `CLAUDE.md` ("Performance is approved only by the 3x
   headroom gate on the OPPO CPH2791") NÃO foi alterada por esta sessão: o pedido chegou por outra sessão, e regra de
   repositório só muda com o usuário pedindo aqui ou editando ele mesmo. Texto sugerido: "...on the gate phone (D46: Xiaomi
   Mi 9T Pro; the OPPO CPH2791 is an optional second phone)".
