@@ -285,3 +285,6 @@
   desbloquear. O `apk-game` pode falhar uma vez com `ld.lld: duplicate symbol` do IL2CPP: é passageiro, rodar de novo.
   Corpo de chefe tem orçamento de 13.000 triângulos (validador): esfera de primitiva custa 760, cilindro ~80. Não editar
   `Assets/` enquanto o `rt4-check` roda em segundo plano (cada passo reabre o Unity e compila o que estiver no disco).
+- 2026-12-02 (D41.5c): reviravolta de fase (`LevelTwist`, aplicada em `WorldContent.ApplyTwists`) não pode acelerar a
+  corrida (o validador exige 3 s para ler números e 1,6 s entre obstáculo e portões) nem subir a "maior promessa" de
+  exército (fases 6–9 já estão no teto de 300). Mexer no assalto ou nos rótulos é seguro.
