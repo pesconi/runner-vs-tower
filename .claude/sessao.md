@@ -280,3 +280,8 @@
   palco para câmera própria fica no chão, longe da pista (provador em `FittingRoom.Spot`). Em teste batchmode com GPU a
   câmera extra com `targetTexture` renderiza sozinha no laço; `Camera.Render()` manual perde os desenhos instanciados do
   quadro. A loja agora compra pintura/chapéu com dois toques (o primeiro prova): teste novo de loja precisa tocar duas vezes.
+- 2026-12-02 (D41): com o OPPO bloqueado/apagado (`mWakefulness=Dozing`) o `rt2-gate.sh` só imprime "no frames for the
+  Unity layer" e sai com 0: conferir `adb shell dumpsys power | grep mWakefulness` antes do gate e pedir ao usuário para
+  desbloquear. O `apk-game` pode falhar uma vez com `ld.lld: duplicate symbol` do IL2CPP: é passageiro, rodar de novo.
+  Corpo de chefe tem orçamento de 13.000 triângulos (validador): esfera de primitiva custa 760, cilindro ~80. Não editar
+  `Assets/` enquanto o `rt4-check` roda em segundo plano (cada passo reabre o Unity e compila o que estiver no disco).
