@@ -6,8 +6,10 @@ namespace Claybreak
     /// <summary>What a finished level gave the player (shown on the result screen).</summary>
     public readonly struct LevelOutcome
     {
-        public LevelOutcome(bool won, int stars, int coins, UnitType unlockedUnit, bool clearedWorld, ClaybreakWorld openedWorld)
+        public LevelOutcome(bool won, int stars, int coins, UnitType unlockedUnit, bool clearedWorld, ClaybreakWorld openedWorld,
+            ChestOutcome chest = default)
         {
+            Chest = chest;
             Won = won;
             Stars = stars;
             Coins = coins;
@@ -24,6 +26,8 @@ namespace Claybreak
         public bool ClearedWorld { get; }
         /// <summary>The world this win opened, now picked for the next PLAY (null if none).</summary>
         public ClaybreakWorld OpenedWorld { get; }
+        /// <summary>D41.5a: what this win did to the chest (default on a loss).</summary>
+        public ChestOutcome Chest { get; }
     }
 
     /// <summary>The upgrades' effect on one run, read when a level is prepared.</summary>
@@ -204,6 +208,7 @@ namespace Claybreak
 
             Save.levelsWon = Mathf.Min(Save.levelsWon + 1, MaximumCount);
             progress.stars[index] = Mathf.Max(progress.stars[index], stars);
+            ChestOutcome chest = CountChest(reward);
             UnitType unlocked = UnlockUnitsAt(worldIndex, index);
             bool cleared = index == World.LevelCount - 1;
             ClaybreakWorld opened = null;
@@ -222,7 +227,7 @@ namespace Claybreak
                 progress.nextLevel++;
             }
 
-            return new LevelOutcome(true, stars, coins, unlocked, cleared, opened);
+            return new LevelOutcome(true, stars, coins, unlocked, cleared, opened, chest);
         }
 
         /// <summary>Scales a level health (tower, wall) by the replay loop.</summary>
@@ -738,6 +743,68 @@ namespace Claybreak
             Save.dailyLastDay = today;
             Save.dailyClaims = Mathf.Min(Save.dailyClaims + 1, MaximumCount);
             return true;
+        }
+
+        // ---------- D41.5a: the chest ----------
+
+        // One win toward the chest (ChestRules): opens it when due, with coins or the cheapest look not owned yet.
+        private ChestOutcome CountChest(int levelReward)
+        {
+            if (!ChestRules.Opens(Save.chestWins, Save.chestsOpened))
+            {
+                Save.chestWins = Mathf.Clamp(Save.chestWins + 1, 0, ChestRules.WinsPerChest - 1);
+                return new ChestOutcome(Save.chestWins, false, 0, -1, -1);
+            }
+
+            int skinGift = -1, shapeGift = -1, coins = 0;
+            if (ChestRules.GivesLook(Save.chestsOpened))
+            {
+                CheapestLookNotOwned(out skinGift, out shapeGift);
+            }
+
+            if (skinGift >= 0)
+            {
+                Save.skins = Append(Save.skins, catalog.Skins[skinGift].id);
+            }
+            else if (shapeGift >= 0)
+            {
+                Save.ownedShapes = Append(Save.ownedShapes, catalog.Shapes[shapeGift].id);
+            }
+            else
+            {
+                coins = ChestRules.Coins(levelReward);
+                AddCoins(coins);
+            }
+
+            Save.chestWins = 0;
+            Save.chestsOpened = Mathf.Min(Save.chestsOpened + 1, MaximumCount);
+            return new ChestOutcome(ChestRules.WinsPerChest, true, coins, skinGift, shapeGift);
+        }
+
+        // The cheapest paid paint or hat the player does not own (a paint on a tie); both -1 when they own them all.
+        private void CheapestLookNotOwned(out int skin, out int shape)
+        {
+            skin = -1;
+            shape = -1;
+            int best = int.MaxValue;
+            for (int i = 1; i < catalog.Skins.Count; i++)
+            {
+                if (catalog.Skins[i].price > 0 && !IsSkinOwned(i) && catalog.Skins[i].price < best)
+                {
+                    best = catalog.Skins[i].price;
+                    skin = i;
+                }
+            }
+
+            for (int i = 0; i < catalog.Shapes.Count; i++)
+            {
+                if (catalog.Shapes[i].price > 0 && !IsShapeOwned(i) && catalog.Shapes[i].price < best)
+                {
+                    best = catalog.Shapes[i].price;
+                    shape = i;
+                    skin = -1;
+                }
+            }
         }
 
         private void AddCoins(int coins)

@@ -86,6 +86,8 @@ namespace Claybreak
         [SerializeField] private TMP_Text resultDetail;
         [SerializeField] private TMP_Text resultReward;
         [SerializeField] private TMP_Text resultUnlock;
+        [Tooltip("D41.5a: the chest strip (in the detail line's place after a win).")]
+        [SerializeField] private ChestBadge chestBadge;
         [SerializeField] private Button primaryButton;
         [SerializeField] private TMP_Text primaryLabel;
         [SerializeField] private Button homeButton;
@@ -624,7 +626,8 @@ namespace Claybreak
                     continue;
                 }
 
-                string state = save.loop > 0 ? $"Cleared x{save.loop}  ·  next {world.Levels[save.nextLevel].Title}"
+                // D41.5b: a beaten boss is a trophy on the world's row.
+                string state = save.loop > 0 ? $"BOSS TROPHY x{save.loop}  ·  next {world.Levels[save.nextLevel].Title}"
                     : $"{world.Levels[save.nextLevel].Title} of {world.LevelCount}";
                 bool current = i == progression.WorldIndex;
                 worldRows[i].Show(title, state, current ? "HERE" : "GO", !current, current ? buttonOwned : buttonEnabled);
@@ -637,7 +640,12 @@ namespace Claybreak
 
         // ---------- result ----------
 
-        public void ShowResult(LevelOutcome outcome, string detail, bool nextIsBoss)
+        /// <summary>
+        /// The result card. D41.5a: after a win the chest strip takes the detail line's place (with the chest opening when
+        /// the win opened one) and, when no unlock is announced, the line under the coins says the next real novelty
+        /// (<paramref name="next"/>, see <see cref="NextNovelty"/>).
+        /// </summary>
+        public void ShowResult(LevelOutcome outcome, string detail, bool nextIsBoss, string next = null, ClaybreakCatalog catalog = null)
         {
             HideAll();
             result.SetActive(true);
@@ -649,10 +657,22 @@ namespace Claybreak
             }
 
             resultDetail.text = detail;
+            bool chest = outcome.Won && chestBadge != null;
+            resultDetail.gameObject.SetActive(!chest);
+            if (chest)
+            {
+                chestBadge.Show(outcome.Chest, ChestBadge.Line(outcome.Chest, catalog));
+            }
+            else if (chestBadge != null)
+            {
+                chestBadge.Hide();
+            }
+
             resultReward.text = "+" + UiIcons.Coins(outcome.Coins);
             string unlock = outcome.UnlockedUnit != null ? $"NEW ELITE: {outcome.UnlockedUnit.title}\nGrab its crates on the run."
                 : outcome.OpenedWorld != null ? $"NEW WORLD: {outcome.OpenedWorld.WorldName}"
                 : outcome.ClearedWorld ? "WORLD CLEARED\nThe towers come back tougher."
+                : outcome.Won && !string.IsNullOrEmpty(next) ? next
                 : string.Empty;
             resultUnlock.text = unlock;
             resultUnlock.gameObject.SetActive(unlock.Length > 0);

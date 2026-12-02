@@ -734,6 +734,7 @@ namespace Claybreak.Editor
             var blocks = new UnityEngine.Object[kinds * AssaultTower.BlocksPerBody];
             var muzzles = new UnityEngine.Object[kinds];
             var heights = new float[kinds];
+            var faces = new UnityEngine.Object[kinds];
             for (int k = 0; k < kinds; k++)
             {
                 TowerParts parts = TowerArt.Build(TowerArt.StyleFor((TowerKind)k), root.transform, palette);
@@ -744,6 +745,11 @@ namespace Claybreak.Editor
                 for (int b = 0; b < AssaultTower.BlocksPerBody; b++)
                 {
                     blocks[k * AssaultTower.BlocksPerBody + b] = parts.Tiers[b];
+                }
+
+                if (((TowerKind)k).ToString().EndsWith("Boss"))
+                {
+                    faces[k] = BossFaceArt(parts, palette);
                 }
 
                 parts.Body.gameObject.SetActive(k == (int)level.Tower);
@@ -761,6 +767,7 @@ namespace Claybreak.Editor
             SetArray(tower, "bodies", bodies);
             SetArray(tower, "floorBlocks", blocks);
             SetArray(tower, "muzzles", muzzles);
+            SetArray(tower, "faces", faces);
             var so = new SerializedObject(tower);
             SerializedProperty heightArray = so.FindProperty("barHeights");
             heightArray.arraySize = kinds;
@@ -774,6 +781,58 @@ namespace Claybreak.Editor
             SetRef(tower, "healthFill", fill);
             SetRef(tower, "healthLabel", label);
             return tower;
+        }
+
+        // D41.5b: the boss's comic face on the front of its bottom tier (the one that stands to the end): white eyes, dark
+        // pupils, angry brows and a smirk, in the tower's own materials; BossFace animates it. Sized to the tier.
+        private static BossFace BossFaceArt(TowerParts parts, ArtPalette palette)
+        {
+            Transform bottom = parts.Tiers[AssaultTower.BlocksPerBody - 1];
+            Renderer[] renderers = bottom.GetComponentsInChildren<Renderer>();
+            Bounds bounds = renderers[0].bounds;
+            foreach (Renderer each in renderers)
+            {
+                bounds.Encapsulate(each.bounds);
+            }
+
+            float s = Mathf.Min(bounds.size.x * 0.5f, bounds.size.y * 0.9f);
+            var root = new GameObject("BossFace", typeof(BossFace)).transform;
+            root.SetParent(parts.Body, false);
+            root.position = new Vector3(bounds.center.x, bounds.min.y + bounds.size.y * 0.58f, bounds.min.z - 0.06f * s);
+            root.rotation = Quaternion.identity;
+            float eye = s * 0.34f;
+            float gap = s * 0.3f;
+            // Flat discs (a cylinder is ~80 triangles against a sphere's 760: the boss bodies have a triangle budget), each in
+            // an upright holder so BossFace can squint it on its vertical axis.
+            Transform leftEye = Disc(root, "LeftEye", new Vector3(-gap, 0f, 0f), new Vector3(eye, eye * 1.1f, eye * 0.2f), palette.StoneLight);
+            Transform rightEye = Disc(root, "RightEye", new Vector3(gap, 0f, 0f), new Vector3(eye, eye * 1.1f, eye * 0.2f), palette.StoneLight);
+            Vector3 pupil = new Vector3(eye * 0.45f, eye * 0.5f, eye * 0.1f);
+            Transform leftPupil = Disc(root, "LeftPupil", new Vector3(-gap + eye * 0.08f, -eye * 0.08f, -eye * 0.12f), pupil, palette.Soot);
+            Transform rightPupil = Disc(root, "RightPupil", new Vector3(gap - eye * 0.08f, -eye * 0.08f, -eye * 0.12f), pupil, palette.Soot);
+            Vector3 brow = new Vector3(eye * 1.2f, eye * 0.22f, eye * 0.25f);
+            Transform leftBrow = Prim.Box(root, "LeftBrow", new Vector3(-gap, eye * 0.78f, -eye * 0.1f), brow, palette.Soot).transform;
+            Transform rightBrow = Prim.Box(root, "RightBrow", new Vector3(gap, eye * 0.78f, -eye * 0.1f), brow, palette.Soot).transform;
+            Transform mouth = Prim.Box(root, "Mouth", new Vector3(0f, -s * 0.42f, -eye * 0.1f), new Vector3(s * 0.5f, s * 0.08f, eye * 0.25f), palette.Soot).transform;
+            var face = root.GetComponent<BossFace>();
+            SetRef(face, "leftEye", leftEye);
+            SetRef(face, "rightEye", rightEye);
+            SetRef(face, "leftPupil", leftPupil);
+            SetRef(face, "rightPupil", rightPupil);
+            SetRef(face, "leftBrow", leftBrow);
+            SetRef(face, "rightBrow", rightBrow);
+            SetRef(face, "mouth", mouth);
+            return face;
+        }
+
+        // A flat round disc facing the camera (-z): an upright holder of the given size with a turned cylinder in it.
+        private static Transform Disc(Transform parent, string name, Vector3 position, Vector3 size, Material material)
+        {
+            var holder = new GameObject(name).transform;
+            holder.SetParent(parent, false);
+            holder.localPosition = position;
+            holder.localScale = size;
+            Prim.Cyl(holder, "Disc", Vector3.zero, new Vector3(1f, 0.5f, 1f), material, new Vector3(90f, 0f, 0f));
+            return holder;
         }
 
         private static CannonDefense CreateCannon(ArtPalette palette)
@@ -1143,6 +1202,7 @@ namespace Claybreak.Editor
             TMP_Text resultUnlock = Caption("Unlock", cardRect, new Vector2(0.5f, 1f), new Vector2(0f, -675f), new Vector2(820f, 140f), 44,
                 UiColors.Coral, true);
             resultUnlock.textWrappingMode = TextWrappingModes.Normal;
+            ChestBadge chestBadge = ChestStrip(cardRect, pill);
             (Button primary, TMP_Text primaryLabel) = PillButton("Primary", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 240f),
                 new Vector2(600f, 170f), UiColors.Primary, "NEXT", 84);
             (Button homeButton, TMP_Text _) = PillButton("Home", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 82f),
@@ -1220,6 +1280,7 @@ namespace Claybreak.Editor
             SetRef(screens, "resultDetail", resultDetail);
             SetRef(screens, "resultReward", resultReward);
             SetRef(screens, "resultUnlock", resultUnlock);
+            SetRef(screens, "chestBadge", chestBadge);
             SetRef(screens, "primaryButton", primary);
             SetRef(screens, "primaryLabel", primaryLabel);
             SetRef(screens, "homeButton", homeButton);
@@ -1474,6 +1535,57 @@ namespace Claybreak.Editor
 
         // RT-6t.17: a menu label, TextMeshPro with the static Baloo 2 atlas and the game's inline icons. On a colored face
         // or the veil: white (or tinted) with the ink outline; on a light card: ink, no outline. It shrinks to fit its box.
+        // D41.5a: the result card's chest strip in the detail line's place: a little chest of rounded blocks (body, band and a
+        // lid hinged at its back edge), the dots toward the next chest and one line.
+        private static ChestBadge ChestStrip(RectTransform card, Sprite pill)
+        {
+            var root = new GameObject("Chest", typeof(RectTransform), typeof(ChestBadge));
+            var rect = root.GetComponent<RectTransform>();
+            rect.SetParent(card, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(0f, -455f);
+            rect.sizeDelta = new Vector2(820f, 100f);
+
+            var chestObject = new GameObject("Box", typeof(RectTransform));
+            var chest = chestObject.GetComponent<RectTransform>();
+            chest.SetParent(rect, false);
+            chest.anchorMin = chest.anchorMax = new Vector2(0f, 0.5f);
+            chest.pivot = new Vector2(0.5f, 0.5f);
+            chest.anchoredPosition = new Vector2(70f, 0f);
+            chest.sizeDelta = new Vector2(96f, 90f);
+            var wood = new Color(0.82f, 0.5f, 0.25f);
+            var woodDark = new Color(0.66f, 0.36f, 0.17f);
+            Img("Body", chest, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, -14f), new Vector2(92f, 56f), wood);
+            Img("Band", chest, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(92f, 14f), UiColors.Gold);
+            Img("Lock", chest, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(18f, 22f), UiColors.Gold);
+            var hingeObject = new GameObject("Lid", typeof(RectTransform));
+            var hinge = hingeObject.GetComponent<RectTransform>();
+            hinge.SetParent(chest, false);
+            hinge.anchorMin = hinge.anchorMax = new Vector2(0.5f, 0.5f);
+            hinge.pivot = new Vector2(1f, 0f);
+            hinge.anchoredPosition = new Vector2(48f, 12f);
+            hinge.sizeDelta = new Vector2(96f, 30f);
+            Img("LidFace", hinge, pill, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(96f, 30f), woodDark);
+
+            var dots = new UnityEngine.Object[ChestRules.WinsPerChest];
+            for (int i = 0; i < dots.Length; i++)
+            {
+                dots[i] = Img("Dot" + (i + 1), rect, pill, new Vector2(0f, 0.5f), new Vector2(160f + i * 48f, 0f), new Vector2(36f, 36f),
+                    new Color(0.86f, 0.82f, 0.78f));
+            }
+
+            TMP_Text label = Caption("Line", rect, new Vector2(0f, 0.5f), new Vector2(560f, 0f), new Vector2(500f, 80f), 44, UiColors.Ink, true);
+            label.alignment = TextAlignmentOptions.Left;
+            var badge = root.GetComponent<ChestBadge>();
+            SetRef(badge, "chest", chest);
+            SetRef(badge, "lid", hinge);
+            SetArray(badge, "dots", dots);
+            SetRef(badge, "label", label);
+            root.SetActive(false);
+            return badge;
+        }
+
         private static TextMeshProUGUI Caption(string name, Transform parent, Vector2 anchor, Vector2 position, Vector2 size,
             float fontSize, Color color, bool onCard)
         {

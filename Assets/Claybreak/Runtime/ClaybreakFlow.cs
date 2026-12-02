@@ -120,6 +120,7 @@ namespace Claybreak
         private Progression progression;
         private LevelOutcome lastOutcome;
         private string lastDetail;
+        private string lastNext;
         private ClaybreakLevel activeLevel;
         private FlowState state = FlowState.Menu;
         private bool deviceGate;
@@ -1106,7 +1107,7 @@ namespace Claybreak
                         else
                         {
                             hud.Show(false);
-                            screens.ShowResult(lastOutcome, lastDetail, progression.CurrentLevel.IsBoss);
+                            screens.ShowResult(lastOutcome, lastDetail, progression.CurrentLevel.IsBoss, lastNext, progression.Catalog);
                             resultBonusTaken = false;
                             resultAdOffered = false;
                             RefreshResultAd();
@@ -1588,6 +1589,8 @@ namespace Claybreak
             hud.SetCoins(progression.Save.coins);
             lastOutcome = outcome;
             lastDetail = won ? armyLeft + " left standing" : "the tower holds";
+            // D41.5a: the next real novelty of the world, from the level the next PLAY starts.
+            lastNext = won ? NextNovelty.Describe(progression.World.Levels, progression.LevelIndex, progression.WorldProgress.loop) : null;
             Debug.Log($"[Claybreak] Result: {outcome.Stars} stars, +{outcome.Coins} coins (total {progression.Save.coins}), "
                 + $"next {progression.World.WorldId}/{progression.CurrentLevel.name}, loop {progression.WorldProgress.loop}, stars {progression.TotalStars}"
                 + (outcome.UnlockedUnit != null ? ", UNIT UNLOCKED " + outcome.UnlockedUnit.id : string.Empty)

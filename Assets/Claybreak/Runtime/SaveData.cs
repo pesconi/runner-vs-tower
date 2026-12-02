@@ -71,6 +71,11 @@ namespace Claybreak
         public int dailyLastDay;
         [Tooltip("Daily rewards claimed so far (picks the next amount of the cycle; never reset).")]
         public int dailyClaims;
+        // D41.5a (additive, so it stays version 7: a save without them reads 0, which opens the first chest at the next win).
+        [Tooltip("Wins counted toward the next chest since the last one opened (0..2).")]
+        public int chestWins;
+        [Tooltip("Chests opened so far (the first opens at the first win; every third gives a paint or hat).")]
+        public int chestsOpened;
 
         public SaveData Clone()
         {

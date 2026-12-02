@@ -3005,3 +3005,34 @@ runtime; gate 3x no OPPO em cada entrega.
 - **Validação (2026-12-01):** scene, style, validate, isolation, EditMode 827/827, PlayMode 33, APKs PASS (o primeiro APK
   do jogo falhou num `ld.lld duplicate symbol` do IL2CPP, passageiro; passou na nova rodada).
 
+## 2026-12-01 — D41.5a feita: baú + "o que vem aí" — técnicas decididas pelo maestro
+
+- **T-D41-11 — Regras do baú (`ChestRules`, puro):** o primeiro baú abre na primeira vitória do save; depois, a cada 3
+  vitórias (derrota não conta). Moedas = 3× a recompensa da fase (mínimo 60, de 10 em 10); a cada 3º baú, em vez de
+  moedas, a pintura ou o chapéu pago mais barato que o jogador ainda não tem (fica dele; veste na loja). Simplificação da
+  ficha ("de graça por uma fase" e "elite emprestada" ficaram de fora): presente permanente é mais simples, não mexe na
+  loja nem no provador e custa pouco na economia (o item mais barato é 150 moedas). Save continua v7 (campos aditivos
+  `chestWins`, `chestsOpened`, lidos como 0).
+- **T-D41-12 — "O que vem aí" (`NextNovelty`):** depois de uma vitória, a próxima novidade REAL do mundo lida das fases
+  (canhão, muro, primeiras armadilhas, torre nova ou o chefe), "NEXT: …" ou "IN N LEVELS: …"; num replay, só o chefe.
+  Aparece na linha de desbloqueio quando não há desbloqueio.
+- **T-D41-13 — Faixa do baú (`ChestBadge`):** no lugar da linha "N left standing" depois de uma vitória: baú de blocos
+  arredondados feito por código (corpo, cinta, tampa com dobradiça), 3 bolinhas e uma linha; ao abrir, a tampa vira e o
+  baú dá um pulo (0,5 s, tempo não escalado). Captura: `docs/art/d41/bau-resultado.png`.
+- **Validação (2026-12-01):** scene, validate, isolation, EditMode 836/836 (+ `ChestTests`), PlayMode 33, APKs PASS.
+
+## 2026-12-02 — D41.5b feita: chefe engraçado — técnicas decididas pelo maestro
+
+- **T-D41-14 — Rosto do chefe (`BossFace`):** olhos (discos brancos), pupilas, sobrancelhas e boca de primitivas nos
+  materiais da própria torre, na frente do andar de baixo (o último a cair) de cada chefe. Começa convencido
+  (sobrancelhas para baixo, sorriso de canto), aperta os olhos e abre a boca a cada golpe, fica preocupado conforme
+  perde vida (sobrancelhas sobem, pupilas encolhem, tremedeira no fim) e desmaia quando cai (pupilas girando). Olhos
+  em disco (~80 triângulos) e não em esfera (760): a primeira versão estourou o orçamento de 13.000 triângulos do chefe
+  do mundo 2. No mundo 1 o canhão do chefe fica no lugar do nariz.
+- **T-D41-15 — Queda cômica:** o chefe dá um pulinho de susto e tomba de lado enquanto afunda (`AssaultTower.BossHop`,
+  `BossKeel`); as torres comuns caem como antes.
+- **T-D41-16 — Troféu:** a linha do mundo na tela de mundos diz "BOSS TROPHY xN" depois de vencer o chefe (antes
+  "Cleared xN").
+- **R8:** vilão emburrado de desenho, sem bochecha rosada, sem olhos enormes, sem sorriso fofo. Captura:
+  `docs/art/d41/chefes-rosto.jpg`.
+

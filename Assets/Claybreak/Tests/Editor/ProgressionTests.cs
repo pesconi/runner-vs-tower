@@ -88,7 +88,9 @@ namespace Claybreak.Tests
             Assert.AreEqual(3, outcome.Stars);
             Assert.AreEqual(40 + 60 + 3 * 10, outcome.Coins);
             Assert.AreEqual(1, progression.LevelIndex);
-            Assert.AreEqual(outcome.Coins, progression.Save.coins);
+            // D41.5a: the first win also opens the first chest (coins on top of the level's).
+            Assert.IsTrue(outcome.Chest.Opened);
+            Assert.AreEqual(outcome.Coins + outcome.Chest.Coins, progression.Save.coins);
             Assert.AreEqual(3, progression.StarsAt(0));
             Assert.AreEqual(3, progression.TotalStars);
         }

@@ -287,6 +287,51 @@ Responda: A, B, C ou D, ou a letra + ajuste (por exemplo "B, troque FIREBOP por 
 "explica melhor".
 ```
 
+### Ficha D41.5c — Novidade a cada fase: quais novidades e quantas (sessão direção-de-arte, 2026-12-01; pendente; não bloqueia nada)
+
+```text
+DECISÃO D41.5c — Novidade a cada fase: quais novidades e quantas
+
+O que você está aprovando: o que cada uma das 40 fases traz de novo e quanta coisa nova
+(código) entra para isso. É a parte C da D41.5 (A, baú; B, chefe engraçado: feitas).
+
+Por que agora: você pediu A, depois B, depois C. A C é conteúdo para 40 fases, e "quais
+novidades" é escolha de produto.
+
+Contexto que você precisa saber (o que já existe, lido das fases):
+- 5 armadilhas (tronco, serra, martelo, buraco, rolo), 4 defesas (muro, canhão, varredor,
+  escudo), 2 a 3 torres por mundo e 1 chefe por mundo com regra própria.
+- Hoje só 15 das 40 fases têm algo novo de verdade (mundo 1: fases 1, 2, 3, 5 e o chefe;
+  mundo 2: 1, 2, 3 e o chefe; mundos 3 e 4: 1, 2 e o chefe). As fases 6 a 9 do mundo 1 e
+  3/4 a 9 dos outros só embaralham, com números maiores. As armadilhas estreiam espalhadas
+  (tronco e martelo no mundo 1, serra no 2, buraco no 3, rolo no 4).
+- O aviso "o que vem aí" (D41.5a) só anuncia novidade real, então ele fica mudo nessas fases.
+
+Opções:
+A) Só reorganizar o que existe — espalhar melhor as estreias (uma por vez, com faixa
+   "NOVO: O MARTELO!") para cobrir as fases vazias. Só há ~8 coisas novas para o mundo 1
+   inteiro, então nem o mundo 1 fecha "uma por fase". ~15–18 estreias em 40. Custo: 1 entrega
+   (dados + faixa). Risco: os mundos 2 a 4 continuam repetitivos.
+B) Reviravoltas engraçadas — 8 regras curtas novas, uma por fase a cada 2 fases nos mundos
+   2 a 4 (ex.: exército gigante e lento, exército miniatura e rápido, portões espelhados,
+   vento que empurra de faixa, chuva de moedas, torre que pula de lugar, "tudo ×2 por 5 s",
+   piso escorregadio). ~25 estreias em 40 fases. Custo: 3 entregas (cada regra é código e
+   teste). Risco: médio (equilíbrio da economia; desempenho no OPPO, que entra no gate).
+C) A + metade de B — estreias espalhadas (A) e 4 reviravoltas novas que tapam as fases
+   vazias; pelo menos uma estreia já no meio do mundo 1 (fases 6–9), porque quem larga cedo
+   nunca vê o mundo 2. ~22 estreias. Custo: 2 entregas. Risco: baixo/médio.
+D) Nada por enquanto — primeiro jogue A e B e diga se ainda sente falta.
+
+Recomendação: C — dá novidade em metade das fases pelo menor custo, ensina o mundo 1 com
+calma e deixa B crescer depois se as 4 primeiras reviravoltas agradarem.
+Segunda opinião (fable): concorda com ressalva — C é a certa; corrigiu os números desta ficha
+(15 fases com novidade, não 12; o mundo 1 mostra só 2 das 5 armadilhas) e pediu que uma
+reviravolta estreie no mundo 1, onde estão os jogadores que largam cedo. Já corrigido aqui.
+Se você não responder: nada muda; o maestro espera.
+
+Responda: A, B, C ou D (e, se quiser, quais reviravoltas da lista de B).
+```
+
 ### Ficha D41.5 — "Quero jogar mais uma": o que puxa para a próxima fase (sessão direção-de-arte, 2026-12-01; **decidido em 2026-12-01: A, depois B, depois C** — usuário: "Quero a Letra A depois B depois C")
 
 ```text

@@ -25,6 +25,8 @@ namespace Claybreak
         [SerializeField] private Transform healthBar;
         [SerializeField] private Transform healthFill;
         [SerializeField] private TextMesh healthLabel;
+        [Tooltip("D41.5b: the comic face of each boss body, in enum order (empty for the plain towers).")]
+        [SerializeField] private BossFace[] faces = new BossFace[0];
         [SerializeField, Min(0.1f)] private float fallSeconds = 1.4f;
         [SerializeField, Min(0f)] private float fallDepth = 12f;
         [SerializeField, Min(0f)] private float hitShake = 0.12f;
@@ -40,6 +42,7 @@ namespace Claybreak
         private float fallTime = -1f;
         private float shake;
         private Vector3[] bodyStarts;
+        private Quaternion[] bodyTurns;
         private Vector3 fillScale;
         private bool ready;
 
@@ -57,6 +60,15 @@ namespace Claybreak
 
         /// <summary>Raised for each block a falling floor drops, with where it stood (the field throws units off there).</summary>
         public event Action<Vector3> BlockDropped;
+
+        /// <summary>D41.5b: how high a falling boss hops before it keels over (meters).</summary>
+        public const float BossHop = 1.6f;
+
+        /// <summary>D41.5b: how far a falling boss keels over (degrees).</summary>
+        public const float BossKeel = 28f;
+
+        /// <summary>The comic face of the body shown (null for a plain tower).</summary>
+        public BossFace Face => faces != null && kind < faces.Length ? faces[kind] : null;
 
         /// <summary>Units thrown off per dropped block.</summary>
         public const int UnitsPerBlock = 6;
@@ -95,9 +107,11 @@ namespace Claybreak
             }
 
             bodyStarts = new Vector3[bodies.Length];
+            bodyTurns = new Quaternion[bodies.Length];
             for (int i = 0; i < bodies.Length; i++)
             {
                 bodyStarts[i] = bodies[i].localPosition;
+                bodyTurns[i] = bodies[i].localRotation;
             }
 
             fillScale = healthFill.localScale;
@@ -122,6 +136,7 @@ namespace Claybreak
             for (int i = 0; i < bodies.Length; i++)
             {
                 bodies[i].localPosition = bodyStarts[i];
+                bodies[i].localRotation = bodyTurns[i];
                 bodies[i].gameObject.SetActive(i == kind);
             }
 
@@ -131,6 +146,11 @@ namespace Claybreak
             }
 
             body = bodies[kind];
+            if (Face != null)
+            {
+                Face.ResetFace();
+            }
+
             healthBar.localPosition = new Vector3(healthBar.localPosition.x, barHeights[kind], healthBar.localPosition.z);
             healthLabel.transform.localPosition = new Vector3(healthLabel.transform.localPosition.x, barHeights[kind] + 1.2f,
                 healthLabel.transform.localPosition.z);
@@ -149,6 +169,13 @@ namespace Claybreak
 
             health = Mathf.Max(0, health - damage);
             shake = 1f;
+            BossFace face = Face;
+            if (face != null)
+            {
+                face.Hurt();
+                face.Scare(1f - (float)health / maximumHealth);
+            }
+
             ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerHit);
             Refresh();
             if (health == 0)
@@ -157,6 +184,11 @@ namespace Claybreak
                 healthBar.gameObject.SetActive(false);
                 healthLabel.gameObject.SetActive(false);
                 ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerFall);
+                if (face != null)
+                {
+                    face.Faint();
+                }
+
                 Destroyed?.Invoke();
                 return;
             }
@@ -199,7 +231,18 @@ namespace Claybreak
                 fallTime = Mathf.Min(fallTime + Time.deltaTime, fallSeconds);
                 float t = fallTime / fallSeconds;
                 float wobble = Mathf.Sin(t * 40f) * 0.3f * (1f - t);
-                body.localPosition = start + new Vector3(wobble, -fallDepth * t * t, 0f);
+                if (Face != null)
+                {
+                    // D41.5b: a boss falls like a cartoon: a startled hop, then it keels over sideways as it sinks.
+                    float hop = Mathf.Sin(Mathf.PI * Mathf.Clamp01(t * 3f)) * BossHop;
+                    float sink = Mathf.Clamp01((t - 0.3f) / 0.7f);
+                    body.localPosition = start + new Vector3(wobble, hop - fallDepth * sink * sink, 0f);
+                    body.localRotation = bodyTurns[kind] * Quaternion.Euler(0f, 0f, BossKeel * Mathf.SmoothStep(0f, 1f, sink));
+                }
+                else
+                {
+                    body.localPosition = start + new Vector3(wobble, -fallDepth * t * t, 0f);
+                }
                 if (fallTime >= fallSeconds)
                 {
                     body.gameObject.SetActive(false);
