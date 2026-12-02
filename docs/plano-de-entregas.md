@@ -1429,13 +1429,13 @@ e responde **"saiu do low cost?"**. Cada entrega que mexe no jogo passa o gate 3
 
 | Entrega | O que é | Onde | Exige o usuário |
 |---|---|---|---|
-| D45 | Qual Bibopzi novo (robô com partes, menos fofo, todas as idades): 3 conceitos em `docs/art/d45/` | docs | ficha D45 (**pendente**) |
+| D45 | Qual Bibopzi novo (robô com partes, menos fofo, todas as idades): 3 conceitos em `docs/art/d45/` | docs | ficha D45 — **decidida em 2026-12-02: B (robô atleta)** |
 | D42.1 | Fatia-alvo 1: kit de botões, painéis, faixa de título e barra de recursos por código (menu e resultado); pista e cenário da fase 1 com contorno, textura simples e sombra de contato. Não depende da D45 | jogo (o kit de UI sobe ao studiokit depois do aceite) | olhar no celular |
 | D42.2 | Fatia-alvo 2: o Bibopzi da D45 como figurinha (fotos do Blender, corrida em quadros, frente e costas) na corrida e no menu; 300 medidos no OPPO | jogo; desenho de figurinhas na multidão pode ser entrega K no studiokit | jogar + gate |
 | D42.3 | Fatia-alvo 3: Rei Sucata como alvo do assalto da fase 1 (D43 = A), montagem do robô gigante com golpe final (D43 = X) e abertura do resgate em 3 quadros + contador de resgatados (D44 = A); busca de semelhança (R2) antes | jogo | jogar: "saiu do low cost?" |
 | D42.4+ | Converter mundos, máquinas por mundo, chefes, loja e vitrine; meta de verdade (fábrica/hangar) em ficha própria | jogo + studiokit | só depois do aceite da fatia |
 
-- **Status:** D42, D43 e D44 decididas em 2026-12-02 (usuário); D45 pendente. Nenhum código do jogo mudou ainda.
+- **Status:** D42, D43, D44 e D45 (= B, robô atleta) decididas em 2026-12-02 (usuário). Fatia-alvo em andamento.
 
 ## Folga e riscos de prazo
 

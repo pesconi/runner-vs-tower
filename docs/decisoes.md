@@ -3240,3 +3240,16 @@ nenhum crédito gasto. Sem acesso direto a OpenAI, Runway e ElevenLabs.
 **Precisa do usuário:** rodar o pacote 01 (ou liberar a ferramenta de imagem do vidIQ para a sessão) e responder a D45;
 confirmar o plano do Runway e do ElevenLabs antes do pacote 02. A ficha D45 ganhou uma linha sobre isto; a recomendação
 (B) não mudou, por isso não houve nova segunda opinião.
+
+## 2026-12-02 — D45 — Qual Bibopzi novo — **B (robô atleta)** — usuário (resposta trazida pelo maestro)
+
+**Palavras do usuário:** "B, robô atleta".
+
+**Texto aprovado:** o Bibopzi deixa de ser "corpo único fofinho que quica" e passa a ser o robô do conceito B — cabeça e
+tronco separados, rosto numa placa clara com olhos e sobrancelhas que mudam de expressão, ombros, mãos e tênis, a mola
+da cabeça como assinatura. Antes de entrar no jogo passa pela busca de semelhança com personagens famosos e ganha
+silhueta de cabeça e cor de vitrine próprias; entra na fatia-alvo (fase 1 refeita no padrão novo), que o usuário vê no
+celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
+
+- Se a busca de semelhança achar parecença forte que só se resolve mudando o conceito, volta ficha ao usuário.
+- Público declarado continua "13 anos ou mais" (D25); "todas as idades" é aparência.
