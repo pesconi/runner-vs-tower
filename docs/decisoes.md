@@ -3349,3 +3349,13 @@ celular antes de o resto do jogo ser convertido. O nome Bibopzi continua.
 - **Efeito:** nenhum registo de marca, nenhum pedido do vale SME Fund 2026 (fecha em 04/12/2026) e nenhum domínio. A RT-9
   não traz a D33 de volta por precaução.
 - **Nome:** o usuário acha "Stampeep" fofinho e infantil para o Bibopzi robô (D45); a troca do nome fica em aberto.
+
+## 2026-12-02 — Textos da história aprovados; arte sem IA externa; troca rápida do nome (usuário)
+
+- **Palavras do usuário:** "Textos aprovados e vamos a troca rápida e vamos sem IA externa na arte".
+- **Textos:** "RESCUE THE CREW!", "SCRAP KING!" e "GET THEM BACK!" (D42.5) deixam de ser rascunho e ficam aprovados.
+- **IA externa na arte:** não usar. As chaves de API do youtubeGEN não são usadas na arte deste jogo; a arte segue no
+  pipeline próprio (Blender, figurinhas com linha de tinta, guia `docs/guia-de-estilo-estudio.md`). O uso de IA como base
+  (revogação da D37) fica sem efeito para a arte enquanto o usuário não disser o contrário.
+- **Nome:** troca rápida de "Stampeep" (fofinho e infantil para o Bibopzi robô). Sem estudo jurídico (D33 adiada): uma
+  sessão fable propõe nomes, confere conflito óbvio no Google Play e no .com, e o usuário escolhe numa ficha curta.
