@@ -23,21 +23,21 @@ MonoBehaviour:
     right:
       operation: 0
       value: 30
-  - z: 57
+  - z: 75
     left:
       operation: 2
       value: 3
     right:
       operation: 3
       value: 2
-  - z: 104
+  - z: 122
     left:
       operation: 1
       value: 50
     right:
       operation: 0
       value: 120
-  - z: 134
+  - z: 171
     left:
       operation: 1
       value: 10
@@ -45,35 +45,35 @@ MonoBehaviour:
       operation: 3
       value: 2
   crates:
-  - z: 42
+  - z: 38
     right: 0
     units: 4
-  - z: 68
+  - z: 86
     right: 1
     units: 3
-  - z: 119
+  - z: 133
     right: 0
     units: 4
-  - z: 145
+  - z: 186
     right: 1
     units: 3
   obstacles:
+  - kind: 0
+    z: 51
+    across: 0
+    period: 3.05
+    phase: 0.75
   - kind: 1
-    z: 80.5
+    z: 98.5
     across: 0
     period: 2.65
     phase: 0.75
   - kind: 3
-    z: 158.5
+    z: 146.5
     across: 0.4
     period: 0
     phase: 0.35
-  - kind: 0
-    z: 172.5
-    across: 0
-    period: 3.05
-    phase: 0.75
-  firingLineZ: 178.5
+  firingLineZ: 195
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -90,7 +90,7 @@ MonoBehaviour:
   recycleUnits: 0
   tower: 6
   towerDistance: 36
-  towerHealth: 700
+  towerHealth: 720
   floors: 4
   damagePerUnit: 1
   bossRule: 3

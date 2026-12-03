@@ -162,12 +162,13 @@ namespace Claybreak
             }
         }
 
-        /// <summary>Forgets which slots were hit (the device gate loops the same crowd through the same obstacles).</summary>
         /// <summary>
-        /// D40: true stops drawing the course (the end-of-level show looks back over it); <see cref="Configure"/> shows it again.
+        /// True stops drawing the course: from the assault on the run is over (and D40's end-of-level show looks back over
+        /// it); <see cref="Configure"/> shows it again.
         /// </summary>
         public bool Hidden { get; set; }
 
+        /// <summary>Forgets which slots were hit (the device gate loops the same crowd through the same obstacles).</summary>
         public void ClearMarks()
         {
             if (hitBy != null)

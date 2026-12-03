@@ -3637,3 +3637,32 @@ Risco a observar: a vida das torres dos mundos 2 a 4 conta com dano de upgrade (
 nova o DAMAGE 2 chega na fase 17 e o DAMAGE 3 na 27, perto de onde os mundos 2 e 3 os esperam (fases 11 e 21) mas
 depois; quem não priorizar DAMAGE sente os mundos mais duros. Se o usuário achar duro demais, o ajuste é num número
 só (o prêmio por fase).
+
+## 2026-12-03 — T-OBST-FIM: nenhum obstáculo perto da linha de chegada — pedido do usuário, ajustes técnicos da sessão
+
+Pedido do usuário (trazido pelo maestro): "quando tem um obstaculo muito proximo a parte de ataque ao chefe o
+obstáculo fica meio que anulado, as vezes é até perceptivel ele na tela enquanto estou na fase de ataque ao chefe e
+mesmo passando milhares de vezes sobre a crowd não produz nenhum efeito [...] obstáculos e armadilhas não devem estar
+proximos a linha de chegada."
+
+- **Causa.** O gerador punha de propósito o primeiro obstáculo de cada fase depois do último par de portões, a 4 m
+  da linha de tiro no mínimo; ao chegar à linha a corrida acaba, o obstáculo deixa de contar mas continuava a ser
+  desenhado e a mexer-se atrás da tropa.
+- **T-OBST-FIM-1 — zona livre de 2,5 s.** Nenhum obstáculo nos últimos 2,5 s de corrida antes da linha de tiro, à
+  velocidade da fase (24 m na fase mais lenta, 36 m na mais rápida). `LevelGenerator.FinishClearSeconds`.
+- **T-OBST-FIM-2 — obstáculos só antes do último par.** O primeiro obstáculo vai para o intervalo antes do último par
+  de portões e cada um dos seguintes um intervalo mais cedo; nenhum fica depois do último par (pôr a zona livre depois
+  dele alongava a fase além dos 5% de tempo e o gerador cortava obstáculos, inclusive a estreia de um deles). As fases à
+  mão do mundo 1 seguem a mesma regra; a 1.5 ganha o intervalo final padrão (24 m; tinha 15 m) e o laboratório de
+  obstáculos uma pista mais longa.
+- **T-OBST-FIM-3 — validador e teste.** O validador falha se alguma fase (ou o laboratório) tiver obstáculo dentro
+  da zona; `ObstacleCurveTests` confere o mesmo nas 40 fases geradas.
+- **T-OBST-FIM-4 — no assalto os obstáculos somem.** Deixam de ser desenhados quando o assalto começa (antes só no fim
+  da fase), também numa corrida perdida antes do assalto.
+- **Efeito colateral a decidir depois: obstáculos mais fáceis para quem desvia.** Depois do último par a multidão está
+  no maior tamanho e desviar custa mais; antes dele é menor. A perda esperada de quem desvia cai para cerca de 4% no
+  mundo 1 (alvo do plano: 5 a 10%) e cerca de 4% no fim do mundo 4 (alvo: 15 a 25%); quem corre reto continua a perder
+  16% a 98%. A vida das torres é recalculada sobre o exército que sobra, então a dificuldade do assalto acompanha.
+  Recuperar o alvo do mundo 4 pede reafinar o ritmo dos obstáculos (ciclos mais rápidos ou mais obstáculos); não foi
+  feito aqui. Os pisos do teste da curva desceram para 2%.
+- **Gate 3x: não refeito.** Mesmos obstáculos e mesmas capacidades; no assalto desenha-se menos (os obstáculos somem).

@@ -687,6 +687,18 @@ namespace Claybreak.Editor
                         + $"(minimum {ReactionWindow.MinimumGapSeconds} s): move it away from the start and the gates");
                 }
 
+                // 2026-12-03: nothing deadly in the run's last seconds (it would still be there, harmless, when the assault begins).
+                float clear = level.FiringLineZ - LevelGenerator.FinishClearance(level.RunSpeed);
+                foreach (ObstaclePlacement obstacle in level.Obstacles)
+                {
+                    ObstacleMotion.Reach(obstacle, out _, out float far);
+                    if (far > clear + 1e-3f)
+                    {
+                        failures.Add($"{level.name}: the {obstacle.kind} reaches {far:0.0} m, inside the last {LevelGenerator.FinishClearSeconds} s "
+                            + $"before the firing line ({level.FiringLineZ} m at {level.RunSpeed} m/s): nothing after {clear:0.0} m");
+                    }
+                }
+
                 Worst(result.SightSeconds, level.name, ref sight, ref worstSight);
                 Worst(result.GapSeconds, level.name, ref gap, ref worstGap);
                 Worst(result.ObstacleSightSeconds, level.name, ref obstacleSight, ref worstObstacleSight);

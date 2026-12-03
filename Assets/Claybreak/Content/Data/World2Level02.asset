@@ -18,36 +18,36 @@ MonoBehaviour:
   runGates:
   - z: 27
     left:
+      operation: 0
+      value: 20
+    right:
+      operation: 2
+      value: 2
+  - z: 57
+    left:
       operation: 2
       value: 2
     right:
       operation: 0
-      value: 20
-  - z: 57
-    left:
-      operation: 0
-      value: 15
-    right:
-      operation: 1
-      value: 15
-  - z: 87
+      value: 45
+  - z: 94
     left:
       operation: 2
-      value: 3
+      value: 2
     right:
       operation: 3
       value: 2
   crates:
   - z: 42
     right: 1
-    units: 4
+    units: 3
   obstacles:
   - kind: 1
-    z: 105.5
+    z: 75.5
     across: 0
     period: 4.1
     phase: 0.55
-  firingLineZ: 111
+  firingLineZ: 118
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -64,7 +64,7 @@ MonoBehaviour:
   recycleUnits: 0
   tower: 3
   towerDistance: 31.5
-  towerHealth: 200
+  towerHealth: 220
   floors: 1
   damagePerUnit: 1
   bossRule: 0
@@ -78,7 +78,7 @@ MonoBehaviour:
   blastRadius: 1.0500001
   maximumProjectiles: 4
   sweeperEnabled: 0
-  sweeperDistance: 15
+  sweeperDistance: 14
   sweeperPeriod: 3.3
   shieldEnabled: 0
   shieldLane: 2

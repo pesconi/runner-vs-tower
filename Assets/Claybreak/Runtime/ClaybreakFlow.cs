@@ -1522,7 +1522,7 @@ namespace Claybreak
                 case FlowState.Lost:
                     EndLevel(next == FlowState.Won);
                     face.Trigger(next == FlowState.Won ? FaceEvent.Victory : FaceEvent.Defeat);
-                    // D40: the end-of-level cameras look back over the run; its obstacles are behind the show now.
+                    // D40: the end-of-level cameras look back over the run; a run lost before the assault still shows its obstacles.
                     obstacles.Hidden = true;
                     if (next == FlowState.Won)
                     {
@@ -1758,6 +1758,8 @@ namespace Claybreak
             Debug.Log($"[Claybreak] Run reached the firing line in {levelTime:0.0} s: army {armyAtLine} ({Specials} specials), "
                 + $"leader x={center.x:0.00} z={center.z:0.0} (track top {track.bounds.max.y:0.00}).", this);
             crowd.Speed = 0f;
+            // The run is over: its obstacles can no longer touch the crowd, so none keeps moving behind the assault.
+            obstacles.Hidden = true;
             launchCredit = 0f;
             holdTime = 0f;
             GameAudio.Play(GameSound.Finish);

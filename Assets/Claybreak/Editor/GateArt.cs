@@ -19,7 +19,7 @@ namespace Claybreak.Editor
         public const string PostMaterialPath = ArtPalette.MaterialFolder + "/GatePostToon.mat";
 
         /// <summary>Post radius (the prototype's) and the label em height (world units). 1.25 since the run got 50% faster
-        /// (2026-12-03): the numbers read 49 m ahead, over 3 s at the fastest level (ReactionWindow), and "+130" still fits its panel.</summary>
+        /// (2026-12-03): the numbers read 49 m ahead, over 3 s at the fastest level (ReactionWindow), and "+130" stays about its panel's width.</summary>
         public const float PostRadius = 0.14f;
         public const float LabelEm = 1.25f;
 

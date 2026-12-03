@@ -23,14 +23,14 @@ MonoBehaviour:
     right:
       operation: 2
       value: 2
-  - z: 72
+  - z: 57
     left:
       operation: 0
       value: 60
     right:
       operation: 2
       value: 2
-  - z: 102
+  - z: 111
     left:
       operation: 0
       value: 25
@@ -38,24 +38,19 @@ MonoBehaviour:
       operation: 3
       value: 2
   crates:
-  - z: 38
+  - z: 42
     right: 0
     units: 3
-  - z: 87
+  - z: 68
     right: 1
     units: 4
   obstacles:
-  - kind: 0
-    z: 49.5
-    across: 0
-    period: 3.2
-    phase: 0.3
   - kind: 4
-    z: 134
+    z: 89
     across: 0.4
     period: 2.6000001
     phase: 0.3
-  firingLineZ: 139.5
+  firingLineZ: 135
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7

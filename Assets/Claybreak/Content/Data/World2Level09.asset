@@ -18,49 +18,49 @@ MonoBehaviour:
   runGates:
   - z: 27
     left:
-      operation: 0
-      value: 26
-    right:
       operation: 2
       value: 2
+    right:
+      operation: 0
+      value: 17
   - z: 57
     left:
-      operation: 1
-      value: 15
+      operation: 0
+      value: 30
     right:
       operation: 3
       value: 2
   - z: 87
     left:
+      operation: 1
+      value: 30
+    right:
       operation: 0
       value: 35
-    right:
-      operation: 1
-      value: 40
   - z: 132
     left:
+      operation: 1
+      value: 30
+    right:
       operation: 2
       value: 2
-    right:
-      operation: 0
-      value: 85
-  - z: 162
+  - z: 175
     left:
       operation: 0
-      value: 135
+      value: 70
     right:
-      operation: 3
-      value: 2
+      operation: 0
+      value: 37
   crates:
   - z: 42
-    right: 1
-    units: 4
-  - z: 72
     right: 0
     units: 3
-  - z: 98
+  - z: 72
     right: 1
     units: 4
+  - z: 98
+    right: 0
+    units: 3
   obstacles:
   - kind: 0
     z: 109.5
@@ -68,33 +68,33 @@ MonoBehaviour:
     period: 3.2
     phase: 0.45000002
   - kind: 1
-    z: 183.5
+    z: 153.5
     across: 0
     period: 2.8
     phase: 0.1
-  firingLineZ: 188.5
+  firingLineZ: 199
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
   maximumUnitsInFlight: 300
   assaultGateDistance: 9
   assaultGates:
-  - operation: 2
-    value: 3
-  - operation: 2
-    value: 2
   - operation: 3
     value: 2
+  - operation: 2
+    value: 2
+  - operation: 2
+    value: 3
   autoLaunch: 0
   recycleUnits: 0
   tower: 3
   towerDistance: 34.5
-  towerHealth: 610
+  towerHealth: 600
   floors: 3
   damagePerUnit: 1
   bossRule: 0
   wallEnabled: 1
-  wallLane: 0
+  wallLane: 2
   wallDistance: 22
   wallHealth: 110
   cannonEnabled: 1
@@ -103,10 +103,10 @@ MonoBehaviour:
   blastRadius: 1.25
   maximumProjectiles: 7
   sweeperEnabled: 1
-  sweeperDistance: 16
+  sweeperDistance: 15
   sweeperPeriod: 2.9
-  shieldEnabled: 0
-  shieldLane: 2
+  shieldEnabled: 1
+  shieldLane: 0
   shieldDistance: 30.5
   shieldHealth: 90
   shieldBlock: 0.6

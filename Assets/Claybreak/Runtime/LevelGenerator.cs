@@ -396,6 +396,15 @@ namespace Claybreak
         /// <summary>Time between two obstacles that follow each other (s): one is passed before the next must be read.</summary>
         public const float ObstacleSpacingSeconds = 0.8f;
 
+        /// <summary>
+        /// 2026-12-03 (user: "obstáculos e armadilhas não devem estar proximos a linha de chegada"): the run's last seconds
+        /// before the firing line hold no obstacle, so none is still on screen or half-crossed when the assault begins.
+        /// </summary>
+        public const float FinishClearSeconds = 2.5f;
+
+        /// <summary>The stretch before the firing line (m) that stays free of obstacles at <paramref name="runSpeed"/>.</summary>
+        public static float FinishClearance(float runSpeed) => FinishClearSeconds * runSpeed;
+
         /// <summary>A world's new obstacle kind runs this much slower the first time the player meets it.</summary>
         public const float IntroSlowdown = 1.3f;
 
@@ -532,15 +541,16 @@ namespace Claybreak
         }
 
         /// <summary>
-        /// Where a level's obstacles stand among its <paramref name="pairs"/> run gate pairs: the first, third... between the
-        /// last pair and the firing line; the second, fourth... in a gap earlier on the course.
+        /// Where a level's obstacles stand among its <paramref name="pairs"/> run gate pairs: the first in the gap before the
+        /// last pair, each next one a gap earlier (the first gap takes the rest). None follows the last pair: the stretch
+        /// from it to the firing line stays free (<see cref="FinishClearSeconds"/>).
         /// </summary>
         public static ObstacleBeat[] Beats(ObstaclePlacement[] obstacles, int pairs)
         {
             var beats = new ObstacleBeat[obstacles.Length];
             for (int k = 0; k < obstacles.Length; k++)
             {
-                int after = k % 2 == 0 ? pairs - 1 : Math.Max(0, pairs - 2 - (k + 1) / 2);
+                int after = Math.Max(0, pairs - 2 - k);
                 beats[k] = new ObstacleBeat(obstacles[k], after);
             }
 
@@ -550,7 +560,7 @@ namespace Claybreak
         /// <summary>
         /// RT-6t.19: puts the obstacles on the course and opens it just enough around them. Each group stands after its
         /// gate pair, <see cref="ObstacleGapSeconds"/> past it at the level's game pace, its members
-        /// <see cref="ObstacleSpacingSeconds"/> apart; the next pair (or the firing line, 4 m on) moves on only if the group
+        /// <see cref="ObstacleSpacingSeconds"/> apart; the next pair (or the firing line, <see cref="FinishClearSeconds"/> on) moves on only if the group
         /// needs the room, and everything after it moves with it. A crate in a group's gap sits halfway between the pair and
         /// the group. With no obstacles nothing moves.
         /// </summary>
@@ -617,7 +627,7 @@ namespace Claybreak
 
                 if (group)
                 {
-                    float need = lastFar + (k + 1 < pairs ? gap : ClaybreakLevel.ObstacleClearance + 0.5f);
+                    float need = lastFar + (k + 1 < pairs ? gap : FinishClearance(speed));
                     shift = Mathf.Max(shift, Mathf.Ceil((need - nextZ) * 2f) * 0.5f);
                 }
             }

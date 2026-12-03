@@ -37,7 +37,7 @@ MonoBehaviour:
     right:
       operation: 1
       value: 25
-  - z: 130
+  - z: 144
     left:
       operation: 1
       value: 25
@@ -51,7 +51,7 @@ MonoBehaviour:
   - z: 68
     right: 1
     units: 3
-  - z: 115
+  - z: 111
     right: 0
     units: 4
   obstacles:
@@ -61,11 +61,11 @@ MonoBehaviour:
     period: 2.8
     phase: 0.45000002
   - kind: 2
-    z: 152
+    z: 122
     across: -1
     period: 2.4
     phase: 0.15
-  firingLineZ: 157.5
+  firingLineZ: 168
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -82,14 +82,14 @@ MonoBehaviour:
   recycleUnits: 0
   tower: 5
   towerDistance: 33
-  towerHealth: 660
+  towerHealth: 680
   floors: 2
   damagePerUnit: 1
   bossRule: 0
   wallEnabled: 1
   wallLane: 0
   wallDistance: 24
-  wallHealth: 110
+  wallHealth: 120
   cannonEnabled: 1
   cannonInterval: 1.5500001
   projectileFlightTime: 0.8722222

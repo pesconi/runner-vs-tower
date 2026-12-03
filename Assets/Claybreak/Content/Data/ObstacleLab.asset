@@ -50,7 +50,7 @@ MonoBehaviour:
     across: -0.4
     period: 0
     phase: 0
-  firingLineZ: 186
+  firingLineZ: 216
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7

@@ -240,7 +240,7 @@ namespace Claybreak.Editor
                 new[] { Pair(27f, Mul(2), Add(8)), Pair(57f, Sub(10), Mul(3)), Pair(87f, Add(25), Div(2)), Pair(120f, Mul(2), Sub(20)) }, null,
                 Row(Div(2), Mul(3), Mul(2)), TowerKind.Forge, 300, 2, 32f, 20,
                 s => { Wall(s, false, 0, 22f, 60); Cannon(s, 2.3f, 0.9f, 1.1f, 4); Sweeper(s, 16f, 3.4f); }),
-                Beat(ObstacleKind.SwingingLog, 3, LevelGenerator.IntroSlowdown));
+                Beat(ObstacleKind.SwingingLog, 2, LevelGenerator.IntroSlowdown));
 
             // 4: first crates; the wall now sits on the left x3 lane.
             fixedLevels[3] = WithObstacles(Spec("LEVEL 4", 12, 5.5f, 150f,
@@ -253,7 +253,7 @@ namespace Claybreak.Editor
             // 5: forge with three floors, sweeper and a faster cannon. RT-6t.14: the fourth pair was "+30 | x2", and x2
             // promised 314 (crates taken) past the crowd limit; it is now a trap against "+130" (best path 284, not 298),
             // and the health follows the potential at the same share (440 -> 420).
-            fixedLevels[4] = WithObstacles(Spec("LEVEL 5", 14, 5.5f, 156f,
+            fixedLevels[4] = WithObstacles(Spec("LEVEL 5", 14, 5.5f, 165f,
                 new[]
                 {
                     Pair(27f, Mul(2), Add(10)), Pair(57f, Add(20), Sub(15)), Pair(87f, Div(2), Mul(3)),
@@ -262,7 +262,7 @@ namespace Claybreak.Editor
                 new[] { Crate(42f, false, 3), Crate(102f, true, 4) },
                 Row(Mul(2), Mul(3), Div(2)), TowerKind.Forge, 420, 3, 34f, 25,
                 s => { Wall(s, false, 1, 22f, 60); Cannon(s, 1.9f, 0.85f, 1.15f, 5); Sweeper(s, 17f, 3f); }),
-                Beat(ObstacleKind.Hammer, 4, LevelGenerator.IntroSlowdown, -1f));
+                Beat(ObstacleKind.Hammer, 3, LevelGenerator.IntroSlowdown, -1f));
 
             // 6: every defense at once before the new levels.
             fixedLevels[5] = WithObstacles(Spec("LEVEL 6", 15, 6f, 162f,
@@ -274,7 +274,7 @@ namespace Claybreak.Editor
                 new[] { Crate(42f, true, 4), Crate(72f, false, 3), Crate(105f, true, 4) },
                 Row(Mul(2), Div(2), Mul(3)), TowerKind.Keep, 470, 3, 34f, 30,
                 s => { Wall(s, true, 2, 24f, 90); Cannon(s, 1.8f, 0.85f, 1.2f, 5); Sweeper(s, 16f, 3f); }),
-                Beat(ObstacleKind.Hammer, 4, 1.15f, 1f), Beat(ObstacleKind.SwingingLog, 2, 1.1f, 0f, 0.5f));
+                Beat(ObstacleKind.Hammer, 3, 1.15f, 1f), Beat(ObstacleKind.SwingingLog, 2, 1.1f, 0f, 0.5f));
 
             // Boss (level 10): four floors; each fallen floor turns the gate row (GDD 4.4). RT-6t.14: the fourth pair was
             // "+30 | x2", and x2 promised 398 past the crowd limit; it is now "/2 | +75" (best path 266, was capped at
@@ -294,7 +294,7 @@ namespace Claybreak.Editor
                     Cannon(s, 1.6f, 0.85f, 1.2f, 6);
                     Sweeper(s, 17f, 2.8f);
                 }),
-                Beat(ObstacleKind.Hammer, 4, 1f, -1f), Beat(ObstacleKind.SwingingLog, 2, 1f, 0f, 0.4f));
+                Beat(ObstacleKind.Hammer, 3, 1f, -1f), Beat(ObstacleKind.SwingingLog, 2, 1f, 0f, 0.4f));
 
             return new WorldDefinition
             {
@@ -695,7 +695,7 @@ namespace Claybreak.Editor
         /// </summary>
         public static LevelSpec ObstacleLab()
         {
-            LevelSpec spec = Spec("OBSTACLE LAB", 150, RunPace.Of(6.5f), 186f,
+            LevelSpec spec = Spec("OBSTACLE LAB", 150, RunPace.Of(6.5f), 216f,
                 new[] { Pair(27f, Add(40), Add(60)) }, null,
                 Row(Mul(2), Div(2), Mul(2)), TowerKind.Keep, 150, 1, 30f, 0,
                 s => Cannon(s, 2.2f, 0.9f, 1.1f, 3));
