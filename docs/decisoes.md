@@ -3511,3 +3511,21 @@ o ritmo fica para o ajuste no celular.
   público-alvo continua sendo decisão do usuário.
 - **Opções recusadas:** A (grátis de domínio público), B (pacote pago), C (compositor), E (IA).
 - **Aceite:** escuta no celular antes de entrar no jogo.
+
+## 2026-12-03 — T-FOCO: as execuções em lote não tiram mais o foco da tela — técnica, decidida pela sessão (pedido do usuário, trazido pelo maestro)
+
+- **Pedido (usuário):** "a unity as vezes aparece tomando o foco da tela por menos de 1 segundo... em jogos competitivos é tenso".
+- **Causa medida:** um registo da janela em primeiro plano durante uma validação completa mostrou o jogo do usuário a
+  perder o foco exatamente a cada arranque da Unity em lote (5 de 5 passos seguidos), e o foco só voltava com um clique.
+  Não era processo filho (importador, licenças, bee, adb): é a própria Unity, que ao arrancar ativa uma janela sua
+  mesmo em `-batchmode -nographics`.
+- **Tentativas que não bastaram:** arrancar com a janela oculta (`SW_HIDE`), com ou sem consola própria: a Unity abre
+  uma consola e toma o foco por cerca de 1 s do mesmo jeito.
+- **Decisão:** a Unity em lote arranca numa área de trabalho do Windows só dela, que nunca é mostrada
+  (`Tools/run-hidden.ps1`, usado por `Tools/hidden.sh` em `Tools/rt4-check.sh` e `Tools/rt6t/shape-captures.sh`).
+  Janelas de outra área de trabalho não podem ser ativadas na do usuário; os processos que a Unity inicia herdam a
+  mesma área. Fora do Windows o programa arranca como sempre.
+- **Aceite:** com o registo ligado, nenhum arranque tira o foco; os passos com placa gráfica (capturas de estilo, sem
+  `-nographics`) seguem a funcionar e a validação continua a passar (números no plano de entregas).
+- **Limite conhecido:** vale para o que arranca pelos scripts; uma Unity aberta à mão pelo Hub continua a aparecer, como
+  é de esperar.

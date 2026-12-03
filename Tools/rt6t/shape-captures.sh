@@ -34,10 +34,13 @@ shot() { # file, width, height, query
   [ -s "$1" ] || { echo "FAIL reference render $1"; exit 1; }
 }
 
+# T-FOCO: Unity runs on a desktop of its own, so it never takes the keyboard focus from the user.
+source "$(dirname "$0")/../hidden.sh"
+
 for step in $STEPS; do
   case $step in
     unity)
-      "$UNITY" -batchmode -buildTarget Android -projectPath "$PROJECT" -logFile "$WIN_OUT/logs/unity-shapes.log" \
+      hidden "$UNITY" -batchmode -buildTarget Android -projectPath "$PROJECT" -logFile "$WIN_OUT/logs/unity-shapes.log" \
         -runTests -testPlatform PlayMode -testFilter Claybreak.Tests.UnitShapeCaptureTests \
         -testResults "$WIN_OUT/logs/unity-shapes.xml" -shapeCaptureDir "$WIN_OUT/unity" \
         && echo "PASS unity" || { echo "FAIL unity (see $OUT/logs/unity-shapes.log)"; exit 1; }

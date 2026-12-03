@@ -18,9 +18,12 @@ WIN_OUT=$(cd "$OUT" 2>/dev/null && pwd -W 2>/dev/null || echo "$OUT")
 mkdir -p "$OUT/logs" "$OUT/art"
 FAILED=0
 
+# T-FOCO: Unity runs on a desktop of its own, so a batch run never takes the keyboard focus from the user.
+source "$(dirname "$0")/hidden.sh"
+
 run() { # name, extra args...
   local name=$1; shift
-  "$UNITY" -batchmode -buildTarget Android -projectPath "$PROJECT" -logFile "$WIN_OUT/logs/$name.log" "$@"
+  hidden "$UNITY" -batchmode -buildTarget Android -projectPath "$PROJECT" -logFile "$WIN_OUT/logs/$name.log" "$@"
   local code=$?
   if [ $code -eq 0 ]; then echo "PASS $name"; else echo "FAIL $name (exit $code, see $OUT/logs/$name.log)"; FAILED=1; fi
 }
