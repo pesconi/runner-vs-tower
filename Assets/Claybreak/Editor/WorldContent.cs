@@ -747,7 +747,7 @@ namespace Claybreak.Editor
                 },
                 new UnitType
                 {
-                    id = "sprinter", title = "SPRINTER", description = "Light and fast: first to the tower.",
+                    id = "sprinter", title = "SPRINTER", description = "Light and fast: first to the machine.",
                     color = new Color(0.98f, 0.82f, 0.22f), scale = 0.9f, damage = 2, armor = 0, speed = 1.6f,
                     price = 600
                 },

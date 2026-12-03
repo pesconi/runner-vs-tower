@@ -165,7 +165,7 @@ namespace Claybreak.Tests
                     screens.SetResultAd("WATCH AD  x2 COINS");
                     break;
                 case "resultado-derrota":
-                    screens.ShowResult(new LevelOutcome(false, 0, 20, null, false, null), "the tower holds", false);
+                    screens.ShowResult(new LevelOutcome(false, 0, 20, null, false, null), "the machine holds", false);
                     break;
                 case "continuar":
                     screens.ShowContinue(40);

@@ -100,7 +100,7 @@ MonoBehaviour:
     unlockLevel: 2
   - id: sprinter
     title: SPRINTER
-    description: 'Light and fast: first to the tower.'
+    description: 'Light and fast: first to the machine.'
     color: {r: 0.98, g: 0.82, b: 0.22, a: 1}
     scale: 0.9
     damage: 2

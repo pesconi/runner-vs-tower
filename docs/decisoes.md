@@ -3721,3 +3721,25 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   "STORM THE MACHINES" (o texto do bloco já falava da máquina do King) e o nome no passo 4 do roteiro do console. O
   resto da ficha aprovada fica igual. O nome no ícone do celular continua "Gigabolt"; o app no Play Console foi criado
   antes, por isso o nome lá se troca em Presença na loja > Ficha principal.
+
+## 2026-12-03 — Teste do Gigabolt-12 no OPPO: o chefe espera o show do GIGA! e some o "FLOOR DOWN!" (usuário; técnica da sessão)
+
+- **Palavras do usuário:** "no primeiro level o boss sai voando antes da animação GIGA ser concluída" e "O Boss quando
+  vai perdendo vida aparece uma label escrito algo assim 'Floor Down', isso não faz sentido, acho que é resto de
+  sujeira das towers".
+- **T-GIGA-1 — o golpe espera o show inteiro.** Causa: com a vida em zero o chefe cambaleia e espera o golpe do
+  gigante, com uma paciência de 4 s (`AssaultTower.BlowPatience`) para o caso de não haver show. O show completo (a
+  primeira vez no aparelho) só dá o golpe aos 5,15 s (pose aos 4,4 s, mais a preparação e o salto), então a paciência
+  vencia antes e o chefe voava no meio da montagem. Agora o show avisa o chefe quando vai dar o golpe
+  (`AssaultTower.HoldForBlow`) e a paciência deixa de contar; se o show for desfeito antes do golpe
+  (`VictoryShowcase.Clear`), o chefe cai na hora, para nunca ficar preso. A paciência de 4 s continua para uma vitória
+  sem show. Teste novo: `TheMachineWaitsForTheGiantsBlowThroughTheWholeShow`.
+- **T-GIGA-2 — textos de torre trocados por textos do chefe robô** (inglês, vão ao usuário para aprovação):
+  "FLOOR DOWN!" → "CRACKED!"; "EACH FLOOR SHIFTS THE GATES / RAISES THE SHIELD / HEATS THE GUNS / TURNS A GATE" →
+  "EACH CRACK …"; os avisos "FLOOR DOWN! …" → "CRACKED! GATES SHIFTED", "CRACKED! THE SHIELD IS BACK", "CRACKED! THE GUNS
+  RUN HOT", "CRACKED! A GATE TURNED"; "A NEW TOWER" → "A NEW MACHINE"; "The towers come back tougher." → "The machines
+  come back tougher."; "more units at the tower?" → "more units at the machine?"; descrição do SPRINTER "first to the
+  tower." → "first to the machine.". O rótulo numérico de torre que ninguém usava (`NumberLabels.Tower`) saiu.
+- **Versão:** `AndroidBundleVersionCode` 2 (o AAB com código 1 já foi ao teste interno).
+- **Desempenho:** nada tocado (uma marca de espera e textos); gate 3x não repetido. O Mi 9T não estava ligado.
+- **Validação:** cena, validadores, isolamento, EditMode (860) e PlayMode (34) passam; APK `Gigabolt-13`.

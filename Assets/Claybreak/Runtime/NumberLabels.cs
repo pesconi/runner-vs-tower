@@ -2,7 +2,7 @@ namespace Claybreak
 {
     /// <summary>
     /// Cached decimal strings for the counters the HUD and world labels show many times per second
-    /// (army, tower and wall health), so a counter change never allocates. Filled once, on first use.
+    /// (army and wall health), so a counter change never allocates. Filled once, on first use.
     /// </summary>
     public static class NumberLabels
     {
@@ -10,7 +10,6 @@ namespace Claybreak
 
         private static string[] plain;
         private static string[] army;
-        private static string[] tower;
         private static string[] specials;
 
         public static string Plain(int value)
@@ -21,11 +20,6 @@ namespace Claybreak
         public static string Army(int value)
         {
             return Get(ref army, "ARMY ", value);
-        }
-
-        public static string Tower(int value)
-        {
-            return Get(ref tower, "TOWER ", value);
         }
 
         public static string Specials(int value)

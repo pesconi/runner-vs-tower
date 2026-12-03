@@ -1471,7 +1471,7 @@ namespace Claybreak
                     field.TurnBestGate();
                     break;
                 default:
-                    hud.Banner("FLOOR DOWN!");
+                    hud.Banner(BossRules.Cracked);
                     return;
             }
 

@@ -288,6 +288,11 @@ namespace Claybreak
             time = 0f;
             building = true;
             blow = tower != null && tower.AwaitingBlow;
+            if (blow)
+            {
+                tower.HoldForBlow();
+            }
+
             blowLanded = false;
             // D42.4, D49: the full show the first time and at a boss (the flow decides); after that its three beats.
             brief = inBeats;
@@ -329,6 +334,11 @@ namespace Claybreak
         /// <summary>Ends the show: no pieces, the leader back to the run.</summary>
         public void Clear()
         {
+            if (blow && !blowLanded)
+            {
+                tower.Knock(); // the show ended before its blow: the target does not stay standing
+            }
+
             building = false;
             blow = false;
             blowLanded = false;

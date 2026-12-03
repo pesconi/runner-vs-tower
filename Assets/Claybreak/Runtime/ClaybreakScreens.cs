@@ -677,7 +677,7 @@ namespace Claybreak
             resultReward.text = "+" + UiIcons.Coins(outcome.Coins);
             string unlock = outcome.UnlockedUnit != null ? $"NEW ELITE: {outcome.UnlockedUnit.title}\nGrab its crates on the run."
                 : outcome.OpenedWorld != null ? $"NEW WORLD: {outcome.OpenedWorld.WorldName}"
-                : outcome.ClearedWorld ? "WORLD CLEARED\nThe towers come back tougher."
+                : outcome.ClearedWorld ? "WORLD CLEARED\nThe machines come back tougher."
                 : outcome.Won && !string.IsNullOrEmpty(next) ? next
                 : string.Empty;
             resultUnlock.text = unlock;
@@ -706,7 +706,7 @@ namespace Claybreak
         {
             HideAll();
             continueOffer.SetActive(true);
-            continueText.text = $"Watch a short ad to send\n{units} more units at the tower?";
+            continueText.text = $"Watch a short ad to send\n{units} more units at the machine?";
             continueAdLabel.text = $"WATCH AD  +{units}";
         }
 

@@ -43,6 +43,7 @@ namespace Claybreak
         private int shownHealth = -1;
         private float fallTime = -1f;
         private float blowWait = -1f;
+        private bool blowHeld;
         private float shake;
         private Vector3[] bodyStarts;
         private Quaternion[] bodyTurns;
@@ -150,6 +151,7 @@ namespace Claybreak
             blocksStanding = BlocksPerBody;
             fallTime = -1f;
             blowWait = -1f;
+            blowHeld = false;
             shake = 0f;
             for (int i = 0; i < bodies.Length; i++)
             {
@@ -242,6 +244,16 @@ namespace Claybreak
             }
         }
 
+        /// <summary>
+        /// The victory show takes the final blow for itself (2026-12-03, user: on level 1 the boss flew off before the GIGA
+        /// show ended, the full show being longer than <see cref="BlowPatience"/>): the patience stops counting and the
+        /// show lands the blow, however long it plays.
+        /// </summary>
+        public void HoldForBlow()
+        {
+            blowHeld = AwaitingBlow;
+        }
+
         /// <summary>D42.3: the final blow lands on a body that was waiting for it (nothing happens otherwise).</summary>
         public void Knock()
         {
@@ -251,6 +263,7 @@ namespace Claybreak
             }
 
             blowWait = -1f;
+            blowHeld = false;
             fallTime = 0f;
             ClaybreakSfx.Play(ClaybreakSfx.Cue.TowerFall);
             if (King != null)
@@ -284,10 +297,13 @@ namespace Claybreak
             Vector3 start = bodyStarts[kind];
             if (blowWait >= 0f)
             {
-                blowWait += Time.deltaTime;
-                if (blowWait >= BlowPatience)
+                if (!blowHeld)
                 {
-                    Knock();
+                    blowWait += Time.deltaTime;
+                    if (blowWait >= BlowPatience)
+                    {
+                        Knock();
+                    }
                 }
 
                 return;

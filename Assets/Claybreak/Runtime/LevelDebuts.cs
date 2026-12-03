@@ -140,7 +140,7 @@ namespace Claybreak
                 return "THE SHIELD";
             }
 
-            return !at.IsBoss && !SeenBefore(worlds, world, level, l => l.Tower == at.Tower) ? "A NEW TOWER" : null;
+            return !at.IsBoss && !SeenBefore(worlds, world, level, l => l.Tower == at.Tower) ? "A NEW MACHINE" : null;
         }
 
         private static bool HasObstacle(ClaybreakLevel level, ObstacleKind kind)

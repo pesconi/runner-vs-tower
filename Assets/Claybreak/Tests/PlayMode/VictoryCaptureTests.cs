@@ -103,6 +103,29 @@ namespace Claybreak.Tests
         }
 
         [UnityEngine.TestTools.UnityTest]
+        public IEnumerator TheMachineWaitsForTheGiantsBlowThroughTheWholeShow()
+        {
+            ClaybreakFlow flow = null;
+            yield return Start(f => flow = f);
+            yield return WaitFor(() => flow.State == FlowState.Assault, 60f);
+            Assert.AreEqual(FlowState.Assault, flow.State, "the run never reached the firing line");
+            AssaultTower tower = flow.Tower;
+            tower.Hit(tower.MaximumHealth);
+            Assert.AreEqual(FlowState.Won, flow.State);
+            VictoryShowcase showcase = flow.Showcase;
+            Assert.IsTrue(showcase.Blow, "level 1's machine waits for the giant's blow");
+            Assert.IsFalse(showcase.Short, "a fresh save plays the full show");
+            Assert.Greater(VictoryBuild.ResultDelay(false), AssaultTower.BlowPatience, "the case: the full show outlasts the patience");
+
+            yield return WaitFor(() => showcase.Time >= VictoryBuild.ResultDelay(false), 15f);
+            Assert.IsTrue(showcase.Posed, "the giant posed");
+            Assert.IsTrue(tower.AwaitingBlow, "the machine flew off before the giant's show ended");
+            yield return WaitFor(() => showcase.BlowLanded, 5f);
+            Assert.IsTrue(showcase.BlowLanded, "the giant never landed its blow");
+            Assert.IsFalse(tower.AwaitingBlow, "the blow sends the machine off");
+        }
+
+        [UnityEngine.TestTools.UnityTest]
         public IEnumerator TheFirstLevelOpensOnTheDressedLeader()
         {
             string folder = Argument(FolderArgument);
