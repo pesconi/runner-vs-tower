@@ -397,13 +397,18 @@ namespace Claybreak
         public const float ObstacleSpacingSeconds = 0.8f;
 
         /// <summary>
-        /// 2026-12-03 (user: "obstáculos e armadilhas não devem estar proximos a linha de chegada"): the run's last seconds
-        /// before the firing line hold no obstacle, so none is still on screen or half-crossed when the assault begins.
+        /// 2026-12-03 (user: a swinging log by the firing line killed one unit, "logo que a crowd chegou ao obstaculo já tbm
+        /// chegou ao fim do trajeto"): the run ends when the crowd's leader reaches the firing line, so an obstacle counts
+        /// only if the whole crowd, at its cap, has crossed it by then. This is the time the crowd's last row still runs
+        /// after leaving an obstacle (s).
         /// </summary>
-        public const float FinishClearSeconds = 2.5f;
+        public const float FinishClearSeconds = 0.5f;
 
-        /// <summary>The stretch before the firing line (m) that stays free of obstacles at <paramref name="runSpeed"/>.</summary>
-        public static float FinishClearance(float runSpeed) => FinishClearSeconds * runSpeed;
+        /// <summary>
+        /// The stretch before the firing line (m) that holds no obstacle at <paramref name="runSpeed"/>: the length of the
+        /// crowd at its cap (<see cref="ObstacleLoss.CrowdLength"/>) and <see cref="FinishClearSeconds"/> for its last row.
+        /// </summary>
+        public static float FinishClearance(float runSpeed) => ObstacleLoss.CrowdLength(ArmyLimit.Units) + FinishClearSeconds * runSpeed;
 
         /// <summary>A world's new obstacle kind runs this much slower the first time the player meets it.</summary>
         public const float IntroSlowdown = 1.3f;
@@ -491,9 +496,10 @@ namespace Claybreak
 
         /// <summary>
         /// How far obstacles may move a level's time (run plus <see cref="SecondsAfterRun"/>) from what it was before them,
-        /// as a share (RT-6t.19 keeps it within 5%; a hair under, for the half-metre rounding of the course).
+        /// as a share: within 8%, a hair under for the half-metre rounding of the course (RT-6t.19 kept 5%; 2026-12-03, the
+        /// room for the whole crowd to cross the last obstacle takes about a second more).
         /// </summary>
-        public const float TimeTolerance = 0.048f;
+        public const float TimeTolerance = 0.078f;
 
         /// <summary>
         /// RT-6t.19: keeps a level's time while it gains obstacles. The course a level would run (its pairs on the usual steps)
@@ -541,16 +547,16 @@ namespace Claybreak
         }
 
         /// <summary>
-        /// Where a level's obstacles stand among its <paramref name="pairs"/> run gate pairs: the first in the gap before the
-        /// last pair, each next one a gap earlier (the first gap takes the rest). None follows the last pair: the stretch
-        /// from it to the firing line stays free (<see cref="FinishClearSeconds"/>).
+        /// Where a level's obstacles stand among its <paramref name="pairs"/> run gate pairs: the first, third... between the
+        /// last pair and the firing line (the crowd is at its biggest there; <see cref="FinishClearance"/> lets all of it
+        /// cross); the second, fourth... in a gap earlier on the course.
         /// </summary>
         public static ObstacleBeat[] Beats(ObstaclePlacement[] obstacles, int pairs)
         {
             var beats = new ObstacleBeat[obstacles.Length];
             for (int k = 0; k < obstacles.Length; k++)
             {
-                int after = Math.Max(0, pairs - 2 - k);
+                int after = k % 2 == 0 ? pairs - 1 : Math.Max(0, pairs - 2 - (k + 1) / 2);
                 beats[k] = new ObstacleBeat(obstacles[k], after);
             }
 
@@ -560,7 +566,7 @@ namespace Claybreak
         /// <summary>
         /// RT-6t.19: puts the obstacles on the course and opens it just enough around them. Each group stands after its
         /// gate pair, <see cref="ObstacleGapSeconds"/> past it at the level's game pace, its members
-        /// <see cref="ObstacleSpacingSeconds"/> apart; the next pair (or the firing line, <see cref="FinishClearSeconds"/> on) moves on only if the group
+        /// <see cref="ObstacleSpacingSeconds"/> apart; the next pair (or the firing line, <see cref="FinishClearance"/> on) moves on only if the group
         /// needs the room, and everything after it moves with it. A crate in a group's gap sits halfway between the pair and
         /// the group. With no obstacles nothing moves.
         /// </summary>

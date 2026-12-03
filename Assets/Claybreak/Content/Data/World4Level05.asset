@@ -23,78 +23,85 @@ MonoBehaviour:
     right:
       operation: 2
       value: 2
-  - z: 75
+  - z: 57
     left:
       operation: 2
       value: 2
     right:
       operation: 3
       value: 2
-  - z: 133
+  - z: 105
     left:
       operation: 2
       value: 2
     right:
       operation: 3
       value: 2
+  - z: 135
+    left:
+      operation: 3
+      value: 2
+    right:
+      operation: 1
+      value: 30
   crates:
-  - z: 38
+  - z: 42
     right: 0
     units: 3
-  - z: 86
+  - z: 68
     right: 1
-    units: 4
-  - z: 148
+    units: 3
+  - z: 120
     right: 0
     units: 4
   obstacles:
   - kind: 0
-    z: 51
+    z: 81
     across: 0
-    period: 3.05
+    period: 2.2
     phase: 0.3
   - kind: 4
-    z: 109
+    z: 169
     across: 0.4
-    period: 2.45
+    period: 1.8000001
     phase: 0.35
-  firingLineZ: 157
+  firingLineZ: 190
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
   maximumUnitsInFlight: 300
   assaultGateDistance: 9
   assaultGates:
-  - operation: 3
-    value: 2
-  - operation: 2
-    value: 2
   - operation: 2
     value: 3
+  - operation: 2
+    value: 2
+  - operation: 3
+    value: 2
   autoLaunch: 0
   recycleUnits: 0
   tower: 7
   towerDistance: 33
-  towerHealth: 640
+  towerHealth: 520
   floors: 2
   damagePerUnit: 1
   bossRule: 0
   wallEnabled: 0
   wallLane: 1
-  wallDistance: 24
-  wallHealth: 120
+  wallDistance: 22
+  wallHealth: 90
   cannonEnabled: 1
   cannonInterval: 1.45
   projectileFlightTime: 0.87777776
   blastRadius: 1.15
   maximumProjectiles: 7
   sweeperEnabled: 0
-  sweeperDistance: 15
+  sweeperDistance: 16
   sweeperPeriod: 2.6000001
   shieldEnabled: 1
-  shieldLane: 2
+  shieldLane: 0
   shieldDistance: 29
-  shieldHealth: 90
+  shieldHealth: 70
   shieldBlock: 0.55
   coinReward: 85
   twist: 4

@@ -18,88 +18,95 @@ MonoBehaviour:
   runGates:
   - z: 27
     left:
+      operation: 2
+      value: 2
+    right:
       operation: 0
+      value: 35
+  - z: 57
+    left:
+      operation: 1
       value: 20
-    right:
-      operation: 2
-      value: 2
-  - z: 87
-    left:
-      operation: 0
-      value: 60
-    right:
-      operation: 2
-      value: 2
-  - z: 135
-    left:
-      operation: 2
-      value: 2
     right:
       operation: 3
       value: 2
+  - z: 105
+    left:
+      operation: 0
+      value: 35
+    right:
+      operation: 3
+      value: 2
+  - z: 135
+    left:
+      operation: 3
+      value: 2
+    right:
+      operation: 2
+      value: 3
   crates:
-  - z: 38
+  - z: 42
+    right: 1
+    units: 4
+  - z: 68
     right: 0
     units: 4
-  - z: 98
+  - z: 120
     right: 1
-    units: 3
-  - z: 150
-    right: 0
     units: 3
   obstacles:
   - kind: 2
-    z: 51
+    z: 81
     across: -1
-    period: 2.2
+    period: 1.5500001
     phase: 0.65000004
-  - kind: 1
-    z: 63.5
-    across: 0
-    period: 2.6000001
-    phase: 0.8
   - kind: 0
-    z: 111
+    z: 159
     across: 0
-    period: 2.95
+    period: 2.15
     phase: 0.7
-  firingLineZ: 159
+  - kind: 1
+    z: 172
+    across: 0
+    period: 1.85
+    phase: 0.8
+  firingLineZ: 192.5
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
   maximumUnitsInFlight: 300
   assaultGateDistance: 9
   assaultGates:
-  - operation: 3
-    value: 2
   - operation: 2
     value: 2
   - operation: 2
     value: 3
+  - operation: 3
+    value: 2
   autoLaunch: 0
   recycleUnits: 0
   tower: 7
   towerDistance: 33
-  towerHealth: 700
+  towerHealth: 600
   floors: 2
   damagePerUnit: 1
   bossRule: 0
   wallEnabled: 1
-  wallLane: 2
-  wallDistance: 20
-  wallHealth: 130
+  wallLane: 1
+  wallDistance: 24
+  wallHealth: 110
   cannonEnabled: 1
   cannonInterval: 1.4
   projectileFlightTime: 0.8722222
   blastRadius: 1.15
   maximumProjectiles: 8
   sweeperEnabled: 1
-  sweeperDistance: 16
+  sweeperDistance: 15
   sweeperPeriod: 2.6000001
   shieldEnabled: 1
-  shieldLane: 0
+  shieldLane: 2
   shieldDistance: 29
-  shieldHealth: 100
+  shieldHealth: 80
   shieldBlock: 0.6
   coinReward: 90
   twist: 0

@@ -3638,31 +3638,39 @@ nova o DAMAGE 2 chega na fase 17 e o DAMAGE 3 na 27, perto de onde os mundos 2 e
 depois; quem não priorizar DAMAGE sente os mundos mais duros. Se o usuário achar duro demais, o ajuste é num número
 só (o prêmio por fase).
 
-## 2026-12-03 — T-OBST-FIM: nenhum obstáculo perto da linha de chegada — pedido do usuário, ajustes técnicos da sessão
+## 2026-12-03 — T-OBST-FIM: a tropa inteira atravessa o último obstáculo — decisão do usuário, ajustes técnicos da sessão
 
 Pedido do usuário (trazido pelo maestro): "quando tem um obstaculo muito proximo a parte de ataque ao chefe o
-obstáculo fica meio que anulado, as vezes é até perceptivel ele na tela enquanto estou na fase de ataque ao chefe e
-mesmo passando milhares de vezes sobre a crowd não produz nenhum efeito [...] obstáculos e armadilhas não devem estar
-proximos a linha de chegada."
+obstáculo fica meio que anulado [...] obstáculos e armadilhas não devem estar proximos a linha de chegada."
 
-- **Causa.** O gerador punha de propósito o primeiro obstáculo de cada fase depois do último par de portões, a 4 m
-  da linha de tiro no mínimo; ao chegar à linha a corrida acaba, o obstáculo deixa de contar mas continuava a ser
-  desenhado e a mexer-se atrás da tropa.
-- **T-OBST-FIM-1 — zona livre de 2,5 s.** Nenhum obstáculo nos últimos 2,5 s de corrida antes da linha de tiro, à
-  velocidade da fase (24 m na fase mais lenta, 36 m na mais rápida). `LevelGenerator.FinishClearSeconds`.
-- **T-OBST-FIM-2 — obstáculos só antes do último par.** O primeiro obstáculo vai para o intervalo antes do último par
-  de portões e cada um dos seguintes um intervalo mais cedo; nenhum fica depois do último par (pôr a zona livre depois
-  dele alongava a fase além dos 5% de tempo e o gerador cortava obstáculos, inclusive a estreia de um deles). As fases à
-  mão do mundo 1 seguem a mesma regra; a 1.5 ganha o intervalo final padrão (24 m; tinha 15 m) e o laboratório de
-  obstáculos uma pista mais longa.
-- **T-OBST-FIM-3 — validador e teste.** O validador falha se alguma fase (ou o laboratório) tiver obstáculo dentro
-  da zona; `ObstacleCurveTests` confere o mesmo nas 40 fases geradas.
-- **T-OBST-FIM-4 — no assalto os obstáculos somem.** Deixam de ser desenhados quando o assalto começa (antes só no fim
+Primeira resposta da sessão (APK 9, commit `0d7ffb5`): todos os obstáculos antes do último par de portões. Deixava o
+jogo mais fácil (quem desvia perdia cerca de 4% no fim do mundo 4). **Corrigida pelo usuário no mesmo dia:** "Eu acho
+que temos um jogo com poucas fases, bem estilizado, então não tem por que deixarmos ainda mais fácil, o obstáculo deve
+ficar longe da linha de chegada de forma qual seja possivel passar a crowd inteira por ele, o que acontecia antes é
+que tinhamos um pendulo com um tronco de madeira que matou apenas 1 da crowd pq logo que a crowd chegou ao obstaculo
+já tbm chegou ao fim do trajeto, anulando o dano do obstaculo. Minha intenção é dificultar, corrija esse erro de
+alinhamento, mantenha a dificuldade e ajuste o obstaculo."
+
+- **Causa do defeito.** A corrida acaba quando o líder (a frente da tropa) chega à linha de tiro, e o obstáculo
+  final ficava a 4 m dela; a tropa de 300 tem cerca de 13 m de comprimento, então só as primeiras fileiras o
+  atravessavam. A perda esperada do relatório supunha a travessia inteira e nunca acontecia de verdade nesse obstáculo.
+- **T-OBST-FIM-1 — o obstáculo volta para depois do último par**, onde a tropa está maior e desviar custa mais.
+- **T-OBST-FIM-2 — distância até a linha: tropa inteira + 0,5 s.** Entre o fim do obstáculo e a linha de tiro cabe a
+  tropa no tamanho máximo (300 unidades: 13,2 m, pela formação real; `ObstacleLoss.CrowdLength`) e mais 0,5 s de
+  corrida para a última fileira (`LevelGenerator.FinishClearance`: 18 m na fase mais lenta, 20,5 m na mais rápida;
+  eram 4 m). O gerador alonga o trecho final; fases à mão e laboratório seguem a mesma regra.
+- **T-OBST-FIM-3 — tempo de fase: até 8% a mais (era 5%).** O trecho final mais longo custa cerca de 1 s por fase;
+  com o limite de 5% o gerador cortava o terceiro obstáculo do fim do mundo 4.
+- **T-OBST-FIM-4 — dificuldade de volta ao que era antes da velocidade nova.** A corrida 50% mais rápida (APK 8)
+  tinha deixado os obstáculos mais fáceis sem ninguém pedir: a tropa atravessa a zona de perigo em dois terços do
+  tempo e os ciclos continuavam iguais em segundos. Perda de quem desvia, mundo 1 (fases 3 a 10) / fim do mundo 4
+  (três últimas fases): antes da velocidade nova 8,0% / 18%; APK 8 4,75% / 13%; APK 9 cerca de 4% / 4%. Os ciclos
+  ficam cerca de 28% mais curtos (tronco 3,2 para 2,3 s; serra 2,8 para 2,0 s; martelo 2,4 para 1,7 s; rolo 2,6 para
+  1,9 s; os fatores de cada fase e mundo não mudam) e a perda volta a **7,75% no mundo 1 e 17,5% no fim do mundo 4**,
+  dentro dos alvos do plano (5 a 10% e 15 a 25%).
+- **T-OBST-FIM-5 — validador.** Falha se a tropa inteira não couber entre um obstáculo e a linha de tiro, e falha se
+  a perda de quem desvia sair dos alvos (5 a 10% no mundo 1, 15 a 25% no fim do último mundo, sem folga; antes o teste
+  aceitava 4 a 11% e 13 a 27%); o teste `ObstacleCurveTests` usa os mesmos números.
+- **T-OBST-FIM-6 — no assalto os obstáculos somem.** Deixam de ser desenhados quando o assalto começa (antes só no fim
   da fase), também numa corrida perdida antes do assalto.
-- **Efeito colateral a decidir depois: obstáculos mais fáceis para quem desvia.** Depois do último par a multidão está
-  no maior tamanho e desviar custa mais; antes dele é menor. A perda esperada de quem desvia cai para cerca de 4% no
-  mundo 1 (alvo do plano: 5 a 10%) e cerca de 4% no fim do mundo 4 (alvo: 15 a 25%); quem corre reto continua a perder
-  16% a 98%. A vida das torres é recalculada sobre o exército que sobra, então a dificuldade do assalto acompanha.
-  Recuperar o alvo do mundo 4 pede reafinar o ritmo dos obstáculos (ciclos mais rápidos ou mais obstáculos); não foi
-  feito aqui. Os pisos do teste da curva desceram para 2%.
-- **Gate 3x: não refeito.** Mesmos obstáculos e mesmas capacidades; no assalto desenha-se menos (os obstáculos somem).
+- **Gate 3x: não refeito.** Mesmos obstáculos e mesmas capacidades do APK 8 medido; no assalto desenha-se menos.

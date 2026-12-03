@@ -367,6 +367,7 @@ namespace Claybreak.Editor
             }
 
             CheckReactionWindow(catalog, failures);
+            CheckObstacleCurve(failures);
 
             if (!ClaybreakSfx.Covers(theme.Audio, out string missingCue))
             {
@@ -637,6 +638,31 @@ namespace Claybreak.Editor
             }
         }
 
+        // 2026-12-03 (user: "mantenha a dificuldade"): the obstacles cost a player who dodges what the plan asks, at the start
+        // and at the end of the game; a change of the course that makes them easier (or cruel) fails here.
+        private static void CheckObstacleCurve(List<string> failures)
+        {
+            WorldDefinition[] worlds = WorldContent.Worlds;
+            WorldDefinition first = worlds[0], last = worlds[worlds.Length - 1];
+            float start = EconomyReport.AverageLoss(first, 2, WorldContent.Specs(first).Length - 1);
+            int count = WorldContent.Specs(last).Length;
+            float end = EconomyReport.AverageLoss(last, count - 3, count - 1);
+            if (start < EconomyReport.FirstWorldLossLow || start > EconomyReport.FirstWorldLossHigh)
+            {
+                failures.Add($"obstacles: {first.Id} costs a dodging player {start * 100f:0.0}% of the army on average (levels 3 on), "
+                    + $"outside {EconomyReport.FirstWorldLossLow * 100f:0}-{EconomyReport.FirstWorldLossHigh * 100f:0}%");
+            }
+
+            if (end < EconomyReport.LastWorldEndLossLow || end > EconomyReport.LastWorldEndLossHigh)
+            {
+                failures.Add($"obstacles: the last three levels of {last.Id} cost a dodging player {end * 100f:0.0}% of the army on average, "
+                    + $"outside {EconomyReport.LastWorldEndLossLow * 100f:0}-{EconomyReport.LastWorldEndLossHigh * 100f:0}%");
+            }
+
+            Debug.Log($"[ClaybreakValidation] Obstacle curve: a dodging player loses {start * 100f:0.0}% in {first.Id} (levels 3 on) and "
+                + $"{end * 100f:0.0}% at the end of {last.Id}.");
+        }
+
         // RT-6t.15: every level, at the speed it really runs, leaves time to read each gate number and to steer between
         // pairs (ReactionWindow, from the run camera profile the scene uses). The worst level is logged.
         private static void CheckReactionWindow(ClaybreakCatalog catalog, List<string> failures)
@@ -687,15 +713,17 @@ namespace Claybreak.Editor
                         + $"(minimum {ReactionWindow.MinimumGapSeconds} s): move it away from the start and the gates");
                 }
 
-                // 2026-12-03: nothing deadly in the run's last seconds (it would still be there, harmless, when the assault begins).
+                // 2026-12-03: the whole crowd crosses every obstacle before its leader reaches the firing line (an obstacle
+                // closer than the crowd is long kills only its front rows).
                 float clear = level.FiringLineZ - LevelGenerator.FinishClearance(level.RunSpeed);
                 foreach (ObstaclePlacement obstacle in level.Obstacles)
                 {
                     ObstacleMotion.Reach(obstacle, out _, out float far);
                     if (far > clear + 1e-3f)
                     {
-                        failures.Add($"{level.name}: the {obstacle.kind} reaches {far:0.0} m, inside the last {LevelGenerator.FinishClearSeconds} s "
-                            + $"before the firing line ({level.FiringLineZ} m at {level.RunSpeed} m/s): nothing after {clear:0.0} m");
+                        failures.Add($"{level.name}: the {obstacle.kind} reaches {far:0.0} m and the firing line is at {level.FiringLineZ} m: the crowd "
+                            + $"at its cap is {ObstacleLoss.CrowdLength(ArmyLimit.Units):0.0} m long and its last row needs "
+                            + $"{LevelGenerator.FinishClearSeconds} s more at {level.RunSpeed} m/s, so nothing after {clear:0.0} m");
                     }
                 }
 

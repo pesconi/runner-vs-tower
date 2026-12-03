@@ -23,90 +23,97 @@ MonoBehaviour:
     right:
       operation: 0
       value: 30
-  - z: 76
+  - z: 57
     left:
       operation: 0
       value: 5
     right:
       operation: 2
       value: 2
-  - z: 123
+  - z: 87
     left:
       operation: 1
       value: 30
     right:
       operation: 3
       value: 2
-  - z: 171
+  - z: 134
     left:
       operation: 1
       value: 45
     right:
       operation: 2
       value: 3
+  - z: 164
+    left:
+      operation: 0
+      value: 9
+    right:
+      operation: 0
+      value: 5
   crates:
-  - z: 38
-    right: 1
-    units: 4
-  - z: 87
+  - z: 42
     right: 0
     units: 3
-  - z: 134
+  - z: 72
     right: 1
     units: 3
+  - z: 98
+    right: 0
+    units: 4
   obstacles:
+  - kind: 1
+    z: 110.5
+    across: 0
+    period: 1.8000001
+    phase: 0.5
+  - kind: 2
+    z: 188
+    across: 1
+    period: 1.5500001
+    phase: 1
   - kind: 3
-    z: 51.5
+    z: 201.5
     across: -0.1
     period: 0
     phase: 0.35
-  - kind: 1
-    z: 99.5
-    across: 0
-    period: 2.5
-    phase: 0.5
-  - kind: 2
-    z: 147
-    across: 1
-    period: 2.15
-    phase: 1
-  firingLineZ: 195
+  firingLineZ: 223.5
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
   maximumUnitsInFlight: 300
   assaultGateDistance: 9
   assaultGates:
+  - operation: 3
+    value: 2
   - operation: 2
     value: 2
   - operation: 2
     value: 3
-  - operation: 3
-    value: 2
   autoLaunch: 0
   recycleUnits: 0
   tower: 7
   towerDistance: 34.5
-  towerHealth: 800
+  towerHealth: 680
   floors: 3
   damagePerUnit: 1
   bossRule: 0
-  wallEnabled: 0
-  wallLane: 0
-  wallDistance: 20
-  wallHealth: 140
+  wallEnabled: 1
+  wallLane: 2
+  wallDistance: 24
+  wallHealth: 120
   cannonEnabled: 1
   cannonInterval: 1.35
   projectileFlightTime: 0.8666666
   blastRadius: 1.2
   maximumProjectiles: 8
   sweeperEnabled: 0
-  sweeperDistance: 14
+  sweeperDistance: 16
   sweeperPeriod: 2.5
   shieldEnabled: 1
   shieldLane: 0
   shieldDistance: 30.5
-  shieldHealth: 110
+  shieldHealth: 100
   shieldBlock: 0.6
   coinReward: 90
   twist: 1

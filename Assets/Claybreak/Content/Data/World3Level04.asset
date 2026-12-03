@@ -18,15 +18,15 @@ MonoBehaviour:
   runGates:
   - z: 27
     left:
+      operation: 0
+      value: 28
+    right:
       operation: 2
       value: 2
-    right:
-      operation: 0
-      value: 25
   - z: 57
     left:
-      operation: 0
-      value: 5
+      operation: 2
+      value: 3
     right:
       operation: 0
       value: 5
@@ -37,27 +37,27 @@ MonoBehaviour:
     right:
       operation: 0
       value: 20
-  - z: 132
+  - z: 117
     left:
       operation: 0
       value: 5
     right:
-      operation: 2
-      value: 3
+      operation: 0
+      value: 5
   crates:
   - z: 42
-    right: 1
-    units: 4
-  - z: 72
     right: 0
     units: 4
+  - z: 72
+    right: 1
+    units: 3
   obstacles:
   - kind: 3
-    z: 109.5
+    z: 139.5
     across: -0.2
     period: 0
     phase: 0.05
-  firingLineZ: 156
+  firingLineZ: 161
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -65,33 +65,33 @@ MonoBehaviour:
   assaultGateDistance: 9
   assaultGates:
   - operation: 2
+    value: 3
+  - operation: 2
     value: 2
   - operation: 3
     value: 2
-  - operation: 2
-    value: 3
   autoLaunch: 0
   recycleUnits: 0
   tower: 3
   towerDistance: 33
-  towerHealth: 390
+  towerHealth: 350
   floors: 2
   damagePerUnit: 1
   bossRule: 0
-  wallEnabled: 0
-  wallLane: 2
-  wallDistance: 24
-  wallHealth: 70
+  wallEnabled: 1
+  wallLane: 0
+  wallDistance: 20
+  wallHealth: 60
   cannonEnabled: 1
   cannonInterval: 1.7
   projectileFlightTime: 0.8833333
   blastRadius: 1.1
   maximumProjectiles: 6
-  sweeperEnabled: 0
-  sweeperDistance: 16
+  sweeperEnabled: 1
+  sweeperDistance: 15
   sweeperPeriod: 2.9
-  shieldEnabled: 1
-  shieldLane: 0
+  shieldEnabled: 0
+  shieldLane: 2
   shieldDistance: 29
   shieldHealth: 50
   shieldBlock: 0.5

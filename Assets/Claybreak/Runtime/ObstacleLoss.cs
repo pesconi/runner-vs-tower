@@ -90,6 +90,19 @@ namespace Claybreak
             return estimate;
         }
 
+        /// <summary>From the leader to the first row and the last row's own depth (m), rounded up: the leader's clearance and step.</summary>
+        public const float LeaderLead = 1.5f;
+
+        /// <summary>
+        /// Length of a crowd of <paramref name="army"/> units along the track (m), from its leader (the point that reaches the
+        /// firing line) to its last row: only past that much track has the whole crowd crossed an obstacle.
+        /// </summary>
+        public static float CrowdLength(int army)
+        {
+            SwarmFormationSettings formation = SwarmFormationSettings.Default;
+            return 2f * formation.DepthStretch * SunflowerFormation.Radius(army, formation.Spacing) + LeaderLead;
+        }
+
         /// <summary>Units of <paramref name="army"/> left after an obstacle kills <paramref name="share"/> of them.</summary>
         public static int Survivors(int army, float share)
         {

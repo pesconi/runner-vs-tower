@@ -432,6 +432,27 @@ namespace Claybreak.Editor
             return string.Join(" ", parts);
         }
 
+        /// <summary>
+        /// The plan's targets [P] for the army a player who dodges loses to the obstacles: 5-10% in world 1 (levels 3 to 10 on
+        /// average) and 15-25% at the end of the last world (its last three levels on average). 2026-12-03 (user: "mantenha a
+        /// dificuldade"): the targets themselves, with no room below or above.
+        /// </summary>
+        public const float FirstWorldLossLow = 0.05f, FirstWorldLossHigh = 0.10f;
+        public const float LastWorldEndLossLow = 0.15f, LastWorldEndLossHigh = 0.25f;
+
+        /// <summary>The dodging player's loss on levels <paramref name="from"/> to <paramref name="to"/> (0-based) of <paramref name="world"/>, on average.</summary>
+        public static float AverageLoss(WorldDefinition world, int from, int to)
+        {
+            LevelSpec[] specs = WorldContent.Specs(world);
+            float sum = 0f;
+            for (int i = from; i <= to; i++)
+            {
+                sum += ExpectedLoss(specs[i], specs[i].runSpeed, true);
+            }
+
+            return sum / (to - from + 1);
+        }
+
         /// <summary>RT-6t.19: share of the best-path army the obstacles kill, for the player who dodges and the one who does not.</summary>
         public static float ExpectedLoss(LevelSpec spec, float runSpeed, bool dodging)
         {

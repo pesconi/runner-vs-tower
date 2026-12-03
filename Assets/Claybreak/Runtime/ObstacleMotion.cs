@@ -75,15 +75,19 @@ namespace Claybreak
             public bool Deadly;
         }
 
-        /// <summary>The kind's cycle when a level leaves it at 0 (seconds).</summary>
+        /// <summary>
+        /// The kind's cycle when a level leaves it at 0 (seconds). 2026-12-03: about 28% shorter than RT-6t.18's (3.2, 2.8,
+        /// 2.4, 2.6): the run got 50% faster, the crowd crossed each obstacle in two thirds of the time and a player who
+        /// dodges lost less; at these cycles the losses are back where they were (the validator's obstacle curve).
+        /// </summary>
         public static float DefaultPeriod(ObstacleKind kind)
         {
             switch (kind)
             {
-                case ObstacleKind.SwingingLog: return 3.2f;
-                case ObstacleKind.Saw: return 2.8f;
-                case ObstacleKind.Hammer: return 2.4f;
-                case ObstacleKind.Roller: return 2.6f;
+                case ObstacleKind.SwingingLog: return 2.3f;
+                case ObstacleKind.Saw: return 2f;
+                case ObstacleKind.Hammer: return 1.7f;
+                case ObstacleKind.Roller: return 1.9f;
                 default: return 0f;
             }
         }
