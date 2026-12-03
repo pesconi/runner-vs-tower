@@ -10,7 +10,7 @@ Tempo: cerca de 2 horas, mais a espera das revisões do Google.
 
 | Coisa | Estado |
 |---|---|
-| Ficha, ícone, destaque, capturas | prontos em `docs/store/` (textos novos esperam o seu ok) |
+| Ficha, ícone, destaque, capturas | prontos em `docs/store/` (textos aprovados por você em 2026-12-03) |
 | Respostas das declarações | prontas em `docs/store/declaracoes.md` |
 | Política de privacidade | texto completo, com os dados da empresa; **falta publicar no endereço novo** (passo 1) |
 | Chave de upload | existe em `C:\Users\<você>\keys\` (feita em 24/11); serve para o Gigabolt (passo 5) |
@@ -97,18 +97,14 @@ Play Console > **Política > Conteúdo do app**. Copie as respostas de `docs/sto
 | Anúncios | 2 (**Sim**) |
 | Acesso ao app | 5 (tudo disponível sem acesso especial) |
 | Classificação de conteúdo | 4 (questionário, categoria Jogo) |
-| Público-alvo e conteúdo | 3 (veja a pergunta abaixo) |
+| Público-alvo e conteúdo | 3 (13–15, 16–17 e 18+) |
 | Segurança dos dados | 1 (4 tipos de dados, tabela) |
 | ID de publicidade | 6 (**Sim**, publicidade e prevenção de fraude) |
 | Governo, finanças, saúde, notícias etc. | 7 (todos **Não**) |
 
-**Pergunta para você decidir: para que idades o jogo é declarado?**
-- **Recomendado: 13–15, 16–17 e 18+** (nenhuma abaixo de 13). O jogo tem anúncios e usa o ID de publicidade; com
-  13+ vale a configuração de hoje.
-- Se marcar qualquer faixa abaixo de 13, entram as regras de Famílias: só SDKs de anúncio certificados, outra
-  configuração de anúncios e outra política. **Não marque sem falar com a IA antes**; o jogo teria de mudar.
-- Risco de ficar com 13+: a Play pode achar o visual infantil e pedir mudança na ficha. A revisão desta seção pode
-  levar 7 dias ou mais.
+**Público-alvo (decidido por você em 2026-12-03): marque 13–15, 16–17 e 18+.** Nenhuma faixa abaixo de 13: com uma
+delas entram as regras de Famílias e o jogo teria de mudar. A Play pode achar o visual infantil e pedir mudança na
+ficha; a revisão desta seção pode levar 7 dias ou mais.
 
 Se uma pergunta não estiver no documento, não adivinhe: tire um print e **peça à IA**.
 

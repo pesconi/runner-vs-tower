@@ -52,8 +52,8 @@ Gigabolt contains ads. Privacy policy and data choices are in the game's Setting
 ## Notes for the reviewer (not for the store)
 
 - **Status (2026-12-03, store preparation):** short and full description rewritten for today's game (Bibopzi robots,
-  the Scrap King, the giant, paints, hats, chest). The title is unchanged. **These texts wait for the user's approval**;
-  alternative title suggested by D47: "Gigabolt: Robot Crowd Run" (25 characters).
+  the Scrap King, the giant, paints, hats, chest). The title is unchanged. **Approved by the user on 2026-12-03**
+  ("Aprovo os dois", `docs/decisoes.md`): title, short and full description as written above.
 - Facts behind each claim: 300 = `ArmyLimit.Units`; 40 levels = D12 (4 worlds × 10); obstacle kinds =
   `ObstacleKind` (SwingingLog, Saw, Hammer, Hole, SpikedRoller); defenses = `CannonDefense`, `ShieldDefense`,
   `SweeperDefense`, `AssaultWall`; story, Scrap King and the giant = `StoryTexts`, `VictoryBuild`, `docs/historia.md`

@@ -61,7 +61,7 @@ lançamento jun/2027.
 | RT-6v3.8 Efeitos visuais + gate 3× — **planejada** | 0,75 | 0,9 | mar/2027 |
 | RT-6v3.9 Som e música (síntese/CC0; IA só com D37); escuta do usuário — **concluída em 2026-11-26, com aceite pendente (escuta)**; em paralelo | 1 | 1,2 | dez/2026–mar/2027 (paralelo) |
 | RT-6v3.10 Telas e ícone; aceite agrupado 3 — **planejada** | 0,75 | 0,9 | mar/2027 |
-| RT-6v3.11 Gate final e capturas da loja — **capturas, ícone, destaque, ficha, declarações e roteiro refeitos em 2026-12-03** (T-LOJA-1 a 5, `decisoes.md`); falta o usuário: ok dos textos, publicar a política, AdMob/Firebase/Console do pacote novo e gerar o AAB assinado (`store/passo-a-passo-console.md`) | 0,75 | 0,9 | início de abr/2027 |
+| RT-6v3.11 Gate final e capturas da loja — **capturas, ícone, destaque, ficha, declarações e roteiro refeitos em 2026-12-03** (T-LOJA-1 a 5, `decisoes.md`); textos da ficha e público 13+ aprovados pelo usuário em 2026-12-03; falta o usuário: publicar a política, AdMob/Firebase/Console do pacote novo e gerar o AAB assinado (`store/passo-a-passo-console.md`) | 0,75 | 0,9 | início de abr/2027 |
 | RT-10 Soft launch e ajuste | 4 | 4,8 | meados de mai–meados de jun |
 | RT-11 Lançamento | 2 | 2,4 | meados–fim de jun |
 | RT-12 Operação | contínuo | — | a partir de jul |

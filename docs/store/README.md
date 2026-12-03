@@ -6,7 +6,7 @@ usuário, seguindo [`passo-a-passo-console.md`](passo-a-passo-console.md).
 
 | O quê | Arquivo | Limite da Play hoje | Situação |
 |---|---|---|---|
-| Nome, descrição curta, descrição longa (en-US) | [`ficha/en-US.md`](ficha/en-US.md) | 30 / 80 / 4.000 caracteres | 25 / 79 / 1.548 (`Tools/store/check_listing.py`: PASS); descrições novas à espera do ok do usuário |
+| Nome, descrição curta, descrição longa (en-US) | [`ficha/en-US.md`](ficha/en-US.md) | 30 / 80 / 4.000 caracteres | 25 / 79 / 1.548 (`Tools/store/check_listing.py`: PASS); textos aprovados pelo usuário em 2026-12-03 |
 | Ícone | [`graficos/icone-512.png`](graficos/icone-512.png) | 512×512 PNG 32 bits, até 1.024 KB | 512×512 RGBA, ~127 KB (o líder Bibopzi com o exército atrás); é também o ícone do celular (T-RT9a-4) |
 | Gráfico de destaque | [`graficos/destaque-1024x500.png`](graficos/destaque-1024x500.png) | 1024×500 JPEG/PNG 24 bits, sem alfa | 1024×500 RGB, ~277 KB, sem texto por cima |
 | Capturas de telemóvel | [`graficos/capturas/`](graficos/capturas/) | 2–8; ≥ 3 em 9:16 ≥ 1080×1920 para promoção de jogos | 8 × 1080×1920 (9:16) |

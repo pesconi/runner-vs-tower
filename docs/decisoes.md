@@ -3701,3 +3701,12 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   da tela, que entra com um salto e fica até o cartão de resultado (`ClaybreakHud.StepAside`/`Title`). Capturas 06 e
   07 refeitas de uma vitória real do jogador automático (mundo 2, fase 4); nas outras três fases da captura ele perde
   o assalto, e delas só se usam quadros de corrida e de assalto.
+
+## 2026-12-03 — Textos da ficha da loja e público-alvo 13+ aprovados (usuário, trazida pelo maestro)
+
+- **Palavras do usuário:** "Aprovo os dois".
+- **(1) Textos da ficha (en-US):** título "Gigabolt: Storm the Tower", descrição curta "Grow a robot army through
+  number gates, build a giant and smash the Scrap King." e a descrição longa de `docs/store/ficha/en-US.md` (versão de
+  2026-12-03). Deixam de ser rascunho; mudar qualquer um deles volta ao usuário.
+- **(2) Público-alvo na Play:** 13–15, 16–17 e 18+, nenhuma faixa abaixo de 13 (confirma a D25 = A). A política de
+  privacidade já diz o mesmo; os anúncios seguem sem marca de público infantil.

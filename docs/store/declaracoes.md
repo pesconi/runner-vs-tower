@@ -83,7 +83,7 @@ Notas:
 
 | Pergunta | Resposta | Evidência |
 |---|---|---|
-| Faixas etárias do público-alvo | **Recomendação: 13–15, 16–17 e 18+** (nenhuma abaixo de 13). **A escolha final é do usuário** (pergunta no passo 7 do roteiro) | D25 = A (2026-11-22: 13+); D42/D45 (personagem "menos fofo, para todas as idades") |
+| Faixas etárias do público-alvo | **13–15, 16–17 e 18+** (nenhuma abaixo de 13) — **decidido pelo usuário em 2026-12-03** | D25 = A (2026-11-22: 13+), confirmada em 2026-12-03 ("Aprovo os dois", `../decisoes.md`) |
 | O app pode atrair crianças sem querer? **[conferir no Console]** | Resposta honesta do usuário. **Risco real, menor que antes:** o visual é toon colorido com robôs de brinquedo (Bibopzi) e um vilão cómico (Rei Sucata); os bichinhos de olhos grandes saíram (D42). A Play pode mesmo assim achar a ficha infantil e pedir para mudar gráficos ou declarar menores de 13. O que compensa: nome e textos de ação ("storm", "smash", "traps"), nenhuma palavra infantil (`Tools/store/check_listing.py`), capturas com 300 robôs, armadilhas, assalto e o robô gigante, anúncios PG sem marca infantil. Se o Console perguntar e a resposta honesta for "sim", **parar e voltar a este documento** (Famílias exige SDKs certificados e outra configuração de anúncios) | `ficha/en-US.md`, `graficos/` |
 | Direcionado a crianças / Famílias | **Não** | D25 |
 | Anúncios | PG, sem tag infantil, personalização só com consentimento UMP | kit `MobileAdsGate` |
