@@ -14,58 +14,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: LEVEL 6
   startCount: 17
-  runSpeed: 7.75
+  runSpeed: 11.75
   runGates:
-  - z: 18
+  - z: 27
     left:
       operation: 0
-      value: 20
+      value: 18
     right:
       operation: 2
       value: 2
-  - z: 38
+  - z: 57
     left:
       operation: 2
       value: 3
     right:
       operation: 1
-      value: 30
-  - z: 67
-    left:
-      operation: 2
-      value: 2
-    right:
-      operation: 3
-      value: 2
-  - z: 87
+      value: 20
+  - z: 99
     left:
       operation: 0
-      value: 20
+      value: 85
     right:
-      operation: 3
+      operation: 2
       value: 2
+  - z: 129
+    left:
+      operation: 1
+      value: 25
+    right:
+      operation: 0
+      value: 55
   crates:
-  - z: 28
-    right: 0
-    units: 4
-  - z: 44
+  - z: 42
     right: 1
-    units: 3
-  - z: 77
+    units: 4
+  - z: 67
     right: 0
     units: 3
+  - z: 114
+    right: 1
+    units: 4
   obstacles:
   - kind: 0
-    z: 52.5
+    z: 78
     across: 0
     period: 3.4
     phase: 0.85
   - kind: 1
-    z: 100.5
+    z: 149
     across: 0
     period: 2.95
     phase: 0.95
-  firingLineZ: 105.5
+  firingLineZ: 154
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -82,26 +82,26 @@ MonoBehaviour:
   recycleUnits: 0
   tower: 3
   towerDistance: 33
-  towerHealth: 460
+  towerHealth: 550
   floors: 2
   damagePerUnit: 1
   bossRule: 0
   wallEnabled: 1
   wallLane: 0
   wallDistance: 24
-  wallHealth: 80
+  wallHealth: 100
   cannonEnabled: 1
   cannonInterval: 1.8000001
   projectileFlightTime: 0.8722222
   blastRadius: 1.15
   maximumProjectiles: 6
-  sweeperEnabled: 1
-  sweeperDistance: 16
+  sweeperEnabled: 0
+  sweeperDistance: 15
   sweeperPeriod: 3.1000001
   shieldEnabled: 1
   shieldLane: 2
   shieldDistance: 29
-  shieldHealth: 60
+  shieldHealth: 80
   shieldBlock: 0.5
-  coinReward: 145
+  coinReward: 45
   twist: 0

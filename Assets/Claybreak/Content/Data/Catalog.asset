@@ -232,3 +232,9 @@ MonoBehaviour:
   loadoutSlots: 2
   specialEvery: 3
   worldsFooter: MORE WORLDS SOON
+  coins:
+    survivorsPerCoin: 10
+    starDivisor: 4
+    defeatDivisor: 8
+    chestPerReward: 1.5
+    chestMinimum: 20

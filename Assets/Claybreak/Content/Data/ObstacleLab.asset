@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: OBSTACLE LAB
   startCount: 150
-  runSpeed: 8.5
+  runSpeed: 12.75
   runGates:
-  - z: 18
+  - z: 27
     left:
       operation: 0
       value: 40
@@ -26,31 +26,31 @@ MonoBehaviour:
   crates: []
   obstacles:
   - kind: 0
-    z: 36
-    across: 0
-    period: 0
-    phase: 0
-  - kind: 1
     z: 54
     across: 0
     period: 0
     phase: 0
+  - kind: 1
+    z: 81
+    across: 0
+    period: 0
+    phase: 0
   - kind: 2
-    z: 70
+    z: 105
     across: -1
     period: 0
     phase: 0
   - kind: 3
-    z: 86
+    z: 129
     across: 0.6
     period: 0
     phase: 0
   - kind: 4
-    z: 114
+    z: 171
     across: -0.4
     period: 0
     phase: 0
-  firingLineZ: 124
+  firingLineZ: 186
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7

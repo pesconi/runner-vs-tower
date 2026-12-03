@@ -66,7 +66,7 @@ namespace Claybreak
         // The obstacle lab (RT-6t.18) is asked for with this boolean intent extra (adb shell am start ... --ez obstacleLab true).
         private const string ObstacleLabExtra = "obstacleLab";
         // A trap never met is announced when the crowd is this close (m): it is on screen and still avoidable.
-        private const float NewObstacleDistance = 16f;
+        private const float NewObstacleDistance = 24f;
         // The assault's notices wait for the camera to settle on the tower (s).
         private const float AssaultNewsDelay = 0.8f;
         private const float PointerLift = 2f;

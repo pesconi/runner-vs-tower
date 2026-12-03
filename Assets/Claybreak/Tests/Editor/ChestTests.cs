@@ -39,8 +39,9 @@ namespace Claybreak.Tests
             Assert.IsFalse(ChestRules.GivesLook(1));
             Assert.IsTrue(ChestRules.GivesLook(2));
             Assert.IsTrue(ChestRules.GivesLook(5));
-            Assert.AreEqual(ChestRules.MinimumCoins, ChestRules.Coins(5));
-            Assert.AreEqual(150, ChestRules.Coins(50));
+            var rules = new CoinRules { chestPerReward = 1.5f, chestMinimum = 20 };
+            Assert.AreEqual(20, rules.Chest(5));
+            Assert.AreEqual(75, rules.Chest(50));
         }
 
         [Test]
@@ -48,7 +49,7 @@ namespace Claybreak.Tests
         {
             var progression = new Progression(content.Catalog, new SaveData());
             ChestOutcome first = progression.Complete(true, 100, 60).Chest;
-            Assert.IsTrue(first.Opened && first.Coins >= ChestRules.MinimumCoins && !first.GaveLook, "the first win opens a coin chest");
+            Assert.IsTrue(first.Opened && first.Coins >= content.Catalog.Coins.chestMinimum && !first.GaveLook, "the first win opens a coin chest");
             Assert.AreEqual(1, progression.Save.chestsOpened);
             Assert.AreEqual(0, progression.Save.chestWins);
 

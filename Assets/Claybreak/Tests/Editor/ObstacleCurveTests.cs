@@ -22,7 +22,7 @@ namespace Claybreak.Tests
         /// <summary>World 1's hand-made courses before the obstacles (RT-6t.15), by level index.</summary>
         private static readonly Dictionary<int, float> World1Courses = new Dictionary<int, float>
         {
-            { 0, 78f }, { 1, 96f }, { 2, 98f }, { 3, 100f }, { 4, 104f }, { 5, 108f }, { 9, 112f }
+            { 0, 117f }, { 1, 144f }, { 2, 147f }, { 3, 150f }, { 4, 156f }, { 5, 162f }, { 9, 168f }
         };
 
         [Test]
@@ -194,12 +194,12 @@ namespace Claybreak.Tests
             {
                 title = "TEST",
                 runSpeed = 6f,
-                runGates = new[] { Pair(18f), Pair(38f), Pair(58f) },
-                crates = new[] { new CratePlacement { z = 28f, units = 3 }, new CratePlacement { z = 48f, units = 3 } },
-                firingLineZ = 74f
+                runGates = new[] { Pair(27f), Pair(57f), Pair(87f) },
+                crates = new[] { new CratePlacement { z = 42f, units = 3 }, new CratePlacement { z = 72f, units = 3 } },
+                firingLineZ = 111f
             };
             LevelGenerator.PlaceObstacles(spec, new ObstacleBeat[0]);
-            Assert.AreEqual(74f, spec.firingLineZ, "no obstacle, nothing moves");
+            Assert.AreEqual(111f, spec.firingLineZ, "no obstacle, nothing moves");
 
             LevelGenerator.PlaceObstacles(spec, new[]
             {
@@ -209,7 +209,7 @@ namespace Claybreak.Tests
             float speed = RunPace.Of(6f);
             float gap = LevelGenerator.ObstacleGapSeconds * speed;
             Assert.AreEqual(2, spec.obstacles.Length);
-            Assert.AreEqual(18f, spec.runGates[0].z, "the pair before every obstacle stays");
+            Assert.AreEqual(27f, spec.runGates[0].z, "the pair before every obstacle stays");
             foreach (ObstaclePlacement obstacle in spec.obstacles)
             {
                 ObstacleMotion.Reach(obstacle, out float near, out float far);
@@ -222,11 +222,11 @@ namespace Claybreak.Tests
                 }
             }
 
-            Assert.Greater(spec.runGates[1].z, 38f, "the saw needed more than the 20 m gap");
-            Assert.AreEqual(20f, spec.runGates[2].z - spec.runGates[1].z, 1e-3f, "a gap without obstacles keeps its length");
+            Assert.Greater(spec.runGates[1].z, 57f, "the saw needed more than the 30 m gap");
+            Assert.AreEqual(30f, spec.runGates[2].z - spec.runGates[1].z, 1e-3f, "a gap without obstacles keeps its length");
             Assert.Less(spec.crates[0].z, spec.obstacles[0].z, "the crate of the saw's gap stays before it");
             Assert.Greater(spec.crates[0].z, spec.runGates[0].z + 3f);
-            Assert.AreEqual(spec.runGates[1].z + 10f, spec.crates[1].z, 1e-3f, "a crate in a plain gap moves with its pair");
+            Assert.AreEqual(spec.runGates[1].z + 15f, spec.crates[1].z, 1e-3f, "a crate in a plain gap moves with its pair");
         }
 
         [Test]

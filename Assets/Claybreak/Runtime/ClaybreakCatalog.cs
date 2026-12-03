@@ -146,6 +146,8 @@ namespace Claybreak
         [SerializeField, Range(2, 10)] private int specialEvery = 3;
         [Tooltip("Line under the world list (e.g. more worlds coming); empty hides it.")]
         [SerializeField] private string worldsFooter = "MORE WORLDS SOON";
+        [Tooltip("What a result and a chest pay in coins.")]
+        [SerializeField] private CoinRules coins = new CoinRules();
 
         public IReadOnlyList<WorldEntry> Worlds => worlds;
         public IReadOnlyList<UpgradeTrack> Upgrades => upgrades;
@@ -155,6 +157,7 @@ namespace Claybreak
         public int LoadoutSlots => loadoutSlots;
         public int SpecialEvery => specialEvery;
         public string WorldsFooter => worldsFooter;
+        public CoinRules Coins => coins;
 
         public int WorldIndexOf(string id) => IndexOf(worlds, id, entry => entry.world == null ? null : entry.world.WorldId);
         public int UpgradeIndexOf(string id) => IndexOf(upgrades, id, track => track.id);
@@ -180,8 +183,9 @@ namespace Claybreak
 #if UNITY_EDITOR
         /// <summary>Editor only: the content writer and the tests fill the catalog from code.</summary>
         public void EditorAssign(WorldEntry[] worldEntries, UpgradeTrack[] upgradeTracks, UnitType[] unitTypes,
-            CrowdSkin[] crowdSkins, CrowdShapeOption[] crowdShapes, int slots, int every)
+            CrowdSkin[] crowdSkins, CrowdShapeOption[] crowdShapes, int slots, int every, CoinRules coinRules)
         {
+            coins = coinRules;
             shapes = crowdShapes;
             worlds = worldEntries;
             upgrades = upgradeTracks;
@@ -195,6 +199,12 @@ namespace Claybreak
         /// <summary>Checks the whole catalog against the crowd cap and the assault pool the game runs on. Used by the validator and at start.</summary>
         public bool TryValidate(int crowdCapacity, int flightCapacity, out string error)
         {
+            if (coins == null || !coins.IsValid)
+            {
+                error = "the catalog's coin rules need positive divisors and no negative amount.";
+                return false;
+            }
+
             if (worlds == null || worlds.Length == 0)
             {
                 error = "the catalog needs at least one world.";

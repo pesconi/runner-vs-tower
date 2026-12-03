@@ -119,7 +119,7 @@ namespace Claybreak.Editor
                 float run = RunPace.RunSeconds(level.FiringLineZ, level.RunSpeed);
                 bool firstPass = progression.WorldProgress.loop == 0;
                 LevelOutcome outcome = progression.Complete(won, assumptions.armyAtLine, won ? left : 0);
-                earned += outcome.Coins;
+                earned += outcome.Coins + outcome.Chest.Coins;
                 seconds += run + (won ? assumptions.secondsAfterRunWin : assumptions.secondsAfterRunLoss);
                 runSeconds += run;
                 levels++;
@@ -245,7 +245,7 @@ namespace Claybreak.Editor
             text.AppendLine("Preços e curvas **[P]** do catálogo (`WorldContent.WriteCatalog`), jogados por um jogador simulado com as");
             text.AppendLine("regras reais (`Progression`). Premissas **[I]** (sem analytics ainda, D4):");
             text.AppendLine();
-            text.AppendLine($"- corrida = pista até a linha de tiro ÷ velocidade da fase (ritmo x{RunPace.Factor.ToString("0.0#", pt)}, RT-6t.15; "
+            text.AppendLine($"- corrida = pista até a linha de tiro ÷ velocidade da fase (ritmo x{RunPace.Factor.ToString("0.0#", pt)}; "
                 + $"média {averageRun.ToString("0.0", pt)} s por fase jogada); depois dela, assalto + resultado em {a.secondsAfterRunWin:0} s "
                 + $"na vitória e {a.secondsAfterRunLoss:0} s na derrota;");
             text.AppendLine($"- {a.winRate * 100f:0}% de vitórias; {a.armyAtLine} unidades na linha de tiro, {a.survivorShare * 100f:0}% sobrevivem (2 estrelas);");
@@ -480,6 +480,11 @@ namespace Claybreak.Editor
             foreach (CrowdSkin skin in copy.Skins)
             {
                 skin.price = Mathf.RoundToInt(skin.price * factor);
+            }
+
+            foreach (CrowdShapeOption shape in copy.Shapes)
+            {
+                shape.price = Mathf.RoundToInt(shape.price * factor);
             }
 
             return copy;

@@ -14,40 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: LEVEL 2
   startCount: 15
-  runSpeed: 7.25
+  runSpeed: 10.75
   runGates:
-  - z: 18
+  - z: 27
     left:
       operation: 2
       value: 2
     right:
       operation: 0
       value: 20
-  - z: 38
+  - z: 57
+    left:
+      operation: 0
+      value: 15
+    right:
+      operation: 1
+      value: 15
+  - z: 87
     left:
       operation: 2
-      value: 2
+      value: 3
     right:
       operation: 3
       value: 2
-  - z: 58
-    left:
-      operation: 2
-      value: 2
-    right:
-      operation: 0
-      value: 70
   crates:
-  - z: 28
-    right: 0
+  - z: 42
+    right: 1
     units: 4
   obstacles:
   - kind: 1
-    z: 70.5
+    z: 105.5
     across: 0
     period: 4.1
     phase: 0.55
-  firingLineZ: 75.5
+  firingLineZ: 111
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -64,20 +64,20 @@ MonoBehaviour:
   recycleUnits: 0
   tower: 3
   towerDistance: 31.5
-  towerHealth: 190
+  towerHealth: 200
   floors: 1
   damagePerUnit: 1
   bossRule: 0
-  wallEnabled: 0
+  wallEnabled: 1
   wallLane: 1
   wallDistance: 22
-  wallHealth: 30
+  wallHealth: 40
   cannonEnabled: 1
   cannonInterval: 2.1000001
   projectileFlightTime: 0.8944444
   blastRadius: 1.0500001
   maximumProjectiles: 4
-  sweeperEnabled: 1
+  sweeperEnabled: 0
   sweeperDistance: 15
   sweeperPeriod: 3.3
   shieldEnabled: 0
@@ -85,5 +85,5 @@ MonoBehaviour:
   shieldDistance: 27.5
   shieldHealth: 30
   shieldBlock: 0.4
-  coinReward: 115
+  coinReward: 35
   twist: 0

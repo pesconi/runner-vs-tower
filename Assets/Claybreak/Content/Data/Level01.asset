@@ -14,23 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: LEVEL 1
   startCount: 10
-  runSpeed: 6.5
+  runSpeed: 9.75
   runGates:
-  - z: 20
+  - z: 30
     left:
       operation: 0
       value: 10
     right:
       operation: 2
       value: 2
-  - z: 40
+  - z: 60
     left:
       operation: 2
       value: 3
     right:
       operation: 1
       value: 8
-  - z: 60
+  - z: 90
     left:
       operation: 1
       value: 15
@@ -39,7 +39,7 @@ MonoBehaviour:
       value: 20
   crates: []
   obstacles: []
-  firingLineZ: 78
+  firingLineZ: 117
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -77,5 +77,5 @@ MonoBehaviour:
   shieldDistance: 26
   shieldHealth: 60
   shieldBlock: 0.5
-  coinReward: 40
+  coinReward: 10
   twist: 0

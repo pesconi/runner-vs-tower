@@ -3563,3 +3563,77 @@ o ritmo fica para o ajuste no celular.
 - **Gate 3x: não refeito.** Os clipes continuam mono a 44,1 kHz, com a mesma compressão; as músicas têm a mesma duração
   ou menos (menu 20,0 para 19,2 s; mundo 1 15,5 para 15,2 s; mundo 3 17,1 para 16,3 s; mundos 2 e 4 iguais), logo a
   memória e o tamanho não sobem, e nada do que o gate mede (CPU, GPU, quadros) depende do conteúdo do som.
+
+## 2026-12-03 — T-VEL50 e T-ECO: corrida 50% mais rápida e menos moedas — pedido do usuário, ajustes técnicos da sessão
+
+Pedido do usuário (trazido pelo maestro): "Estamos distribuindo muita moeda, ajustar economia e aumentar a velocidade de
+movimento em 50% do player e crowd."
+
+- **T-VEL50-1 — +50% de uma fonte só.** `RunPace.Factor` passa de 1,3 para 1,95 (1,3 x 1,5). As fases correm de 9,75 a
+  14,5 m/s (antes 6,5 a 9,75).
+- **T-VEL50-2 — pista 1,5x mais longa, mesmos segundos.** A 14,5 m/s a pista antiga daria fases de 8 s e 1,2 s entre
+  portões (abaixo dos limites do validador). O espaçamento cresce na mesma proporção: portões a cada 30 m (20), primeiro
+  portão a 27 m (18), linha de tiro 24 m depois do último par (16); as fases à mão do mundo 1 e o laboratório de
+  obstáculos têm todas as distâncias x1,5. Tempo de fase, tempo entre portões e tempo até um obstáculo ficam iguais
+  aos de antes; as distâncias dos obstáculos já eram dadas em segundos x velocidade.
+- **T-VEL50-3 — número dos portões maior.** Altura de 1,05 para 1,25: fica legível 49 m à frente (antes 34,5 m), o que
+  dá 3,38 s de leitura na pior fase (antes 3,54 s; mínimo 3 s). Entre pares, 1,86 s na pior fase (mínimo 1,6 s). Com
+  1,35 seriam 56 m, mas "+130" passaria da largura do painel.
+- **T-VEL50-4 — o que acompanha a velocidade.** Passada: o teto da cadência sobe de 1,4x para 2,2x, para os pés
+  continuarem a acompanhar o chão (a 14,5 m/s a cadência é 2,1x). Portões-mistério revelam a 21 m (14). Aviso de
+  armadilha nova a 24 m (16). Fase do gate de aparelho a 18 m/s (12), ainda acima da fase mais rápida. Vento, dica
+  inicial e pausa dos avisos são em segundos e não mudam. Ciclos dos obstáculos (segundos) não mudam: a multidão
+  atravessa a zona de perigo em menos tempo, e a vida das torres é recalculada pela perda esperada.
+- **T-ECO-1 — entrada de moedas cortada, preços iguais.** Prêmio por fase para cerca de 30% (mundo 1: 10 a 40, chefe
+  60; mundo 2: 35 a 55, chefe 110; mundo 3: 55 a 75, chefe 160; mundo 4: 75 a 100, chefe 220). Sobreviventes: 1 moeda
+  a cada 10 (era 1 por sobrevivente). Estrelas: um quarto do prêmio cada (igual). Derrota: um oitavo do prêmio (igual).
+  Baú de moedas: 1,5x o prêmio da fase, mínimo 20 (era 3x, mínimo 60). Presente diário: 20, 30, 40, 50, 60, 80, 120
+  (era 50 a 300). Anúncio "x2" continua a dobrar as moedas da fase.
+- **T-ECO-2 — regras como dado.** As regras de moedas saem das constantes do código e ficam no asset do catálogo
+  (`CoinRules` em `Catalog.asset`, gravado pelo conteúdo junto com os preços); os prêmios por fase já estavam nos
+  assets de fase e o presente diário em `Monetization.asset`.
+- **T-ECO-3 — save.** Nada é migrado: as moedas e compras já guardadas ficam como estão; só o que se ganha daqui em
+  diante muda.
+- **T-ECO-4 — relatório corrigido.** `EconomyReport` passa a somar as moedas do baú no "ganho por minuto" (antes só as
+  gastava) e a escalar o preço dos chapéus na sensibilidade.
+
+Fases jogadas até cada compra (jogador simulado do relatório: 80% de vitórias, compra sempre o mais barato):
+
+| Compra | Preço | Antes | Depois |
+|---|---|---|---|
+| ARMY 1 | 60 | 2 | 3 |
+| LAUNCH SPEED 1 | 70 | 2 | 5 |
+| DAMAGE 1 | 80 | 3 | 8 |
+| GATE BOOST 1 | 100 | 4 | 10 |
+| ARMY 2 | 120 | 5 | 13 |
+| LAUNCH SPEED 2 | 130 | 5 | 13 |
+| DAMAGE 2 | 150 | 5 | 17 |
+| GATE BOOST 2 | 180 | 7 | 19 |
+| ARMY 3 | 200 | 8 | 22 |
+| LAUNCH SPEED 3 | 220 | 10 | 24 |
+| DAMAGE 3 | 250 | 12 | 27 |
+| GATE BOOST 3 | 300 | 13 | 30 |
+| ARMY 4 | 320 | 13 | 34 |
+| LAUNCH SPEED 4 | 350 | 13 | 37 |
+| DAMAGE 4 | 400 | 15 | 39 |
+| GATE BOOST 4 | 450 | 17 | 43 |
+| ARMY 5 | 480 | 19 | 47 |
+| LAUNCH SPEED 5 | 520 | 22 | 50 |
+| DAMAGE 5 | 600 | 24 | 52 |
+| GATE BOOST 5 | 650 | 25 | 57 |
+| ARMY 6 | 700 | 27 | 60 |
+| LAUNCH SPEED 6 | 750 | 28 | 63 |
+| DAMAGE 6 | 900 | 32 | 69 |
+| GATE BOOST 6 | 950 | 35 | 73 |
+| SPRINTER | 600 | 35 | 75 |
+| WARDEN | 900 | 38 | 79 |
+| Loja inteira | — | 48 fases (38 min) | 85 fases (67 min) |
+
+Moedas da primeira passada, sem comprar: mundo 1 de 2593 para 578; mundo 2 de 3487 para 915; mundo 3 de 4923 para
+1305; mundo 4 de 8708 para 2085. Ao fim dos 4 mundos (50 fases jogadas, com as derrotas) o jogador simulado tem 18 dos 24 upgrades (antes tinha a loja
+quase toda); o resto vem das voltas (cada uma 25% mais rica), do presente diário e do anúncio "x2".
+
+Risco a observar: a vida das torres dos mundos 2 a 4 conta com dano de upgrade (x1,3, x1,5, x1,75). Com a entrada
+nova o DAMAGE 2 chega na fase 17 e o DAMAGE 3 na 27, perto de onde os mundos 2 e 3 os esperam (fases 11 e 21) mas
+depois; quem não priorizar DAMAGE sente os mundos mais duros. Se o usuário achar duro demais, o ajuste é num número
+só (o prêmio por fase).

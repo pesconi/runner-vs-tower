@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: DEVICE GATE
   startCount: 300
-  runSpeed: 12
+  runSpeed: 18
   runGates: []
   crates: []
   obstacles:

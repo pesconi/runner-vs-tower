@@ -220,15 +220,15 @@ namespace Claybreak.Editor
             var fixedLevels = new LevelSpec[10];
 
             // 1: learn the run and the hold-to-launch. Cannon only, slow. Good path: 10>20>60>80.
-            fixedLevels[0] = Spec("LEVEL 1", 10, 5f, 78f,
-                new[] { Pair(20f, Add(10), Mul(2)), Pair(40f, Mul(3), Sub(8)), Pair(60f, Sub(15), Add(20)) }, null,
-                Row(Mul(2), Div(2), Mul(2)), TowerKind.Keep, 110, 1, 30f, 40,
+            fixedLevels[0] = Spec("LEVEL 1", 10, 5f, 117f,
+                new[] { Pair(30f, Add(10), Mul(2)), Pair(60f, Mul(3), Sub(8)), Pair(90f, Sub(15), Add(20)) }, null,
+                Row(Mul(2), Div(2), Mul(2)), TowerKind.Keep, 110, 1, 30f, 10,
                 s => { Wall(s, false, 2, 18f, 40); Cannon(s, 3f, 1f, 1f, 2); });
 
             // 2: the RT-2 level (tested on the OPPO): the wall guards the x3 lane.
-            fixedLevels[1] = Spec("LEVEL 2", 10, 5f, 96f,
-                new[] { Pair(20f, Add(10), Mul(2)), Pair(40f, Mul(3), Sub(8)), Pair(60f, Sub(15), Add(20)), Pair(80f, Div(2), Mul(2)) }, null,
-                Row(Mul(2), Div(2), Mul(3)), TowerKind.Keep, 250, 1, 32f, 50,
+            fixedLevels[1] = Spec("LEVEL 2", 10, 5f, 144f,
+                new[] { Pair(30f, Add(10), Mul(2)), Pair(60f, Mul(3), Sub(8)), Pair(90f, Sub(15), Add(20)), Pair(120f, Div(2), Mul(2)) }, null,
+                Row(Mul(2), Div(2), Mul(3)), TowerKind.Keep, 250, 1, 32f, 15,
                 s => { Wall(s, true, 2, 20f, 60); Cannon(s, 2.2f, 0.9f, 1.1f, 4); });
 
             // RT-6t.19: world 1 teaches the run obstacles one at a time (levels 1 and 2 have none, so the first win comes on
@@ -236,57 +236,57 @@ namespace Claybreak.Editor
             // on. Each level's health then follows the army the obstacles are expected to leave (LevelGenerator.RetuneForLosses).
 
             // 3: the forge and the sweeper (third defense). Its first win unlocks the Brute.
-            fixedLevels[2] = WithObstacles(Spec("LEVEL 3", 12, 5.5f, 98f,
-                new[] { Pair(18f, Mul(2), Add(8)), Pair(38f, Sub(10), Mul(3)), Pair(58f, Add(25), Div(2)), Pair(80f, Mul(2), Sub(20)) }, null,
-                Row(Div(2), Mul(3), Mul(2)), TowerKind.Forge, 300, 2, 32f, 60,
+            fixedLevels[2] = WithObstacles(Spec("LEVEL 3", 12, 5.5f, 147f,
+                new[] { Pair(27f, Mul(2), Add(8)), Pair(57f, Sub(10), Mul(3)), Pair(87f, Add(25), Div(2)), Pair(120f, Mul(2), Sub(20)) }, null,
+                Row(Div(2), Mul(3), Mul(2)), TowerKind.Forge, 300, 2, 32f, 20,
                 s => { Wall(s, false, 0, 22f, 60); Cannon(s, 2.3f, 0.9f, 1.1f, 4); Sweeper(s, 16f, 3.4f); }),
                 Beat(ObstacleKind.SwingingLog, 3, LevelGenerator.IntroSlowdown));
 
             // 4: first crates; the wall now sits on the left x3 lane.
-            fixedLevels[3] = WithObstacles(Spec("LEVEL 4", 12, 5.5f, 100f,
-                new[] { Pair(18f, Add(12), Sub(5)), Pair(38f, Mul(2), Mul(3)), Pair(60f, Sub(20), Add(15)), Pair(82f, Mul(2), Div(2)) },
-                new[] { Crate(28f, true, 3), Crate(70f, false, 3) },
-                Row(Mul(3), Div(2), Mul(2)), TowerKind.Keep, 320, 2, 32f, 70,
+            fixedLevels[3] = WithObstacles(Spec("LEVEL 4", 12, 5.5f, 150f,
+                new[] { Pair(27f, Add(12), Sub(5)), Pair(57f, Mul(2), Mul(3)), Pair(90f, Sub(20), Add(15)), Pair(123f, Mul(2), Div(2)) },
+                new[] { Crate(42f, true, 3), Crate(105f, false, 3) },
+                Row(Mul(3), Div(2), Mul(2)), TowerKind.Keep, 320, 2, 32f, 20,
                 s => { Wall(s, true, 0, 20f, 70); Cannon(s, 2f, 0.9f, 1.15f, 4); }),
                 Beat(ObstacleKind.SwingingLog, 1, 1.15f, 0f, 0.25f));
 
             // 5: forge with three floors, sweeper and a faster cannon. RT-6t.14: the fourth pair was "+30 | x2", and x2
             // promised 314 (crates taken) past the crowd limit; it is now a trap against "+130" (best path 284, not 298),
             // and the health follows the potential at the same share (440 -> 420).
-            fixedLevels[4] = WithObstacles(Spec("LEVEL 5", 14, 5.5f, 104f,
+            fixedLevels[4] = WithObstacles(Spec("LEVEL 5", 14, 5.5f, 156f,
                 new[]
                 {
-                    Pair(18f, Mul(2), Add(10)), Pair(38f, Add(20), Sub(15)), Pair(58f, Div(2), Mul(3)),
-                    Pair(80f, Sub(20), Add(130)), Pair(94f, Sub(25), Add(10))
+                    Pair(27f, Mul(2), Add(10)), Pair(57f, Add(20), Sub(15)), Pair(87f, Div(2), Mul(3)),
+                    Pair(120f, Sub(20), Add(130)), Pair(141f, Sub(25), Add(10))
                 },
-                new[] { Crate(28f, false, 3), Crate(68f, true, 4) },
-                Row(Mul(2), Mul(3), Div(2)), TowerKind.Forge, 420, 3, 34f, 85,
+                new[] { Crate(42f, false, 3), Crate(102f, true, 4) },
+                Row(Mul(2), Mul(3), Div(2)), TowerKind.Forge, 420, 3, 34f, 25,
                 s => { Wall(s, false, 1, 22f, 60); Cannon(s, 1.9f, 0.85f, 1.15f, 5); Sweeper(s, 17f, 3f); }),
                 Beat(ObstacleKind.Hammer, 4, LevelGenerator.IntroSlowdown, -1f));
 
             // 6: every defense at once before the new levels.
-            fixedLevels[5] = WithObstacles(Spec("LEVEL 6", 15, 6f, 108f,
+            fixedLevels[5] = WithObstacles(Spec("LEVEL 6", 15, 6f, 162f,
                 new[]
                 {
-                    Pair(18f, Add(15), Mul(2)), Pair(38f, Mul(3), Div(2)), Pair(58f, Sub(30), Add(20)),
-                    Pair(80f, Mul(2), Sub(10)), Pair(96f, Add(25), Div(3))
+                    Pair(27f, Add(15), Mul(2)), Pair(57f, Mul(3), Div(2)), Pair(87f, Sub(30), Add(20)),
+                    Pair(120f, Mul(2), Sub(10)), Pair(144f, Add(25), Div(3))
                 },
-                new[] { Crate(28f, true, 4), Crate(48f, false, 3), Crate(70f, true, 4) },
-                Row(Mul(2), Div(2), Mul(3)), TowerKind.Keep, 470, 3, 34f, 100,
+                new[] { Crate(42f, true, 4), Crate(72f, false, 3), Crate(105f, true, 4) },
+                Row(Mul(2), Div(2), Mul(3)), TowerKind.Keep, 470, 3, 34f, 30,
                 s => { Wall(s, true, 2, 24f, 90); Cannon(s, 1.8f, 0.85f, 1.2f, 5); Sweeper(s, 16f, 3f); }),
                 Beat(ObstacleKind.Hammer, 4, 1.15f, 1f), Beat(ObstacleKind.SwingingLog, 2, 1.1f, 0f, 0.5f));
 
             // Boss (level 10): four floors; each fallen floor turns the gate row (GDD 4.4). RT-6t.14: the fourth pair was
             // "+30 | x2", and x2 promised 398 past the crowd limit; it is now "/2 | +75" (best path 266, was capped at
             // 300), and the health follows the potential at the same share (600 -> 530).
-            fixedLevels[9] = WithObstacles(Spec("BOSS", 16, 6f, 112f,
+            fixedLevels[9] = WithObstacles(Spec("BOSS", 16, 6f, 168f,
                 new[]
                 {
-                    Pair(18f, Mul(2), Add(15)), Pair(38f, Add(25), Sub(10)), Pair(58f, Div(2), Mul(3)),
-                    Pair(80f, Div(2), Add(75)), Pair(100f, Sub(30), Add(20))
+                    Pair(27f, Mul(2), Add(15)), Pair(57f, Add(25), Sub(10)), Pair(87f, Div(2), Mul(3)),
+                    Pair(120f, Div(2), Add(75)), Pair(150f, Sub(30), Add(20))
                 },
-                new[] { Crate(28f, false, 4), Crate(48f, true, 4), Crate(70f, false, 4), Crate(90f, true, 4) },
-                Row(Mul(3), Div(2), Mul(2)), TowerKind.Boss, 530, 4, 36f, 200,
+                new[] { Crate(42f, false, 4), Crate(72f, true, 4), Crate(105f, false, 4), Crate(135f, true, 4) },
+                Row(Mul(3), Div(2), Mul(2)), TowerKind.Boss, 530, 4, 36f, 60,
                 s =>
                 {
                     s.bossRule = BossRule.ShiftGates;
@@ -349,9 +349,9 @@ namespace Claybreak.Editor
                     cannonIntervalLast = 1.6f,
                     projectilesFirst = 3,
                     projectilesLast = 6,
-                    rewardFirst = 40,
-                    rewardLast = 135,
-                    bossReward = 200,
+                    rewardFirst = 10,
+                    rewardLast = 40,
+                    bossReward = 60,
                     // Levels 7-9 (generated) run the two kinds the hand-made levels taught.
                     obstacleKinds = new[] { ObstacleKind.SwingingLog, ObstacleKind.Hammer },
                     obstaclesFrom = 2,
@@ -431,9 +431,9 @@ namespace Claybreak.Editor
                     projectilesLast = 7,
                     shieldBlockFirst = 0.4f,
                     shieldBlockLast = 0.6f,
-                    rewardFirst = 110,
-                    rewardLast = 170,
-                    bossReward = 350,
+                    rewardFirst = 35,
+                    rewardLast = 55,
+                    bossReward = 110,
                     // The saw is world 2's new obstacle (alone and slow on level 2).
                     obstacleKinds = new[] { ObstacleKind.SwingingLog, ObstacleKind.Hammer, ObstacleKind.Saw },
                     newObstacleAt = 1,
@@ -519,9 +519,9 @@ namespace Claybreak.Editor
                     sweeperPeriodLast = 2.5f,
                     shieldBlockFirst = 0.45f,
                     shieldBlockLast = 0.6f,
-                    rewardFirst = 170,
-                    rewardLast = 240,
-                    bossReward = 500,
+                    rewardFirst = 55,
+                    rewardLast = 75,
+                    bossReward = 160,
                     // The hole is world 3's new obstacle (alone and slow on level 2).
                     obstacleKinds = new[] { ObstacleKind.SwingingLog, ObstacleKind.Hammer, ObstacleKind.Saw, ObstacleKind.Hole },
                     newObstacleAt = 1,
@@ -605,9 +605,9 @@ namespace Claybreak.Editor
                     sweeperPeriodLast = 2.3f,
                     shieldBlockFirst = 0.5f,
                     shieldBlockLast = 0.65f,
-                    rewardFirst = 240,
-                    rewardLast = 320,
-                    bossReward = 700,
+                    rewardFirst = 75,
+                    rewardLast = 100,
+                    bossReward = 220,
                     // The roller is world 4's new obstacle (alone and slow on level 2); 2 to 3 per level by the end.
                     obstacleKinds = new[]
                     {
@@ -636,7 +636,7 @@ namespace Claybreak.Editor
                 title = "DEVICE GATE",
                 // The crowd at its cap: the run gate measures it on the track (RT-6t.4), the assault gate launches it.
                 startCount = ClaybreakSceneBuilder.CrowdCapacity,
-                runSpeed = 12f,
+                runSpeed = 18f,
                 firingLineZ = 24f,
                 runGates = new RunGatePair[0],
                 launchRate = 150f,
@@ -695,22 +695,30 @@ namespace Claybreak.Editor
         /// </summary>
         public static LevelSpec ObstacleLab()
         {
-            LevelSpec spec = Spec("OBSTACLE LAB", 150, RunPace.Of(6.5f), 124f,
-                new[] { Pair(18f, Add(40), Add(60)) }, null,
+            LevelSpec spec = Spec("OBSTACLE LAB", 150, RunPace.Of(6.5f), 186f,
+                new[] { Pair(27f, Add(40), Add(60)) }, null,
                 Row(Mul(2), Div(2), Mul(2)), TowerKind.Keep, 150, 1, 30f, 0,
                 s => Cannon(s, 2.2f, 0.9f, 1.1f, 3));
             spec.obstacles = new[]
             {
-                new ObstaclePlacement(ObstacleKind.SwingingLog, 36f),
-                new ObstaclePlacement(ObstacleKind.Saw, 54f),
-                new ObstaclePlacement(ObstacleKind.Hammer, 70f, -1f),
-                new ObstaclePlacement(ObstacleKind.Hole, 86f, 0.6f),
-                new ObstaclePlacement(ObstacleKind.Roller, 114f, -0.4f)
+                new ObstaclePlacement(ObstacleKind.SwingingLog, 54f),
+                new ObstaclePlacement(ObstacleKind.Saw, 81f),
+                new ObstaclePlacement(ObstacleKind.Hammer, 105f, -1f),
+                new ObstaclePlacement(ObstacleKind.Hole, 129f, 0.6f),
+                new ObstaclePlacement(ObstacleKind.Roller, 171f, -0.4f)
             };
             return spec;
         }
 
         // ---------- meta (RT-5), prices [P] (D19 A) ----------
+
+        // Coins [P] (2026-12-03, user: "Estamos distribuindo muita moeda"): a win pays the level reward, one coin per 10
+        // survivors (was one each) and a quarter of the reward per star; a coin chest pays 1.5 rewards (was 3). The level
+        // rewards themselves fell to about 30% (the recipes and the hand-made levels). Prices did not change.
+        public static CoinRules Coins => new CoinRules
+        {
+            survivorsPerCoin = 10, starDivisor = 4, defeatDivisor = 8, chestPerReward = 1.5f, chestMinimum = 20
+        };
 
         // Prices grow about 1.5x per step (docs/rt5-economia.md and docs/rt6-economia.md, written by EconomyReport).
         private static ClaybreakCatalog WriteCatalog(ClaybreakWorld[] worlds, WorldDefinition[] definitions)
@@ -786,7 +794,7 @@ namespace Claybreak.Editor
                 entries[w] = new WorldEntry { world = worlds[w], starsToUnlock = definitions[w].StarsToUnlock };
             }
 
-            catalog.EditorAssign(entries, upgrades, units, skins.ToArray(), shapes.ToArray(), ClaybreakCatalog.MaximumLoadoutSlots, 3);
+            catalog.EditorAssign(entries, upgrades, units, skins.ToArray(), shapes.ToArray(), ClaybreakCatalog.MaximumLoadoutSlots, 3, Coins);
             EditorUtility.SetDirty(catalog);
             return catalog;
         }

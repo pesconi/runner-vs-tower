@@ -492,7 +492,7 @@ namespace Claybreak.Tests
                         new CrowdShapeOption { id = "heavy", title = "HEAVY", mesh = heavy },
                         new CrowdShapeOption { id = "light", title = "LIGHT", mesh = light }
                     },
-                    1, 3);
+                    1, 3, new CoinRules());
                 Assert.AreEqual("heavy", Progression.MaximumLoadout(catalog).shape);
             }
             finally

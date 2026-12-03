@@ -24,9 +24,9 @@ namespace Claybreak.Editor
         // (D6: the final values come with the real eCPM; the switch above keeps them unused until then).
         public static InterstitialPacing Pacing => new InterstitialPacing(3, 3, 180f, 180f);
 
-        // Daily cycle [P] (D5): about a level of coins at first, up to three on day 7 of the cycle; 365 coins
-        // per minute of play on average (docs/rt6-economia.md), so the gift helps without replacing play.
-        public static readonly int[] DailyRewards = { 50, 75, 100, 125, 150, 200, 300 };
+        // Daily cycle [P] (D5): about a level of coins at first, up to three on day 7 of the cycle, so the gift helps
+        // without replacing play. 2026-12-03: cut with the rest of the coin income (docs/rt6-economia.md).
+        public static readonly int[] DailyRewards = { 20, 30, 40, 50, 60, 80, 120 };
 
         /// <summary>
         /// RT-8: public page of the privacy policy, opened from the settings page; the monetization validator refuses

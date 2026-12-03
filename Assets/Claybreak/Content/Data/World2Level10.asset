@@ -14,37 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: BOSS
   startCount: 20
-  runSpeed: 8.5
+  runSpeed: 12.75
   runGates:
-  - z: 18
+  - z: 27
     left:
       operation: 2
       value: 2
     right:
       operation: 0
       value: 20
-  - z: 38
+  - z: 57
     left:
       operation: 2
       value: 2
     right:
       operation: 0
       value: 40
-  - z: 58
+  - z: 87
     left:
       operation: 3
       value: 2
     right:
       operation: 2
       value: 3
-  - z: 88
+  - z: 131
     left:
       operation: 1
       value: 40
     right:
       operation: 0
       value: 20
-  - z: 108
+  - z: 161
     left:
       operation: 3
       value: 2
@@ -52,30 +52,30 @@ MonoBehaviour:
       operation: 1
       value: 10
   crates:
-  - z: 28
+  - z: 42
     right: 1
     units: 4
-  - z: 48
+  - z: 72
     right: 0
     units: 4
-  - z: 65
+  - z: 98
     right: 1
     units: 4
-  - z: 98
+  - z: 146
     right: 0
     units: 4
   obstacles:
   - kind: 2
-    z: 73
+    z: 109
     across: -1
     period: 2.4
     phase: 0.1
   - kind: 1
-    z: 122.5
+    z: 182.5
     across: 0
     period: 2.8
     phase: 0.75
-  firingLineZ: 127.5
+  firingLineZ: 187.5
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
@@ -92,7 +92,7 @@ MonoBehaviour:
   recycleUnits: 0
   tower: 4
   towerDistance: 36
-  towerHealth: 590
+  towerHealth: 620
   floors: 4
   damagePerUnit: 1
   bossRule: 2
@@ -111,7 +111,7 @@ MonoBehaviour:
   shieldEnabled: 1
   shieldLane: 2
   shieldDistance: 32
-  shieldHealth: 80
+  shieldHealth: 90
   shieldBlock: 0.6
-  coinReward: 350
+  coinReward: 110
   twist: 0

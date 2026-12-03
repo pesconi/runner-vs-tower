@@ -54,7 +54,7 @@ namespace Claybreak.Tests
                     new CrowdShapeOption { id = "chef", title = "CHEF BOP", mesh = Shape("chef", 24), price = 300 },
                     new CrowdShapeOption { id = "heli", title = "HELI BOP", mesh = Shape("heli", 18), price = 1000 }
                 },
-                2, 3);
+                2, 3, new CoinRules());
         }
 
         public ClaybreakCatalog Catalog { get; }

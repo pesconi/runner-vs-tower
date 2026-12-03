@@ -70,7 +70,7 @@ namespace Claybreak
         /// <see cref="StridePaceLow"/>..<see cref="StridePaceHigh"/> (no crawl, no blur of legs).
         /// </summary>
         public const float StrideSpeed = 7f;
-        public const float StridePaceLow = 0.8f, StridePaceHigh = 1.4f;
+        public const float StridePaceLow = 0.8f, StridePaceHigh = 2.2f;
 
         /// <summary>How much faster than its own cadence a shape steps at <paramref name="speed"/> (1 when standing).</summary>
         public static float StridePace(float speed)

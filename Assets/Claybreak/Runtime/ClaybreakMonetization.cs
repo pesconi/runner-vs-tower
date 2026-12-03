@@ -29,7 +29,7 @@ namespace Claybreak
 
         [Header("Daily reward (D5)")]
         [Tooltip("Coins per claim, in order; after the last the cycle starts again. Missing a day never resets it.")]
-        [SerializeField] private int[] dailyRewards = { 50, 75, 100, 125, 150, 200, 300 };
+        [SerializeField] private int[] dailyRewards = { 20, 30, 40, 50, 60, 80, 120 };
         [Tooltip("RT-8: public https page of the privacy policy, opened from the settings page (empty until RT-9).")]
         [SerializeField] private string privacyPolicyUrl = string.Empty;
 

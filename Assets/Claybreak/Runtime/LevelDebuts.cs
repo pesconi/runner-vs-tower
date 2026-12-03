@@ -31,7 +31,7 @@ namespace Claybreak
         public const float TurboFactor = 1.5f;
 
         /// <summary>D41.5c2: how close (meters) the crowd gets before a mystery gate shows its number.</summary>
-        public const float RevealDistance = 14f;
+        public const float RevealDistance = 21f;
 
         /// <summary>D41.5c2: the wind's strongest sideways push (meters per second).</summary>
         public const float WindSpeed = 1.6f;

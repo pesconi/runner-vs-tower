@@ -7,21 +7,21 @@ using UnityEngine;
 namespace Claybreak.Tests
 {
     /// <summary>
-    /// RT-6t.15 (the user, 2026-11-23: "A crowd está lenta, aumentar cerca de 30% de velocidade"): every level runs about 30%
-    /// faster than its course pace, from one value (<see cref="RunPace"/>), and still leaves time to read each gate number and
+    /// RT-6t.15 (the user, 2026-11-23: "A crowd está lenta, aumentar cerca de 30% de velocidade") and 2026-12-03 ("aumentar a
+    /// velocidade de movimento em 50%"): every level runs about 95% faster than its course pace, from one value (<see cref="RunPace"/>), and still leaves time to read each gate number and
     /// steer between pairs (<see cref="ReactionWindow"/>), in every world and the bosses.
     /// </summary>
     public sealed class RunPaceTests
     {
         [Test]
-        public void ThePaceIsAboutThirtyPercentFromOnePlace()
+        public void ThePaceComesFromOnePlace()
         {
-            Assert.AreEqual(1.3f, RunPace.Factor, 1e-6f, "RT-6t.15: +30%, constant in every world");
+            Assert.AreEqual(1.3f * 1.5f, RunPace.Factor, 1e-6f, "+30% (RT-6t.15) and +50% on top (2026-12-03), constant in every world");
             foreach (float course in new[] { 5f, 5.5f, 6f, 6.5f, 7f, 7.5f })
             {
                 float paced = RunPace.Of(course);
                 Assert.AreEqual(0f, paced % RunPace.Step, 1e-5f, $"{course} m/s stays on a quarter step");
-                Assert.AreEqual(RunPace.Factor, paced / course, 0.03f, $"{course} m/s runs about 30% faster");
+                Assert.AreEqual(RunPace.Factor, paced / course, 0.03f, $"{course} m/s runs at the game pace");
             }
         }
 
@@ -93,13 +93,13 @@ namespace Claybreak.Tests
         [Test]
         public void TheWindowShrinksWithSpeedAndFailsWhenTooFast()
         {
-            var gates = new[] { new RunGatePair { z = 18f }, new RunGatePair { z = 38f } };
-            ReactionWindow.Result slow = ReactionWindow.Of(6.5f, gates, 40f);
-            ReactionWindow.Result fast = ReactionWindow.Of(9.75f, gates, 40f);
+            var gates = new[] { new RunGatePair { z = 27f }, new RunGatePair { z = 57f } };
+            ReactionWindow.Result slow = ReactionWindow.Of(9.75f, gates, 45f);
+            ReactionWindow.Result fast = ReactionWindow.Of(14.75f, gates, 45f);
             Assert.Greater(slow.SightSeconds, fast.SightSeconds);
-            Assert.AreEqual(18f / 9.75f, fast.GapSeconds, 1e-4f, "the start to the first pair is the shortest gap here");
+            Assert.AreEqual(27f / 14.75f, fast.GapSeconds, 1e-4f, "the start to the first pair is the shortest gap here");
             Assert.IsTrue(fast.Passes);
-            Assert.IsFalse(ReactionWindow.Of(20f, gates, 40f).Passes, "20 m/s leaves no time to steer");
+            Assert.IsFalse(ReactionWindow.Of(30f, gates, 45f).Passes, "30 m/s leaves no time to steer");
         }
     }
 }

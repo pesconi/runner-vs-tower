@@ -14,101 +14,101 @@ MonoBehaviour:
   m_EditorClassIdentifier: Claybreak.Runtime::Claybreak.ClaybreakLevel
   title: LEVEL 7
   startCount: 18
-  runSpeed: 7.75
+  runSpeed: 11.75
   runGates:
-  - z: 18
-    left:
-      operation: 2
-      value: 2
-    right:
-      operation: 0
-      value: 25
-  - z: 38
+  - z: 27
     left:
       operation: 0
-      value: 5
-    right:
-      operation: 0
-      value: 25
-  - z: 58
-    left:
-      operation: 0
-      value: 90
+      value: 18
     right:
       operation: 2
       value: 2
-  - z: 86
+  - z: 57
     left:
-      operation: 1
+      operation: 0
       value: 20
     right:
-      operation: 3
+      operation: 0
+      value: 5
+  - z: 87
+    left:
+      operation: 0
+      value: 55
+    right:
+      operation: 2
       value: 2
-  - z: 106
+  - z: 128
     left:
       operation: 2
       value: 2
     right:
       operation: 0
-      value: 120
+      value: 5
+  - z: 158
+    left:
+      operation: 0
+      value: 40
+    right:
+      operation: 0
+      value: 21
   crates:
-  - z: 28
-    right: 0
-    units: 3
-  - z: 48
+  - z: 42
     right: 1
-    units: 4
-  - z: 64
+    units: 3
+  - z: 72
     right: 0
+    units: 4
+  - z: 97
+    right: 1
     units: 3
   obstacles:
   - kind: 2
-    z: 72
+    z: 107.5
     across: -1
     period: 2.5
     phase: 0.7
   - kind: 0
-    z: 120.5
+    z: 179
     across: 0
     period: 3.3
     phase: 0.85
-  firingLineZ: 126.5
+  firingLineZ: 185
   launchRate: 12
   unitSpeed: 9
   laneSpread: 0.7
   maximumUnitsInFlight: 300
   assaultGateDistance: 9
   assaultGates:
-  - operation: 2
-    value: 3
   - operation: 3
     value: 2
+  - operation: 2
+    value: 3
   - operation: 2
     value: 2
   autoLaunch: 0
   recycleUnits: 0
   tower: 3
   towerDistance: 34.5
-  towerHealth: 550
+  towerHealth: 570
   floors: 3
   damagePerUnit: 1
   bossRule: 0
-  wallEnabled: 0
-  wallLane: 0
-  wallDistance: 22
+  wallEnabled: 1
+  wallLane: 1
+  wallDistance: 20
   wallHealth: 100
   cannonEnabled: 1
   cannonInterval: 1.75
   projectileFlightTime: 0.8666666
   blastRadius: 1.2
   maximumProjectiles: 6
-  sweeperEnabled: 1
-  sweeperDistance: 15
+  sweeperEnabled: 0
+  sweeperDistance: 14
   sweeperPeriod: 3
-  shieldEnabled: 1
+  shieldEnabled: 0
   shieldLane: 2
   shieldDistance: 30.5
   shieldHealth: 80
   shieldBlock: 0.55
-  coinReward: 150
+  coinReward: 50
   twist: 1

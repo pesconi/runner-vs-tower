@@ -86,7 +86,7 @@ namespace Claybreak.Tests
             LevelOutcome outcome = progression.Complete(true, 100, 60);
             Assert.IsTrue(outcome.Won);
             Assert.AreEqual(3, outcome.Stars);
-            Assert.AreEqual(40 + 60 + 3 * 10, outcome.Coins);
+            Assert.AreEqual(40 + 60 / 10 + 3 * 10, outcome.Coins, "the reward, a coin per 10 survivors and a quarter per star");
             Assert.AreEqual(1, progression.LevelIndex);
             // D41.5a: the first win also opens the first chest (coins on top of the level's).
             Assert.IsTrue(outcome.Chest.Opened);
@@ -144,7 +144,7 @@ namespace Claybreak.Tests
             Assert.AreEqual(125, progression.ScaleHealth(100));
             Assert.AreEqual(1.25f, progression.CoinMultiplier, 1e-5f);
             int coins = progression.Save.coins;
-            Assert.AreEqual(Progression.CoinsFor(true, 50, 5, 3), progression.Complete(true, 10, 5).Coins, "a loop pays 25% more reward");
+            Assert.AreEqual(new CoinRules().For(true, 50, 5, 3), progression.Complete(true, 10, 5).Coins, "a loop pays 25% more reward");
             Assert.Greater(progression.Save.coins, coins);
         }
 

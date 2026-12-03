@@ -105,8 +105,11 @@ namespace Claybreak
     /// </summary>
     public static class LevelGenerator
     {
-        public const int GateStep = 20;
-        public const int FirstGateZ = 18;
+        public const int GateStep = 30;
+        public const int FirstGateZ = 27;
+
+        /// <summary>From the last gate pair to the firing line (m).</summary>
+        public const float FiringLineGap = 24f;
 
         /// <summary>
         /// The whole world: generated levels with <paramref name="fixedLevels"/> (null entries generate) in place.
@@ -242,7 +245,7 @@ namespace Claybreak
                 RunPace.Of(Round(Mathf.Lerp(recipe.runSpeedFirst, recipe.runSpeedLast, t), 0.5f)));
 
             spec.runGates = RunGates(recipe, spec.startCount, pairs, t, armyCap, ref random);
-            spec.firingLineZ = spec.runGates[pairs - 1].z + 16f;
+            spec.firingLineZ = spec.runGates[pairs - 1].z + FiringLineGap;
             int crates = index < recipe.cratesFrom || recipe.cratesFrom < 0 ? 0
                 : boss ? ClaybreakLevel.MaximumCrates : Mathf.Clamp(1 + (index - recipe.cratesFrom) / 2, 1, 3);
             spec.crates = Crates(crates, spec.firingLineZ, ref random);
@@ -523,7 +526,7 @@ namespace Claybreak
                 gates[k].z = FirstGateZ + GateStep * k;
             }
 
-            var course = new LevelSpec { title = "course", runGates = gates, firingLineZ = gates[pairs - 1].z + 16f };
+            var course = new LevelSpec { title = "course", runGates = gates, firingLineZ = gates[pairs - 1].z + FiringLineGap };
             PlaceObstacles(course, Beats(obstacles, pairs), runSpeed);
             return course.firingLineZ;
         }
@@ -773,7 +776,7 @@ namespace Claybreak
             return Sub(Math.Max(2, Math.Min(10, army / 20)));
         }
 
-        // Crates sit halfway between gate pairs (10 m from each), alternating sides from a random start.
+        // Crates sit halfway between gate pairs (15 m from each), alternating sides from a random start.
         private static CratePlacement[] Crates(int count, float firingLineZ, ref Random32 random)
         {
             var crates = new CratePlacement[count];

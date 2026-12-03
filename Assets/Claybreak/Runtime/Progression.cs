@@ -183,17 +183,6 @@ namespace Claybreak
             return share >= 0.5f ? 3 : share >= 0.2f ? 2 : 1;
         }
 
-        /// <summary>Coins for a result: a win pays the level reward plus one coin per survivor; a loss pays a little.</summary>
-        public static int CoinsFor(bool won, int reward, int armyLeft, int stars)
-        {
-            if (!won)
-            {
-                return reward / 8;
-            }
-
-            return reward + armyLeft + stars * reward / 4;
-        }
-
         /// <summary>D42.5: the most the rescued count shows.</summary>
         public const int MaximumRescued = 999999;
 
@@ -213,7 +202,7 @@ namespace Claybreak
             int index = progress.nextLevel;
             int reward = Mathf.RoundToInt(CurrentLevel.CoinReward * CoinMultiplier);
             int stars = StarsFor(won, armyAtLine, armyLeft);
-            int coins = CoinsFor(won, reward, Mathf.Max(0, armyLeft), stars);
+            int coins = catalog.Coins.For(won, reward, armyLeft, stars);
             AddCoins(coins);
             if (!won)
             {
@@ -790,7 +779,7 @@ namespace Claybreak
             }
             else
             {
-                coins = ChestRules.Coins(levelReward);
+                coins = catalog.Coins.Chest(levelReward);
                 AddCoins(coins);
             }
 

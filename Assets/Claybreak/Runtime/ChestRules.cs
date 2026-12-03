@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Claybreak
 {
     /// <summary>
@@ -34,15 +32,13 @@ namespace Claybreak
     /// D41.5a: the chest rules, pure so the tests read them. The first win of a save opens a chest at once (whoever stops
     /// after level 1 still sees one); after that every <see cref="WinsPerChest"/> wins open the next. Every
     /// <see cref="LookEvery"/>-th chest gives the cheapest paint or hat the player does not own (coins when they own them
-    /// all); the others give coins: <see cref="CoinsPerReward"/> times the level's reward, at least <see cref="MinimumCoins"/>.
+    /// all); the others give coins (<see cref="CoinRules.Chest"/>, from the catalog).
     /// A loss changes nothing. Saved in <see cref="SaveData.chestWins"/> and <see cref="SaveData.chestsOpened"/>.
     /// </summary>
     public static class ChestRules
     {
         public const int WinsPerChest = 3;
         public const int LookEvery = 3;
-        public const float CoinsPerReward = 3f;
-        public const int MinimumCoins = 60;
 
         /// <summary>True when this win (the save's state before it counted) opens a chest.</summary>
         public static bool Opens(int chestWins, int chestsOpened) => chestsOpened <= 0 || chestWins + 1 >= WinsPerChest;
@@ -58,12 +54,5 @@ namespace Claybreak
 
         /// <summary>True when the chest about to open (0-based count of chests opened before it) gives a look.</summary>
         public static bool GivesLook(int chestsOpened) => chestsOpened % LookEvery == LookEvery - 1;
-
-        /// <summary>The coins of a coin chest for a level that rewards <paramref name="levelReward"/>, in steps of 10.</summary>
-        public static int Coins(int levelReward)
-        {
-            int coins = Mathf.RoundToInt(Mathf.Max(0, levelReward) * CoinsPerReward / 10f) * 10;
-            return Mathf.Max(MinimumCoins, coins);
-        }
     }
 }
