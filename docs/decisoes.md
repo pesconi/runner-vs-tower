@@ -3498,3 +3498,16 @@ maior fraqueza era manter a versão curta antiga (corrigido: a curta passa a ser
 cor e contorno, câmara frontal baixa em vez de órbita (os adesivos são planos), câmara lenta pelo relógio do show e não
 pelo do jogo, o caso de exército pequeno e o "hoje" ao lado na folha (tudo aplicado); pediu também um vídeo, que não há:
 o ritmo fica para o ajuste no celular.
+
+## 2026-12-03 — D50 = D — Música e sons sem cara infantil, por síntese própria — usuário
+
+- **Palavras do usuário:** "Vamos com D, a questão maior é a infantilidade da musica, do ataque do chefe, do som de qual a
+  crowd morre... esses tipos de coisas ainda soam tremendamente infantil e podem causar problema com a restrição de idade."
+- **Decidido:** nova rodada de música e efeitos feitos por código (sem IA, sem compra, sem download), em estilo
+  eletrónico/mecânico moderno, que combine com robôs e ação. Escopo: as 5 músicas (menu e 4 mundos) **e** os efeitos que
+  soam a brinquedo, a começar pelo ataque do chefe e pela perda de soldado; depois a revisão de todos os outros.
+- **Por que conta:** um jogo que soa feito para crianças pode puxar a classificação do público-alvo na Google Play para
+  menores, o que traz as regras de famílias (anúncios e dados mais restritos). Inferência nossa; a declaração de
+  público-alvo continua sendo decisão do usuário.
+- **Opções recusadas:** A (grátis de domínio público), B (pacote pago), C (compositor), E (IA).
+- **Aceite:** escuta no celular antes de entrar no jogo.
