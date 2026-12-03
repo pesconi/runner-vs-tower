@@ -50,11 +50,24 @@ try {
     # Wait for Unity itself only (a Gradle daemon it leaves behind must not hold the passwords in this window), with a
     # time limit: Unity in batchmode sometimes hangs on exit after writing its output.
     $process = Start-Process -FilePath $Unity -ArgumentList $unityArgs -PassThru -NoNewWindow
+    # Keep the process handle: without it PowerShell cannot read ExitCode after WaitForExit(timeout) and gives null,
+    # which made a good build look failed ("Build failed (exit )").
+    $null = $process.Handle
     if (-not $process.WaitForExit(45 * 60 * 1000)) {
         if (Test-Path $aab) { Write-Warning "Unity did not exit after writing the AAB; stopping it."; Stop-Process -Id $process.Id -Force }
         else { Stop-Process -Id $process.Id -Force; throw "Build timed out; see $log" }
     }
-    elseif ($process.ExitCode -ne 0 -or -not (Test-Path $aab)) { throw "Build failed (exit $($process.ExitCode)); see $log" }
+    else {
+        # The build's own last word is in the log: an unreadable exit code alone never fails a bundle that was written.
+        $passed = (Test-Path $log) -and [bool](Select-String -Path $log -Pattern "[ClaybreakBuild] PASS" -SimpleMatch -Quiet)
+        $exit = $process.ExitCode
+        if (-not (Test-Path $aab)) { throw "Build failed (exit $exit): no AAB was written; see $log" }
+        if ($null -eq $exit) {
+            if (-not $passed) { throw "Build failed: Unity's exit code could not be read and the log has no PASS; see $log" }
+            Write-Warning "Unity's exit code could not be read; the log says the build passed."
+        }
+        elseif ($exit -ne 0) { throw "Build failed (exit $exit); see $log" }
+    }
 }
 finally {
     Remove-Item Env:CLAYBREAK_KEYSTORE_PASS, Env:CLAYBREAK_KEY_PASS, Env:CLAYBREAK_KEYSTORE, Env:CLAYBREAK_KEY_ALIAS -ErrorAction SilentlyContinue
