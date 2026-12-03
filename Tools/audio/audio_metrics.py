@@ -101,5 +101,77 @@ def write_page(rows):
         f.write("\n".join(out))
 
 
+# ---------------------------------------------------------------- D50: one-file page to listen on the phone
+
+D50_ORDER = [
+    ("MenuLoop", "Música do menu (hangar parado: si menor, 100 BPM, meio tempo)"),
+    ("RunLoop", "Música do mundo 1 (mi menor, 126 BPM, bumbo reto, solo de serra)"),
+    ("RunLoopW2", "Música do mundo 2 (lá menor, 132 BPM, batida quebrada, baixo ácido)"),
+    ("RunLoopW3", "Música do mundo 3 (fá sustenido menor, 118 BPM, fundição: bigorna e pistões)"),
+    ("RunLoopW4", "Música do mundo 4 (ré menor, 140 BPM, baixo em rolo, mais tensa)"),
+    ("CueBoss", "Ataque do chefe"),
+    ("UnitLoss", "Unidade destruída"),
+    ("GateBad", "Portão ruim / perda em obstáculo"),
+    ("GateGood", "Portão bom"),
+    ("CueNumberPop", "Número do portão bom"),
+    ("Defeat", "Derrota"),
+    ("Victory", "Vitória"),
+    ("Finish", "Chegada à linha de tiro"),
+    ("CueKeyWind", "Começo da fase (era a chave de corda; agora um motor arrancando)"),
+    ("CueDock", "Peça do Gigabolt encaixando"),
+    ("CueDockHeavy", "Cabeça do Gigabolt encaixando e pisão"),
+    ("Coin", "Compra na loja"),
+    ("AdReward", "Recompensa de anúncio"),
+    ("ButtonClick", "Toque de botão"),
+    ("ButtonBack", "Voltar"),
+]
+
+
+def embedded(path, rate=24000):
+    """The clip as a data: URI, resampled to `rate` (the page is one file, so it opens from the phone's Download folder)."""
+    import base64
+    import io
+    from scipy.signal import resample_poly
+    with wave.open(path, "rb") as w:
+        data = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64)
+        source = w.getframerate()
+    data = np.clip(resample_poly(data, rate // 300, source // 300), -32768, 32767).astype("<i2")
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(data.tobytes())
+    return "data:audio/wav;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+
+
+def write_d50_page(after_folder, out_path):
+    out = ["<!doctype html><html lang='pt'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
+           "<title>Gigabolt — som novo (D50)</title>",
+           "<style>body{font:16px system-ui;margin:16px;max-width:760px;background:#fff;color:#111}"
+           "@media(prefers-color-scheme:dark){body{background:#111;color:#eee}}"
+           ".c{border:1px solid #8886;border-radius:10px;padding:10px 12px;margin:10px 0}"
+           "h2{font-size:17px;margin:0 0 4px}small{opacity:.75}audio{width:100%;margin:4px 0}</style></head><body>",
+           "<h1>Som do Gigabolt: antes e depois (D50)</h1>",
+           "<p>O som de brinquedo sai: sem sino, marimba, mola nem confete. Música eletrônica de ação (bumbo forte, baixo de "
+           "sintetizador, percussão de metal) e efeitos de robô de metal. Tudo sintetizado por código próprio; nada de IA, "
+           "compra ou download.</p>",
+           "<p><b>Ouça no alto-falante do celular e, se puder, com fone.</b> Diga o que aprova, o que ainda soa infantil e o que "
+           "ficou estranho. Nada disto está no jogo ainda.</p>"]
+    for name, text in D50_ORDER:
+        before, after = os.path.join(AFTER, name + ".wav"), os.path.join(after_folder, name + ".wav")
+        out.append(f"<div class='c'><h2>{html.escape(text)}</h2><small>{html.escape(name)}</small>")
+        out.append(f"<div><b>Antes</b> <small>{cell(metrics(before))}</small><audio controls preload='none' src='{embedded(before)}'></audio></div>")
+        out.append(f"<div><b>Depois</b> <small>{cell(metrics(after))}</small><audio controls preload='none' src='{embedded(after)}'></audio></div></div>")
+    out.append("<p><small>Gerado por Tools/audio/audio_metrics.py --d50. Áudio a 24 kHz nesta página (no jogo, 44,1 kHz).</small></p></body></html>")
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(out))
+    print("wrote", out_path, f"{os.path.getsize(out_path) / 1e6:.1f} MB")
+
+
 if __name__ == "__main__":
-    main()
+    if "--d50" in sys.argv:  # python audio_metrics.py --d50 <folder of the new clips> <page to write>
+        at = sys.argv.index("--d50")
+        write_d50_page(sys.argv[at + 1], sys.argv[at + 2])
+    else:
+        main()

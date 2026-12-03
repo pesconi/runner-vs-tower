@@ -67,7 +67,6 @@ namespace Claybreak.Editor
         public const float LevelMeterShare = 0.6f;
 
         private const string GeneratedFolder = Root + "/Generated";
-        public const string FontPath = GameFonts.TtfPath;
         private const string PillTexturePath = GeneratedFolder + "/ClayPill.png";
         private const string StarTexturePath = GeneratedFolder + "/Star.png";
         /// <summary>RT-6t.17: the boss level's mark on the home level meter.</summary>
@@ -1701,41 +1700,6 @@ namespace Claybreak.Editor
             image.color = color;
             image.raycastTarget = false;
             return image;
-        }
-
-        // RT-6t.9: the game's own font (Baloo 2 ExtraBold, SIL OFL 1.1, Content/Fonts with its license; GameFonts).
-        public static Font GameFont()
-        {
-            var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
-            if (font == null)
-            {
-                throw new InvalidOperationException(FontPath + " is missing.");
-            }
-
-            return font;
-        }
-
-        private static Text Label(string name, Transform parent, Vector2 anchor, Vector2 position, int size, TextAnchor alignment)
-        {
-            Font font = GameFont();
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Outline));
-            var rect = go.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = anchor;
-            rect.anchoredPosition = position;
-            rect.sizeDelta = new Vector2(940f, 120f);
-            var text = go.GetComponent<Text>();
-            text.font = font;
-            text.fontSize = size;
-            text.fontStyle = FontStyle.Normal;
-            text.alignment = alignment;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            text.horizontalOverflow = HorizontalWrapMode.Overflow;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
-            go.GetComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.7f);
-            return text;
         }
 
         // ---------- world labels and generated sprites ----------

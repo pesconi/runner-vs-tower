@@ -464,8 +464,13 @@ def main():
     import gigabolt_toy_audio as toy
     SOUNDS.update(toy.TOY_SOUNDS)
     MUSIC.update(toy.WORLD_MUSIC)
+    args = [a for a in sys.argv[1:] if a != "--mech"]
+    if "--mech" in sys.argv:  # D50: the metal-robot set, for the listening page until the user accepts it
+        import gigabolt_mech_audio as mech
+        SOUNDS.update(mech.MECH_SOUNDS)
+        MUSIC.update(mech.MECH_MUSIC)
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "Assets", "Claybreak", "Content", "Audio")
+    folder = args[0] if args else os.path.join(root, "Assets", "Claybreak", "Content", "Audio")
     os.makedirs(folder, exist_ok=True)
     for name, make in SOUNDS.items():
         samples = fade(trim_tail(make()), 0.001, 0.015)
