@@ -56,7 +56,7 @@ Sem este passo o AAB não é gerado (o build recusa: o arquivo atual é do pacot
 ## 4. Play Console: criar o app (10 min)
 
 1. Entre em https://play.google.com/console com a conta da empresa.
-2. **Criar app**: nome `Gigabolt: Storm the Tower`; idioma padrão **English (United States) – en-US**; **Jogo**;
+2. **Criar app**: nome `Gigabolt: Robot Army Run`; idioma padrão **English (United States) – en-US**; **Jogo**;
    **Gratuito**; marque as declarações. Criar app.
 
 ## 5. Gerar o AAB assinado (20 min, quase tudo espera)

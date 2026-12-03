@@ -6,7 +6,7 @@ Copy each block into Play Console > Grow users > Store presence > Main store lis
 ## App name (title)
 
 ```text
-Gigabolt: Storm the Tower
+Gigabolt: Robot Army Run
 ```
 
 ## Short description
@@ -28,7 +28,7 @@ Every gate changes your army: add, multiply, or lose robots. Read the numbers fa
 DODGE THE TRAPS
 Swinging spiked logs, sliding saws, slamming hammers, open pits and rolling spikes cut through the crowd. Steer your robots out of the way or watch the count drop.
 
-STORM THE TOWER
+STORM THE MACHINES
 At the end of the run your army throws itself at the King's machine. Cannons, shields, sweeping arms and walls fight back. Drag to aim, hold to launch and break it open before you run out of robots.
 
 BUILD THE GIANT
@@ -52,7 +52,7 @@ Gigabolt contains ads. Privacy policy and data choices are in the game's Setting
 ## Notes for the reviewer (not for the store)
 
 - **Status (2026-12-03, store preparation):** short and full description rewritten for today's game (Bibopzi robots,
-  the Scrap King, the giant, paints, hats, chest). The title is unchanged. **Approved by the user on 2026-12-03**
+  the Scrap King, the giant, paints, hats, chest). Title changed to "Gigabolt: Robot Army Run" by the user on 2026-12-03. **Approved by the user on 2026-12-03**
   ("Aprovo os dois", `docs/decisoes.md`): title, short and full description as written above.
 - Facts behind each claim: 300 = `ArmyLimit.Units`; 40 levels = D12 (4 worlds × 10); obstacle kinds =
   `ObstacleKind` (SwingingLog, Saw, Hammer, Hole, SpikedRoller); defenses = `CannonDefense`, `ShieldDefense`,

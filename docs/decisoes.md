@@ -3710,3 +3710,14 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   2026-12-03). Deixam de ser rascunho; mudar qualquer um deles volta ao usuário.
 - **(2) Público-alvo na Play:** 13–15, 16–17 e 18+, nenhuma faixa abaixo de 13 (confirma a D25 = A). A política de
   privacidade já diz o mesmo; os anúncios seguem sem marca de público infantil.
+
+## 2026-12-03 — Título da loja: "Gigabolt: Robot Army Run" (usuário, trazida pelo maestro)
+
+- **Palavras do usuário:** "Robot Army Run" (escolhido entre trocar e manter "Storm the Tower").
+- **Por quê:** o chefe é o Scrap King, um robô, e o exército ataca as máquinas dele (canhões, escudos, muros), não uma
+  torre; e o título é o campo que mais pesa na busca da Play, onde "robot", "army" e "run" são as palavras de quem
+  procura este gênero, enquanto "tower" puxa o público de tower defense (inferência, sem dado de busca medido).
+- **O que muda:** título da ficha en-US (24 caracteres, limite 30), o bloco "STORM THE TOWER" da descrição longa passa a
+  "STORM THE MACHINES" (o texto do bloco já falava da máquina do King) e o nome no passo 4 do roteiro do console. O
+  resto da ficha aprovada fica igual. O nome no ícone do celular continua "Gigabolt"; o app no Play Console foi criado
+  antes, por isso o nome lá se troca em Presença na loja > Ficha principal.
