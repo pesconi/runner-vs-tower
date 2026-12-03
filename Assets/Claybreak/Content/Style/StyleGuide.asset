@@ -379,9 +379,9 @@ MonoBehaviour:
     - role: defense
       styleClass: 2
       levels:
-        baseColor: {r: 0.22745098, g: 0.32156864, b: 0.78431374, a: 1}
-        shadow: {r: 0.19105881, g: 0.26690197, b: 0.72156864, a: 1}
-        highlight: {r: 0.3302941, g: 0.42494047, b: 0.88837725, a: 1}
+        baseColor: {r: 0.2784314, g: 0.32941177, b: 0.7254902, a: 1}
+        shadow: {r: 0.23388235, g: 0.27341178, b: 0.667451, a: 1}
+        highlight: {r: 0.41663805, g: 0.44856074, b: 0.8467728, a: 1}
     sunEuler: {x: 50, y: -30, z: 0}
     light:
       softness: 0.12

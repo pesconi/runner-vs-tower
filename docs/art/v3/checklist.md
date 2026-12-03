@@ -67,7 +67,7 @@ Cada linha é uma regra que a captura deve cumprir; classe `legado` = ainda no v
 | structureLight | Tower | #fffaf2 | #d6d0df | #fde2bb |
 | structureDark | Tower | #3f86c0 | #356fb1 | #5db4dd |
 | structureDetail | Tower | #ffb347 | #d69541 | #fda237 |
-| defense | Enemy | #3a52c8 | #3144b8 | #546ce3 |
+| defense | Enemy | #4754b9 | #3c46aa | #6a72d8 |
 
 - [ ] Clima: tarde de praia, céu turquesa, chão de areia, pista creme neutra, multidão laranja com peças azuis, defesas azul-cobalto
 - [ ] Luz (vinil): sol (50, -30, 0), principal #ffe8c7 × 1.05 (direta 0.78); ambiente céu #a8c7ff chão #ada2a9 × 0.7; sombra #d6d4eb; contorno #ffd59a × 0.55; rampa 0.12; ombro 0.78; pico 1.1.

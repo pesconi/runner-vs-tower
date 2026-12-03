@@ -61,7 +61,9 @@ namespace Claybreak.Editor
                 Track = "#fbf8f1", TrackStripe = "#efe8da", Crowd = "#f0600a", Parts = "#2f7be8",
                 FoliageDark = "#2f9a78", FoliageLight = "#86d6a2", Trunk = "#9a6a44", Rock = "#f7e7c4",
                 UiAccent = "#f26a5a", UiInk = "#2d2448",
-                TowerLight = "#fffaf2", TowerDark = "#3f86c0", TowerDetail = "#ffb347", Defense = "#3a52c8",
+                // 2026-12-03 (T-COR-M2): the defense blue lost 14% of its chroma (was #3a52c8, same hue and value). On screen it had
+                // become as vivid as the army in the assault (50.4 against 50.3: the D36 rule failed); the army must lead.
+                TowerLight = "#fffaf2", TowerDark = "#3f86c0", TowerDetail = "#ffb347", Defense = "#4754b9",
             },
             new PaletteDefinition
             {

@@ -3529,3 +3529,24 @@ o ritmo fica para o ajuste no celular.
   `-nographics`) seguem a funcionar e a validação continua a passar (números no plano de entregas).
 - **Limite conhecido:** vale para o que arranca pelos scripts; uma Unity aberta à mão pelo Hub continua a aparecer, como
   é de esperar.
+
+## 2026-12-03 — T-COR-M2: defesas do mundo 2 menos saturadas — técnica, decidida pelo maestro
+
+- **Problema:** no assalto do mundo 2 as defesas (azul `#3a52c8`) estavam na tela tão vivas quanto o exército: croma
+  medido 50,4 contra 50,3 do exército, e a regra D36 (o exército é a cor mais viva) falhava nas recapturas. A folga
+  vinha caindo desde D48 (capitão escuro) e as figurinhas novas: 1,6, depois 0,4, depois negativa.
+- **Decisão (maestro):** o exército tem de ser o mais vivo da cena; baixar a saturação das defesas do mundo 2 até a
+  folga voltar a pelo menos 1,5, sem mexer na regra nem no capitão.
+- **Feito:** a cor de defesa do mundo 2 perde 14% do croma, com o mesmo tom e o mesmo valor (`#3a52c8` para `#4754b9`,
+  `PaletteContent`). As armadilhas da corrida do mundo 2 usam a mesma cor e acompanham.
+- **Medido depois (capturas de estilo refeitas):** assalto do mundo 2, exército 50,4 contra defesas 43,6: folga 6,8.
+  Corrida do mundo 2, exército 59,3 contra armadilhas 40,0. O tom continua do outro lado da roda (regra dos 115°).
+
+## 2026-12-03 — Textos dos avisos de desafio novo aprovados — usuário (trazida pelo maestro)
+
+- **Resposta do usuário:** "Aprovados".
+- **O que foi aprovado:** as etiquetas `NEW!` e `BOSS!`, o título `THE BOSS` e os nove pares de nome e dica dos avisos
+  (`MechanicNews`): THE CANNON / SWITCH LANES TO DODGE; THE WALL / BREAK IT OR GO AROUND; THE SWEEPER / LAUNCH AFTER IT
+  PASSES; THE SHIELD / BREAK THE GENERATOR FIRST; THE SWINGING LOG / PASS WHEN IT SWINGS AWAY; THE SAW / SLIP PAST
+  BEHIND IT; THE HAMMER / TAKE THE OTHER SIDE; THE PIT / STEER AROUND IT; THE ROLLER / GET OUT OF ITS LANE.
+- Os avisos de portões dourados, turbo, portões misteriosos e vento usam textos já aprovados antes (D41.5c).
