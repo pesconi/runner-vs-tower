@@ -206,14 +206,14 @@ Atlas de 8 células; base = fica até outra base; reação aparece sobre base e 
 
 ## Sons (pico alvo ± tolerância, antes do mixer)
 
-- [ ] `Coin`: role Coin: purchase (short double bell); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
-- [ ] `GateGood`: role GateGood: crowd takes a good gate (ratchet + first three notes of the motif on a short bell); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
-- [ ] `GateBad`: role GateBad: bad gate or obstacle loss (coil spring loosening); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
-- [ ] `UnitLoss`: role UnitLoss: a figure bursts into pieces and confetti (assault); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `Coin`: role Coin: purchase (two metal taps); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `GateGood`: role GateGood: crowd takes a good gate (rising synth chirp); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `GateBad`: role GateBad: bad gate or obstacle loss (low drop and noise); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `UnitLoss`: role UnitLoss: a unit is destroyed (metal crack, assault); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `Finish`: role Finish; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `Victory`: role Victory; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.5–3 s.
 - [ ] `Defeat`: role Defeat; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.5–3 s.
-- [ ] `ButtonClick`: role ButtonClick: button press (ratchet tick); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.04–0.25 s.
+- [ ] `ButtonClick`: role ButtonClick: button press (relay click); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.04–0.25 s.
 - [ ] `ButtonBack`: role ButtonBack: back (lower tick); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.04–0.25 s.
 - [ ] `AdReward`: role AdReward; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueCannonFire`: cue CannonFire; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
@@ -226,12 +226,12 @@ Atlas de 8 células; base = fica até outra base; reação aparece sobre base e 
 - [ ] `CueProjectileWarning`: cue ProjectileWarning; pico -1 dBFS ± 1.5 dB; volume -7 ± 3 dBFS; 0.05–1.5 s.
 - [ ] `CueStoneImpact`: cue StoneImpact; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueTowerHit`: cue TowerHit; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
-- [ ] `CueKeyWind`: cue KeyWind: the wind-up key turns as a level starts; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
+- [ ] `CueKeyWind`: cue KeyWind: a motor spins up as a level starts; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueNumberPop`: cue NumberPop: the number of a good gate jumps; pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueDock`: cue Dock: a part of the giant snaps into place (D49); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
 - [ ] `CueDockHeavy`: cue DockHeavy: the giant's head snaps in, and its stomp (D49); pico -1 dBFS ± 1.5 dB; volume -15 ± 5 dBFS; 0.05–1.5 s.
-- [ ] `MenuLoop`: music: menus (the motif in C major, marimba and bell); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
-- [ ] `RunLoop`: music: run and assault, world 1 (C major, 124 BPM, bell lead); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
-- [ ] `RunLoopW2`: music: run and assault, world 2 (A minor, 132 BPM, pluck lead); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
-- [ ] `RunLoopW3`: music: run and assault, world 3 (F major, 112 BPM, swing, brass lead); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
-- [ ] `RunLoopW4`: music: run and assault, world 4 (D minor, 140 BPM, square lead); pico -3 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
+- [ ] `MenuLoop`: music: menus (B minor, 100 BPM, half-time, wide pad); pico -8 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
+- [ ] `RunLoop`: music: run and assault, world 1 (E minor, 126 BPM, four on the floor, saw lead); pico -8 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
+- [ ] `RunLoopW2`: music: run and assault, world 2 (A minor, 132 BPM, broken beat, acid bass); pico -8 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
+- [ ] `RunLoopW3`: music: run and assault, world 3 (F sharp minor, 118 BPM, anvil and pistons); pico -8 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.
+- [ ] `RunLoopW4`: music: run and assault, world 4 (D minor, 140 BPM, rolling bass); pico -8 dBFS ± 1.5 dB; volume -17 ± 3 dBFS; 10–25 s.

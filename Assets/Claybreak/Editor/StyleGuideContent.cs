@@ -224,12 +224,13 @@ namespace Claybreak.Editor
             new EffectStyle { effect = StyleEffect.TowerBreak, maxActive = AssaultTower.BlocksPerBody, note = "tower floors crumbling (blocks per body)" },
         };
 
-        /// <summary>The generator's peaks (gigabolt_toy_audio / clay_siege_audio.py): effects are normalized to -1 dBFS, the music loops sit at -3.</summary>
+        /// <summary>The generator's peaks (clay_siege_audio.py / gigabolt_mech_audio.py): effects are normalized to -1 dBFS, the music loops sit at -8 (D50: driven, dense loops are as loud at -8 as the old sparse ones at -3).</summary>
         public const float EffectPeakDb = -1f;
-        public const float MusicPeakDb = -3f;
+        public const float MusicPeakDb = -8f;
 
-        // RT-6v3.9: the sound table, "wind-up toy" signature (ratchet, spring, short bell, burst into pieces, key winding) and one
-        // four-note motif (degrees 1-5-3-8) in every music loop. Loudness is the approximate volume (RMS in dBFS of the samples above
+        // The sound table. D50 (2026-12-03, user: the toy sound read as childish): a "metal robot" signature - electronic action
+        // music (driven kick, side-chained synth bass, metal percussion) and mechanical effects; no bell, marimba, spring or
+        // confetti. Loudness is the approximate volume (RMS in dBFS of the samples above
         // -40 dBFS, Tools/audio/audio_metrics.py and StyleFacts.WavMetrics measure it the same way); a clip outside its peak, volume or
         // duration window fails the validator.
         private enum SoundKind { Tap, Effect, Warning, Jingle, Music }
@@ -286,18 +287,18 @@ namespace Claybreak.Editor
         {
             switch (clip)
             {
-                case "MenuLoop": return "music: menus (the motif in C major, marimba and bell)";
-                case "RunLoop": return "music: run and assault, world 1 (C major, 124 BPM, bell lead)";
-                case "RunLoopW2": return "music: run and assault, world 2 (A minor, 132 BPM, pluck lead)";
-                case "RunLoopW3": return "music: run and assault, world 3 (F major, 112 BPM, swing, brass lead)";
-                case "RunLoopW4": return "music: run and assault, world 4 (D minor, 140 BPM, square lead)";
-                case "GateGood": return "role GateGood: crowd takes a good gate (ratchet + first three notes of the motif on a short bell)";
-                case "GateBad": return "role GateBad: bad gate or obstacle loss (coil spring loosening)";
-                case "UnitLoss": return "role UnitLoss: a figure bursts into pieces and confetti (assault)";
-                case "Coin": return "role Coin: purchase (short double bell)";
-                case "ButtonClick": return "role ButtonClick: button press (ratchet tick)";
+                case "MenuLoop": return "music: menus (B minor, 100 BPM, half-time, wide pad)";
+                case "RunLoop": return "music: run and assault, world 1 (E minor, 126 BPM, four on the floor, saw lead)";
+                case "RunLoopW2": return "music: run and assault, world 2 (A minor, 132 BPM, broken beat, acid bass)";
+                case "RunLoopW3": return "music: run and assault, world 3 (F sharp minor, 118 BPM, anvil and pistons)";
+                case "RunLoopW4": return "music: run and assault, world 4 (D minor, 140 BPM, rolling bass)";
+                case "GateGood": return "role GateGood: crowd takes a good gate (rising synth chirp)";
+                case "GateBad": return "role GateBad: bad gate or obstacle loss (low drop and noise)";
+                case "UnitLoss": return "role UnitLoss: a unit is destroyed (metal crack, assault)";
+                case "Coin": return "role Coin: purchase (two metal taps)";
+                case "ButtonClick": return "role ButtonClick: button press (relay click)";
                 case "ButtonBack": return "role ButtonBack: back (lower tick)";
-                case "CueKeyWind": return "cue KeyWind: the wind-up key turns as a level starts";
+                case "CueKeyWind": return "cue KeyWind: a motor spins up as a level starts";
                 case "CueNumberPop": return "cue NumberPop: the number of a good gate jumps";
                 case "CueDock": return "cue Dock: a part of the giant snaps into place (D49)";
                 case "CueDockHeavy": return "cue DockHeavy: the giant's head snaps in, and its stomp (D49)";

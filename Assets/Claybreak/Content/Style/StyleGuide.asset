@@ -1262,7 +1262,7 @@ MonoBehaviour:
     note: tower floors crumbling (blocks per body)
   sounds:
   - clip: Coin
-    playedBy: 'role Coin: purchase (short double bell)'
+    playedBy: 'role Coin: purchase (two metal taps)'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15
@@ -1270,7 +1270,7 @@ MonoBehaviour:
     minSeconds: 0.05
     maxSeconds: 1.5
   - clip: GateGood
-    playedBy: 'role GateGood: crowd takes a good gate (ratchet + first three notes of the motif on a short bell)'
+    playedBy: 'role GateGood: crowd takes a good gate (rising synth chirp)'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15
@@ -1278,7 +1278,7 @@ MonoBehaviour:
     minSeconds: 0.05
     maxSeconds: 1.5
   - clip: GateBad
-    playedBy: 'role GateBad: bad gate or obstacle loss (coil spring loosening)'
+    playedBy: 'role GateBad: bad gate or obstacle loss (low drop and noise)'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15
@@ -1286,7 +1286,7 @@ MonoBehaviour:
     minSeconds: 0.05
     maxSeconds: 1.5
   - clip: UnitLoss
-    playedBy: 'role UnitLoss: a figure bursts into pieces and confetti (assault)'
+    playedBy: 'role UnitLoss: a unit is destroyed (metal crack, assault)'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15
@@ -1318,7 +1318,7 @@ MonoBehaviour:
     minSeconds: 0.5
     maxSeconds: 3
   - clip: ButtonClick
-    playedBy: 'role ButtonClick: button press (ratchet tick)'
+    playedBy: 'role ButtonClick: button press (relay click)'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15
@@ -1422,7 +1422,7 @@ MonoBehaviour:
     minSeconds: 0.05
     maxSeconds: 1.5
   - clip: CueKeyWind
-    playedBy: 'cue KeyWind: the wind-up key turns as a level starts'
+    playedBy: 'cue KeyWind: a motor spins up as a level starts'
     peakDb: -1
     peakToleranceDb: 1.5
     loudnessDb: -15
@@ -1454,40 +1454,40 @@ MonoBehaviour:
     minSeconds: 0.05
     maxSeconds: 1.5
   - clip: MenuLoop
-    playedBy: 'music: menus (the motif in C major, marimba and bell)'
-    peakDb: -3
+    playedBy: 'music: menus (B minor, 100 BPM, half-time, wide pad)'
+    peakDb: -8
     peakToleranceDb: 1.5
     loudnessDb: -17
     loudnessToleranceDb: 3
     minSeconds: 10
     maxSeconds: 25
   - clip: RunLoop
-    playedBy: 'music: run and assault, world 1 (C major, 124 BPM, bell lead)'
-    peakDb: -3
+    playedBy: 'music: run and assault, world 1 (E minor, 126 BPM, four on the floor, saw lead)'
+    peakDb: -8
     peakToleranceDb: 1.5
     loudnessDb: -17
     loudnessToleranceDb: 3
     minSeconds: 10
     maxSeconds: 25
   - clip: RunLoopW2
-    playedBy: 'music: run and assault, world 2 (A minor, 132 BPM, pluck lead)'
-    peakDb: -3
+    playedBy: 'music: run and assault, world 2 (A minor, 132 BPM, broken beat, acid bass)'
+    peakDb: -8
     peakToleranceDb: 1.5
     loudnessDb: -17
     loudnessToleranceDb: 3
     minSeconds: 10
     maxSeconds: 25
   - clip: RunLoopW3
-    playedBy: 'music: run and assault, world 3 (F major, 112 BPM, swing, brass lead)'
-    peakDb: -3
+    playedBy: 'music: run and assault, world 3 (F sharp minor, 118 BPM, anvil and pistons)'
+    peakDb: -8
     peakToleranceDb: 1.5
     loudnessDb: -17
     loudnessToleranceDb: 3
     minSeconds: 10
     maxSeconds: 25
   - clip: RunLoopW4
-    playedBy: 'music: run and assault, world 4 (D minor, 140 BPM, square lead)'
-    peakDb: -3
+    playedBy: 'music: run and assault, world 4 (D minor, 140 BPM, rolling bass)'
+    peakDb: -8
     peakToleranceDb: 1.5
     loudnessDb: -17
     loudnessToleranceDb: 3

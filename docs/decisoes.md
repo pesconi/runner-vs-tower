@@ -3550,3 +3550,16 @@ o ritmo fica para o ajuste no celular.
   PASSES; THE SHIELD / BREAK THE GENERATOR FIRST; THE SWINGING LOG / PASS WHEN IT SWINGS AWAY; THE SAW / SLIP PAST
   BEHIND IT; THE HAMMER / TAKE THE OTHER SIDE; THE PIT / STEER AROUND IT; THE ROLLER / GET OUT OF ITS LANE.
 - Os avisos de portões dourados, turbo, portões misteriosos e vento usam textos já aprovados antes (D41.5c).
+
+## 2026-12-03 — D50: sons novos aprovados na escuta e postos no jogo — usuário (trazida pelo maestro)
+
+- **Resposta do usuário:** "Novos sons todos aprovados." (página de escuta no celular: 5 músicas e 15 efeitos, antes e depois).
+- **Feito:** os 20 arquivos do conjunto "robô de metal" substituem os antigos em `Assets/Claybreak/Content/Audio`
+  (conferidos byte a byte com os que o usuário ouviu); o gerador passa a gravar só este conjunto
+  (`Tools/audio/clay_siege_audio.py` + `gigabolt_mech_audio.py`); o conjunto "brinquedo de corda"
+  (`gigabolt_toy_audio.py`) e as funções que ele substituía saíram do repositório. Guia de estilo: pico das músicas de
+  -3 para -8 dBFS (laços densos e saturados soam tão alto a -8 quanto os antigos a -3; o alvo de volume, -17 ± 3, não
+  mudou) e descrições novas; `docs/audio-licenses.md` atualizado. Créditos sem mudança (obra própria da Jungle Degree).
+- **Gate 3x: não refeito.** Os clipes continuam mono a 44,1 kHz, com a mesma compressão; as músicas têm a mesma duração
+  ou menos (menu 20,0 para 19,2 s; mundo 1 15,5 para 15,2 s; mundo 3 17,1 para 16,3 s; mundos 2 e 4 iguais), logo a
+  memória e o tamanho não sobem, e nada do que o gate mede (CPU, GPU, quadros) depende do conteúdo do som.

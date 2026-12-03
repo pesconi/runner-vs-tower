@@ -1,4 +1,4 @@
-# Licenças de áudio e fonte — Gigabolt (RT-8; nome trocado na RT-6t.21, D29; som "brinquedo de corda" na RT-6v3.9)
+# Licenças de áudio e fonte — Gigabolt (RT-8; nome trocado na RT-6t.21, D29; som "robô de metal" desde a D50, 2026-12-03)
 
 Registro de toda mídia de terceiros ou própria que vai no build. Regra (plano, RT-8): só fontes CC0
 ou feitas por nós, nada pago, cada arquivo listado aqui. O validador do jogo
@@ -8,34 +8,37 @@ estiver nesta lista ou se houver arquivo de áudio sem uso na pasta.
 ## 1. Áudio — feito pela Jungle Degree (obra própria)
 
 - **Origem:** síntese por código, sem amostras e sem áudio de terceiros, **nada gerado por serviço de IA** (D37 = C):
-  [`Tools/audio/clay_siege_audio.py`](../Tools/audio/clay_siege_audio.py) e, desde a RT-6v3.9,
-  [`Tools/audio/gigabolt_toy_audio.py`](../Tools/audio/gigabolt_toy_audio.py) (Python + numpy/scipy,
-  sementes fixas: o mesmo script grava sempre os mesmos arquivos). Gerado em 2026-11-20; efeitos de brinquedo e músicas por mundo em 2026-11-26.
+  [`Tools/audio/clay_siege_audio.py`](../Tools/audio/clay_siege_audio.py) e, desde a D50,
+  [`Tools/audio/gigabolt_mech_audio.py`](../Tools/audio/gigabolt_mech_audio.py) (Python + numpy/scipy,
+  sementes fixas: o mesmo script grava sempre os mesmos arquivos). Gerado em 2026-11-20; as 5 músicas e 15 efeitos do
+  conjunto "robô de metal" em 2026-12-03 (D50 = D, aprovados pelo usuário na página de escuta), no lugar do conjunto
+  "brinquedo de corda" da RT-6v3.9, que saiu do jogo e do repositório.
   Métricas (pico, volume aproximado, duração) e página de escuta: `python Tools/audio/audio_metrics.py [--page]`.
 - **Licença:** obra da Jungle Degree, todos os direitos do estúdio. Nenhuma atribuição a terceiros é
   devida. Os créditos do jogo (tela de ajustes) dizem "MUSIC AND SOUND: JUNGLE DEGREE".
 - **Formato no repositório:** WAV mono 44,1 kHz 16 bits em `Assets/Claybreak/Content/Audio/`; no
   build, Vorbis (efeitos: descompactados ao carregar, qualidade 0,7; músicas: compactadas na memória,
   qualidade 0,45), definido por `Assets/Claybreak/Editor/ClaybreakAudio.cs`.
-- **Alvos medidos (validador, guia de estilo):** pico -1 dBFS ± 1,5 nos efeitos e -3 ± 1,5 nas músicas; volume aproximado (RMS dos
+- **Alvos medidos (validador, guia de estilo):** pico -1 dBFS ± 1,5 nos efeitos e -8 ± 1,5 nas músicas (laços densos e saturados: a -8 soam tão alto quanto os antigos a -3); volume aproximado (RMS dos
   trechos acima de -40 dBFS) -15 ± 5 dBFS nos efeitos, -7 ± 3 no aviso de projétil (assobio contínuo) e -17 ± 3 nas músicas;
   duração 0,04–0,25 s nos toques de botão, 0,05–1,5 s nos efeitos, 0,5–3 s nas fanfarras e quedas, 10–25 s nas músicas.
   Clipe fora da lista abaixo ou fora desses alvos reprova no `ClaybreakValidation` (`StyleGuideValidation`).
-- **Motivo comum:** 4 notas (graus 1-5-3-8) em todas as músicas, no tom e no timbre de cada mundo.
+- **Assinatura (D50):** música eletrônica de ação (bumbo forte, baixo de sintetizador com bombeio, percussão de metal) e
+  efeitos mecânicos; sem sino, marimba, mola nem confete. Cada mundo tem tom, andamento, batida e solo próprios.
 - **Substitui:** os sons sintetizados provisórios da RT-2/RT-4 (`PlaceholderAudio.cs`, removido).
 
 | Arquivo | Papel no jogo | Onde toca |
 |---|---|---|
-| `Coin.wav` | moeda (papel `Coin` do kit): sino curto duplo | compra na loja |
-| `GateGood.wav` | portão bom: catraca + 3 primeiras notas do motivo em sino curto | corrida, ao passar por portão que soma/multiplica |
-| `GateBad.wav` | portão ruim: mola soltando | corrida, portão que subtrai/divide e perda por obstáculo |
-| `UnitLoss.wav` | boneco estoura em peças e confete | assalto: pedra, muro, escudo |
-| `Finish.wav` | chegada à linha de tiro (trompa + tambor) | fim da corrida |
-| `Victory.wav` | vitória (fanfarra) | resultado, vitória |
-| `Defeat.wav` | derrota (trombone triste) | resultado, derrota |
-| `ButtonClick.wav` | toque de botão (tique de catraca) | menus |
-| `ButtonBack.wav` | voltar (tique mais grave) | botões BACK |
-| `AdReward.wav` | recompensa (brilho + moeda) | anúncio premiado, presente diário |
+| `Coin.wav` | moeda (papel `Coin` do kit): dois toques de metal | compra na loja |
+| `GateGood.wav` | portão bom: subida curta de sintetizador | corrida, ao passar por portão que soma/multiplica |
+| `GateBad.wav` | portão ruim: queda grave com ruído | corrida, portão que subtrai/divide e perda por obstáculo |
+| `UnitLoss.wav` | unidade destruída: estalo de metal | assalto: pedra, muro, escudo |
+| `Finish.wav` | chegada à linha de tiro (golpe de sintetizador + impacto) | fim da corrida |
+| `Victory.wav` | vitória (acordes de sintetizador subindo) | resultado, vitória |
+| `Defeat.wav` | derrota (queda grave, motor a desligar) | resultado, derrota |
+| `ButtonClick.wav` | toque de botão (clique de relé) | menus |
+| `ButtonBack.wav` | voltar (clique mais grave) | botões BACK |
+| `AdReward.wav` | recompensa (subida de sintetizador + toque de metal) | anúncio premiado, presente diário |
 | `CueCannonFire.wav` | disparo do canhão (estrondo) | assalto, defesa canhão |
 | `CueProjectileWarning.wav` | aviso de projétil (assobio de queda) | assalto, 0,6 s antes da pedra cair |
 | `CueStoneImpact.wav` | impacto da pedra no chão (sem vibração: o canhão atira a cada 1,6–3 s) | assalto, onde a sombra marcava |
@@ -45,16 +48,16 @@ estiver nesta lista ou se houver arquivo de áudio sem uso na pasta.
 | `CueWallBreak.wav` | muro/escudo quebrando | assalto |
 | `CueSweep.wav` | varredor passando (zunido) | assalto, defesa varredor |
 | `CueCrate.wav` | caixote de reforço | corrida, ao pegar o caixote |
-| `CueBoss.wav` | chefe (trompas graves + tambores) | entrada do chefe e cada regra de chefe |
-| `MenuLoop.wav` | música do menu, 96 BPM, 20 s em laço, motivo em dó maior | menus |
-| `CueKeyWind.wav` | chave de corda girando (ticks que desaceleram + clunk) | início de cada fase |
-| `CueNumberPop.wav` | número do portão pulando (pop subindo + sino) | portão bom |
-| `CueDock.wav` | peça grande encaixando (baque grave + anel de lata + tique de trava) | cada peça do Gigabolt que encaixa (D49) |
-| `CueDockHeavy.wav` | encaixe forte (baque mais grave, ronco curto, dois tiques) | cabeça do Gigabolt e pisão do gigante (D49) |
-| `RunLoop.wav` | música do mundo 1: dó maior, 124 BPM, 15 s em laço, líder em sino | corrida e assalto, mundo 1 |
-| `RunLoopW2.wav` | música do mundo 2: lá menor, 132 BPM, 15 s em laço, líder pluck | corrida e assalto, mundo 2 |
-| `RunLoopW3.wav` | música do mundo 3: fá maior, 112 BPM com balanço, 17 s em laço, líder metal | corrida e assalto, mundo 3 |
-| `RunLoopW4.wav` | música do mundo 4: ré menor, 140 BPM, 14 s em laço, líder onda quadrada | corrida e assalto, mundo 4 |
+| `CueBoss.wav` | chefe (baixo rosnado + impactos de metal) | entrada do chefe e cada regra de chefe |
+| `MenuLoop.wav` | música do menu: si menor, 100 BPM em meio tempo, 19 s em laço | menus |
+| `CueKeyWind.wav` | motor arrancando (zunido que sobe + clunk) | início de cada fase |
+| `CueNumberPop.wav` | número do portão pulando (bipe curto que sobe) | portão bom |
+| `CueDock.wav` | peça grande encaixando (baque grave de metal + trava) | cada peça do Gigabolt que encaixa (D49) |
+| `CueDockHeavy.wav` | encaixe forte (baque mais grave, ronco curto, duas travas) | cabeça do Gigabolt e pisão do gigante (D49) |
+| `RunLoop.wav` | música do mundo 1: mi menor, 126 BPM, 15 s em laço, bumbo reto, solo de serra | corrida e assalto, mundo 1 |
+| `RunLoopW2.wav` | música do mundo 2: lá menor, 132 BPM, 15 s em laço, batida quebrada, baixo ácido | corrida e assalto, mundo 2 |
+| `RunLoopW3.wav` | música do mundo 3: fá sustenido menor, 118 BPM, 16 s em laço, bigorna e pistões | corrida e assalto, mundo 3 |
+| `RunLoopW4.wav` | música do mundo 4: ré menor, 140 BPM, 14 s em laço, baixo em rolo | corrida e assalto, mundo 4 |
 
 ## 2. Fontes
 
@@ -73,4 +76,4 @@ uma versão modificada não use nome reservado (não há). A Roboto Black (Apach
 - Nada do Wild Pack (sons e fontes dele são conteúdo daquele jogo; regra do CLAUDE.md).
 - Nada pago e nenhum pacote baixado de loja de assets.
 - Trocar ou acrescentar um som: editar o script, rodar
-  `python Tools/audio/clay_siege_audio.py` (ele chama o `gigabolt_toy_audio.py`), acrescentar a linha nesta tabela e reconstruir a cena.
+  `python Tools/audio/clay_siege_audio.py` (ele chama o `gigabolt_mech_audio.py`), acrescentar a linha nesta tabela e reconstruir a cena.

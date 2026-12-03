@@ -1,4 +1,5 @@
-"""Gigabolt audio, made by Jungle Degree (RT-8, redone as the wind-up toy set in RT-6v3.9): every sound effect and music loop.
+"""Gigabolt audio, made by Jungle Degree (RT-8; the music and the main effects are the metal-robot set of
+gigabolt_mech_audio.py since D50, 2026-12-03): every sound effect and music loop.
 
 Own work, synthesized from math only (no samples, no third-party audio): see docs/audio-licenses.md.
 Deterministic (fixed seeds), so the same script always writes the same files.
@@ -232,53 +233,6 @@ def rubble(seconds, density, seed, cutoff=2500.0, decay=3.0):
 
 
 
-def sfx_finish():
-    """Reached the firing line: a short war-horn stab over a drum."""
-    horn = mix(brass(midi(57), 0.7, 1600.0, 0.05, 0.004), brass(midi(64), 0.7, 1600.0, 0.05, 0.004) * 0.7)
-    drum = kick(0.4, 120.0, 50.0)
-    out = mix(horn * 0.6, drum * 0.9)
-    return room(out, 0.2, 0.6)
-
-
-def sfx_victory():
-    notes = [(0.0, 67, 0.16), (0.14, 72, 0.16), (0.28, 76, 0.16), (0.42, 79, 0.5), (0.9, 76, 0.16), (1.04, 84, 1.0)]
-    out = np.zeros(int(2.3 * SR))
-    for start, n, length in notes:
-        place(out, brass(midi(n), length, 2600.0, 0.02), start, 0.45)
-        place(out, bell(midi(n + 12), 0.5, 7.0), start, 0.12)
-    for n in (60, 64, 67):
-        place(out, brass(midi(n), 1.2, 1500.0, 0.05), 1.04, 0.22)
-    place(out, kick(0.4, 110, 45), 1.04, 0.3)
-    place(out, snare(0.3, 22), 1.04, 0.25)
-    return room(out, 0.22, 1.0)
-
-
-def sfx_defeat():
-    out = np.zeros(int(2.0 * SR))
-    for i, n in enumerate([55, 54, 53]):
-        place(out, brass(midi(n), 0.38, 1100.0, 0.03, 0.006), i * 0.36, 0.5)
-    seconds = 0.95
-    ph = sweep_phase(midi(52), midi(50), seconds, 1.0)
-    t = t_axis(seconds)
-    wobble = 1.0 + 0.5 * np.sin(TAU * 6.0 * t)
-    tail = lowpass(saw(ph, 12), 900.0) * env_adsr(seconds, 0.03, 0.1, 0.8, 0.4) * wobble
-    place(out, tail, 1.08, 0.45)
-    return room(out, 0.2, 0.8)
-
-
-
-
-
-
-def sfx_ad_reward():
-    out = np.zeros(int(1.0 * SR))
-    for i, n in enumerate([76, 79, 83, 88, 91]):
-        place(out, bell(midi(n), 0.5, 8.0), i * 0.07, 0.35)
-    import gigabolt_toy_audio as toy
-    place(out, toy.toy_coin(), 0.32, 0.6)
-    return room(out, 0.25, 0.7)
-
-
 # ---------------------------------------------------------------- game cues
 
 def cue_cannon_fire():
@@ -363,16 +317,6 @@ def cue_tower_fall():
     return room(out, 0.22, 1.2)
 
 
-def cue_boss():
-    seconds = 1.5
-    out = np.zeros(int(1.9 * SR))
-    for n, g in ((45, 0.5), (52, 0.35), (57, 0.25)):
-        place(out, brass(midi(n), seconds, 900.0, 0.18, 0.005), 0.0, g)
-    place(out, kick(0.6, 90.0, 35.0, 0.6), 0.0, 0.9)
-    place(out, kick(0.6, 90.0, 35.0, 0.6), 0.45, 0.6)
-    return room(out, 0.25, 1.0)
-
-
 # ---------------------------------------------------------------- music
 
 def render_loop(bars, bpm, beats_per_bar, voices):
@@ -388,46 +332,9 @@ def render_loop(bars, bpm, beats_per_bar, voices):
     return loop
 
 
-def menu_music():
-    """Calm workshop tune, 96 BPM, 8 bars: C - Am - F - G, marimba melody, soft bass and pad."""
-    bpm, bars = 96, 8
-    chords = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [55, 59, 62])] * 2
-    melody = [
-        (0, 72), (1, 79), (2, 76), (3, 84),
-        (4, 72), (5, 76), (6, 74), (7, 72),
-        (8, 69), (9, 72), (10, 77), (10.5, 76), (11, 74),
-        (12, 74), (13, 71), (14, 67), (15, 74),
-        (16, 72), (17, 79), (18, 76), (19, 84),
-        (20, 72), (21, 76), (22, 79), (23, 76),
-        (24, 77), (25, 76), (26, 74), (26.5, 72), (27, 69),
-        (28, 71), (29, 74), (30, 72),
-    ]
-    voices = []
-    beat = 60.0 / bpm
-    for bar, (root, triad) in enumerate(chords):
-        b0 = bar * 4
-        voices.append((b0, pluck(midi(root), 0.9, 0.3, 4.0), 0.55))
-        voices.append((b0 + 2.5, pluck(midi(root + 7), 0.6, 0.3, 5.0), 0.35))
-        pad = sum(lowpass(tri(TAU * midi(n) * t_axis(4 * beat)), 1200.0) for n in triad)
-        voices.append((b0, pad * env_adsr(4 * beat, 0.5, 0.3, 0.7, 0.8), 0.06))
-        for k in range(8):
-            voices.append((b0 + k * 0.5, shaker(0.09, 41 + (k % 3)), 0.05 if k % 2 else 0.08))
-    for start, n in melody:
-        voices.append((start, pluck(midi(n), 0.6, 1.0, 7.0), 0.32))
-        voices.append((start, bell(midi(n + 12), 0.4, 9.0), 0.05))
-    loop = render_loop(bars, bpm, 4, voices)
-    return np.tanh(normalize(room(loop, 0.2, 1.0)[: len(loop)], -2.0) * 1.1)
-
-
-
-
 # ---------------------------------------------------------------- output
 
 SOUNDS = {
-    "Finish": sfx_finish,
-    "Victory": sfx_victory,
-    "Defeat": sfx_defeat,
-    "AdReward": sfx_ad_reward,
     "CueCannonFire": cue_cannon_fire,
     "CueProjectileWarning": cue_projectile_warn,
     "CueStoneImpact": cue_stone_impact,
@@ -437,10 +344,9 @@ SOUNDS = {
     "CueWallBreak": cue_wall_break,
     "CueSweep": cue_sweep,
     "CueCrate": cue_crate,
-    "CueBoss": cue_boss,
 }
 
-MUSIC = {"MenuLoop": menu_music}
+MUSIC = {}
 
 
 def trim_tail(x, floor_db=-54.0, keep=0.03):
@@ -461,14 +367,11 @@ def write_wav(path, samples):
 
 
 def main():
-    import gigabolt_toy_audio as toy
-    SOUNDS.update(toy.TOY_SOUNDS)
-    MUSIC.update(toy.WORLD_MUSIC)
-    args = [a for a in sys.argv[1:] if a != "--mech"]
-    if "--mech" in sys.argv:  # D50: the metal-robot set, for the listening page until the user accepts it
-        import gigabolt_mech_audio as mech
-        SOUNDS.update(mech.MECH_SOUNDS)
-        MUSIC.update(mech.MECH_MUSIC)
+    # D50 (approved 2026-12-03): the metal-robot set gives the music and the effects that used to sound like a toy.
+    import gigabolt_mech_audio as mech
+    SOUNDS.update(mech.MECH_SOUNDS)
+    MUSIC.update(mech.MECH_MUSIC)
+    args = sys.argv[1:]
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     folder = args[0] if args else os.path.join(root, "Assets", "Claybreak", "Content", "Audio")
     os.makedirs(folder, exist_ok=True)

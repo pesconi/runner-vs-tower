@@ -7,7 +7,7 @@ Own work, synthesized from math only (no samples, no third-party audio, nothing 
 Deterministic (fixed seeds). Built on the building blocks of clay_siege_audio.py, which imports this module and writes the
 files; run that script, not this one:
 
-    python Tools/audio/clay_siege_audio.py --mech [output folder]
+    python Tools/audio/clay_siege_audio.py [output folder]
 
 Each loop has its own key, tempo, beat and lead, so the worlds are told apart by ear.
 """
