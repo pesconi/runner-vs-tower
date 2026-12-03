@@ -177,8 +177,6 @@ namespace Claybreak.Tests
                     flow.Hud.SetArmy(300);
                     flow.Hud.SetSpecials(12, true);
                     flow.Hud.SetCoins(12345);
-                    flow.Hud.ShowTower(true, 2400);
-                    flow.Hud.SetTower(1800);
                     break;
             }
         }

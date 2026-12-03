@@ -56,7 +56,6 @@ namespace Claybreak
         public Transform Muzzle => muzzles[kind];
 
         public event Action Destroyed;
-        public event Action<int> HealthChanged;
 
         /// <summary>Raised when a floor falls, with the floors still standing (never for the last one).</summary>
         public event Action<int> FloorFallen;
@@ -342,7 +341,6 @@ namespace Claybreak
             {
                 shownHealth = health;
                 healthLabel.text = NumberLabels.Plain(health);
-                HealthChanged?.Invoke(health);
             }
         }
     }

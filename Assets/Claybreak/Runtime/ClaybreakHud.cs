@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Claybreak
 {
     /// <summary>
-    /// In-level HUD (RT-4): level name, army and special-unit count, coins, the tower bar during the assault, a
-    /// hint line and a short banner (floor down, boss rule). Texts change only when their value changes;
+    /// In-level HUD (RT-4): level name, army and special-unit count, coins, a hint line and a short
+    /// banner (floor down, boss rule). The tower shows its own health above itself (AssaultTower). Texts change only when their value changes;
     /// the counters use cached strings (<see cref="NumberLabels"/>), so a frame never allocates. RT-6t.9: the army
     /// counter is TextMeshPro (Baloo 2 with outline) and pops (scale 1.18 in 0.15 s and back) when it changes; the
     /// gate numbers float up from <see cref="FloatingNumbers"/>.
@@ -18,9 +17,6 @@ namespace Claybreak
         [SerializeField] private TMP_Text armyText;
         [SerializeField] private TMP_Text specialText;
         [SerializeField] private TMP_Text coinsText;
-        [SerializeField] private GameObject towerBar;
-        [SerializeField] private Image towerFill;
-        [SerializeField] private TMP_Text towerText;
         [SerializeField] private TMP_Text hintText;
         [SerializeField] private TMP_Text bannerText;
         [SerializeField] private FloatingNumbers floatingNumbers;
@@ -32,13 +28,11 @@ namespace Claybreak
 
         private int shownArmy = -1;
         private int shownSpecials = -1;
-        private int shownTower = -1;
-        private int towerMaximum = 1;
         private float bannerTime;
         private float popAge = float.MaxValue;
 
         public bool HasParts => root != null && levelText != null && armyText != null && specialText != null
-            && coinsText != null && towerBar != null && towerFill != null && towerText != null && hintText != null
+            && coinsText != null && hintText != null
             && bannerText != null && floatingNumbers != null && floatingNumbers.HasParts;
 
         private void Awake()
@@ -104,25 +98,6 @@ namespace Claybreak
                 shownSpecials = count;
                 specialText.text = NumberLabels.Specials(count);
             }
-        }
-
-        public void ShowTower(bool visible, int maximum)
-        {
-            towerBar.SetActive(visible);
-            towerMaximum = Mathf.Max(1, maximum);
-            shownTower = -1;
-        }
-
-        public void SetTower(int health)
-        {
-            if (health == shownTower)
-            {
-                return;
-            }
-
-            shownTower = health;
-            towerText.text = NumberLabels.Plain(health);
-            towerFill.fillAmount = (float)health / towerMaximum;
         }
 
         public void SetHint(string hint)

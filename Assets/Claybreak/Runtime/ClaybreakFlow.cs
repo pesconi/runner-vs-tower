@@ -403,7 +403,6 @@ namespace Claybreak
             gates.GateCrossed += OnGateCrossed;
             gates.CratePicked += OnCratePicked;
             tower.Destroyed += OnTowerDestroyed;
-            tower.HealthChanged += hud.SetTower;
             tower.FloorFallen += OnFloorFallen;
             tower.BlockDropped += OnBlockDropped;
             field.Shield.Fallen += OnShieldFallen;
@@ -978,7 +977,6 @@ namespace Claybreak
             hud.SetCoins(progression.Save.coins);
             hud.SetArmy(crowd.Army);
             hud.SetSpecials(0, false);
-            hud.ShowTower(false, towerHealth);
             hud.ClearBanner();
             levelTime = 0f;
         }
@@ -1768,8 +1766,6 @@ namespace Claybreak
             laneMarker.gameObject.SetActive(true);
             field.Running = true;
             cannon.Armed = activeLevel.CannonEnabled;
-            hud.ShowTower(true, tower.MaximumHealth);
-            hud.SetTower(tower.Health);
             hud.SetHint(deviceGate ? null : AssaultHint);
             if (!deviceGate && !obstacleLabMode && !AnnounceAssault() && progression.WorldProgress.loop == 0)
             {

@@ -991,18 +991,6 @@ namespace Claybreak.Editor
             coins.rectTransform.sizeDelta = new Vector2(170f, 90f);
             coins.rectTransform.pivot = new Vector2(1f, 0.5f);
 
-            Image barBack = Img("TowerBar", root, pill, new Vector2(1f, 1f), new Vector2(-60f, -262f), new Vector2(520f, 64f),
-                new Color(0.1f, 0.08f, 0.08f, 0.85f));
-            barBack.rectTransform.pivot = new Vector2(1f, 0.5f);
-            ClayUi.MakePill(barBack, pill, 64f);
-            Image fill = Img("Fill", barBack.rectTransform, pill, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(500f, 46f),
-                new Color(0.86f, 0.2f, 0.16f));
-            fill.type = Image.Type.Filled;
-            fill.fillMethod = Image.FillMethod.Horizontal;
-            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
-            TextMeshProUGUI towerText = HudLabel("TowerHealth", barBack.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, 38, TextAlignmentOptions.Center);
-            barBack.gameObject.SetActive(false);
-
             TextMeshProUGUI hint = HudLabel("Hint", root, new Vector2(0.5f, 0f), new Vector2(0f, 260f), 48, TextAlignmentOptions.Center);
             TextMeshProUGUI banner = HudLabel("Banner", root, new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), 60, TextAlignmentOptions.Center);
             banner.color = Gold;
@@ -1016,9 +1004,6 @@ namespace Claybreak.Editor
             SetRef(hud, "armyText", army);
             SetRef(hud, "specialText", specials);
             SetRef(hud, "coinsText", coins);
-            SetRef(hud, "towerBar", barBack.gameObject);
-            SetRef(hud, "towerFill", fill);
-            SetRef(hud, "towerText", towerText);
             SetRef(hud, "hintText", hint);
             SetRef(hud, "bannerText", banner);
             SetRef(hud, "floatingNumbers", floating);
