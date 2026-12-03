@@ -158,13 +158,22 @@ namespace Claybreak.Editor
             EditorUtility.SetDirty(theme);
         }
 
+        /// <summary>
+        /// 2026-12-03 (user: "quando passo por portão que adiciona muitos a crowd tem tipo um congelamento que dura 0.1s"):
+        /// the run camera pulls back at most this fast (distance factor per second, 1.1 m/s of the 6.5 m/s run), so a
+        /// gate that adds many does not make the ground stand still (see also <see cref="RunCrowd.BackOffShare"/>).
+        /// </summary>
+        public const float RunCameraPullBack = 0.2f;
+
         // The run crowd's data assets (camera profile and toon look), created once with the reference values and then
         // left alone (tuned by hand).
         private static void BuildCrowdData()
         {
             if (AssetDatabase.LoadAssetAtPath<SwarmCameraProfile>(CrowdCameraProfilePath) == null)
             {
-                AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<SwarmCameraProfile>(), CrowdCameraProfilePath);
+                var runCamera = ScriptableObject.CreateInstance<SwarmCameraProfile>();
+                runCamera.DistanceSpeedLimit = RunCameraPullBack;
+                AssetDatabase.CreateAsset(runCamera, CrowdCameraProfilePath);
             }
 
             if (AssetDatabase.LoadAssetAtPath<ToonLook>(CrowdLookPath) == null)
@@ -774,7 +783,7 @@ namespace Claybreak.Editor
             bar.localScale = new Vector3(6f, 0.45f, 0.2f);
             Prim.Box(bar, "Back", Vector3.zero, Vector3.one, palette.StoneDark);
             Transform fill = Prim.Box(bar, "Fill", new Vector3(0f, 0f, -0.2f), new Vector3(1f, 0.8f, 0.8f), palette.Health).transform;
-            TextMesh label = CreateLabel("HealthLabel", root.transform, new Vector3(0f, heights[0] + 1.2f, 1f), 0.45f);
+            TMP_Text label = CreateLabel("HealthLabel", root.transform, new Vector3(0f, heights[0] + 1.2f, 1f), 0.6f);
 
             AssaultTower tower = root.AddComponent<AssaultTower>();
             SetArray(tower, "bodies", bodies);
@@ -884,7 +893,7 @@ namespace Claybreak.Editor
                 Prim.Box(body, "Course", new Vector3(0f, -0.25f + i * 0.25f, -0.52f), new Vector3(1.02f, 0.03f, 0.05f), palette.ClayDark);
             }
 
-            TextMesh label = CreateLabel("HealthLabel", root.transform, new Vector3(0f, 3.4f, 0f), 0.3f);
+            TMP_Text label = CreateLabel("HealthLabel", root.transform, new Vector3(0f, 3.4f, 0f), 0.42f);
             AssaultWall wall = root.AddComponent<AssaultWall>();
             SetRef(wall, "body", body);
             SetRef(wall, "healthLabel", label);
@@ -909,7 +918,7 @@ namespace Claybreak.Editor
                     palette.IronWarm, new Vector3(0f, -a, 0f));
             }
 
-            TextMesh label = CreateLabel("HealthLabel", root.transform, new Vector3(0f, 3.6f, 0f), 0.3f);
+            TMP_Text label = CreateLabel("HealthLabel", root.transform, new Vector3(0f, 3.6f, 0f), 0.42f);
             var dome = Prim.Ball(null, "ShieldDome", new Vector3(0f, 4f, 60f), new Vector3(TrackWidth + 2.5f, 9f, 4f),
                 palette.ShieldDome).transform;
             dome.SetParent(root.transform, true);
@@ -967,16 +976,18 @@ namespace Claybreak.Editor
             // RT-8: the HUD lives inside the phone's safe area (camera cut-out, rounded corners, gesture bar).
             RectTransform root = Stretch("Hud", canvas);
             root.gameObject.AddComponent<SafeAreaFitter>();
-            Text level = Label("Level", root, new Vector2(0.5f, 1f), new Vector2(0f, -150f), 54, TextAnchor.MiddleCenter);
+            // 2026-12-03 (user: the old labels were too big and melted into the scenery): every HUD text is TextMeshPro in the
+            // v3 style now - Baloo 2, white (or tinted) with the ink outline - and a size smaller.
+            TextMeshProUGUI level = HudLabel("Level", root, new Vector2(0.5f, 1f), new Vector2(0f, -150f), 46, TextAlignmentOptions.Center);
             // RT-6t.9: the army counter is TextMeshPro with an outline and pops on change; it scales from its middle-left.
             TextMeshProUGUI army = UiLabel("Army", root, new Vector2(0f, 1f), new Vector2(60f, -270f), 66f, GameFonts.CounterPath);
             army.alignment = TextAlignmentOptions.Left;
             army.rectTransform.pivot = new Vector2(0f, 0.5f);
-            Text specials = Label("Specials", root, new Vector2(0f, 1f), new Vector2(60f, -315f), 46, TextAnchor.UpperLeft);
+            TextMeshProUGUI specials = HudLabel("Specials", root, new Vector2(0f, 1f), new Vector2(60f, -315f), 40, TextAlignmentOptions.TopLeft);
             specials.color = new Color(1f, 0.55f, 0.45f);
             Image coin = Img("CoinIcon", root, pill, new Vector2(1f, 1f), new Vector2(-215f, -150f), new Vector2(46f, 46f), Gold);
             coin.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            Text coins = Label("Coins", root, new Vector2(1f, 1f), new Vector2(-60f, -150f), 52, TextAnchor.MiddleRight);
+            TextMeshProUGUI coins = HudLabel("Coins", root, new Vector2(1f, 1f), new Vector2(-60f, -150f), 46, TextAlignmentOptions.Right);
             coins.rectTransform.sizeDelta = new Vector2(170f, 90f);
             coins.rectTransform.pivot = new Vector2(1f, 0.5f);
 
@@ -989,11 +1000,11 @@ namespace Claybreak.Editor
             fill.type = Image.Type.Filled;
             fill.fillMethod = Image.FillMethod.Horizontal;
             fill.fillOrigin = (int)Image.OriginHorizontal.Left;
-            Text towerText = Label("TowerHealth", barBack.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, 44, TextAnchor.MiddleCenter);
+            TextMeshProUGUI towerText = HudLabel("TowerHealth", barBack.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, 38, TextAlignmentOptions.Center);
             barBack.gameObject.SetActive(false);
 
-            Text hint = Label("Hint", root, new Vector2(0.5f, 0f), new Vector2(0f, 260f), 56, TextAnchor.MiddleCenter);
-            Text banner = Label("Banner", root, new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), 70, TextAnchor.MiddleCenter);
+            TextMeshProUGUI hint = HudLabel("Hint", root, new Vector2(0.5f, 0f), new Vector2(0f, 260f), 48, TextAlignmentOptions.Center);
+            TextMeshProUGUI banner = HudLabel("Banner", root, new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), 60, TextAlignmentOptions.Center);
             banner.color = Gold;
             banner.gameObject.SetActive(false);
 
@@ -1032,6 +1043,19 @@ namespace Claybreak.Editor
             FloatingNumbers floating = root.gameObject.AddComponent<FloatingNumbers>();
             SetArray(floating, "slots", slots);
             return floating;
+        }
+
+        // A HUD text over the play area: the counter's preset (white face, ink outline; the vertex color tints the face), so it
+        // reads on every world's sky, track and scenery. Laid out as the old labels were: pivot at its anchor, 940 x 120.
+        private static TextMeshProUGUI HudLabel(string name, Transform parent, Vector2 anchor, Vector2 position, float size,
+            TextAlignmentOptions alignment)
+        {
+            TextMeshProUGUI text = UiLabel(name, parent, anchor, position, size, GameFonts.CounterPath);
+            text.rectTransform.pivot = anchor;
+            text.rectTransform.sizeDelta = new Vector2(940f, 120f);
+            text.alignment = alignment;
+            text.text = string.Empty;
+            return text;
         }
 
         private static TextMeshProUGUI UiLabel(string name, Transform parent, Vector2 anchor, Vector2 position, float size, string preset)
@@ -1716,22 +1740,12 @@ namespace Claybreak.Editor
 
         // ---------- world labels and generated sprites ----------
 
-        private static TextMesh CreateLabel(string name, Transform parent, Vector3 position, float size)
+        // 2026-12-03: a health number over a target, in the v3 style (TextMeshPro, white with the ink outline) so it reads
+        // against the sky and the scenery; `em` is its height in meters.
+        private static TMP_Text CreateLabel(string name, Transform parent, Vector3 position, float em)
         {
-            Font font = GameFont();
-            var go = new GameObject(name, typeof(MeshRenderer), typeof(TextMesh));
-            go.transform.SetParent(parent, false);
-            go.transform.localPosition = position;
-            var text = go.GetComponent<TextMesh>();
-            text.font = font;
-            text.fontSize = 64;
-            text.characterSize = size * 0.16f;
-            text.anchor = TextAnchor.MiddleCenter;
-            text.alignment = TextAlignment.Center;
-            text.fontStyle = FontStyle.Normal;
-            text.color = Color.white;
+            TextMeshPro text = GateArt.Label(parent, name, position, em, em * 8f, GameFonts.CounterPath);
             text.text = "0";
-            go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
             return text;
         }
 

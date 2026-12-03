@@ -149,6 +149,12 @@ namespace Claybreak
             leaderMesh = mesh;
         }
 
+        /// <summary>The stride the leader steps with from now on (the crowd's, paced to the run speed).</summary>
+        public void UseStride(in SwarmMotionSettings hop)
+        {
+            motion = hop;
+        }
+
         /// <summary>The mesh the leader draws now: the worn shape's detailed level, or the crowd's.</summary>
         public Mesh BodyMesh => leaderMesh != null ? leaderMesh : swarm.UnitMesh;
 

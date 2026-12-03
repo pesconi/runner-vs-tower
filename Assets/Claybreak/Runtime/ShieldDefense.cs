@@ -13,7 +13,7 @@ namespace Claybreak
     public sealed class ShieldDefense : MonoBehaviour
     {
         [SerializeField] private Transform generator;
-        [SerializeField] private TextMesh healthLabel;
+        [SerializeField] private TMPro.TMP_Text healthLabel;
         [Tooltip("The dome in front of the tower, shown while the generator stands.")]
         [SerializeField] private Transform dome;
 

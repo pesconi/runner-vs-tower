@@ -14,15 +14,15 @@ namespace Claybreak
     public sealed class ClaybreakHud : MonoBehaviour
     {
         [SerializeField] private GameObject root;
-        [SerializeField] private Text levelText;
+        [SerializeField] private TMP_Text levelText;
         [SerializeField] private TMP_Text armyText;
-        [SerializeField] private Text specialText;
-        [SerializeField] private Text coinsText;
+        [SerializeField] private TMP_Text specialText;
+        [SerializeField] private TMP_Text coinsText;
         [SerializeField] private GameObject towerBar;
         [SerializeField] private Image towerFill;
-        [SerializeField] private Text towerText;
-        [SerializeField] private Text hintText;
-        [SerializeField] private Text bannerText;
+        [SerializeField] private TMP_Text towerText;
+        [SerializeField] private TMP_Text hintText;
+        [SerializeField] private TMP_Text bannerText;
         [SerializeField] private FloatingNumbers floatingNumbers;
         [SerializeField, Min(0.5f)] private float bannerSeconds = 1.8f;
 

@@ -24,7 +24,7 @@ namespace Claybreak
         [SerializeField] private float[] barHeights = new float[0];
         [SerializeField] private Transform healthBar;
         [SerializeField] private Transform healthFill;
-        [SerializeField] private TextMesh healthLabel;
+        [SerializeField] private TMPro.TMP_Text healthLabel;
         [Tooltip("D41.5b: the comic face of each boss body, in enum order (empty for the plain towers).")]
         [SerializeField] private BossFace[] faces = new BossFace[0];
         [Tooltip("D42.3: the Scrap King's drawings, in enum order (empty for every other body).")]

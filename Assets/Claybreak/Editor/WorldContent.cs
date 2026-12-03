@@ -885,7 +885,14 @@ namespace Claybreak.Editor
         /// between steps, plus 5% of impact that is gone in a fifth of the step) and nothing stretches; a slower cadence
         /// (5.8 rad/s, ~1.85 steps a second) and a little more lean into the run.
         /// </summary>
-        private static SwarmMotionSettings BibopziHop => Hop(5.8f, BibopziStepHeight, 0.93f, 0.07f, 0.08f, BibopziLandSquash, BibopziRiseStretch);
+        private static SwarmMotionSettings BibopziHop => Hop(BibopziCadence, BibopziStepHeight, 0.93f, 0.07f, 0.08f, BibopziLandSquash, BibopziRiseStretch);
+
+        /// <summary>
+        /// A Bibopzi's cadence at <see cref="RunCrowd.StrideSpeed"/> (radians a second; 2π is two steps): about 2.7 steps a
+        /// second. User, 2026-12-03 ("parece que ele está deslizando ao invés de correndo"): at 5.8 the ground went by much
+        /// faster than the feet; the run paces it to each level's speed, and the frames got a longer stride.
+        /// </summary>
+        public const float BibopziCadence = 8.5f;
 
         /// <summary>How high a Bibopzi leaves the ground at each step (meters): never (the heavy stride).</summary>
         public const float BibopziStepHeight = 0f;

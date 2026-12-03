@@ -30,16 +30,22 @@ HATS = ("base", "chef", "heli", "fire")
 
 
 def run_pose(t):
-    """Run cycle at phase t in [0, 1): thigh/knee per leg, shoulder/elbow per arm and lean (the hop is the game's)."""
-    out = {"legs": [], "arms": [], "lean": 0.22}
+    """Run cycle at phase t in [0, 1): thigh/knee per leg, shoulder/elbow per arm, lean and roll (the sink is the game's).
+
+    User, 2026-12-03 ("o andar dele parece que ele está deslizando ao invés de correndo"): the game no longer hops, so the
+    stride has to be read in the frames themselves - a long, heavy stride (the thigh swings wide, the knee comes up high),
+    arms pumping against the legs, and the body rolling onto the leg that carries it. Before: thigh 0.2 + 0.8 sin,
+    knee 0.35 + 0.95, shoulder 0.05 + 0.95 sin, lean 0.22, no roll.
+    """
+    out = {"legs": [], "arms": [], "lean": 0.26, "roll": 0.09 * math.sin(2 * math.pi * t)}
     for off in (0.0, 0.5):
         ph = 2 * math.pi * (t + off)
-        thigh = 0.2 + 0.8 * math.sin(ph)
-        knee = -(0.35 + 0.95 * max(0.0, math.cos(ph + 0.9)))
+        thigh = 0.12 + 1.1 * math.sin(ph)
+        knee = -(0.3 + 1.3 * max(0.0, math.cos(ph + 0.9)))
         out["legs"].append((thigh, knee))
     for off in (0.5, 0.0):
         ph = 2 * math.pi * (t + off)
-        out["arms"].append((0.05 + 0.95 * math.sin(ph), 1.45))
+        out["arms"].append((0.05 + 1.25 * math.sin(ph), 1.5))
     return out
 
 
@@ -162,7 +168,7 @@ def render(path, view, pose, mode, hat, size=(408, 512)):
         if o is not pivot:
             o.parent = pivot
             o.matrix_parent_inverse = pivot.matrix_world.inverted()
-    pivot.rotation_euler = (P.get("lean", 0.0), 0, 0)
+    pivot.rotation_euler = (P.get("lean", 0.0), P.get("roll", 0.0), 0)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     scene.collection.objects.link(cam)
     cam.data.type = 'ORTHO'

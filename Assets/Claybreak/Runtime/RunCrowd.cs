@@ -49,8 +49,58 @@ namespace Claybreak
         /// <summary>The largest army (the swarm capacity: the crowd cap of decision D27).</summary>
         public int MaximumArmy => swarm.Capacity;
 
-        /// <summary>Forward speed along the track (m/s); 0 stands still.</summary>
-        public float Speed { get; set; }
+        /// <summary>Forward speed along the track (m/s); 0 stands still. The stride follows it (<see cref="StridePace"/>).</summary>
+        public float Speed
+        {
+            get => speed;
+            set
+            {
+                bool paced = !Mathf.Approximately(StridePace(speed), StridePace(value));
+                speed = value;
+                if (paced)
+                {
+                    ApplyStride();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 2026-12-03 (user: "o andar dele parece que ele está deslizando ao invés de correndo"): the run speed a shape's own
+        /// cadence is drawn for (m/s). A faster level steps faster and a slower one slower, in step with the ground, within
+        /// <see cref="StridePaceLow"/>..<see cref="StridePaceHigh"/> (no crawl, no blur of legs).
+        /// </summary>
+        public const float StrideSpeed = 7f;
+        public const float StridePaceLow = 0.8f, StridePaceHigh = 1.4f;
+
+        /// <summary>How much faster than its own cadence a shape steps at <paramref name="speed"/> (1 when standing).</summary>
+        public static float StridePace(float speed)
+        {
+            return speed <= 0f ? 1f : Mathf.Clamp(speed / StrideSpeed, StridePaceLow, StridePaceHigh);
+        }
+
+        /// <summary>
+        /// 2026-12-03 (user: "quando passo por portão que adiciona muitos a crowd tem tipo um congelamento que dura 0.1s"):
+        /// the grown formation backs off the leader at most this share of the run speed, so the crowd (and the camera
+        /// that follows it) keeps moving forward through a gate that adds many.
+        /// </summary>
+        public const float BackOffShare = 0.35f;
+
+        private float speed;
+        private SwarmMotionSettings stride;
+        private bool hasStride;
+
+        private void ApplyStride()
+        {
+            if (!hasStride)
+            {
+                return;
+            }
+
+            SwarmMotionSettings paced = stride;
+            paced.Frequency *= StridePace(speed);
+            SwarmMotionBridge.Apply(swarm, paced);
+            leader.UseStride(paced);
+        }
 
         /// <summary>D41.5c2: a sideways push on the steering (meters per second, right positive; 0 = calm).</summary>
         public float Wind { get; set; }
@@ -200,8 +250,10 @@ namespace Claybreak
         public void UseShape(CrowdShapeOption shape)
         {
             swarm.SetUnitMesh(shape.mesh);
-            SwarmMotionBridge.Apply(swarm, shape.motion);
+            stride = shape.motion;
+            hasStride = true;
             leader.UseShape(shape.motion, shape.leaderMesh);
+            ApplyStride();
         }
 
         /// <summary>Shakes the run camera (a bad gate).</summary>
@@ -258,9 +310,12 @@ namespace Claybreak
 
             leaderZ += Speed * Time.deltaTime;
             // A multiplying gate grows the disc at once: the formation backs off three times faster than it closes up, so
-            // the new outer ring does not pass the leader.
+            // the new outer ring does not stay ahead of the leader. But never faster than a share of the run speed: the
+            // camera follows the formation, and a crowd that backs off as fast as it runs stands still on the ground.
             float target = FormationBehind(Army);
-            behind = SwarmCameraMath.Smooth(behind, target, target > behind ? formationSharpness * 3f : formationSharpness, Time.deltaTime);
+            behind = target > behind
+                ? SwarmCameraMath.Smooth(behind, target, formationSharpness * 3f, Time.deltaTime, BackOffShare * Speed)
+                : SwarmCameraMath.Smooth(behind, target, formationSharpness, Time.deltaTime);
             PlaceFormation();
         }
 

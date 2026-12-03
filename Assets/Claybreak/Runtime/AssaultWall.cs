@@ -7,7 +7,7 @@ namespace Claybreak
     public sealed class AssaultWall : MonoBehaviour
     {
         [SerializeField] private Transform body;
-        [SerializeField] private TextMesh healthLabel;
+        [SerializeField] private TMPro.TMP_Text healthLabel;
 
         private int maximumHealth = 1;
         private int health;
