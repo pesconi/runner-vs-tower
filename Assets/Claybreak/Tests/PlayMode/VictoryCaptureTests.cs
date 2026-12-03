@@ -81,6 +81,12 @@ namespace Claybreak.Tests
             {
                 yield return WaitFor(() => showcase.Time >= moments[i], 10f);
                 Assert.GreaterOrEqual(showcase.Docked, docked[i], $"parts docked at {labels[i]}");
+                if (labels[i] == "pose")
+                {
+                    Assert.IsFalse(flow.Hud.CountersShown, "the army is the giant: no counter reads zero over the show");
+                    Assert.AreEqual(StoryTexts.GiantPose, flow.Hud.TitleShown, "the pose has its title");
+                }
+
                 yield return Take(shot, build, i, labels[i], flow);
             }
 

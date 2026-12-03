@@ -3695,3 +3695,9 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
 - **T-LOJA-5 — AAB assinado: não gerado pela sessão.** O script pede a senha da chave ao usuário, por desenho; a
   sessão não a tem nem a pede. Conferência de 16 KB e target feita no APK 10 e num AAB de conferência sem a chave de
   upload (não serve para a loja).
+- **T-LOJA-6 — vitória sem "ARMY 0" e com o "GIGA!" grande (maestro, a partir das capturas).** Na montagem do gigante
+  os contadores (fase, exército, elites, moedas) saem da tela: o exército virou o gigante e eles mostravam zero. O
+  título da pose deixa de ser a faixa pequena (60) e passa a um título próprio de 190, dourado com contorno, no alto
+  da tela, que entra com um salto e fica até o cartão de resultado (`ClaybreakHud.StepAside`/`Title`). Capturas 06 e
+  07 refeitas de uma vitória real do jogador automático (mundo 2, fase 4); nas outras três fases da captura ele perde
+  o assalto, e delas só se usam quadros de corrida e de assalto.

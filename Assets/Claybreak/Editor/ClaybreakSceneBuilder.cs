@@ -995,6 +995,12 @@ namespace Claybreak.Editor
             TextMeshProUGUI banner = HudLabel("Banner", root, new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), 60, TextAlignmentOptions.Center);
             banner.color = Gold;
             banner.gameObject.SetActive(false);
+            // The victory show's word: three times the banner, over the giant's head.
+            TextMeshProUGUI title = HudLabel("Title", root, new Vector2(0.5f, 1f), new Vector2(0f, -330f), 190, TextAlignmentOptions.Center);
+            title.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            title.rectTransform.sizeDelta = new Vector2(1000f, 260f);
+            title.color = Gold;
+            title.gameObject.SetActive(false);
 
             FloatingNumbers floating = CreateFloatingNumbers(root);
 
@@ -1007,6 +1013,8 @@ namespace Claybreak.Editor
             SetRef(hud, "hintText", hint);
             SetRef(hud, "bannerText", banner);
             SetRef(hud, "floatingNumbers", floating);
+            SetRef(hud, "titleText", title);
+            SetArray(hud, "counters", new UnityEngine.Object[] { level, army, specials, coin, coins });
             return hud;
         }
 

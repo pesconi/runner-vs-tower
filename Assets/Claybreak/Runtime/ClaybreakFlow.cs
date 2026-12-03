@@ -1700,6 +1700,7 @@ namespace Claybreak
             showcase.Build(ground, brief, seen);
             victoryShot = showcase.Shot;
             victoryTitled = false;
+            hud.StepAside();
             showcase.ShotPose(victoryShot, out Vector3 from, out Vector3 at);
             crowd.FrameWithCamera(victoryBuildShot, from, at);
         }
@@ -1725,7 +1726,7 @@ namespace Claybreak
             if (showcase.Posed && !victoryTitled)
             {
                 victoryTitled = true;
-                hud.Banner(StoryTexts.GiantPose);
+                hud.Title(StoryTexts.GiantPose);
             }
         }
 
