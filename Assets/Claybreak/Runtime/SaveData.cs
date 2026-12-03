@@ -79,6 +79,9 @@ namespace Claybreak
         // D42.5 (additive, so it stays version 7: a save without it reads 0, the count starts at the next win).
         [Tooltip("Bibopzis set free so far (D44 = A, the rescue): every machine beaten frees the ones trapped in it.")]
         public int rescued;
+        // 2026-12-03 (additive, so it stays version 7: a save without it reads 0, every notice is still to be shown once).
+        [Tooltip("The mechanics whose notice was shown, one bit per Mechanic.")]
+        public int seenMechanics;
 
         public SaveData Clone()
         {

@@ -5,62 +5,112 @@ using UnityEngine.UI;
 namespace Claybreak
 {
     /// <summary>
-    /// D41.5a: the chest strip of the result card, drawn by code (no art asset): a little chest of three rounded blocks (body,
-    /// band, lid), <see cref="ChestRules.WinsPerChest"/> dots and one line. When a chest opens the lid flips up and the chest
-    /// hops once (half a second, unscaled time: the result screen may sit under a paused game); otherwise it rests.
-    /// Nothing is created while playing; texts are set on show, never per frame.
+    /// The chest meter: the chest sticker (a scrap strongbox, closed and open), a progress bar toward the next chest with
+    /// its value ("2/3") and, on the result, one line. 2026-12-03 (user: "o baú parece um café... a sensação de progresso
+    /// para abrir o baú deve ser revista, uma progress bar, destaque pra isso, não precisa estar junto no modal"): it
+    /// stands above the result card, where the bar fills with the win and the chest bursts open when it is full, and on
+    /// the home screen, where it shows how far the next chest is and stirs when one win is left.
+    /// Unscaled time (the result may sit under a paused game). Nothing is created while playing; texts are set on show.
     /// </summary>
     public sealed class ChestBadge : MonoBehaviour
     {
-        /// <summary>Seconds of the opening (lid up and one hop).</summary>
+        /// <summary>Seconds the bar takes to fill with a win.</summary>
+        public const float FillSeconds = 0.6f;
+
+        /// <summary>Seconds of the opening (the open chest pops in and hops once), after the bar is full.</summary>
         public const float OpenSeconds = 0.5f;
 
-        /// <summary>Size of the chest at rest against the built strip.</summary>
-        public const float BaseScale = 1.25f;
+        /// <summary>How much the chest grows at the top of its opening hop, and how far it hops (px).</summary>
+        public const float OpenPop = 0.22f, OpenHop = 26f;
 
-        /// <summary>How far the lid flips back when open (degrees).</summary>
-        public const float LidOpenAngle = 38f;
+        /// <summary>One win left: the chest swells this much, this many times per second.</summary>
+        public const float StirSwell = 0.07f, StirRate = 1.6f;
 
         [SerializeField] private RectTransform chest;
-        [SerializeField] private RectTransform lid;
-        [SerializeField] private Image[] dots = new Image[0];
+        [SerializeField] private GameObject closedFace;
+        [SerializeField] private GameObject openFace;
+        [SerializeField] private RectTransform fill;
+        [SerializeField] private Image fillImage;
+        [SerializeField] private TMP_Text value;
         [SerializeField] private TMP_Text label;
-        [SerializeField] private Color dotOn = new Color(1f, 0.78f, 0.2f);
-        [SerializeField] private Color dotOff = new Color(0.86f, 0.82f, 0.78f);
+        [SerializeField] private Color fillColor = new Color(1f, 0.77f, 0.16f);
+        [SerializeField] private Color fullColor = new Color(0.31f, 0.86f, 0.55f);
 
-        private float openedAt = -1f;
+        private float shownAt = -1f;
+        private float from, to;
+        private int wins;
+        private bool opens, stirs, counted;
+        private Vector2 rest;
 
-        /// <summary>True while the last chest shown is open (the lid up).</summary>
+        /// <summary>True while the last chest shown is open.</summary>
         public bool Open { get; private set; }
+
+        /// <summary>Share of the bar that is full right now (0..1).</summary>
+        public float Fill => fill.anchorMax.x;
 
         public string Validate()
         {
-            return chest == null || lid == null || label == null || dots == null || dots.Length != ChestRules.WinsPerChest
-                ? $"ChestBadge needs the chest, its lid, the label and {ChestRules.WinsPerChest} dots."
+            return chest == null || closedFace == null || openFace == null || fill == null || fillImage == null || value == null
+                ? "ChestBadge needs the chest with its closed and open faces, the bar's fill and the value."
                 : null;
         }
 
-        /// <summary>Shows the strip after a win: the dots full, and the chest opening when <paramref name="outcome"/> opened it.</summary>
+        private void Awake()
+        {
+            rest = chest.anchoredPosition;
+        }
+
+        /// <summary>
+        /// After a win: the bar fills from where it was to <paramref name="outcome"/>'s count, then the chest opens when
+        /// the win opened it. <paramref name="line"/> says what it gave or how far the next one is.
+        /// </summary>
         public void Show(ChestOutcome outcome, string line)
         {
             gameObject.SetActive(true);
-            for (int i = 0; i < dots.Length; i++)
+            wins = Mathf.Clamp(outcome.Filled, 0, ChestRules.WinsPerChest);
+            from = Mathf.Max(wins - 1, 0) / (float)ChestRules.WinsPerChest;
+            to = wins / (float)ChestRules.WinsPerChest;
+            opens = outcome.Opened;
+            stirs = false;
+            Open = false;
+            SetLine(line);
+            // What the chest gave is read when it opens, not while the bar still fills.
+            if (label != null && opens)
             {
-                dots[i].color = i < outcome.Filled ? dotOn : dotOff;
+                label.gameObject.SetActive(false);
             }
 
-            label.text = line;
-            Open = outcome.Opened;
-            openedAt = Open ? Time.unscaledTime : -1f;
-            Pose(Open ? 0f : 1f);
+            value.text = ValueLine(Mathf.Max(wins - 1, 0));
+            counted = false;
+            shownAt = Time.unscaledTime;
+            Pose(0f);
+        }
+
+        /// <summary>At rest (the home screen): <paramref name="progress"/> wins of the chest's count, closed.</summary>
+        public void ShowProgress(int progress)
+        {
+            gameObject.SetActive(true);
+            wins = Mathf.Clamp(progress, 0, ChestRules.WinsPerChest - 1);
+            from = to = wins / (float)ChestRules.WinsPerChest;
+            opens = false;
+            stirs = wins == ChestRules.WinsPerChest - 1;
+            Open = false;
+            SetLine(null);
+            value.text = ValueLine(wins);
+            counted = true;
+            shownAt = -1f;
+            Pose(1f);
         }
 
         public void Hide()
         {
             gameObject.SetActive(false);
             Open = false;
-            openedAt = -1f;
+            shownAt = -1f;
         }
+
+        /// <summary>The bar's value: wins of the chest's count.</summary>
+        public static string ValueLine(int wins) => $"{wins}/{ChestRules.WinsPerChest}";
 
         /// <summary>The line under the dots for this chest outcome.</summary>
         public static string Line(ChestOutcome outcome, ClaybreakCatalog catalog)
@@ -86,27 +136,62 @@ namespace Claybreak
 
         private void Update()
         {
-            if (openedAt < 0f)
+            if (shownAt >= 0f)
             {
-                return;
+                float t = (Time.unscaledTime - shownAt) / (FillSeconds + (opens ? OpenSeconds : 0f));
+                Pose(Mathf.Clamp01(t));
+                if (t >= 1f)
+                {
+                    shownAt = -1f;
+                }
             }
-
-            float t = Mathf.Clamp01((Time.unscaledTime - openedAt) / OpenSeconds);
-            Pose(t);
-            if (t >= 1f)
+            else if (stirs)
             {
-                openedAt = -1f;
+                float swell = 1f + StirSwell * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * StirRate * 2f * Mathf.PI));
+                chest.localScale = new Vector3(swell, swell, 1f);
             }
         }
 
-        // t from 0 to 1 through the opening; a closed chest rests at t = 1 with the lid down.
+        private void SetLine(string line)
+        {
+            if (label != null)
+            {
+                label.gameObject.SetActive(!string.IsNullOrEmpty(line));
+                label.text = line ?? string.Empty;
+            }
+        }
+
+        // t from 0 to 1 through the whole show: the bar fills, then (when the win opened the chest) it opens.
         private void Pose(float t)
         {
-            float flip = Open ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t * 1.6f)) : 0f;
-            lid.localRotation = Quaternion.Euler(0f, 0f, flip * LidOpenAngle);
-            float hop = Open ? Mathf.Sin(Mathf.PI * t) * 14f : 0f;
-            chest.anchoredPosition = new Vector2(chest.anchoredPosition.x, hop);
-            float pop = BaseScale * (Open ? 1f + 0.12f * Mathf.Sin(Mathf.PI * t) : 1f);
+            float span = FillSeconds + (opens ? OpenSeconds : 0f);
+            float filling = Mathf.Clamp01(t * span / FillSeconds);
+            float opening = opens ? Mathf.Clamp01((t * span - FillSeconds) / OpenSeconds) : 0f;
+            float share = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, filling));
+            fill.anchorMax = new Vector2(share, 1f);
+            bool full = filling >= 1f;
+            if (full && !counted)
+            {
+                counted = true;
+                value.text = ValueLine(wins);
+            }
+
+            fillImage.color = full && wins >= ChestRules.WinsPerChest ? fullColor : fillColor;
+            bool open = opens && opening > 0f;
+            if (open != Open || closedFace.activeSelf == open)
+            {
+                Open = open;
+                closedFace.SetActive(!open);
+                openFace.SetActive(open);
+                if (label != null && opens)
+                {
+                    label.gameObject.SetActive(open);
+                }
+            }
+
+            float hop = Mathf.Sin(Mathf.PI * opening);
+            chest.anchoredPosition = rest + new Vector2(0f, hop * OpenHop);
+            float pop = 1f + OpenPop * hop;
             chest.localScale = new Vector3(pop, pop, 1f);
         }
     }

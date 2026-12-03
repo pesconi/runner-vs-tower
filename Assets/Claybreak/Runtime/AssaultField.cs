@@ -288,6 +288,8 @@ namespace Claybreak
 
         public ShieldDefense Shield => shield;
 
+        public AssaultWall Wall => wall;
+
         /// <summary>The sweeper's spiked arm (it swings while <see cref="Running"/> is on).</summary>
         public SweeperDefense Sweeper => sweeper;
 

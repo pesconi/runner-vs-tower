@@ -3,15 +3,18 @@ namespace Claybreak
     /// <summary>What the player is told about each boss rule (GDD 4.4): when the boss appears and when a floor falls.</summary>
     public static class BossRules
     {
-        public static string Intro(BossRule rule)
+        public const string Title = "THE BOSS";
+
+        /// <summary>The boss's rule, the small line of its notice at the firing line.</summary>
+        public static string Rule(BossRule rule)
         {
             switch (rule)
             {
-                case BossRule.ShiftGates: return "BOSS! EACH FLOOR SHIFTS THE GATES";
-                case BossRule.ShieldReturns: return "BOSS! EACH FLOOR RAISES THE SHIELD";
-                case BossRule.Overheat: return "BOSS! EACH FLOOR HEATS THE GUNS";
-                case BossRule.TurnGate: return "BOSS! EACH FLOOR TURNS A GATE";
-                default: return "BOSS!";
+                case BossRule.ShiftGates: return "EACH FLOOR SHIFTS THE GATES";
+                case BossRule.ShieldReturns: return "EACH FLOOR RAISES THE SHIELD";
+                case BossRule.Overheat: return "EACH FLOOR HEATS THE GUNS";
+                case BossRule.TurnGate: return "EACH FLOOR TURNS A GATE";
+                default: return string.Empty;
             }
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using JungleDegree.StudioKit.Analytics;
 using JungleDegree.StudioKit.Core;
 using JungleDegree.StudioKit.Swarm;
@@ -64,6 +65,11 @@ namespace Claybreak
         private const float ObstacleLossInterval = 0.3f;
         // The obstacle lab (RT-6t.18) is asked for with this boolean intent extra (adb shell am start ... --ez obstacleLab true).
         private const string ObstacleLabExtra = "obstacleLab";
+        // A trap never met is announced when the crowd is this close (m): it is on screen and still avoidable.
+        private const float NewObstacleDistance = 16f;
+        // The assault's notices wait for the camera to settle on the tower (s).
+        private const float AssaultNewsDelay = 0.8f;
+        private const float PointerLift = 2f;
 
         [SerializeField] private ClaybreakCatalog catalog;
         [Tooltip("Device-gate level per catalog world (300 units in flight, every defense at its limit, the world's heaviest tower, its scenery). Development and measurement builds pick it with `--ez stress true [--ei world N]` (N from 1); `--ez run true` measures its run instead (the crowd at its cap, looping, RT-6t.4).")]
@@ -88,6 +94,8 @@ namespace Claybreak
         [SerializeField] private CannonDefense cannon;
         [SerializeField] private ClaybreakHud hud;
         [SerializeField] private ClaybreakScreens screens;
+        [Tooltip("The notice of a challenge the player has never met (once per save).")]
+        [SerializeField] private MechanicCallout callouts;
         [SerializeField] private Transform firingLine;
         [SerializeField] private Transform laneMarker;
         [SerializeField] private GameAudio gameAudio;
@@ -136,6 +144,8 @@ namespace Claybreak
         private bool introPending = true;
         private string introLook;
         private bool obstacleLabMode;
+        private readonly List<int> newObstacles = new List<int>(MechanicNews.Count);
+        private readonly List<Mechanic> newDefenses = new List<Mechanic>(MechanicNews.Count);
         private int pendingLoss;
         private float lossTimer;
         private int deviceGateWorld;
@@ -337,7 +347,7 @@ namespace Claybreak
                 return false;
             }
 
-            error = face.Validate() ?? showcase.Validate();
+            error = face.Validate() ?? showcase.Validate() ?? (callouts == null ? "ClaybreakFlow needs the mechanic callout." : callouts.Validate());
             if (error != null)
             {
                 return false;
@@ -1044,21 +1054,91 @@ namespace Claybreak
             }
         }
 
-        // D41.5c: the level's twist (every time, "NEW: " the first time) or its first trap never seen before.
+        // The level's twist: a notice the first time the save meets it, its banner (D41.5c) every time after. The traps
+        // never met are noted here and announced as the crowd reaches each one.
         private void ShowRunNews()
         {
-            if (deviceGate || obstacleLabMode)
+            newObstacles.Clear();
+            if (!AnnouncesNews)
             {
                 return;
             }
 
-            bool fresh = progression.WorldProgress.loop == 0;
-            string debut = fresh ? LevelDebuts.RunDebut(progression.Catalog.Worlds, progression.WorldIndex, progression.LevelIndex) : null;
-            string twist = LevelDebuts.TwistBanner(activeLevel.Twist, debut != null && debut == LevelDebuts.TwistName(activeLevel.Twist));
-            string text = twist ?? (debut != null ? $"NEW: {debut}!" : null);
-            if (text != null)
+            if (MechanicNews.TryOf(activeLevel.Twist, out Mechanic twist))
             {
-                hud.Banner(text);
+                if (MechanicNews.Seen(progression.Save.seenMechanics, twist))
+                {
+                    hud.Banner(LevelDebuts.TwistBanner(activeLevel.Twist));
+                }
+                else
+                {
+                    Announce(twist, default, false);
+                }
+            }
+
+            MechanicNews.UnseenObstacles(activeLevel, progression.Save.seenMechanics, newObstacles);
+        }
+
+        // Never on the gate or in the lab; the first level of the game teaches by its hints.
+        private bool AnnouncesNews => !deviceGate && !obstacleLabMode && (progression.WorldIndex > 0 || progression.LevelIndex > 0);
+
+        private void Announce(Mechanic mechanic, Vector3 point, bool pointed, float delay = 0f)
+        {
+            callouts.Announce(mechanic, point, pointed, delay);
+            progression.Save.seenMechanics |= MechanicNews.Bit(mechanic);
+            WriteSave();
+        }
+
+        private void AnnounceObstacleAhead(float z)
+        {
+            if (newObstacles.Count == 0 || newObstacles[0] >= obstacles.Count)
+            {
+                return;
+            }
+
+            ObstacleMotion.Pose pose = obstacles.PoseOf(newObstacles[0]);
+            if (z >= pose.Hazard.z - NewObstacleDistance)
+            {
+                Announce(MechanicNews.Of(obstacles.PlacementOf(newObstacles[0]).kind), pose.Hazard + Vector3.up * PointerLift, true);
+                newObstacles.RemoveAt(0);
+            }
+        }
+
+        // The boss's rule (every time) and the defenses the save has never met, each with the arrow on it.
+        private bool AnnounceAssault()
+        {
+            bool any = false;
+            if (activeLevel.IsBoss)
+            {
+                bool shield = activeLevel.BossRule == BossRule.ShieldReturns && activeLevel.ShieldEnabled;
+                callouts.AnnounceBoss(BossRules.Title, BossRules.Rule(activeLevel.BossRule), shield ? PointOf(Mechanic.Shield) : PointOf(Mechanic.Cannon),
+                    AssaultNewsDelay);
+                ClaybreakSfx.Play(ClaybreakSfx.Cue.Boss);
+                any = true;
+            }
+
+            if (!AnnouncesNews)
+            {
+                return any;
+            }
+
+            MechanicNews.UnseenDefenses(activeLevel, progression.Save.seenMechanics, newDefenses);
+            for (int i = 0; i < newDefenses.Count; i++)
+            {
+                Announce(newDefenses[i], PointOf(newDefenses[i]), true, AssaultNewsDelay);
+            }
+
+            return any || newDefenses.Count > 0;
+        }
+
+        private Vector3 PointOf(Mechanic defense)
+        {
+            switch (defense)
+            {
+                case Mechanic.Wall: return field.Wall.transform.position + Vector3.up * PointerLift;
+                case Mechanic.Sweeper: return field.Sweeper.Arm.position + Vector3.up * PointerLift;
+                case Mechanic.Shield: return field.Shield.Generator + Vector3.up * PointerLift;
+                default: return tower.Muzzle.position;
             }
         }
 
@@ -1147,6 +1227,7 @@ namespace Claybreak
                     }
 
                     gates.Track(center);
+                    AnnounceObstacleAhead(center.z);
                     crowd.Wind = activeLevel.Twist == LevelTwist.Wind && state == FlowState.Run ? LevelDebuts.WindAt(stateTime) : 0f;
                     if (state == FlowState.Run && center.z >= activeLevel.FiringLineZ)
                     {
@@ -1419,6 +1500,11 @@ namespace Claybreak
         private void Enter(FlowState next)
         {
             state = next;
+            if (next != FlowState.Assault)
+            {
+                callouts.Clear();
+            }
+
             stateTime = 0f;
             switch (next)
             {
@@ -1685,14 +1771,9 @@ namespace Claybreak
             hud.ShowTower(true, tower.MaximumHealth);
             hud.SetTower(tower.Health);
             hud.SetHint(deviceGate ? null : AssaultHint);
-            if (activeLevel.IsBoss && !deviceGate)
+            if (!deviceGate && !obstacleLabMode && !AnnounceAssault() && progression.WorldProgress.loop == 0)
             {
-                hud.Banner(BossRules.Intro(activeLevel.BossRule));
-                ClaybreakSfx.Play(ClaybreakSfx.Cue.Boss);
-            }
-            else if (!deviceGate && !obstacleLabMode && progression.WorldProgress.loop == 0)
-            {
-                // D41.5c: a defense or a tower the player has never met.
+                // D41.5c: with no notice to show (a new tower, or a level played again), the plain line.
                 string debut = LevelDebuts.AssaultDebut(progression.Catalog.Worlds, progression.WorldIndex, progression.LevelIndex);
                 if (debut != null)
                 {

@@ -47,6 +47,15 @@ namespace Claybreak
         /// <summary>True when this win (the save's state before it counted) opens a chest.</summary>
         public static bool Opens(int chestWins, int chestsOpened) => chestsOpened <= 0 || chestWins + 1 >= WinsPerChest;
 
+        /// <summary>
+        /// Wins already counted toward the next chest, as the meter shows them: a save that never opened one is a win away
+        /// from its first.
+        /// </summary>
+        public static int Progress(int chestWins, int chestsOpened)
+        {
+            return chestsOpened <= 0 ? WinsPerChest - 1 : System.Math.Clamp(chestWins, 0, WinsPerChest - 1);
+        }
+
         /// <summary>True when the chest about to open (0-based count of chests opened before it) gives a look.</summary>
         public static bool GivesLook(int chestsOpened) => chestsOpened % LookEvery == LookEvery - 1;
 

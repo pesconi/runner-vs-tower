@@ -310,6 +310,7 @@ namespace Claybreak.Editor
             SetRef(flow, "tower", tower);
             SetRef(flow, "cannon", cannon);
             SetRef(flow, "hud", hud);
+            SetRef(flow, "callouts", CreateCallout((RectTransform)hud.transform, pill, camera));
             SetRef(flow, "screens", screens);
             SetRef(flow, "firingLine", firingLine);
             SetRef(flow, "laneMarker", laneMarker);
@@ -1024,6 +1025,45 @@ namespace Claybreak.Editor
             return hud;
         }
 
+        public const string CalloutIconFolder = Root + "/Style/Callouts";
+
+        // The notice of a new challenge: a card under the middle, clear of the tower and its defenses (icon, "NEW!", its name, what to do) and the arrow that
+        // marks the thing in the world; both off until the flow announces one.
+        private static MechanicCallout CreateCallout(RectTransform hud, Sprite pill, Camera camera)
+        {
+            Image card = Card("Callout", hud, pill, new Vector2(0.5f, 0f), new Vector2(0f, 560f), new Vector2(920f, 270f));
+            RectTransform rect = card.rectTransform;
+            Image icon = Img("Icon", rect, StickerSprite(CalloutIconFolder + "/Boss.png"), new Vector2(0f, 0.5f), new Vector2(160f, 0f),
+                new Vector2(240f, 240f), Color.white);
+            icon.preserveAspect = true;
+            TMP_Text kicker = Caption("Kicker", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 84f), new Vector2(600f, 54f), 42, UiColors.Coral, true);
+            TMP_Text title = Caption("Title", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 16f), new Vector2(600f, 90f), 68, UiColors.Ink, true);
+            TMP_Text tip = Caption("Tip", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, -66f), new Vector2(600f, 60f), 42, UiColors.Ink, true);
+            Image pointer = Img("CalloutPointer", hud, StickerSprite(CalloutIconFolder + "/Pointer.png"), new Vector2(0.5f, 0.5f), Vector2.zero,
+                new Vector2(170f, 170f), Color.white);
+            pointer.rectTransform.pivot = new Vector2(0.5f, 0f);
+
+            MechanicCallout callout = hud.gameObject.AddComponent<MechanicCallout>();
+            var icons = new UnityEngine.Object[MechanicNews.Count];
+            for (int i = 0; i < icons.Length; i++)
+            {
+                icons[i] = StickerSprite($"{CalloutIconFolder}/{(Mechanic)i}.png");
+            }
+
+            SetRef(callout, "card", rect);
+            SetRef(callout, "icon", icon);
+            SetRef(callout, "kicker", kicker);
+            SetRef(callout, "title", title);
+            SetRef(callout, "tip", tip);
+            SetRef(callout, "pointer", pointer.rectTransform);
+            SetArray(callout, "icons", icons);
+            SetRef(callout, "bossIcon", StickerSprite(CalloutIconFolder + "/Boss.png"));
+            SetRef(callout, "view", camera);
+            card.gameObject.SetActive(false);
+            pointer.gameObject.SetActive(false);
+            return callout;
+        }
+
         // RT-6t.9: four preallocated labels (the prototype's floatText: 38% from the top, 40 px Baloo 2 ExtraBold,
         // white outline), reused in turn; colors are set per gate.
         public const int FloatingNumberSlots = 4;
@@ -1114,6 +1154,7 @@ namespace Claybreak.Editor
             TMP_Text worldStars = Caption("Stars", worldCard.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 55f), new Vector2(760f, 70f),
                 48, UiColors.Ink, true);
             (UnityEngine.Object[] dots, TMP_Text levelMeterText) = LevelMeter(home, pill);
+            ChestBadge homeChest = ChestMeter(home, pill, new Vector2(0.5f, 1f), new Vector2(0f, -700f - 130f - 24f - 50f), new Vector2(560f, 100f), false);
 
             (Button play, TMP_Text playLabel) = PillButton("Play", home, pill, new Vector2(0.5f, 0f), new Vector2(0f, 420f),
                 new Vector2(700f, 210f), UiColors.Primary, "PLAY", 100);
@@ -1239,7 +1280,9 @@ namespace Claybreak.Editor
             TMP_Text resultUnlock = Caption("Unlock", cardRect, new Vector2(0.5f, 1f), new Vector2(0f, -675f), new Vector2(820f, 140f), 44,
                 UiColors.Coral, true);
             resultUnlock.textWrappingMode = TextWrappingModes.Normal;
-            ChestBadge chestBadge = ChestStrip(cardRect, pill);
+            // Above the card, not in it: the chest's progress is the first thing read after a win.
+            ChestBadge chestBadge = ChestMeter(result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f + 530f + 120f), new Vector2(820f, 150f), true);
+            chestBadge.gameObject.SetActive(false);
             (Button primary, TMP_Text primaryLabel) = PillButton("Primary", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 240f),
                 new Vector2(600f, 170f), UiColors.Primary, "NEXT", 84);
             (Button homeButton, TMP_Text _) = PillButton("Home", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 82f),
@@ -1318,6 +1361,7 @@ namespace Claybreak.Editor
             SetRef(screens, "resultReward", resultReward);
             SetRef(screens, "resultUnlock", resultUnlock);
             SetRef(screens, "chestBadge", chestBadge);
+            SetRef(screens, "homeChest", homeChest);
             SetRef(screens, "primaryButton", primary);
             SetRef(screens, "primaryLabel", primaryLabel);
             SetRef(screens, "homeButton", homeButton);
@@ -1565,55 +1609,85 @@ namespace Claybreak.Editor
 
         // RT-6t.17: a menu label, TextMeshPro with the static Baloo 2 atlas and the game's inline icons. On a colored face
         // or the veil: white (or tinted) with the ink outline; on a light card: ink, no outline. It shrinks to fit its box.
-        // D41.5a: the result card's chest strip in the detail line's place: a little chest of rounded blocks (body, band and a
-        // lid hinged at its back edge), the dots toward the next chest and one line.
-        private static ChestBadge ChestStrip(RectTransform card, Sprite pill)
+        /// <summary>The chest sticker's two faces (Tools/blender/bau_sucata.py, packed by Tools/art/bau_sprites.py).</summary>
+        public const string ChestClosedPath = Root + "/Style/ChestClosed.png", ChestOpenPath = Root + "/Style/ChestOpen.png";
+
+        // 2026-12-03: the chest meter - a light capsule with the chest sticker standing out of its left end, the bar toward
+        // the next chest with its value and (on the result) one line above the bar. `position` is the capsule's center from
+        // `anchor`; the same widget above the result card and, smaller, under the home level meter.
+        private static ChestBadge ChestMeter(RectTransform parent, Sprite pill, Vector2 anchor, Vector2 position, Vector2 size, bool withLine)
         {
-            var root = new GameObject("Chest", typeof(RectTransform), typeof(ChestBadge));
-            var rect = root.GetComponent<RectTransform>();
-            rect.SetParent(card, false);
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+            Image capsule = Card("Chest", parent, pill, anchor, position, size);
+            RectTransform rect = capsule.rectTransform;
             rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = new Vector2(0f, -455f);
-            rect.sizeDelta = new Vector2(820f, 100f);
+            var badge = capsule.gameObject.AddComponent<ChestBadge>();
+            float icon = size.y * 1.8f;
 
             var chestObject = new GameObject("Box", typeof(RectTransform));
             var chest = chestObject.GetComponent<RectTransform>();
             chest.SetParent(rect, false);
             chest.anchorMin = chest.anchorMax = new Vector2(0f, 0.5f);
             chest.pivot = new Vector2(0.5f, 0.5f);
-            chest.anchoredPosition = new Vector2(70f, 0f);
-            chest.sizeDelta = new Vector2(96f, 90f);
-            var wood = new Color(0.82f, 0.5f, 0.25f);
-            var woodDark = new Color(0.66f, 0.36f, 0.17f);
-            Img("Body", chest, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, -14f), new Vector2(92f, 56f), wood);
-            Img("Band", chest, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(92f, 14f), UiColors.Gold);
-            Img("Lock", chest, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(18f, 22f), UiColors.Gold);
-            var hingeObject = new GameObject("Lid", typeof(RectTransform));
-            var hinge = hingeObject.GetComponent<RectTransform>();
-            hinge.SetParent(chest, false);
-            hinge.anchorMin = hinge.anchorMax = new Vector2(0.5f, 0.5f);
-            hinge.pivot = new Vector2(1f, 0f);
-            hinge.anchoredPosition = new Vector2(48f, 12f);
-            hinge.sizeDelta = new Vector2(96f, 30f);
-            Img("LidFace", hinge, pill, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(96f, 30f), woodDark);
+            chest.anchoredPosition = new Vector2(icon * 0.36f, size.y * 0.16f);
+            chest.sizeDelta = new Vector2(icon, icon);
+            Image closed = Img("Closed", chest, StickerSprite(ChestClosedPath), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(icon, icon), Color.white);
+            Image open = Img("Open", chest, StickerSprite(ChestOpenPath), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(icon, icon), Color.white);
+            open.gameObject.SetActive(false);
 
-            var dots = new UnityEngine.Object[ChestRules.WinsPerChest];
-            for (int i = 0; i < dots.Length; i++)
+            float left = icon * 0.9f, right = size.y * 0.95f, barHeight = withLine ? 44f : 36f;
+            float barY = withLine ? -size.y * 0.2f : 0f;
+            Image track = Img("Bar", rect, pill, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.86f, 0.82f, 0.78f));
+            RectTransform trackRect = track.rectTransform;
+            trackRect.anchorMin = new Vector2(0f, 0.5f);
+            trackRect.anchorMax = new Vector2(1f, 0.5f);
+            trackRect.offsetMin = new Vector2(left, barY - barHeight * 0.5f);
+            trackRect.offsetMax = new Vector2(-right - 36f, barY + barHeight * 0.5f);
+            track.type = Image.Type.Sliced;
+            Image fill = Img("Fill", trackRect, pill, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, UiColors.Gold);
+            RectTransform fillRect = fill.rectTransform;
+            fillRect.anchorMin = Vector2.zero;
+            fillRect.anchorMax = new Vector2(0f, 1f);
+            fillRect.offsetMin = fillRect.offsetMax = Vector2.zero;
+            fill.type = Image.Type.Sliced;
+            TMP_Text value = Caption("Value", rect, new Vector2(1f, 0.5f), new Vector2(-right * 0.5f - 22f, barY), new Vector2(right + 30f, 60f),
+                withLine ? 44 : 40, UiColors.Ink, true);
+            value.text = ChestBadge.ValueLine(0);
+            TMP_Text label = null;
+            if (withLine)
             {
-                dots[i] = Img("Dot" + (i + 1), rect, pill, new Vector2(0f, 0.5f), new Vector2(160f + i * 48f, 0f), new Vector2(36f, 36f),
-                    new Color(0.86f, 0.82f, 0.78f));
+                label = Caption("Line", rect, new Vector2(0.5f, 0.5f), new Vector2((left - 24f) * 0.5f, size.y * 0.2f),
+                    new Vector2(size.x - left - 40f, 60f), 44, UiColors.Ink, true);
+                label.alignment = TextAlignmentOptions.Left;
             }
 
-            TMP_Text label = Caption("Line", rect, new Vector2(0f, 0.5f), new Vector2(560f, 0f), new Vector2(500f, 80f), 44, UiColors.Ink, true);
-            label.alignment = TextAlignmentOptions.Left;
-            var badge = root.GetComponent<ChestBadge>();
             SetRef(badge, "chest", chest);
-            SetRef(badge, "lid", hinge);
-            SetArray(badge, "dots", dots);
+            SetRef(badge, "closedFace", closed.gameObject);
+            SetRef(badge, "openFace", open.gameObject);
+            SetRef(badge, "fill", fillRect);
+            SetRef(badge, "fillImage", fill);
+            SetRef(badge, "value", value);
             SetRef(badge, "label", label);
-            root.SetActive(false);
             return badge;
+        }
+
+        private static Sprite StickerSprite(string path)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (importer == null)
+            {
+                throw new InvalidOperationException(path + " is missing (Tools/art/bau_sprites.py and avisos_icones.py write the sticker sprites).");
+            }
+
+            if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled || !importer.alphaIsTransparency)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+
+            return Load<Sprite>(path);
         }
 
         // D42.3 (D44 = A): the opening page - a dark sheet over everything, three comic panels down the screen and the two

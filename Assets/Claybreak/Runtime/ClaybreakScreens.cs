@@ -88,6 +88,8 @@ namespace Claybreak
         [SerializeField] private TMP_Text resultUnlock;
         [Tooltip("D41.5a: the chest strip (in the detail line's place after a win).")]
         [SerializeField] private ChestBadge chestBadge;
+        [Tooltip("The chest meter of the home screen, under the level meter (how far the next chest is).")]
+        [SerializeField] private ChestBadge homeChest;
         [SerializeField] private Button primaryButton;
         [SerializeField] private TMP_Text primaryLabel;
         [SerializeField] private Button homeButton;
@@ -306,6 +308,11 @@ namespace Claybreak
                 + "   ·   " + string.Format(StoryTexts.RescuedTotal, progression.Save.rescued); // D42.5
             int levelCount = world.LevelCount;
             levelMeterText.text = LevelMeterLine(save.nextLevel, levelCount);
+            if (homeChest != null)
+            {
+                homeChest.ShowProgress(ChestRules.Progress(progression.Save.chestWins, progression.Save.chestsOpened));
+            }
+
             for (int i = 0; i < levelDots.Length; i++)
             {
                 bool used = i < levelCount;
@@ -642,8 +649,8 @@ namespace Claybreak
         // ---------- result ----------
 
         /// <summary>
-        /// The result card. D41.5a: after a win the chest strip takes the detail line's place (with the chest opening when
-        /// the win opened one) and, when no unlock is announced, the line under the coins says the next real novelty
+        /// The result card. After a win the chest meter stands above the card (its bar fills with the win and the chest
+        /// opens when the win opened one) and, when no unlock is announced, the line under the coins says the next real novelty
         /// (<paramref name="next"/>, see <see cref="NextNovelty"/>).
         /// </summary>
         public void ShowResult(LevelOutcome outcome, string detail, bool nextIsBoss, string next = null, ClaybreakCatalog catalog = null)
@@ -658,9 +665,7 @@ namespace Claybreak
             }
 
             resultDetail.text = detail;
-            bool chest = outcome.Won && chestBadge != null;
-            resultDetail.gameObject.SetActive(!chest);
-            if (chest)
+            if (outcome.Won && chestBadge != null)
             {
                 chestBadge.Show(outcome.Chest, ChestBadge.Line(outcome.Chest, catalog));
             }

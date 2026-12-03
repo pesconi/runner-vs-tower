@@ -26,6 +26,9 @@ namespace Claybreak
 
         public bool IsStanding => health > 0;
         public bool IsPresent => present;
+        /// <summary>Where the generator stands.</summary>
+        public Vector3 Generator => generator.position;
+
         public bool HasParts => generator != null && healthLabel != null && dome != null;
 
         /// <summary>Share of a tower hit absorbed right now (0 once the generator is down).</summary>

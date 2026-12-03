@@ -21,8 +21,8 @@ namespace Claybreak
 
     /// <summary>
     /// D41.5c: what a level brings for the first time in the game (worlds in order, levels in order): a run obstacle kind,
-    /// a defense, a tower or a twist. The flow shows it in a "NEW: …" banner (the run's at the start, the assault's at the
-    /// firing line) and <see cref="NextNovelty"/> announces the next one. On a replay loop nothing is new. Pure; the first
+    /// a defense, a tower or a twist. <see cref="NextNovelty"/> announces the next one after a win and the flow falls back
+    /// on the assault's as a plain "NEW: …" line (what the player is shown the first time is <see cref="MechanicNews"/>'s). On a replay loop nothing is new. Pure; the first
     /// level of the game shows none (everything is new there and the hints teach it).
     /// </summary>
     public static class LevelDebuts
@@ -42,20 +42,17 @@ namespace Claybreak
         /// <summary>D41.5c2: the wind's push at <paramref name="seconds"/> into the run (left negative, right positive).</summary>
         public static float WindAt(float seconds) => WindSpeed * System.MathF.Sin(seconds * WindTurn);
 
-        /// <summary>The banner of a twist (with "NEW: " the first time).</summary>
-        public static string TwistBanner(LevelTwist twist, bool debut)
+        /// <summary>The banner of a twist the player has met before (the first time it is a notice: <see cref="MechanicNews"/>).</summary>
+        public static string TwistBanner(LevelTwist twist)
         {
-            string text;
             switch (twist)
             {
-                case LevelTwist.GoldGates: text = "GOLD GATES! NO BAD GATES THIS RUN"; break;
-                case LevelTwist.Turbo: text = "TURBO LAUNCH! THE ARMY FLIES FASTER"; break;
-                case LevelTwist.MysteryGates: text = "MYSTERY GATES! NUMBERS SHOW UP CLOSE"; break;
-                case LevelTwist.Wind: text = "WINDY! THE CROWD DRIFTS SIDEWAYS"; break;
+                case LevelTwist.GoldGates: return "GOLD GATES! NO BAD GATES THIS RUN";
+                case LevelTwist.Turbo: return "TURBO LAUNCH! THE ARMY FLIES FASTER";
+                case LevelTwist.MysteryGates: return "MYSTERY GATES! NUMBERS SHOW UP CLOSE";
+                case LevelTwist.Wind: return "WINDY! THE CROWD DRIFTS SIDEWAYS";
                 default: return null;
             }
-
-            return debut ? "NEW: " + text : text;
         }
 
         /// <summary>Short name of a twist for "o que vem aí".</summary>

@@ -97,7 +97,7 @@ namespace Claybreak.Tests
             Assert.AreNotEqual("GOLD GATES", LevelDebuts.RunDebut(catalog.Worlds, 0, 8), "the second gold level is no debut");
             Assert.AreEqual("THE SWINGING LOG", LevelDebuts.RunDebut(catalog.Worlds, 0, 2));
             Assert.AreEqual("A WALL", LevelDebuts.AssaultDebut(catalog.Worlds, 0, 1));
-            Assert.AreEqual("NEW: GOLD GATES! NO BAD GATES THIS RUN", LevelDebuts.TwistBanner(LevelTwist.GoldGates, true));
+            Assert.AreEqual("GOLD GATES! NO BAD GATES THIS RUN", LevelDebuts.TwistBanner(LevelTwist.GoldGates));
         }
 
         [Test]
