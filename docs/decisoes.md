@@ -3674,3 +3674,24 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
 - **T-OBST-FIM-6 — no assalto os obstáculos somem.** Deixam de ser desenhados quando o assalto começa (antes só no fim
   da fase), também numa corrida perdida antes do assalto.
 - **Gate 3x: não refeito.** Mesmos obstáculos e mesmas capacidades do APK 8 medido; no assalto desenha-se menos.
+
+## 2026-12-03 — Preparação da loja refeita para o Gigabolt (usuário: "Sim, preparar") — técnica, decidida pela sessão
+
+- **T-LOJA-1 — capturas, destaque e ícone refeitos do jogo de hoje.** 8 capturas 9:16 (robôs, portão, exército de
+  300, armadilha, assalto ao chefe, montagem do gigante, gigante, baú), tiradas pelo `StoreCaptureTests`, que agora
+  também grava a montagem da vitória e marca os avisos de "novo desafio" como já vistos (os cartões paravam o jogo e
+  entravam nos quadros). Ícone: o líder Bibopzi com o exército atrás (loja e celular). Destaque: só o quadro do jogo,
+  sem o nome escrito por cima (pedido: nada de texto por cima; a loja mostra o nome ao lado).
+- **T-LOJA-2 — ficha.** Descrição curta e longa reescritas para robôs Bibopzi, Rei Sucata, robô gigante, pinturas,
+  chapéus e baú; título igual. **Esperam o ok do usuário** (texto ao público).
+- **T-LOJA-3 — declarações conferidas com o APK 10:** mesmos SDKs (AdMob 11.6.0 com UMP, Firebase Analytics 24.0.0),
+  mesmas permissões, pacote `com.jungledegree.gigabolt`, target 36, só arm64, 16 KB pronto, intersticial desligado.
+  Mudaram só os textos que descreviam o visual antigo. Público-alvo: recomendação 13+, pergunta ao usuário no roteiro.
+- **T-LOJA-4 — o que era do pacote antigo tem de ser refeito pelo usuário:** app no AdMob (IDs novos em
+  `_privado/runner-vs-tower/admob-ids.json`), app Android no Firebase (o `google-services.json` em `_privado` só tem
+  os pacotes antigos: o build assinado recusa), app no Play Console, mensagem RGPD, restrição da chave do Firebase, e
+  publicar a política em `https://jungledegree.com/gigabolt/privacy/` (dava 404 em 2026-12-03). A chave de upload de
+  24/11 serve. Roteiro: `docs/store/passo-a-passo-console.md`.
+- **T-LOJA-5 — AAB assinado: não gerado pela sessão.** O script pede a senha da chave ao usuário, por desenho; a
+  sessão não a tem nem a pede. Conferência de 16 KB e target feita no APK 10 e num AAB de conferência sem a chave de
+  upload (não serve para a loja).

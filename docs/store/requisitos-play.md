@@ -40,8 +40,8 @@ longa [M]. Se o Console avisar, trocar para "Pick the right gate" etc.
 |---|---|---|---|
 | Ícone | 512×512, PNG 32 bits com alfa, até 1.024 KB; sem selos de ranking, preço ou categoria [A] | `icone-512.png` | [9866151](https://support.google.com/googleplay/android-developer/answer/9866151) |
 | Gráfico de destaque | 1024×500, JPEG ou PNG 24 bits **sem alfa**; elementos importantes longe das bordas; evitar fundo branco, preto ou cinza-escuro puro, imagens de aparelho e selos de loja [A] | `destaque-1024x500.png` | idem |
-| Capturas de telemóvel | 2 a 8; PNG ou JPEG até 8 MB; cada lado entre 320 e 3.840 px; lado maior ≤ 2,3× o menor [A] | 6 capturas 1080×1920 | idem |
-| Capturas para jogos poderem ser promovidos | **pelo menos 3**, todas 9:16 (≥ 1080×1920) ou todas 16:9 [A] | 6 em 9:16, 1080×1920 — OK | idem |
+| Capturas de telemóvel | 2 a 8; PNG ou JPEG até 8 MB; cada lado entre 320 e 3.840 px; lado maior ≤ 2,3× o menor [A] | 8 capturas 1080×1920 | idem |
+| Capturas para jogos poderem ser promovidos | **pelo menos 3**, todas 9:16 (≥ 1080×1920) ou todas 16:9 [A] | 8 em 9:16, 1080×1920 — OK | idem |
 | Conteúdo das capturas | o jogo real; sem palavras promocionais nem chamadas à ação; legenda no máximo 20% da imagem [A] | sem legendas; quadros do próprio jogo | idem |
 | Tablet / Chromebook | especificação existe (≥ 4 capturas, lado 1.080–7.680 px), mas a página não diz que é obrigatório para jogo de telemóvel [M] | não feitas | idem |
 | Vídeo | não obrigatório; recomendado para jogos (alguns espaços da Play só mostram jogos com vídeo) [A] | não feito (RT-11, sem custo) | idem |

@@ -30,6 +30,8 @@ namespace Claybreak.Tests
         private const int Square = 1024;
         private const float Every = 0.6f;
         private const float Longest = 90f;
+        private const int VictoryShots = 16;
+        private const float VictoryEvery = 0.4f;
 
         private Mouse finger;
         private bool inputChanged;
@@ -120,6 +122,13 @@ namespace Claybreak.Tests
             }
 
             Hold(false);
+            // A win plays the victory show (the survivors build the giant, its blow, the pose) before the result card.
+            for (int v = 0; flow.State == FlowState.Won && v < VictoryShots; v++)
+            {
+                yield return new WaitForSeconds(VictoryEvery);
+                yield return TakeOnce(view, PhoneWidth, PhoneHeight, Path.Combine(folder, $"{name}-v{v:00}-victory.png"));
+            }
+
             yield return new WaitForSeconds(1.2f);
             yield return TakeOnce(view, PhoneWidth, PhoneHeight, Path.Combine(folder, $"{name}-zz-result.png"));
             Debug.Log($"[StoreCapture] {name} shots={shots} state={flow.State} outcome won={flow.LastOutcome.Won} "
@@ -192,6 +201,8 @@ namespace Claybreak.Tests
 
             save.coins = 640 + 1730 * world;
             save.levelsWon = world * 10 + level;
+            // The notices of a new challenge are a first-time thing and stop the game: not in a store frame.
+            save.seenMechanics = MechanicNews.All;
             flow.Screens.ShowHome(progress);
             UiOnCamera(flow.Crowd.CameraRig.GetComponent<Camera>());
             yield return null;

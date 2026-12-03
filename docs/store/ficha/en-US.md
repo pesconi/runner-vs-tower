@@ -12,28 +12,33 @@ Gigabolt: Storm the Tower
 ## Short description
 
 ```text
-Grow your stampede through number gates, dodge the traps and storm the tower.
+Grow a robot army through number gates, build a giant and smash the Scrap King.
 ```
 
 ## Full description
 
 ```text
-Lead a stampede of up to 300 runners and bring the enemy tower down.
+Lead up to 300 Bibopzi robots, build a giant and bring the Scrap King's machines down.
+
+The Scrap King emptied the robot factory and locked the crew inside his machines. One Bibopzi got away. Run, gather an army and get them back.
 
 PICK THE RIGHT GATE
-Every gate changes your army: add, multiply, or lose runners. Read the numbers fast, drag left or right and choose the path that makes your stampede bigger.
+Every gate changes your army: add, multiply, or lose robots. Read the numbers fast, drag left or right and choose the path that makes your army bigger.
 
 DODGE THE TRAPS
-Swinging spiked logs, sliding saws, slamming hammers, open pits and rolling spikes cut through the crowd. Keep your runners out of the way or watch the count drop.
+Swinging spiked logs, sliding saws, slamming hammers, open pits and rolling spikes cut through the crowd. Steer your robots out of the way or watch the count drop.
 
 STORM THE TOWER
-At the end of the run your army throws itself at the tower. Cannons, shields, sweeping arms and walls fight back. Drag to aim, hold to launch and break through before you run out of runners.
+At the end of the run your army throws itself at the King's machine. Cannons, shields, sweeping arms and walls fight back. Drag to aim, hold to launch and break it open before you run out of robots.
+
+BUILD THE GIANT
+Win, and the survivors snap together into one giant robot for the final blow.
 
 FOUR WORLDS, FOUR BOSSES
-40 levels across four worlds, each with its own colors, defenses and a boss tower waiting at level 10.
+40 levels across four worlds, each with its own look and defenses, and the Scrap King himself waiting at level 10.
 
-BUILD YOUR STAMPEDE
-Spend the coins you win on upgrades, elite units (Brute, Sprinter, Warden), colors and five crowd shapes, each with its own way of hopping.
+MAKE THE ARMY YOURS
+Spend the coins you win on upgrades, elite units (Brute, Sprinter, Warden), paints and hats for the whole army. Every few wins a chest opens with coins, a paint or a hat.
 
 PLAY YOUR WAY
 - One-finger controls, short levels.
@@ -46,11 +51,15 @@ Gigabolt contains ads. Privacy policy and data choices are in the game's Setting
 
 ## Notes for the reviewer (not for the store)
 
+- **Status (2026-12-03, store preparation):** short and full description rewritten for today's game (Bibopzi robots,
+  the Scrap King, the giant, paints, hats, chest). The title is unchanged. **These texts wait for the user's approval**;
+  alternative title suggested by D47: "Gigabolt: Robot Crowd Run" (25 characters).
 - Facts behind each claim: 300 = `ArmyLimit.Units`; 40 levels = D12 (4 worlds × 10); obstacle kinds =
   `ObstacleKind` (SwingingLog, Saw, Hammer, Hole, SpikedRoller); defenses = `CannonDefense`, `ShieldDefense`,
-  `SweeperDefense`, `AssaultWall`; elites and shapes = `WorldContent` (BRUTE, SPRINTER, WARDEN; BALL, CHICK, BUNNY,
-  FROGGY, PENGUIN); daily gift = `DailyReward`; rewarded ad offers = `ClaybreakFlow` ("x2 COINS", continue once);
-  save only on the phone = `SaveStore` (PlayerPrefs).
+  `SweeperDefense`, `AssaultWall`; story, Scrap King and the giant = `StoryTexts`, `VictoryBuild`, `docs/historia.md`
+  (D43, D44); elites, paints and hats = `WorldContent` (BRUTE, SPRINTER, WARDEN; shop tabs PAINTS and HATS); chest =
+  `ChestRules` (every 3 wins: coins, or a paint or hat not owned yet); daily gift = `DailyReward`; rewarded ad offers =
+  `ClaybreakFlow` ("x2 COINS", continue once); save only on the phone = `SaveStore` (PlayerPrefs).
 - Adult direction (D25 A, R8): action verbs, no "kids", "children", "cute", "family", "educational", "baby", "toddler".
   No "best", "#1", "top", "free", "new", prices, rankings, emojis or calls to action like "download now" (Play metadata
   policy). No other game, brand or person named.

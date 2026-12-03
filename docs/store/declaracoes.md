@@ -9,7 +9,7 @@ Console]**. Regras e fontes: [`requisitos-play.md`](requisitos-play.md). Substit
 App: **Gigabolt**, pacote (application ID) `com.jungledegree.gigabolt` (D34 = B, RT-9b.1; fica fixo com o primeiro
 envio à Play). As respostas abaixo não mudaram com o pacote: o código, os SDKs e os dados são os mesmos.
 
-Versão do código: `Stage RT.6t.21` + RT-9a (só o endereço da política mudou) + RT-9b.1 (só o pacote mudou). Se o código mudar (IDs reais do AdMob,
+Versão do código: conferido de novo em **2026-12-03** com o jogo do APK 10 (commit `4926ce0`): mesmos SDKs, mesmas permissões (`aapt2` no APK: lista abaixo, pacote `com.jungledegree.gigabolt`, target 36, só `arm64-v8a`), intersticial desligado, mesma regra de consentimento. Mudou só o conteúdo (robôs Bibopzi, Rei Sucata, robô gigante, baú, chapéus e pinturas) e o save (v7). Se o código mudar (IDs reais do AdMob,
 intersticial ligado, pedido próprio de consentimento da D23, outra medição), este documento, a política e a
 seção "Segurança dos dados" mudam juntos.
 
@@ -25,13 +25,13 @@ seção "Segurança dos dados" mudam juntos.
 | Firebase só com consentimento (TCF propósito 1 + 8 ou 9, fornecedor Google); fora do EEE/Reino Unido/Suíça hoje não mede | kit `MeasurementConsent`; `ClaybreakMetrics.GameConsentGiven = false` (D23 = B) |
 | Firebase sem ID de publicidade, sem ID do Android, sem sinais de anúncio, sem ecrãs automáticos | manifesto do módulo (`google_analytics_adid_collection_enabled=false`, `..._ssaid_...=false`, sinais de anúncio negados, `automatic_screen_reporting=false`) |
 | Retirar o consentimento apaga os dados de análise da instalação | `FirebaseAnalyticsSink.SetCollectionEnabled(false)` → `resetAnalyticsData` |
-| Save só local (PlayerPrefs): progresso, moedas, compras com moedas, skins, formas, primeiro dia, presente diário, som/música/vibração | `SaveData.cs` (save v5), `SaveStore`; kit `GameAudio`, `GameHaptics` |
+| Save só local (PlayerPrefs): progresso, estrelas, moedas, compras com moedas, pinturas, chapéus, baú, resgatados, avisos já vistos, primeiro dia, presente diário, som/música/vibração | `SaveData.cs` (save v7), `SaveStore`; kit `GameAudio`, `GameHaptics` |
 | Sem login, conta, nome, e-mail, chat, conteúdo de outros jogadores | sem código de rede próprio; nenhum campo de texto no jogo |
 | Sem compras com dinheiro | sem `com.unity.purchasing` nem permissão `BILLING` (validador) |
 | Link externo único: a política de privacidade (abre o navegador) | `ClaybreakScreens` (botão da política em SETTINGS), endereço `MonetizationContent.PrivacyPolicyUrl` |
 | Estatística de hardware do Unity e serviços Unity desligados | `ProjectConfiguration` (`submitAnalytics = 0`), `UnityConnectSettings.asset` |
 
-Permissões do APK (`aapt2 dump permissions`, RT-8b; sem mudança desde então): `INTERNET`, `ACCESS_NETWORK_STATE`,
+Permissões do APK (`aapt2 dump permissions`; conferidas de novo no APK 10 em 2026-12-03, iguais às da RT-8b): `INTERNET`, `ACCESS_NETWORK_STATE`,
 `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
 `ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `BIND_GET_INSTALL_REFERRER_SERVICE`, `VIBRATE` e a
 interna `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. Nenhuma de câmara, microfone, contactos, localização ou
@@ -83,8 +83,8 @@ Notas:
 
 | Pergunta | Resposta | Evidência |
 |---|---|---|
-| Faixas etárias do público-alvo | **13–15, 16–17 e 18+** (nenhuma abaixo de 13) | D25 = A (2026-11-22: 13+ com a loja a compensar o visual) |
-| O app pode atrair crianças sem querer? **[conferir no Console]** | Resposta honesta do usuário. **Risco real:** o visual é toon pastel, com bolinhas, pintinho, coelhinho, sapinho e pinguim com olhos (D25 A). A Play pode recusar a ficha se a achar infantil e pedir para mudar gráficos ou declarar menores de 13. O que já compensa: nome e textos de ação ("storm", "stampede", "traps"), nenhuma palavra infantil (`Tools/store/check_listing.py`), capturas com 300 corredores, obstáculos e assalto, ícone com a manada e a torre (não um bichinho em close), anúncios PG sem marca infantil. Se o Console perguntar e a resposta honesta for "sim", **parar e voltar a este documento** (Famílias exige SDKs certificados e outra configuração de anúncios) | `ficha/en-US.md`, `graficos/` |
+| Faixas etárias do público-alvo | **Recomendação: 13–15, 16–17 e 18+** (nenhuma abaixo de 13). **A escolha final é do usuário** (pergunta no passo 7 do roteiro) | D25 = A (2026-11-22: 13+); D42/D45 (personagem "menos fofo, para todas as idades") |
+| O app pode atrair crianças sem querer? **[conferir no Console]** | Resposta honesta do usuário. **Risco real, menor que antes:** o visual é toon colorido com robôs de brinquedo (Bibopzi) e um vilão cómico (Rei Sucata); os bichinhos de olhos grandes saíram (D42). A Play pode mesmo assim achar a ficha infantil e pedir para mudar gráficos ou declarar menores de 13. O que compensa: nome e textos de ação ("storm", "smash", "traps"), nenhuma palavra infantil (`Tools/store/check_listing.py`), capturas com 300 robôs, armadilhas, assalto e o robô gigante, anúncios PG sem marca infantil. Se o Console perguntar e a resposta honesta for "sim", **parar e voltar a este documento** (Famílias exige SDKs certificados e outra configuração de anúncios) | `ficha/en-US.md`, `graficos/` |
 | Direcionado a crianças / Famílias | **Não** | D25 |
 | Anúncios | PG, sem tag infantil, personalização só com consentimento UMP | kit `MobileAdsGate` |
 
@@ -99,16 +99,16 @@ um diz para quem o jogo é feito, o outro o que ele mostra.
 
 | Tema | Resposta | Evidência / observação |
 |---|---|---|
-| Violência | **Sim, violência de fantasia/desenho, leve, contra personagens de fantasia (não humanos realistas)**: armadilhas (troncos com espinhos, serras, martelos, buracos, rolos de espinhos) e as defesas da torre (canhões que atiram pedras, escudos, braços que varrem) tiram corredores da multidão; os corredores saltam, giram, encolhem e somem | `ObstacleKind` (`ObstaclePlacement.cs`), `CannonDefense`, `SweeperDefense`, `ShieldDefense`; morte = `SwarmDying` (salto, giro e encolher em 1,1 s) |
+| Violência | **Sim, violência de fantasia/desenho, leve, entre robôs de brinquedo e máquinas (nenhum humano)**: armadilhas (troncos com espinhos, serras, martelos, buracos, rolos de espinhos) e as defesas da máquina do Rei Sucata (canhões, escudos, braços que varrem, muros) tiram robôs do exército; os robôs saltam, giram, encolhem e somem; na vitória um robô gigante dá um soco na máquina, que se desmonta | `ObstacleKind` (`ObstaclePlacement.cs`), `CannonDefense`, `SweeperDefense`, `ShieldDefense`, `VictoryBuild`; queda = `SwarmDying` |
 | Sangue, ferimentos, partes do corpo | **Não** | nenhum efeito de sangue; a morte é encolher e sumir |
-| Violência contra humanos realistas / armas reais | **Não** (canhões de fantasia atiram pedras contra bolinhas e bichos estilizados) | idem |
-| Medo / horror | **Não** | paletas pastel, sem sustos |
+| Violência contra humanos realistas / armas reais | **Não** (não há humanos; canhões de fantasia contra robôs de brinquedo) | idem |
+| Medo / horror | **Não** | cores vivas, vilão cómico, sem sustos |
 | Conteúdo sexual, nudez | **Não** | |
-| Linguagem imprópria / humor grosseiro | **Não** | textos curtos de ação ("TOWER DOWN!", "the tower holds") |
+| Linguagem imprópria / humor grosseiro | **Não** | textos curtos de ação ("MACHINE DOWN!", "KING DOWN!", "the machine holds": `StoryTexts`) |
 | Drogas, álcool, tabaco | **Não** | |
 | Jogos de azar (reais ou simulados) | **Não**: portões somam/multiplicam pela escolha do jogador; sem aposta, sorte paga ou caixa de prémio | `GateMath`; presente diário fixo (`DailyReward`) |
 | Símbolos de ódio, instruções criminosas | **Não** | |
-| "Estilo pixelizado ou infantil" **[conferir a pergunta exata]** | Responder com honestidade: o estilo é cartoon toon pastel com personagens arredondados; não há conteúdo sexual nem violento associado a esse estilo | `docs/direcao-visual-crowd.md` |
+| "Estilo pixelizado ou infantil" **[conferir a pergunta exata]** | Responder com honestidade: o estilo é cartoon toon colorido com robôs de brinquedo; não há conteúdo sexual nem violento associado a esse estilo | `docs/direcao-visual-v3.md`, `docs/historia.md` |
 | Interação entre utilizadores / troca de conteúdo / chat | **Não** | sem rede própria |
 | Partilha a localização do utilizador com outros | **Não** | |
 | Compras digitais | **Não** | D6 |
