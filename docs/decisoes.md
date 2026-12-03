@@ -3768,3 +3768,13 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   oferta de anúncio desceu 40. Encaixe conferido em 16:9, 19,5:9, 20:9 e 21:9 (`ScreenFitTests`). Textos novos em
   inglês, para aprovação do usuário: "UPGRADE <nome>", "<nome>:  <n> TO GO", "POWER UP".
 - **Versão:** `AndroidBundleVersionCode` continua 2: nenhum AAB com o código 2 foi gerado, então o próximo AAB sai com 2.
+
+## 2026-12-03 — Gigabolt-14 aceito no celular e textos do chefe aprovados (usuário, trazida pelo maestro)
+
+- **Palavras do usuário:** "Sim, funcionou, aprovado."
+- **Aceite:** A + B (o cartão de resultado vende a melhoria mais barata com um toque; após derrota com moedas, POWER UP
+  abre a loja em UPGRADES; o ponto do SHOP só para melhorias e elites), commit `047e9c8`, jogado no Mi 9T.
+- **Textos aprovados:** "CRACKED!" no lugar de "FLOOR DOWN!", os avisos de regra do chefe ("CRACKED! GATES SHIFTED",
+  "THE SHIELD IS BACK", "THE GUNS RUN HOT", "A GATE TURNED"), "A NEW MACHINE" e "The machines come back tougher."
+  (commit `59990d5`).
+- **Próximo:** o AAB do teste interno ainda é o de versionCode 1; o próximo AAB assinado sai deste estado (code 2).
