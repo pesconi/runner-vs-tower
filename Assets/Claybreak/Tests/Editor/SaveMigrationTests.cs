@@ -415,7 +415,7 @@ namespace Claybreak.Tests
             Assert.IsFalse(progression.TryBuyShape(-1));
             Assert.IsFalse(progression.TryBuyShape(content.Catalog.Shapes.Count));
             Assert.IsFalse(progression.TryBuyShape(0), "the free shape is not sold");
-            Assert.IsTrue(progression.CanBuyAnything);
+            Assert.IsTrue(progression.CanPowerUp);
 
             Assert.IsTrue(progression.TryBuyShape(1));
             Assert.AreEqual(900, progression.Save.coins, "the chef hat costs 300");

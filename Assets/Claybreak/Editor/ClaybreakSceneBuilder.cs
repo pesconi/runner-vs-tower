@@ -1254,7 +1254,7 @@ namespace Claybreak.Editor
 
             // Result: veil, one light card, one big button (NEXT / AGAIN) and a small HOME; the rewarded offer under the card.
             RectTransform result = MenuPage("Result", screensRect, 0.5f, out RectTransform resultPage);
-            Image card = Card("Card", result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(900f, 1060f));
+            Image card = Card("Card", result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f), new Vector2(900f, 1250f));
             RectTransform cardRect = card.rectTransform;
             TMP_Text resultTitle = Caption("Title", cardRect, new Vector2(0.5f, 1f), new Vector2(0f, -130f), new Vector2(820f, 140f), 100,
                 UiColors.Coral, false);
@@ -1274,13 +1274,20 @@ namespace Claybreak.Editor
                 UiColors.Coral, true);
             resultUnlock.textWrappingMode = TextWrappingModes.Normal;
             // Above the card, not in it: the chest's progress is the first thing read after a win.
-            ChestBadge chestBadge = ChestMeter(result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f + 530f + 120f), new Vector2(820f, 150f), true);
+            ChestBadge chestBadge = ChestMeter(result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f + 625f + 120f), new Vector2(820f, 150f), true);
             chestBadge.gameObject.SetActive(false);
             (Button primary, TMP_Text primaryLabel) = PillButton("Primary", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 240f),
                 new Vector2(600f, 170f), UiColors.Primary, "NEXT", 84);
             (Button homeButton, TMP_Text _) = PillButton("Home", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 82f),
                 new Vector2(340f, 96f), UiColors.Cream, "HOME", 44, true);
-            (Button resultAd, TMP_Text resultAdLabel) = PillButton("RewardedOffer", result, pill, new Vector2(0.5f, 0f), new Vector2(0f, 330f),
+            // User, 2026-12-03 (A + B): the card offers the cheapest upgrade (two lines: track and cost, then the effect), and
+            // after a lost level POWER UP stands beside HOME (ClaybreakScreens places the two).
+            (Button resultUpgrade, TMP_Text resultUpgradeLabel) = PillButton("Upgrade", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 432f),
+                new Vector2(780f, 140f), UiColors.Mint, "UPGRADE", 46, true);
+            resultUpgradeLabel.lineSpacing = -20f;
+            (Button powerUp, TMP_Text _) = PillButton("PowerUp", cardRect, pill, new Vector2(0.5f, 0f),
+                new Vector2(ClaybreakScreens.HomeBesidePowerUp, 82f), new Vector2(340f, 96f), UiColors.Coral, "POWER UP", 44);
+            (Button resultAd, TMP_Text resultAdLabel) = PillButton("RewardedOffer", result, pill, new Vector2(0.5f, 0f), new Vector2(0f, 290f),
                 new Vector2(760f, 130f), UiColors.Mint, "WATCH AD", 52);
 
             // Continue offer: one light card, what the ad gives, and NO THANKS as clear as the offer (GDD 7.1).
@@ -1360,6 +1367,9 @@ namespace Claybreak.Editor
             SetRef(screens, "homeButton", homeButton);
             SetRef(screens, "resultAdButton", resultAd);
             SetRef(screens, "resultAdLabel", resultAdLabel);
+            SetRef(screens, "resultUpgradeButton", resultUpgrade);
+            SetRef(screens, "resultUpgradeLabel", resultUpgradeLabel);
+            SetRef(screens, "powerUpButton", powerUp);
             SetRef(screens, "continueOffer", continuePage.gameObject);
             SetRef(screens, "continueText", continueText);
             SetRef(screens, "continueAdButton", continueAd);

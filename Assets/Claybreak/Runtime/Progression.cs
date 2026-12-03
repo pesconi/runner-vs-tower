@@ -481,8 +481,11 @@ namespace Claybreak
             return true;
         }
 
-        /// <summary>True when the shop has something the player can buy now (the home screen shows a dot).</summary>
-        public bool CanBuyAnything
+        /// <summary>
+        /// True when the coins cover something that makes the army stronger: an upgrade step or an elite (user, 2026-12-03:
+        /// the home screen's dot and the POWER UP button of a lost level; paints and hats do not light them).
+        /// </summary>
+        public bool CanPowerUp
         {
             get
             {
@@ -502,23 +505,28 @@ namespace Claybreak
                     }
                 }
 
-                for (int i = 0; i < catalog.Skins.Count; i++)
-                {
-                    if (CanBuySkin(i))
-                    {
-                        return true;
-                    }
-                }
-
-                for (int i = 0; i < catalog.Shapes.Count; i++)
-                {
-                    if (CanBuyShape(i))
-                    {
-                        return true;
-                    }
-                }
-
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// The upgrade track whose next step costs least (the first one on a tie), -1 when every track is at its top. When
+        /// the coins cover any step they cover this one: it is the upgrade the result card offers.
+        /// </summary>
+        public int CheapestUpgrade
+        {
+            get
+            {
+                int cheapest = -1;
+                for (int i = 0; i < catalog.Upgrades.Count; i++)
+                {
+                    if (!IsUpgradeMaxed(i) && (cheapest < 0 || NextUpgradeCost(i) < NextUpgradeCost(cheapest)))
+                    {
+                        cheapest = i;
+                    }
+                }
+
+                return cheapest;
             }
         }
 

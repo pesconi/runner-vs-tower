@@ -143,6 +143,64 @@ namespace Claybreak.Tests
             Assert.AreEqual(0, ads.InterstitialAsked, "an interstitial right after a chosen rewarded ad");
         }
 
+        // User, 2026-12-03 (A): the result card offers the cheapest upgrade and buys it on one tap.
+        [UnityTest]
+        public IEnumerator TheResultCardBuysTheCheapestUpgradeOnOneTap()
+        {
+            yield return ReachAssault();
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            Progression progress = flow.Progress;
+            int track = progress.CheapestUpgrade;
+            progress.Save.coins = progress.NextUpgradeCost(track);
+            flow.Tower.Hit(flow.Tower.Health);
+            yield return WaitForResult(flow);
+            Assert.IsTrue(flow.Screens.ResultUpgradeEnabled, "a win with the coins for an upgrade did not offer it");
+            Assert.IsFalse(flow.Screens.PowerUpShown, "POWER UP belongs to a lost level");
+            int level = progress.UpgradeLevel(track);
+            int coins = progress.Save.coins;
+            int cost = progress.NextUpgradeCost(track);
+            Press("/Ui/Screens/Result/Safe/Card/Upgrade");
+            Assert.AreEqual(level + 1, progress.UpgradeLevel(track), "the tap did not buy the step");
+            Assert.AreEqual(coins - cost, progress.Save.coins);
+            Assert.IsTrue(flow.Screens.ResultShown, "buying left the result card");
+            if (flow.Screens.ResultUpgradeShown)
+            {
+                Assert.AreEqual(progress.CanBuyUpgrade(progress.CheapestUpgrade), flow.Screens.ResultUpgradeEnabled,
+                    "the offer was not refreshed after the purchase");
+            }
+        }
+
+        // User, 2026-12-03 (A + B): a lost level without the coins says how many are missing; with them, POWER UP opens the
+        // shop on UPGRADES.
+        [UnityTest]
+        public IEnumerator ALostLevelLeadsToTheUpgrades()
+        {
+            ads.Ready = false;
+            yield return ReachAssault();
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            Progression progress = flow.Progress;
+            progress.Save.coins = 0;
+            flow.Crowd.SetArmy(0);
+            yield return null;
+            Assert.AreEqual(FlowState.Lost, flow.State);
+            yield return WaitForResult(flow);
+            Assert.IsTrue(flow.Screens.ResultUpgradeShown, "the lost card did not show the upgrade");
+            if (!progress.CanBuyUpgrade(progress.CheapestUpgrade))
+            {
+                Assert.IsFalse(flow.Screens.ResultUpgradeEnabled, "the upgrade is on without the coins for it");
+                Assert.IsFalse(flow.Screens.PowerUpShown, "POWER UP without coins for anything");
+            }
+
+            progress.Save.coins = progress.NextUpgradeCost(progress.CheapestUpgrade);
+            flow.Screens.SetResultUpgrade(progress, true);
+            Assert.IsTrue(flow.Screens.ResultUpgradeEnabled);
+            Assert.IsTrue(flow.Screens.PowerUpShown, "a lost level with coins for an upgrade did not show POWER UP");
+            Press("/Ui/Screens/Result/Safe/Card/PowerUp");
+            Assert.AreEqual(FlowState.Menu, flow.State);
+            Assert.IsTrue(flow.Screens.ShopShown, "POWER UP did not open the shop");
+            Assert.AreEqual(ShopTab.Upgrades, flow.Screens.Tab);
+        }
+
         [UnityTest]
         public IEnumerator NextAfterAWinAsksForTheInterstitial()
         {

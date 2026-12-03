@@ -3743,3 +3743,28 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
 - **Versão:** `AndroidBundleVersionCode` 2 (o AAB com código 1 já foi ao teste interno).
 - **Desempenho:** nada tocado (uma marca de espera e textos); gate 3x não repetido. O Mi 9T não estava ligado.
 - **Validação:** cena, validadores, isolamento, EditMode (860) e PlayMode (34) passam; APK `Gigabolt-13`.
+
+## 2026-12-03 — T-UPG: o jogo mostra que a loja deixa o exército mais forte (usuário: "A + B")
+
+- **Palavras do usuário (teste do Gigabolt-12):** "Verificar se temos indicação pro usuário que ele pode comprar
+  melhorias no shopping, por que se não fica parecendo que é só cosmético, talvez colocar como opção de upar as
+  melhorias antes de começar o próximo nível, ou após perder um nível". Escolha entre três propostas: **"A + B"**.
+- **Levantamento.** Afetam o jogo: as quatro melhorias (ARMY, DAMAGE, GATE BOOST, LAUNCH SPEED, seis níveis cada) e as
+  elites (SPRINTER, WARDEN). PAINTS e HATS são só visuais. Antes, o único aviso era o ponto no botão SHOP da tela
+  inicial, que acendia também para pinturas e chapéus; o cartão de resultado não falava de melhorias.
+- **A — melhoria no cartão de resultado (vitória e derrota).** Um botão mostra a melhoria de próximo nível mais barato,
+  em duas linhas: "UPGRADE DAMAGE  80" e o efeito ("+15% damage"). Um toque compra, o botão passa à seguinte. Sem
+  moedas ele fica apagado e diz quanto falta ("DAMAGE:  25 TO GO"). Com tudo no máximo, some. Sendo a mais barata de
+  todas, é também a mais barata que as moedas cobrem (`Progression.CheapestUpgrade`).
+- **B — destaque só para o que fortalece.** O ponto do SHOP acende só com moedas para uma melhoria ou uma elite
+  (`Progression.CanPowerUp`, no lugar de `CanBuyAnything`). Depois de uma derrota nessa condição, o botão "POWER UP"
+  aparece ao lado do HOME e abre a loja na aba UPGRADES.
+- **Economia (T-ECO):** preços e ganhos não mudam. As compras de melhoria acontecem mais cedo e sobram menos moedas para
+  pinturas e chapéus. **Dificuldade:** cai um pouco na prática, sobretudo nos mundos 2 e 3, onde o DAMAGE chegava tarde.
+  Nenhum número do jogo foi mexido.
+- **Não escolhida:** C, uma tela de preparação antes de cada fase (um toque a mais em toda fase). Fica para depois, se
+  os testes mostrarem que o aviso ainda passa despercebido.
+- **Técnico (sessão):** o cartão cresceu de 1060 para 1250 de altura para caber o botão; o medidor do baú subiu 85 e a
+  oferta de anúncio desceu 40. Encaixe conferido em 16:9, 19,5:9, 20:9 e 21:9 (`ScreenFitTests`). Textos novos em
+  inglês, para aprovação do usuário: "UPGRADE <nome>", "<nome>:  <n> TO GO", "POWER UP".
+- **Versão:** `AndroidBundleVersionCode` continua 2: nenhum AAB com o código 2 foi gerado, então o próximo AAB sai com 2.

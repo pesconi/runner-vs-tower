@@ -163,9 +163,12 @@ namespace Claybreak.Tests
                 case "resultado-vitoria":
                     screens.ShowResult(new LevelOutcome(true, 3, 120, null, false, null), "240 left standing", false);
                     screens.SetResultAd("WATCH AD  x2 COINS");
+                    screens.SetResultUpgrade(progress, false);
                     break;
                 case "resultado-derrota":
                     screens.ShowResult(new LevelOutcome(false, 0, 20, null, false, null), "the machine holds", false);
+                    // The fullest loss card: the upgrade offer and POWER UP beside HOME.
+                    screens.SetResultUpgrade(progress, true);
                     break;
                 case "continuar":
                     screens.ShowContinue(40);

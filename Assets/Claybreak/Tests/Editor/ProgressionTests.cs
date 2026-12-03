@@ -270,10 +270,51 @@ namespace Claybreak.Tests
         }
 
         [Test]
-        public void CanBuyAnythingFollowsTheCheapestItem()
+        public void CanPowerUpFollowsTheCheapestItem()
         {
-            Assert.IsFalse(Fresh(59).CanBuyAnything);
-            Assert.IsTrue(Fresh(60).CanBuyAnything);
+            Assert.IsFalse(Fresh(59).CanPowerUp);
+            Assert.IsTrue(Fresh(60).CanPowerUp);
+        }
+
+        [Test]
+        public void TheCheapestUpgradeIsTheOneTheResultCardOffers()
+        {
+            Progression progression = Fresh(1000000);
+            int guard = 0;
+            for (int track = progression.CheapestUpgrade; track >= 0; track = progression.CheapestUpgrade)
+            {
+                for (int other = 0; other < catalog.Upgrades.Count; other++)
+                {
+                    Assert.IsTrue(progression.IsUpgradeMaxed(other) || progression.NextUpgradeCost(other) >= progression.NextUpgradeCost(track),
+                        $"track {other} is cheaper than the offered track {track}");
+                }
+
+                Assert.IsTrue(progression.TryBuyUpgrade(track));
+                Assert.Less(++guard, 1000);
+            }
+
+            for (int track = 0; track < catalog.Upgrades.Count; track++)
+            {
+                Assert.IsTrue(progression.IsUpgradeMaxed(track), "nothing is offered with a step left to buy");
+            }
+        }
+
+        [Test]
+        public void PaintsAndHatsDoNotLightThePowerUp()
+        {
+            Progression progression = Fresh(1000000);
+            while (progression.CheapestUpgrade >= 0)
+            {
+                progression.TryBuyUpgrade(progression.CheapestUpgrade);
+            }
+
+            for (int unit = 0; unit < catalog.Units.Count; unit++)
+            {
+                progression.TryBuyUnit(unit);
+            }
+
+            progression.Save.coins = 1000000;
+            Assert.IsFalse(progression.CanPowerUp, "only paints and hats are left to buy");
         }
 
         [Test]

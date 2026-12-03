@@ -419,6 +419,8 @@ namespace Claybreak
             screens.PrivacyPressed += () => adGateway.ShowPrivacyOptions();
             screens.SetPrivacyPolicyUrl(monetization.PrivacyPolicyUrl);
             screens.ResultAdPressed += OnResultAd;
+            screens.ResultUpgradePressed += OnResultUpgrade;
+            screens.PowerUpPressed += OnPowerUp;
             screens.ContinueAdPressed += OnContinueAd;
             screens.ContinueDeclined += OnContinueDeclined;
             adGateway = ads;
@@ -665,6 +667,7 @@ namespace Claybreak
                 WriteSave();
                 hud.SetCoins(progression.Save.coins);
                 screens.SetResultReward($"+{UiIcons.Coins(lastOutcome.Coins * 2)}  (x2)");
+                screens.SetResultUpgrade(progression, !lastOutcome.Won);
                 GameAudio.Play(GameSound.AdReward);
                 Debug.Log($"[Claybreak] Rewarded: coins doubled (+{lastOutcome.Coins}), total {progression.Save.coins}.", this);
             });
@@ -895,6 +898,40 @@ namespace Claybreak
         private void OnBlockDropped(Vector3 position)
         {
             field.ThrowOff(position, AssaultTower.UnitsPerBlock);
+        }
+
+        // The result card's one-tap upgrade (user, 2026-12-03): the cheapest next step, bought where the player feels the need.
+        // The next level started from here is prepared with the new loadout.
+        private void OnResultUpgrade()
+        {
+            if (!OnResult || leavingResult || deviceGate)
+            {
+                return;
+            }
+
+            int track = progression.CheapestUpgrade;
+            if (!progression.TryBuyUpgrade(track))
+            {
+                return;
+            }
+
+            GameAudio.Play(GameSound.Coin);
+            WriteSave();
+            hud.SetCoins(progression.Save.coins);
+            screens.SetResultUpgrade(progression, !lastOutcome.Won);
+            Debug.Log($"[Claybreak] Result card: upgrade #{track} bought; coins {progression.Save.coins}.", this);
+        }
+
+        // POWER UP after a lost level: the menu state with the shop open on UPGRADES (its back button leads home).
+        private void OnPowerUp()
+        {
+            if (!OnResult || leavingResult)
+            {
+                return;
+            }
+
+            ShowMenu();
+            screens.ShowUpgrades(progression);
         }
 
         private void OnPrimary()
@@ -1275,6 +1312,7 @@ namespace Claybreak
                         {
                             hud.Show(false);
                             screens.ShowResult(lastOutcome, lastDetail, progression.CurrentLevel.IsBoss, lastNext, progression.Catalog);
+                            screens.SetResultUpgrade(progression, !lastOutcome.Won);
                             resultBonusTaken = false;
                             resultAdOffered = false;
                             RefreshResultAd();

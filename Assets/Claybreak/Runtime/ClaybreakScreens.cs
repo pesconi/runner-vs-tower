@@ -96,6 +96,11 @@ namespace Claybreak
         [Tooltip("Optional rewarded offer under the result card (gain written on it; hidden when no ad is loaded).")]
         [SerializeField] private Button resultAdButton;
         [SerializeField] private TMP_Text resultAdLabel;
+        [Tooltip("The result card's one-tap upgrade: the cheapest next step, its effect and its cost (or the coins missing).")]
+        [SerializeField] private Button resultUpgradeButton;
+        [SerializeField] private TMP_Text resultUpgradeLabel;
+        [Tooltip("Beside HOME after a lost level, when the coins cover an upgrade or an elite: opens the shop on UPGRADES.")]
+        [SerializeField] private Button powerUpButton;
 
         [Header("Continue offer (rewarded, once per level, with a clear NO THANKS)")]
         [SerializeField] private GameObject continueOffer;
@@ -125,6 +130,9 @@ namespace Claybreak
         /// <summary>One tab per <see cref="ShopTab"/>.</summary>
         public const int ShopTabCount = 4;
 
+        /// <summary>How far from the card's middle HOME and POWER UP stand when both show.</summary>
+        public const float HomeBesidePowerUp = 195f;
+
         /// <summary>Top of the shop list under the loadout card (canvas units from the top of the safe area).</summary>
         public const float ShopListTop = -480f;
 
@@ -146,6 +154,8 @@ namespace Claybreak
         public event Action DailyPressed;
         public event Action PrivacyPressed;
         public event Action ResultAdPressed;
+        public event Action ResultUpgradePressed;
+        public event Action PowerUpPressed;
         public event Action ContinueAdPressed;
         public event Action ContinueDeclined;
 
@@ -165,6 +175,10 @@ namespace Claybreak
         public bool ResultShown => result != null && result.activeSelf;
         public bool ContinueShown => continueOffer != null && continueOffer.activeSelf;
         public bool ResultAdShown => resultAdButton != null && resultAdButton.gameObject.activeSelf;
+        public bool ResultUpgradeShown => resultUpgradeButton != null && resultUpgradeButton.gameObject.activeSelf;
+        public bool ResultUpgradeEnabled => ResultUpgradeShown && resultUpgradeButton.interactable;
+        public bool PowerUpShown => powerUpButton != null && powerUpButton.gameObject.activeSelf;
+        public bool ShopBadgeShown => shopBadge != null && shopBadge.activeSelf;
         public bool DailyShown => dailyButton != null && dailyButton.gameObject.activeSelf;
 
         public bool HasParts => home != null && homeCoins != null && worldText != null && starsText != null
@@ -180,7 +194,8 @@ namespace Claybreak
             && resultReward != null && resultUnlock != null && primaryButton != null && primaryLabel != null
             && homeButton != null && dailyButton != null && dailyLabel != null && privacyButton != null
             && settingsButton != null && settings != null && policyButton != null && settingsNote != null && settingsBack != null
-            && resultAdButton != null && resultAdLabel != null && continueOffer != null && continueText != null
+            && resultAdButton != null && resultAdLabel != null && resultUpgradeButton != null && resultUpgradeLabel != null
+            && powerUpButton != null && continueOffer != null && continueText != null
             && continueAdButton != null && continueAdLabel != null && continueDecline != null;
 
         private void Awake()
@@ -209,6 +224,9 @@ namespace Claybreak
             settingsBack.onClick.AddListener(Back);
             policyButton.onClick.AddListener(OpenPrivacyPolicy);
             resultAdButton.onClick.AddListener(() => Raise(ResultAdPressed));
+            // The upgrade's own sound is the flow's (a coin when it is bought).
+            resultUpgradeButton.onClick.AddListener(() => ResultUpgradePressed?.Invoke());
+            powerUpButton.onClick.AddListener(() => Raise(PowerUpPressed));
             continueAdButton.onClick.AddListener(() => Raise(ContinueAdPressed));
             continueDecline.onClick.AddListener(() => Raise(ContinueDeclined));
             for (int i = 0; i < shopTabs.Length; i++)
@@ -340,7 +358,7 @@ namespace Claybreak
             }
 
             playLabel.text = progression.CurrentLevel.IsBoss ? "FIGHT BOSS" : "PLAY";
-            shopBadge.SetActive(progression.CanBuyAnything);
+            shopBadge.SetActive(progression.CanPowerUp);
             RefreshSwitches();
         }
 
@@ -418,6 +436,15 @@ namespace Claybreak
         }
 
         // ---------- shop ----------
+
+        /// <summary>The shop on its UPGRADES tab, from the top (the POWER UP button of a lost level).</summary>
+        public void ShowUpgrades(Progression progression)
+        {
+            tab = ShopTab.Upgrades;
+            TrialIndex = -1;
+            shopContent.anchoredPosition = new Vector2(shopContent.anchoredPosition.x, 0f);
+            ShowShop(progression);
+        }
 
         /// <summary>Fills and shows the shop on its current tab.</summary>
         public void ShowShop(Progression progression)
@@ -684,6 +711,53 @@ namespace Claybreak
             resultUnlock.gameObject.SetActive(unlock.Length > 0);
             primaryLabel.text = outcome.Won ? (nextIsBoss ? "BOSS" : "NEXT") : "AGAIN";
             SetResultAd(null);
+            resultUpgradeButton.gameObject.SetActive(false);
+            PlacePowerUp(false);
+        }
+
+        /// <summary>
+        /// The result card's upgrade offer (user, 2026-12-03: the shop is not only looks). The button shows the cheapest next
+        /// upgrade step with its effect and cost and buys it on one tap; without the coins it is off and says how many are
+        /// missing; with every track at its top it is hidden. After a lost level (<paramref name="lost"/>) with coins for an
+        /// upgrade or an elite, POWER UP stands beside HOME and opens the shop on UPGRADES.
+        /// </summary>
+        public void SetResultUpgrade(Progression progression, bool lost)
+        {
+            int track = progression.CheapestUpgrade;
+            resultUpgradeButton.gameObject.SetActive(track >= 0);
+            if (track >= 0)
+            {
+                bool canBuy = progression.CanBuyUpgrade(track);
+                Color color = canBuy ? buttonOwned : buttonDisabled;
+                resultUpgradeLabel.text = UpgradeOffer(progression, track);
+                resultUpgradeButton.interactable = canBuy;
+                resultUpgradeButton.image.color = color;
+                Shadow slab = resultUpgradeButton.image.GetComponent<Shadow>();
+                if (slab != null)
+                {
+                    slab.effectColor = ClayUi.SlabColor(color);
+                }
+            }
+
+            PlacePowerUp(lost && progression.CanPowerUp);
+        }
+
+        /// <summary>The upgrade offer's two lines: the track and its cost (or the coins missing), then what the step gives.</summary>
+        public static string UpgradeOffer(Progression progression, int track)
+        {
+            UpgradeTrack data = progression.Catalog.Upgrades[track];
+            string effect = Effect(data.kind, progression.UpgradeValue(track, progression.UpgradeLevel(track) + 1));
+            int missing = progression.NextUpgradeCost(track) - progression.Save.coins;
+            return missing > 0 ? $"{data.title}:  {UiIcons.Coins(missing)} TO GO\n{effect}"
+                : $"UPGRADE {data.title}  {UiIcons.Coins(progression.NextUpgradeCost(track))}\n{effect}";
+        }
+
+        // HOME is centered alone and steps left when POWER UP stands beside it.
+        private void PlacePowerUp(bool shown)
+        {
+            powerUpButton.gameObject.SetActive(shown);
+            var homeRect = (RectTransform)homeButton.transform;
+            homeRect.anchoredPosition = new Vector2(shown ? -HomeBesidePowerUp : 0f, homeRect.anchoredPosition.y);
         }
 
         /// <summary>The coins line of the result (after a rewarded bonus it shows the doubled amount).</summary>
