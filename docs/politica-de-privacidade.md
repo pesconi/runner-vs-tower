@@ -40,21 +40,19 @@ anúncios e dados de diagnóstico, para publicidade, medição e prevenção de 
 termos da sua política: https://policies.google.com/technologies/partner-sites
 
 **Consentimento (UMP).** Antes de pedir qualquer anúncio, o jogo usa a Plataforma de Mensagens ao Utilizador da
-Google (UMP). No Espaço Económico Europeu, no Reino Unido e na Suíça, ela pergunta se aceita anúncios personalizados e a
+Google (UMP). Em todos os países onde o jogo é distribuído, ela pergunta se aceita anúncios personalizados e a
 medição de utilização; nenhum anúncio é pedido antes da resposta. Pode mudar a escolha a qualquer momento no botão
-**PRIVACY** do ecrã inicial. Também pode repor ou eliminar o ID de publicidade nas definições do Android. Fora destas
-regiões a janela não aparece e a Google decide a personalização segundo as definições do Android e as suas regras
-locais; por agora o jogo só é distribuído no Espaço Económico Europeu, no Reino Unido e na Suíça.
+**PRIVACY** do ecrã inicial. Também pode repor ou eliminar o ID de publicidade nas definições do Android.
 
 **Medição de utilização (Google Analytics for Firebase).** Para saber se o jogo está bom (quantos jogadores voltam
 no dia seguinte e na semana seguinte, onde os níveis ficam difíceis demais e quantas pessoas aceitam o anúncio
 premiado), o jogo usa o Firebase Analytics, da Google, numa configuração mínima:
 - **base legal:** o seu **consentimento** (art. 6.º, n.º 1, alínea a), do RGPD, e art. 5.º, n.º 3, da Diretiva
   ePrivacy, transposto pela Lei n.º 41/2004). Sem consentimento, nada é medido;
-- **onde e como pedimos:** no Espaço Económico Europeu, no Reino Unido e na Suíça, na janela de consentimento (UMP): só
-  medimos se aceitar o armazenamento de informações no dispositivo e uma finalidade de medição (desempenho de
-  conteúdo ou estatísticas de público), com a Google como parceira. Nos outros países, o jogo ainda não pede este
-  consentimento, por isso **não mede nada** nesses países;
+- **onde e como pedimos:** na janela de consentimento (UMP), em qualquer país: só medimos se nela aceitar o
+  armazenamento de informações no dispositivo e uma finalidade de medição (desempenho de conteúdo ou estatísticas
+  de público), com a Google como parceira. Se recusar, ou se a janela não lhe tiver feito esta pergunta, o jogo
+  **não mede nada**;
 - **o que é enviado (com consentimento):** o início de cada sessão de jogo (com quantos dias passaram desde a
   instalação), o início e o fim de cada nível (qual nível, se ganhou ou perdeu e quantos segundos durou) e se o
   anúncio premiado foi oferecido, aceite e concluído. O Firebase também regista sozinho a primeira abertura da app,
@@ -95,7 +93,7 @@ são pedidos com classificação de conteúdo para público geral e sem marcaç�
 **Alterações e contacto.** Avisaremos de alterações atualizando esta página e a data abaixo. Dúvidas:
 pesconi@jungledegree.com.
 
-Última atualização: 24 de novembro de 2026.
+Última atualização: 4 de dezembro de 2026.
 
 ---
 
@@ -117,22 +115,19 @@ Google's SDK may collect and share with Google data such as your device's advert
 which an approximate location is derived), device and app information, ad interactions and diagnostics, for
 advertising, measurement and fraud prevention. See https://policies.google.com/technologies/partner-sites
 
-**Consent (UMP).** Before requesting any ad, the game uses Google's User Messaging Platform (UMP). In the
-European Economic Area, the UK and Switzerland it asks whether you accept personalised ads and usage measurement; no ad is
+**Consent (UMP).** Before requesting any ad, the game uses Google's User Messaging Platform (UMP). In every
+country where the game is distributed it asks whether you accept personalised ads and usage measurement; no ad is
 requested before you answer. You can change your choice at any time with the **PRIVACY** button on the home
-screen. You can also reset or delete your advertising ID in Android settings. Outside these regions the form
-does not appear and Google decides on personalisation according to your Android settings and local rules; for now the
-game is only distributed in the European Economic Area, the UK and Switzerland.
+screen. You can also reset or delete your advertising ID in Android settings.
 
 **Usage measurement (Google Analytics for Firebase).** To learn whether the game works (how many players come
 back the next day and the next week, where levels get too hard, and how many accept the rewarded ad), the game
 uses Google's Firebase Analytics in a minimal setup:
 - **legal basis:** your **consent** (GDPR Art. 6(1)(a) and Art. 5(3) of the ePrivacy Directive). Without consent
   nothing is measured;
-- **where and how we ask:** in the European Economic Area, the UK and Switzerland, in the consent form (UMP): we only measure
-  if you accept storing information on the device and a measurement purpose (content performance or audience
-  statistics), with Google as a partner. In other countries the game does not ask for this consent yet, so it
-  **measures nothing** there;
+- **where and how we ask:** in the consent form (UMP), in any country: we only measure if you accept there
+  storing information on the device and a measurement purpose (content performance or audience statistics), with
+  Google as a partner. If you decline, or if the form did not ask you this, the game **measures nothing**;
 - **what is sent (with consent):** the start of each play session (with the number of days since install), the
   start and end of each level (which level, won or lost, and how many seconds it took) and whether the rewarded ad
   was offered, accepted and completed. Firebase also records on its own the app's first open, session start,
@@ -170,7 +165,7 @@ general-audience content rating and without child-directed tags.
 
 **Changes and contact.** We will update this page and the date below. Questions: pesconi@jungledegree.com.
 
-Last updated: 24 November 2026.
+Last updated: 4 December 2026.
 
 ---
 

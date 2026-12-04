@@ -118,14 +118,16 @@ Play Console > **Aumentar utilizadores > Presença na loja > Ficha principal da 
 4. **Definições da loja:** categoria **Jogo > Ação**; e-mail de contacto o da empresa; site
    `https://jungledegree.com`.
 
-## 9. Mensagem RGPD no AdMob (15 min)
+## 9. Mensagem RGPD no AdMob (15 min) — obrigatório antes da produção
 
-Sem ela o jogo não pede consentimento e não mostra anúncios nem mede nada.
+Sem ela o jogo não pede consentimento e não mostra anúncios nem mede nada. O jogo vai para **todos os países**
+(decisão de 2026-12-04) e a política de privacidade diz que a janela aparece em todos eles: isso só é verdade com a
+segmentação **"Em todo o lado"** do ponto 3. Não peça produção antes de publicar esta mensagem.
 
 1. AdMob > **Privacidade e mensagens > Regulamentos europeus**. Crie uma mensagem (ou edite a de novembro) e escolha
    o app **Gigabolt**.
 2. Idiomas: **English** e **Português (Portugal)**. Opção **"Não consentir"**: ligada.
-3. **Segmentação: "Em todo o lado"**. URL da política: `https://jungledegree.com/gigabolt/privacy/`.
+3. **Segmentação: "Em todo o lado"** (não "Países sujeitos ao RGPD"). URL da política: `https://jungledegree.com/gigabolt/privacy/`.
 4. **Publicar**.
 
 ## 10. Proteger a chave do Firebase (10 min)
@@ -160,4 +162,6 @@ Sem ela o jogo não pede consentimento e não mostra anúncios nem mede nada.
   Guarde a senha num gestor de senhas e uma cópia do arquivo fora do computador. Perder a chave custa dias.
 - **Teste fechado:** não é exigido para a conta da empresa (conta de organização; `requisitos-play.md`). Se o Console
   pedir 12 testadores por 14 dias ao solicitar produção, avise a IA.
-- **Países e idioma:** os já decididos (D9: Europa; D10: inglês).
+- **Países e idioma:** produção em **todos os países** (decisão de 2026-12-04, no lugar da D9); idioma inglês (D10).
+  No Play Console: **Testar e lançar > Produção > Países/regiões > Adicionar países/regiões > todos**. Antes disso, o
+  passo 9 feito e a política nova publicada (passo 1; a de 4 de dezembro de 2026 já não fala só da Europa).

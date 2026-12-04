@@ -3778,3 +3778,33 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   "THE SHIELD IS BACK", "THE GUNS RUN HOT", "A GATE TURNED"), "A NEW MACHINE" e "The machines come back tougher."
   (commit `59990d5`).
 - **Próximo:** o AAB do teste interno ainda é o de versionCode 1; o próximo AAB assinado sai deste estado (code 2).
+
+## 2026-12-04 — T-MUNDO: produção em todos os países, já (usuário, trazida pelo maestro)
+
+- **Palavras do usuário:** "podemos adotar essa estratégia [soft launch em 7 países] quando a empresa tiver nome,
+  caixa... agora o que queremos é provar que funciona, não precisamos testar metas agora, precisamos gerar receita".
+- **O que muda:** a produção abre em todos os países. Isto substitui, por agora, a D9 (soft launch em 7 países
+  europeus) e o soft launch da RT-10. A D23 (medição só com consentimento) continua a valer.
+- **Política de privacidade (nova data: 4 de dezembro de 2026, nas duas línguas):** saiu "por agora o jogo só é
+  distribuído no EEE, no Reino Unido e na Suíça" e "fora destas regiões a janela não aparece". Passa a dizer que a
+  janela de consentimento pergunta em todos os países onde o jogo é distribuído e que nenhum anúncio é pedido antes
+  da resposta.
+- **Medição fora do EEE, o que a política diz:** a regra deixou de ser por região e passou a ser pela resposta: o
+  jogo só mede com o "sim" na janela (armazenamento no dispositivo + uma finalidade de medição, com a Google como
+  parceira); se a pessoa recusar, ou se a janela não lhe tiver feito essa pergunta, o jogo não mede nada. É o que o
+  código faz (`MeasurementConsent.Decide`: com `IABTCF_gdprApplies = 1` vale o "sim" do TCF; sem isso só o
+  consentimento próprio do jogo, que não existe, `ClaybreakMetrics.GameConsentGiven = false`), por isso a frase é
+  verdadeira nos dois desfechos da conferência abaixo.
+- **Conferência que ficou por fazer (da T-RT9a-3):** se, com a mensagem "Em todo o lado", o UMP grava
+  `IABTCF_gdprApplies = 1` fora do EEE. Não deu para conferir agora: os APKs de teste usam o ID de app de teste da
+  Google, que não tem a mensagem do usuário; só o AAB com o ID de produção a recebe, e só depois de o usuário a publicar
+  (passo 9). Além disso o kit só liga a geografia de depuração "EEE", não a "fora do EEE". Consequência prática: se o
+  UMP gravar 1, o Firebase mede fora do EEE com o "sim"; se gravar 0, fora do EEE não mede (só há receita de anúncios,
+  sem números de retenção desses países). Nenhum dos dois casos contradiz a política. Conferir depois da produção, num
+  aparelho fora do EEE ou com uma entrega do kit que ligue a geografia de depuração "outra".
+- **Condição obrigatória antes da produção:** mensagem RGPD do AdMob com segmentação "Em todo o lado" publicada (passo
+  9 do roteiro, do usuário) e a política nova publicada no site (o maestro publica o HTML). Sem a mensagem, fora da
+  Europa a janela não apareceria e a política estaria errada.
+- **Documentos ajustados:** `politica-de-privacidade.md`, `store/site/gigabolt/privacy/index.html` (gerado),
+  `store/declaracoes.md` (países e linha do Firebase), `store/passo-a-passo-console.md` (passo 9 e países),
+  `store/requisitos-play.md`. Sem mudança de código.

@@ -106,7 +106,7 @@ e telefone do programador; estatuto de **comerciante** obrigatório na UE/EEE e 
 - **Nada atrasa por teste fechado:** com conta de organização não há os 14 dias com 12 testadores. A RT-9b vai do
   teste interno direto à preparação do soft launch (RT-10). Se o Console pedir teste fechado ao pedir produção,
   a RT-9b ganha 14 dias e 12 testadores (a lista sai da ficha D9/RT-10).
-- **Publicar em produção já é o soft launch** (países escolhidos na D9): a revisão do público-alvo pode levar 7 dias
+- **Produção em todos os países** (decisão do usuário em 2026-12-04, no lugar do soft launch da D9): a revisão do público-alvo pode levar 7 dias
   ou mais; contar esses dias entre a RT-9b e a RT-10.
 - **Sem mudança técnica pendente:** target 36, 16 KB e 64 bits já atendidos.
 

@@ -22,7 +22,7 @@ seção "Segurança dos dados" mudam juntos.
 | Anúncio premiado opcional (dobrar moedas, continuar uma vez); intersticial pronto e **desligado** | `ClaybreakFlow`; `MonetizationContent.InterstitialOn = false` (D6) |
 | Anúncios com classificação PG, sem marca de público infantil nem de menor | kit `MobileAdsGate` (`MaxAdContentRating.PG`, `TagForChildDirectedTreatment.False`, `TagForUnderAgeOfConsent.False`) |
 | Firebase: 4 eventos próprios sem ID (`game_session`, `level_start`, `level_end`, `rewarded_ad`) + eventos automáticos (`first_open`, `session_start`, `user_engagement`, `app_update`, `os_update`, `app_clear_data`, `app_remove`) com o ID da instância do app e a origem da instalação | kit `PlayerMetrics`, `FirebaseAnalyticsSink`; `ClaybreakMetrics` |
-| Firebase só com consentimento (TCF propósito 1 + 8 ou 9, fornecedor Google); fora do EEE/Reino Unido/Suíça hoje não mede | kit `MeasurementConsent`; `ClaybreakMetrics.GameConsentGiven = false` (D23 = B) |
+| Firebase só com consentimento (TCF propósito 1 + 8 ou 9, fornecedor Google); sem o "sim" na janela do UMP (recusa, ou janela que não perguntou) não mede, em país nenhum | kit `MeasurementConsent`; `ClaybreakMetrics.GameConsentGiven = false` (D23 = B) |
 | Firebase sem ID de publicidade, sem ID do Android, sem sinais de anúncio, sem ecrãs automáticos | manifesto do módulo (`google_analytics_adid_collection_enabled=false`, `..._ssaid_...=false`, sinais de anúncio negados, `automatic_screen_reporting=false`) |
 | Retirar o consentimento apaga os dados de análise da instalação | `FirebaseAnalyticsSink.SetCollectionEnabled(false)` → `resetAnalyticsData` |
 | Save só local (PlayerPrefs): progresso, estrelas, moedas, compras com moedas, pinturas, chapéus, baú, resgatados, avisos já vistos, primeiro dia, presente diário, som/música/vibração | `SaveData.cs` (save v7), `SaveStore`; kit `GameAudio`, `GameHaptics` |
@@ -140,8 +140,9 @@ plano **[conferir no Console]**.
 - **Categoria:** Jogo > **Ação** (a corrida com portões e o assalto; "Casual" é a alternativa). Etiquetas sugeridas
   (até 5, se o Console oferecer): runner, multidão/crowd, estratégia leve, offline não (precisa de rede para anúncios).
 - **Gratuito.** Contém anúncios: sim. Compras no app: não.
-- **Países:** só os da ficha **D9** (Europa: EEE, Reino Unido, Suíça), enquanto valer a D23 = B
-  (decisão técnica T-RT9a-3 em `../decisoes.md`).
+- **Países:** **todos** (decisão do usuário em 2026-12-04, T-MUNDO em `../decisoes.md`; substitui a D9 por agora).
+  Condição: a mensagem RGPD do AdMob com segmentação **"Em todo o lado"** publicada antes da produção (passo 9 do
+  roteiro), para a janela de consentimento aparecer em todos os países.
 - **Detalhes de contacto da ficha:** e-mail `<e-mail de contacto>`; site `https://jungledegree.com`; política
   `https://jungledegree.com/gigabolt/privacy/`. Conta de organização: nome legal, D-U-N-S, morada e telefone aparecem
   na loja automaticamente.
