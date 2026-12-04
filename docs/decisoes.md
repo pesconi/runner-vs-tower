@@ -3820,3 +3820,14 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
 - **Prova de que nada muda na tela:** os 12 JSON regravados pelo Blender 5.3 só diferem no campo do hash; geometria,
   paleta e marcas iguais byte a byte. Sem folha antes × depois, sem gate 3× (nenhum desenho novo) e sem AAB: a mudança
   é só de ferramentas de Editor e entra no próximo AAB que houver.
+
+## 2026-12-04 — K.v4c do kit: a fábrica de figurinhas saiu do jogo (técnica da sessão)
+
+- **O que mudou aqui:** `Tools/art/bibopzi_atlas.py` e `rei_atlas.py` importam o empacotador do kit 0.24.0
+  (`Tools~/art/sticker_atlas.py`, pela pasta ao lado ou por `STUDIOKIT_ART`) e ficam só com as listas (chapéus, vistas,
+  máquinas, estados), as figuras da loja e os painéis da abertura. `StickerArt` e `ScrapKingArt` usam o
+  `StickerSheet` do kit para o layout, a importação das texturas e os quads.
+- **Prova de que nada muda na tela:** com os quadros guardados, as 4 folhas do Bibopzi, o layout e as figuras da loja
+  saem iguais byte a byte às commitadas; nas máquinas, o script antigo e o novo dão os mesmos bytes sobre as mesmas
+  fotos (as fotos refeitas agora pelo Blender diferem das commitadas em 1 a 13 pixels por folha, por 1 ou 2 níveis: ruído
+  do render, por isso as folhas commitadas ficaram como estavam). Sem folha antes × depois, sem gate 3× e sem AAB.

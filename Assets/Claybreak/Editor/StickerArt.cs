@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Swarm;
 using JungleDegree.StudioKit.Toon;
 using UnityEditor;
@@ -12,6 +13,9 @@ namespace Claybreak.Editor
     /// D42.2 (studio art standard: D42 = A, D45 = B): the Bibopzi drawn as "stickers". The frames are photographed in Blender
     /// (<c>Tools/blender/bibopzi_figurinhas.py</c>) and packed by <c>Tools/art/bibopzi_atlas.py</c> into an atlas, a paint mask
     /// and a layout file; here they are imported, and each shop shape (the hats) gets one quad whose UVs point at its rows.
+    /// The packing, the layout file, the texture import and the quad are the kit's sticker factory (K.v4c:
+    /// <c>Tools~/art/sticker_atlas.py</c>, <see cref="StickerSheet"/>); this class keeps what is this game's: the hats, the
+    /// frames, the camera of the photos and the materials.
     /// The crowd, the leader, the units in flight and the victory pieces draw those quads with one material on
     /// <c>StudioKit/StickerInstanced</c>, through the kit's instanced draws, unchanged.
     /// </summary>
@@ -42,6 +46,7 @@ namespace Claybreak.Editor
 
         /// <summary>Atlas rows: per hat, the back view then the front view.</summary>
         public const int Rows = 8;
+        public const int RowsPerHat = 2;
 
         /// <summary>Metres per Blender unit: the robot (2.3 units to the top of the spring) stands about 0.9 m tall.</summary>
         public const float ModelScale = 0.39f;
@@ -71,69 +76,49 @@ namespace Claybreak.Editor
         private static readonly int Cell = Shader.PropertyToID("_Cell");
         private static readonly int Gain = Shader.PropertyToID("_TintGain");
 
-        [Serializable]
-        public sealed class Layout
+        /// <summary>What a cell frames, for the kit's quad: the feet of the back view (the run's) set the height.</summary>
+        private static readonly StickerSheet.GridCell CellFrame = new StickerSheet.GridCell
         {
-            public int size;
-            public int cellWidth;
-            public int cellHeight;
-            public int columns;
-            public int rows;
-            public float[] boxes;
-        }
+            Width = CellModelWidth, Height = CellModelHeight, Scale = ModelScale, Feet = FeetBack,
+        };
 
         public static string MeshPath(int hat) => Folder + "/Sticker" + Hats[hat] + ".asset";
 
         public static Mesh LoadMesh(int hat) => AssetDatabase.LoadAssetAtPath<Mesh>(MeshPath(hat));
 
-        public static Layout ReadLayout()
+        public static StickerSheet.GridLayout ReadLayout()
         {
             if (!File.Exists(LayoutPath))
             {
                 throw new InvalidOperationException($"missing {LayoutPath} (python -X utf8 {AtlasScript} <frames>)");
             }
 
-            return JsonUtility.FromJson<Layout>(File.ReadAllText(LayoutPath));
+            return StickerSheet.ReadGrid(LayoutPath);
         }
 
         /// <summary>Null when the layout file is the one this code draws with.</summary>
-        public static string LayoutProblem(Layout layout)
+        public static string LayoutProblem(StickerSheet.GridLayout layout)
         {
-            if (layout == null || layout.columns != Columns || layout.rows != Rows || layout.boxes == null
-                || layout.boxes.Length != Hats.Length * 4)
+            string problem = StickerSheet.GridProblem(layout, Columns, Rows, Hats.Length);
+            if (problem != null)
             {
-                return $"{LayoutPath} must describe {Columns} columns, {Rows} rows and one box per hat";
-            }
-
-            if (layout.cellWidth * Columns > layout.size || layout.cellHeight * Rows > layout.size)
-            {
-                return $"{LayoutPath}: the cells do not fit the atlas";
+                return $"{LayoutPath}: {problem}";
             }
 
             for (int hat = 0; hat < Hats.Length; hat++)
             {
-                Rect box = Box(layout, hat);
-                if (box.xMin < 0f || box.yMin < 0f || box.xMax > 1f || box.yMax > 1f || box.width <= 0f
-                    || box.yMin > Mathf.Min(FeetBack, FeetFront) || box.yMax <= Mathf.Max(FeetBack, FeetFront))
+                Rect box = layout.Box(hat);
+                if (box.yMin > Mathf.Min(FeetBack, FeetFront) || box.yMax <= Mathf.Max(FeetBack, FeetFront))
                 {
-                    return $"{LayoutPath}: the box of {Hats[hat]} must sit inside the cell and hold the feet";
+                    return $"{LayoutPath}: the box of {Hats[hat]} must hold the feet";
                 }
             }
 
             return null;
         }
 
-        public static Rect Box(Layout layout, int hat)
-        {
-            int i = hat * 4;
-            return Rect.MinMaxRect(layout.boxes[i], layout.boxes[i + 1], layout.boxes[i + 2], layout.boxes[i + 3]);
-        }
-
         /// <summary>Height of the hat's figure above its feet, in metres (the back view, the run's).</summary>
-        public static float Height(Layout layout, int hat)
-        {
-            return (Box(layout, hat).yMax - FeetBack) * CellModelHeight * ModelScale;
-        }
+        public static float Height(StickerSheet.GridLayout layout, int hat) => StickerSheet.GridHeight(layout, hat, CellFrame);
 
         public static void Build()
         {
@@ -142,7 +127,7 @@ namespace Claybreak.Editor
             ConfigureImporter(MaskPath, false);
             ConfigureImporter(LeaderAtlasPath, true, 2048 * LeaderScale);
             ConfigureImporter(LeaderMaskPath, false, 2048 * LeaderScale);
-            Layout layout = ReadLayout();
+            StickerSheet.GridLayout layout = ReadLayout();
             string problem = LayoutProblem(layout);
             if (problem != null)
             {
@@ -167,44 +152,17 @@ namespace Claybreak.Editor
             AssetDatabase.SaveAssets();
         }
 
-        /// <summary>
-        /// The quad of one hat: UV0 = its box in the back-view cell of column 0 (the shader steps to the frame's column and to
-        /// the front row), UV1 = the same box as cell corners (the shader places it by the feet), positions = the figure's
-        /// width and height on the ground (bounds only: the shader faces the camera on its own).
-        /// </summary>
-        public static Mesh Quad(Layout layout, int hat)
+        /// <summary>The quad of one hat (the kit's grid quad: the shader steps to the frame's column and to the front row).</summary>
+        public static Mesh Quad(StickerSheet.GridLayout layout, int hat)
         {
-            Rect box = Box(layout, hat);
-            float cellU = layout.cellWidth / (float)layout.size;
-            float cellV = layout.cellHeight / (float)layout.size;
-            float rowTop = 1f - hat * 2 * cellV; // rows run from the top of the image
-            float halfWidth = Mathf.Max(0.5f - box.xMin, box.xMax - 0.5f) * CellModelWidth * ModelScale;
-            float height = Height(layout, hat);
-            var corners = new[] { new Vector2(box.xMin, box.yMin), new Vector2(box.xMax, box.yMin), new Vector2(box.xMax, box.yMax), new Vector2(box.xMin, box.yMax) };
-            var uv = new Vector2[4];
-            for (int i = 0; i < 4; i++)
-            {
-                uv[i] = new Vector2(corners[i].x * cellU, rowTop - cellV + corners[i].y * cellV);
-            }
-
-            var mesh = new Mesh { name = "Sticker" + Hats[hat] };
-            mesh.vertices = new[]
-            {
-                new Vector3(-halfWidth, 0f, 0f), new Vector3(halfWidth, 0f, 0f), new Vector3(halfWidth, height, 0f), new Vector3(-halfWidth, height, 0f),
-            };
-            mesh.uv = uv;
-            mesh.uv2 = corners;
-            mesh.triangles = new[] { 0, 2, 1, 0, 3, 2 };
-            mesh.RecalculateBounds();
-            mesh.UploadMeshData(false);
-            return mesh;
+            return StickerSheet.GridQuad(layout, hat, RowsPerHat, CellFrame, "Sticker" + Hats[hat]);
         }
 
         /// <summary>What is wrong with the generated assets (empty when the scene can draw the stickers).</summary>
         public static List<string> Problems()
         {
             var problems = new List<string>();
-            Layout layout;
+            StickerSheet.GridLayout layout;
             try
             {
                 layout = ReadLayout();
@@ -273,7 +231,7 @@ namespace Claybreak.Editor
             return problems;
         }
 
-        private static void SaveMaterial(string path, Shader shader, Layout layout, bool silhouette, string atlas, string mask)
+        private static void SaveMaterial(string path, Shader shader, StickerSheet.GridLayout layout, bool silhouette, string atlas, string mask)
         {
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
@@ -313,38 +271,7 @@ namespace Claybreak.Editor
                 throw new InvalidOperationException($"missing {path} (python -X utf8 {AtlasScript} <frames>)");
             }
 
-            AssetDatabase.ImportAsset(path);
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            TextureImporterPlatformSettings android = importer.GetPlatformTextureSettings("Android");
-            TextureImporterFormat format = colour ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_8x8;
-            if (importer.textureType == TextureImporterType.Default && importer.sRGBTexture == colour && importer.mipmapEnabled
-                && importer.wrapMode == TextureWrapMode.Clamp && importer.filterMode == FilterMode.Trilinear
-                && importer.npotScale == TextureImporterNPOTScale.None && importer.maxTextureSize == size
-                && importer.alphaIsTransparency == colour && android.overridden && android.format == format
-                && android.maxTextureSize == size)
-            {
-                return;
-            }
-
-            importer.textureType = TextureImporterType.Default;
-            importer.sRGBTexture = colour;
-            importer.alphaSource = colour ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
-            importer.alphaIsTransparency = colour;
-            importer.mipmapEnabled = true;
-            importer.mipmapFilter = TextureImporterMipFilter.BoxFilter;
-            importer.mipMapsPreserveCoverage = colour; // thin limbs survive the alpha test far away
-            importer.alphaTestReferenceValue = 0.5f;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.filterMode = FilterMode.Trilinear;
-            importer.anisoLevel = 1;
-            importer.npotScale = TextureImporterNPOTScale.None;
-            importer.maxTextureSize = size;
-            importer.textureCompression = TextureImporterCompression.Compressed;
-            android.overridden = true;
-            android.maxTextureSize = size;
-            android.format = format;
-            importer.SetPlatformTextureSettings(android);
-            importer.SaveAndReimport();
+            StickerSheet.ConfigureGridTexture(path, colour, size);
         }
     }
 }

@@ -242,6 +242,9 @@
   (multidão, asset de sempre), `BibopziDetail` (líder, `CrowdShapeOption.leaderMesh`), `BibopziReserve` (reserva do gate).
   **Desde a K.v4b do kit (2026-12-04):** exportador, prévia e `run.sh` genérico são do kit (`Tools~/blender`, lado a lado ou
   `STUDIOKIT_BLENDER`); `SimpleMeshData` é `JungleDegree.StudioKit.Editor`; aqui ficam `bibopzi.py` e o `run.sh` do jogo.
+  **Desde a K.v4c (2026-12-04):** o empacotador de figurinhas é do kit (`Tools~/art/sticker_atlas.py`, `STUDIOKIT_ART`) e
+  o layout, a importação e os quads são do `StickerSheet` do kit; os quadros do Bibopzi usados no atlas atual estão em
+  `C:\temp\fig` (reproduzem o atlas byte a byte); as fotos das máquinas refazem-se com `sucata_maquinas.py` (ruído de 1 a 2 níveis).
   Capturas dos três níveis com o vinil do jogo: `-testFilter Claybreak.Tests.BibopziCaptureTests -bibopziCaptureDir <pasta>`
   com GPU (`bibopzi-niveis-perto.png`).
 - 2026-11-26 (RT-6v3.4b): o rosto do Bibopzi é o atlas `Content/Style/BibopziFaces.png`, desenhado por

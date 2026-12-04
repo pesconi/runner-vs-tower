@@ -7,10 +7,10 @@ Writes, per machine, Assets/Claybreak/Content/Style/Scrap/<machine>.png (2048 x 
 idle0, idle1, hit / hurt1, hurt2, down; every state cut by the same box, so the wheels never slide between states) and
 <machine>.json (the layout: the drawn part of a cell and where the ground is in it), and
 Assets/Claybreak/Content/Style/Opening1..3.png.
+The packing itself is the kit's (studiokit Tools~/art/sticker_atlas.py, K.v4c).
 Nothing here comes from a generator or from a third party's image.
 """
 
-import json
 import os
 import sys
 
@@ -18,32 +18,17 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The packer is the kit's (sticker factory, K.v4c): the repositories sit side by side; STUDIOKIT_ART overrides.
+sys.path.insert(0, os.environ.get("STUDIOKIT_ART") or os.path.normpath(
+    os.path.join(ROOT, "..", "studiokit", "com.jungledegree.studiokit", "Tools~", "art")))
+import sticker_atlas  # noqa: E402
 KING, CREW = sys.argv[1], sys.argv[2]
 OUT = os.path.join(ROOT, "Assets", "Claybreak", "Content", "Style")
 STATES = ("idle0", "idle1", "hit", "hurt1", "hurt2", "down")
 SIZE, COLUMNS, ROWS = 2048, 3, 2
-CELL = (SIZE // COLUMNS, SIZE // ROWS)
 MACHINES = ("vault", "press", "crane", "furnace", "freezer", "rei1", "rei2", "rei3", "rei4")
 INK = (38, 30, 58)
 NEUTRAL = 0.8
-
-
-def bleed(image, rounds=8):
-    data = np.asarray(image.convert("RGBA")).astype(np.float32)
-    rgb, alpha = data[..., :3].copy(), data[..., 3]
-    cover = alpha > 8
-    rgb[~cover] = 0
-    for _ in range(rounds):
-        total = np.zeros_like(rgb)
-        count = np.zeros(cover.shape, np.float32)
-        for dy in (-1, 0, 1):
-            for dx in (-1, 0, 1):
-                total += np.roll(np.roll(rgb, dy, 0), dx, 1)
-                count += np.roll(np.roll(cover, dy, 0), dx, 1)
-        grow = ~cover & (count > 0)
-        rgb[grow] = total[grow] / count[grow][:, None]
-        cover = cover | grow
-    return Image.fromarray(np.dstack([rgb, alpha]).round().clip(0, 255).astype(np.uint8))
 
 
 def shot(machine, state):
@@ -55,28 +40,10 @@ def king(state):
 
 
 def sheet(machine):
-    photos = [shot(machine, s) for s in STATES]
-    ground = int(np.nonzero(np.asarray(photos[0].getchannel("A")) > 128)[0].max()) + 1  # where the standing machine ends
-    drawn = np.zeros((1024, 1024), bool)
-    for photo in photos:
-        drawn |= np.asarray(photo.getchannel("A")) > 8
-    ys, xs = np.nonzero(drawn)
-    pad = 6
-    x0, x1, y0, y1 = max(0, xs.min() - pad), min(1024, xs.max() + 1 + pad), max(0, ys.min() - pad), min(1024, ys.max() + 1 + pad)
-    scale = min(CELL[0] / (x1 - x0), CELL[1] / (y1 - y0))
-    w, h = int(round((x1 - x0) * scale)), int(round((y1 - y0) * scale))
-    atlas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-    for i, photo in enumerate(photos):
-        cut = bleed(photo.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS))
-        atlas.paste(cut, ((i % COLUMNS) * CELL[0], (i // COLUMNS) * CELL[1] + CELL[1] - h))
+    atlas, layout = sticker_atlas.pack_states([shot(machine, s) for s in STATES], STATES, SIZE, COLUMNS, ROWS)
     os.makedirs(os.path.join(OUT, "Scrap"), exist_ok=True)
     atlas.save(os.path.join(OUT, "Scrap", machine + ".png"))
-    layout = {"size": SIZE, "columns": COLUMNS, "rows": ROWS, "states": list(STATES),
-              "u1": round(w / CELL[0], 5), "v1": round(h / CELL[1], 5),
-              "ground": round(float((y1 - ground) * scale / CELL[1]), 5), "aspect": round(w / h, 5)}
-    with open(os.path.join(OUT, "Scrap", machine + ".json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(layout, f, indent=1)
-        f.write("\n")
+    sticker_atlas.write_layout(os.path.join(OUT, "Scrap", machine + ".json"), layout)
     print("[rei]", machine, layout)
 
 

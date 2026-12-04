@@ -7,10 +7,10 @@ hat, the box that holds everything drawn in any of its frames: the quad the game
 docs (docs/art/d45/bibopzi-final.jpg). Layout, the same numbers as StickerRules in the game (Assets/Claybreak/Editor):
 10 columns (8 run frames, standing, cheering) x 8 rows from the top (hat base, chef, heli, fire; each one back then
 front), cells of 204 x 256. Colour under the transparent pixels is bled from the nearest drawn pixel, so the mipmaps
-and the bilinear filter never pull black in at the silhouette.
+and the bilinear filter never pull black in at the silhouette. The packing itself is the kit's
+(studiokit Tools~/art/sticker_atlas.py, K.v4c); this script keeps the lists (hats, views) and the shop figures.
 """
 
-import json
 import os
 import sys
 
@@ -18,6 +18,10 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The packer is the kit's (sticker factory, K.v4c): the repositories sit side by side; STUDIOKIT_ART overrides.
+sys.path.insert(0, os.environ.get("STUDIOKIT_ART") or os.path.normpath(
+    os.path.join(ROOT, "..", "studiokit", "com.jungledegree.studiokit", "Tools~", "art")))
+import sticker_atlas  # noqa: E402
 SRC = sys.argv[1]
 OUT = os.path.join(ROOT, "Assets", "Claybreak", "Content", "Style")
 DOCS = os.path.join(ROOT, "docs", "art", "d45")
@@ -29,58 +33,21 @@ NEUTRAL = 0.8  # the grey the body and the accent are photographed in (bibopzi_f
 VIEWS = ("back", "front")
 
 
-def bleed(image, rounds=8):
-    """Spreads the colour of the drawn pixels into the transparent ones around them (alpha untouched)."""
-    data = np.asarray(image.convert("RGBA")).astype(np.float32)
-    rgb, alpha = data[..., :3].copy(), data[..., 3]
-    cover = alpha > 8
-    rgb[~cover] = 0
-    for _ in range(rounds):
-        total = np.zeros_like(rgb)
-        count = np.zeros(cover.shape, np.float32)
-        for dy in (-1, 0, 1):
-            for dx in (-1, 0, 1):
-                total += np.roll(np.roll(rgb, dy, 0), dx, 1)
-                count += np.roll(np.roll(cover, dy, 0), dx, 1)
-        grow = ~cover & (count > 0)
-        rgb[grow] = total[grow] / count[grow][:, None]
-        cover = cover | grow
-    out = np.dstack([rgb, alpha]).round().clip(0, 255).astype(np.uint8)
-    return Image.fromarray(out)
+def frame(group, view, col):
+    stem = os.path.join(SRC, f"{HATS[group]}_{VIEWS[view]}_{col:02d}_")
+    return Image.open(stem + "tint.png"), Image.open(stem + "mask.png")
 
 
 def pack(size, cell):
     """The colour atlas, the mask and the boxes (per hat) of the frames at this size (the same layout at any size)."""
-    colour = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    mask = Image.new("RGB", (size, size), (0, 0, 0))
-    boxes = []
-    for h, hat in enumerate(HATS):
-        drawn = np.zeros((cell[1], cell[0]), bool)
-        for v, view in enumerate(VIEWS):
-            row = h * 2 + v
-            for col in range(COLUMNS):
-                stem = os.path.join(SRC, f"{hat}_{view}_{col:02d}_")
-                tint = Image.open(stem + "tint.png").convert("RGBA").resize(cell, Image.LANCZOS)
-                m = Image.open(stem + "mask.png").convert("RGBA").resize(cell, Image.LANCZOS)
-                box = (col * cell[0], row * cell[1])
-                colour.paste(bleed(tint), box)
-                drawn |= np.asarray(tint.getchannel("A")) > 8
-                mask.paste(bleed(m).convert("RGB"), box)
-        ys, xs = np.nonzero(drawn)
-        pad = 3  # pixels around everything drawn in any frame of this hat: the quad the game draws
-        x0, x1 = max(0, xs.min() - pad), min(cell[0], xs.max() + 1 + pad)
-        y0, y1 = max(0, ys.min() - pad), min(cell[1], ys.max() + 1 + pad)
-        boxes += [x0 / cell[0], 1 - y1 / cell[1], x1 / cell[0], 1 - y0 / cell[1]]  # u0, v0, u1, v1 (v from the bottom)
-    return colour, mask, boxes
+    return sticker_atlas.pack_grid(size, cell, COLUMNS, len(HATS), len(VIEWS), frame)
 
 
 def main():
     colour, mask, boxes = pack(SIZE, CELL)
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "BibopziStickers.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"size": SIZE, "cellWidth": CELL[0], "cellHeight": CELL[1], "columns": COLUMNS, "rows": len(HATS) * 2,
-                   "boxes": [round(float(b), 5) for b in boxes]}, f, indent=1)
-        f.write("\n")
+    sticker_atlas.write_layout(os.path.join(OUT, "BibopziStickers.json"),
+                               sticker_atlas.grid_layout(SIZE, CELL, COLUMNS, len(HATS) * len(VIEWS), boxes))
     colour.save(os.path.join(OUT, "BibopziStickers.png"))
     mask.save(os.path.join(OUT, "BibopziStickersMask.png"))
     # D42.7: the leader is seen close (the opening shot, the fitting room): the same sheet at twice the size, the frames as
