@@ -3831,3 +3831,13 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   saem iguais byte a byte às commitadas; nas máquinas, o script antigo e o novo dão os mesmos bytes sobre as mesmas
   fotos (as fotos refeitas agora pelo Blender diferem das commitadas em 1 a 13 pixels por folha, por 1 ou 2 níveis: ruído
   do render, por isso as folhas commitadas ficaram como estavam). Sem folha antes × depois, sem gate 3× e sem AAB.
+
+## 2026-12-04 — K.v4d do kit (primeira metade): as peças de interface saíram do construtor de cena (técnica da sessão)
+
+- **O que mudou aqui:** os ajudantes do `ClaybreakSceneBuilder` (página, pílula, cartão, legenda, rótulo, cápsula de
+  moedas, encaixes) chamam o `UiBuilder` do kit 0.25.0 com a "pele" do jogo (cores por papel, pílula, Baloo 2 e os dois
+  materiais de menu, folha de ícones). As cores com papel do `UiColors` (principal, dourado, coral, creme, tinta,
+  indisponível, véu) leem o padrão do estúdio no kit (`UiRoleColors`); menta, céu, lilás e rosa continuam do jogo.
+- **Prova de que nada muda na tela:** a cena refeita tem os mesmos 2310 objetos, iguais um a um quando se ignoram os
+  identificadores internos. Sem folha antes × depois e sem AAB. O gate 3× da K.v4d fica para a segunda metade
+  (tipografia e números), que é a que mexe em código que roda no aparelho.

@@ -4,6 +4,7 @@ using System.IO;
 using JungleDegree.StudioKit.Ads;
 using JungleDegree.StudioKit.Core;
 using JungleDegree.StudioKit.Crowd;
+using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Swarm;
 using JungleDegree.StudioKit.Toon;
 using JungleDegree.StudioKit.UI;
@@ -92,6 +93,7 @@ namespace Claybreak.Editor
         [MenuItem("Claybreak/Build Scene")]
         public static void Build()
         {
+            kit = null; // the skin is read again: this build may rewrite the font, the presets or the pill
             EnsureFolder(Root + "/Data");
             EnsureFolder(ArtPalette.MaterialFolder);
             EnsureFolder(GeneratedFolder);
@@ -1092,25 +1094,20 @@ namespace Claybreak.Editor
 
         private static TextMeshProUGUI UiLabel(string name, Transform parent, Vector2 anchor, Vector2 position, float size, string preset)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-            var rect = go.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = position;
-            rect.sizeDelta = new Vector2(600f, size * 1.4f);
-            var text = go.GetComponent<TextMeshProUGUI>();
-            text.font = GameFonts.Sdf();
-            text.fontSharedMaterial = GameFonts.Preset(preset);
-            text.fontSize = size;
-            text.enableAutoSizing = false;
-            text.alignment = TextAlignmentOptions.Center;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.overflowMode = TextOverflowModes.Overflow;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            text.text = "0";
-            return text;
+            return Kit().Label(name, parent, anchor, position, size, GameFonts.Preset(preset));
+        }
+
+        // K.v4d: the interface pieces are the kit's (UiBuilder); this game hands its skin (the role colors, the pill, Baloo 2
+        // and its two menu presets, the icon sheet) and keeps the screens, the captions and the sizes.
+        private static UiBuilder kit;
+
+        private static UiBuilder Kit()
+        {
+            return kit ??= new UiBuilder(new UiBuilder.Skin
+            {
+                Colors = UiColors.Roles, Pill = Load<Sprite>(PillTexturePath), Font = GameFonts.Sdf(),
+                TextOnColor = GameFonts.Preset(GameFonts.UiPath), TextOnCard = GameFonts.Preset(GameFonts.InkPath), Icons = GameFonts.Icons(),
+            });
         }
 
         // RT-6t.17 (plan 3.1): the toon pastel screens. Vivid palette buttons with a dark slab and no gloss, Baloo 2
@@ -1383,20 +1380,14 @@ namespace Claybreak.Editor
         // area, fitted to the phone's safe area (RT-8).
         private static RectTransform MenuPage(string name, RectTransform parent, float veilAlpha, out RectTransform page)
         {
-            page = Stretch(name, parent);
-            Image veil = page.gameObject.AddComponent<Image>();
-            veil.color = UiColors.WithAlpha(UiColors.Veil, veilAlpha);
-            RectTransform content = Stretch("Safe", page);
-            content.gameObject.AddComponent<SafeAreaFitter>();
-            return content;
+            return Kit().MenuPage(name, parent, veilAlpha, out page);
         }
 
         // The coins capsule, top right: a light pill with the coin icon and the amount.
         private static TMP_Text Coins(RectTransform screen, Sprite pill)
         {
-            Image capsule = Card("CoinsCapsule", screen, pill, new Vector2(1f, 1f), new Vector2(-170f, -110f), new Vector2(280f, 96f));
-            TMP_Text coins = Caption("Coins", capsule.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(240f, 80f), 46,
-                UiColors.Ink, true);
+            TMP_Text coins = Kit().ResourceCapsule("CoinsCapsule", "Coins", screen, new Vector2(1f, 1f), new Vector2(-170f, -110f),
+                new Vector2(280f, 96f), 46);
             coins.text = UiIcons.Coins(0);
             return coins;
         }
@@ -1419,13 +1410,7 @@ namespace Claybreak.Editor
         // A light card: cream face, pink border, ink slab.
         private static Image Card(string name, Transform parent, Sprite pill, Vector2 anchor, Vector2 position, Vector2 size)
         {
-            Image card = Img(name, parent, pill, anchor, position, size, UiColors.Cream);
-            ClayUi.MakePill(card, pill, Mathf.Min(140f, size.y));
-            // The slab first: ClayUi.AddSlab reuses the first Shadow it finds, and Outline is one.
-            ClayUi.AddSlab(card, 8f);
-            card.GetComponent<Shadow>().effectColor = UiColors.WithAlpha(UiColors.Ink, 0.35f);
-            ClayUi.AddInkLine(card, UiColors.Ink, 5f); // D42.1: the ink line of the style guide (D42.8: the kit's)
-            return card;
+            return Kit().Card(name, parent, anchor, position, size);
         }
 
         // A vertical scroll list between <paramref name="top"/> (from the top) and <paramref name="bottom"/>
@@ -1518,11 +1503,7 @@ namespace Claybreak.Editor
         // right edge), its top <paramref name="top"/> below the parent's top, <paramref name="height"/> tall.
         private static void Span(RectTransform rect, float left, float right, float top, float height)
         {
-            rect.anchorMin = new Vector2(0f, 1f);
-            rect.anchorMax = new Vector2(1f, 1f);
-            rect.pivot = new Vector2(0.5f, 1f);
-            rect.offsetMin = new Vector2(left, top - height);
-            rect.offsetMax = new Vector2(right, top);
+            UiBuilder.Span(rect, left, right, top, height);
         }
 
         // A pill button: a vivid face with the kit's slab and press (no gloss, plan 3.1), its label filling the face (it
@@ -1531,52 +1512,13 @@ namespace Claybreak.Editor
         private static (Button, TMP_Text) PillButton(string name, RectTransform parent, Sprite pill, Vector2 anchor, Vector2 position,
             Vector2 size, Color color, string caption, int fontSize, bool inkText = false)
         {
-            float slab = Mathf.Clamp(size.y * 0.07f, 6f, 12f);
-            var buttonObject = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
-            var rect = buttonObject.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = position;
-            rect.sizeDelta = size;
-            var face = buttonObject.GetComponent<Image>();
-            face.color = color;
-            ClayUi.MakePill(face, pill, size.y);
-            ClayUi.AddSlab(face, slab);
-            // D42.1 (studio style guide, D42 = A): every button wears the thick ink line of the characters. After the slab:
-            // ClayUi finds the slab as the first Shadow.
-            ClayUi.AddInkLine(face, UiColors.Ink, 4f);
-
-            Button button = buttonObject.GetComponent<Button>();
-            ColorBlock colors = button.colors;
-            colors.normalColor = Color.white;
-            colors.highlightedColor = Color.white;
-            colors.selectedColor = Color.white;
-            colors.pressedColor = new Color(0.9f, 0.9f, 0.9f, 1f);
-            colors.disabledColor = Color.white;
-            button.colors = colors;
-            ClayUi.AddPress(button, slab);
-            ClayUi.ExpandTouchTarget(face, size.y, 120f);
-            TMP_Text label = Caption("Label", rect, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, fontSize,
-                inkText ? UiColors.Ink : Color.white, inkText);
-            RectTransform labelRect = label.rectTransform;
-            labelRect.anchorMin = Vector2.zero;
-            labelRect.anchorMax = Vector2.one;
-            float pad = Mathf.Max(20f, size.y * 0.22f);
-            labelRect.offsetMin = new Vector2(pad, 6f);
-            labelRect.offsetMax = new Vector2(-pad, -6f);
-            label.text = caption;
-            return (button, label);
+            return Kit().PillButton(name, parent, anchor, position, size, color, caption, fontSize, inkText);
         }
 
         // RT-6t.16: a button that spans [left, right] of its parent's width (anchors), keeping its height and y.
         private static void StretchAcross(Button button, float left, float right)
         {
-            var rect = (RectTransform)button.transform;
-            rect.anchorMin = new Vector2(left, rect.anchorMin.y);
-            rect.anchorMax = new Vector2(right, rect.anchorMax.y);
-            rect.sizeDelta = new Vector2(0f, rect.sizeDelta.y);
-            rect.anchoredPosition = new Vector2(0f, rect.anchoredPosition.y);
+            UiBuilder.StretchAcross(button, left, right);
         }
 
         // RT-6t.16 (plan 3.4): the home level meter, a compact capsule at most LevelMeterShare of the safe width, centered,
@@ -1728,55 +1670,14 @@ namespace Claybreak.Editor
         private static TextMeshProUGUI Caption(string name, Transform parent, Vector2 anchor, Vector2 position, Vector2 size,
             float fontSize, Color color, bool onCard)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-            var rect = go.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = position;
-            rect.sizeDelta = size;
-            var text = go.GetComponent<TextMeshProUGUI>();
-            text.font = GameFonts.Sdf();
-            text.fontSharedMaterial = GameFonts.Preset(onCard ? GameFonts.InkPath : GameFonts.UiPath);
-            text.spriteAsset = GameFonts.Icons();
-            text.fontSize = fontSize;
-            text.enableAutoSizing = true;
-            text.fontSizeMax = fontSize;
-            text.fontSizeMin = Mathf.Max(18f, Mathf.Round(fontSize * 0.55f));
-            text.alignment = TextAlignmentOptions.Center;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.overflowMode = TextOverflowModes.Overflow;
-            text.color = color;
-            text.raycastTarget = false;
-            text.text = string.Empty;
-            return text;
+            return Kit().Caption(name, parent, anchor, position, size, fontSize, color, onCard);
         }
 
-        private static RectTransform Stretch(string name, Transform parent)
-        {
-            var go = new GameObject(name, typeof(RectTransform));
-            var rect = go.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.sizeDelta = Vector2.zero;
-            return rect;
-        }
+        private static RectTransform Stretch(string name, Transform parent) => UiBuilder.Stretch(name, parent);
 
         private static Image Img(string name, Transform parent, Sprite sprite, Vector2 anchor, Vector2 position, Vector2 size, Color color)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
-            var rect = go.GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = position;
-            rect.sizeDelta = size;
-            var image = go.GetComponent<Image>();
-            image.sprite = sprite;
-            image.color = color;
-            image.raycastTarget = false;
-            return image;
+            return UiBuilder.Image(name, parent, sprite, anchor, position, size, color);
         }
 
         // ---------- world labels and generated sprites ----------
