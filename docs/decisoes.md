@@ -3841,3 +3841,16 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
 - **Prova de que nada muda na tela:** a cena refeita tem os mesmos 2310 objetos, iguais um a um quando se ignoram os
   identificadores internos. Sem folha antes × depois e sem AAB. O gate 3× da K.v4d fica para a segunda metade
   (tipografia e números), que é a que mexe em código que roda no aparelho.
+
+## 2026-12-04 — K.v4d do kit (segunda metade): fonte, números e encaixe saíram do jogo (técnica da sessão)
+
+- **O que mudou aqui:** `GameFonts` usa a fábrica de fonte do kit 0.26.0 (`SdfFontFactory`) e fica com o nome da fonte,
+  os papéis e o desenho da estrela e da moeda; `FloatingNumbers` entrega os rótulos ao `FloatingLabelPool` do kit (o
+  script e os campos na cena são os mesmos); `NumberLabels` usa o `NumberCache`; o `ScreenFitTests` usa o `ScreenFit` do
+  kit e fica com a lista de telas.
+- **Prova de que nada muda na tela:** a cena refeita tem os mesmos 2310 objetos, iguais um a um; o atlas da fonte, os
+  seis materiais e a folha de ícones não mudaram (nenhum arquivo deles aparece alterado). Testes: cena, validador, isolamento, EditMode 879/0, PlayMode 36/0.
+- **Gate 3× no Mi 9T Pro: pendente.** O aparelho recusa instalação pelo cabo; o `Gigabolt-medicao-15.apk` (este código) está
+  na pasta Download dele. Passo do usuário: instalar esse APK e deixar a tela ligada; depois
+  `RT2_SERIAL=1a4c333f RT2_SKIP_INSTALL=1 Tools/rt2-gate.sh kv4d-w4 60 20 /c/temp/rt4/Gigabolt-medicao-15.apk 4`. Nenhum AAB sai
+  deste código antes desse gate.

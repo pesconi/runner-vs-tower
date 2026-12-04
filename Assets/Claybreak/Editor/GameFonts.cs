@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using JungleDegree.StudioKit.Editor;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -13,7 +13,9 @@ namespace Claybreak.Editor
     /// by <c>Tools/fonts/baloo2-extrabold.py</c>; register in docs/audio-licenses.md). The TTF itself is the dynamic font
     /// of every <c>UI.Text</c> and world <c>TextMesh</c>; the outlined texts (gate labels, army counter, floating number)
     /// use a static TextMeshPro SDF asset baked from it with a fixed character set, and four outline presets sharing its
-    /// atlas. Built once and kept (rebuilt only when missing or when the character set no longer fits).
+    /// atlas. Built once and kept (rebuilt only when missing or when the character set no longer fits). The baking, the
+    /// presets and the icon sheet are the kit's font factory (<see cref="SdfFontFactory"/>, K.v4d); this class names the
+    /// font, the roles and the icons.
     /// </summary>
     public static class GameFonts
     {
@@ -66,16 +68,7 @@ namespace Claybreak.Editor
         /// <summary>Bakes the SDF asset when missing or incomplete, then (re)writes the four outline presets.</summary>
         public static void BuildAssets()
         {
-            TMP_FontAsset sdf = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(SdfPath);
-            if (sdf == null || MissingCharacters(sdf).Length > 0)
-            {
-                if (sdf != null)
-                {
-                    AssetDatabase.DeleteAsset(SdfPath);
-                }
-
-                sdf = Bake();
-            }
+            TMP_FontAsset sdf = SdfFontFactory.EnsureStatic(Ttf(), SdfPath, Characters, SamplingPointSize, AtlasPadding, AtlasSize);
 
             // RT-6v3.3: darker and thicker outlines (review: the white number alone is 1.8:1 on a light pink panel), so the gate numbers stay legible over every world's track after the
             // post (measured fill against outline in the style capture, at least 3:1).
@@ -90,93 +83,17 @@ namespace Claybreak.Editor
         }
 
         /// <summary>Characters of <see cref="Characters"/> the asset cannot draw (empty = complete).</summary>
-        public static string MissingCharacters(TMP_FontAsset sdf)
-        {
-            var missing = new System.Text.StringBuilder();
-            foreach (char c in Characters)
-            {
-                if (c != ' ' && (sdf.characterLookupTable == null || !sdf.characterLookupTable.ContainsKey(c)))
-                {
-                    missing.Append(c);
-                }
-            }
-
-            return missing.ToString();
-        }
-
-        private static TMP_FontAsset Bake()
-        {
-            Font ttf = Ttf();
-            TMP_FontAsset sdf = TMP_FontAsset.CreateFontAsset(ttf, SamplingPointSize, AtlasPadding, GlyphRenderMode.SDFAA,
-                AtlasSize, AtlasSize, AtlasPopulationMode.Dynamic, false);
-            if (sdf == null)
-            {
-                throw new InvalidOperationException("TextMeshPro could not load " + TtfPath + ".");
-            }
-
-            if (!sdf.TryAddCharacters(Characters, out string missing) && !string.IsNullOrEmpty(missing.Trim()))
-            {
-                throw new InvalidOperationException("Baloo 2 SDF atlas could not take: " + missing);
-            }
-
-            // Static: the atlas is final and nothing is rasterized at run time (no per-frame work, no allocation); the build
-            // only clears dynamic atlases, so this one ships as baked.
-            sdf.atlasPopulationMode = AtlasPopulationMode.Static;
-            sdf.name = "Baloo2-ExtraBold SDF";
-            AssetDatabase.CreateAsset(sdf, SdfPath);
-            Texture2D atlas = sdf.atlasTexture;
-            atlas.name = "Baloo2-ExtraBold Atlas";
-            AssetDatabase.AddObjectToAsset(atlas, sdf);
-            sdf.material.name = "Baloo2-ExtraBold Material";
-            AssetDatabase.AddObjectToAsset(sdf.material, sdf);
-            EditorUtility.SetDirty(sdf);
-            AssetDatabase.SaveAssets();
-            AssetDatabase.ImportAsset(SdfPath);
-            return AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(SdfPath);
-        }
+        public static string MissingCharacters(TMP_FontAsset sdf) => SdfFontFactory.MissingCharacters(sdf, Characters);
 
         private static void WritePreset(string path, TMP_FontAsset sdf, Color face, Color outline, float width)
         {
-            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (material == null)
-            {
-                material = new Material(sdf.material);
-                AssetDatabase.CreateAsset(material, path);
-            }
-            else
-            {
-                material.shader = sdf.material.shader;
-                material.CopyPropertiesFromMaterial(sdf.material);
-            }
-
-            material.name = System.IO.Path.GetFileNameWithoutExtension(path);
-            material.SetColor(ShaderUtilities.ID_FaceColor, face);
-            material.SetColor(ShaderUtilities.ID_OutlineColor, outline);
-            material.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
-            if (width > 0f)
-            {
-                material.EnableKeyword(ShaderUtilities.Keyword_Outline);
-            }
-            else
-            {
-                material.DisableKeyword(ShaderUtilities.Keyword_Outline);
-            }
-            EditorUtility.SetDirty(material);
+            SdfFontFactory.WritePreset(path, sdf, face, outline, width);
         }
 
         private static string BuildCharacters()
         {
-            var characters = new List<char>();
-            for (char c = ' '; c <= '~'; c++)
-            {
-                characters.Add(c);
-            }
-
             // RT-6t.17: the menus are TextMeshPro too (cent sign and the play arrow of the buttons).
-            characters.AddRange("−×÷·…¢▶"
-                + "ÁÂÃÀÇÉÊÍÓÔÕÚ"
-                + "áâãàçéêíóôõú");
-            return new string(characters.ToArray());
+            return SdfFontFactory.Ascii + "−×÷·…¢▶" + SdfFontFactory.PortugueseAccents;
         }
 
         public static TMP_SpriteAsset Icons()
@@ -184,99 +101,11 @@ namespace Claybreak.Editor
             return AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(IconsPath) ?? throw new InvalidOperationException(IconsPath + " is missing (build the scene).");
         }
 
-        // The icon sheet (one 128 px cell per icon, drawn here, antialiased by 4x4 supersampling) and its TMP sprite asset.
-        // Same content on every build, so the files only change when an icon does.
+        // The icon sheet (one 128 px cell per icon, drawn here) and its TMP sprite asset, written by the kit's font factory.
         private static void BuildIcons()
         {
-            string[] names = { UiIcons.StarName, UiIcons.CoinName };
-            var texture = new Texture2D(IconCell * names.Length, IconCell, TextureFormat.RGBA32, false);
-            var pixels = new Color32[texture.width * texture.height];
-            for (int icon = 0; icon < names.Length; icon++)
-            {
-                for (int y = 0; y < IconCell; y++)
-                {
-                    for (int x = 0; x < IconCell; x++)
-                    {
-                        Color sum = Color.clear;
-                        for (int sy = 0; sy < 4; sy++)
-                        {
-                            for (int sx = 0; sx < 4; sx++)
-                            {
-                                var point = new Vector2(x + (sx + 0.5f) / 4f, y + (sy + 0.5f) / 4f);
-                                Color sample = icon == 0 ? StarPixel(point) : CoinPixel(point);
-                                sum += new Color(sample.r * sample.a, sample.g * sample.a, sample.b * sample.a, sample.a);
-                            }
-                        }
-
-                        // Back to straight alpha from the coverage-weighted sum.
-                        float alpha = sum.a / 16f;
-                        Color color = sum.a > 0f ? new Color(sum.r / sum.a, sum.g / sum.a, sum.b / sum.a, alpha) : Color.clear;
-                        pixels[y * texture.width + icon * IconCell + x] = color;
-                    }
-                }
-            }
-
-            texture.SetPixels32(pixels);
-            byte[] png = texture.EncodeToPNG();
-            UnityEngine.Object.DestroyImmediate(texture);
-            if (!System.IO.File.Exists(IconsTexturePath) || !System.Linq.Enumerable.SequenceEqual(System.IO.File.ReadAllBytes(IconsTexturePath), png))
-            {
-                System.IO.File.WriteAllBytes(IconsTexturePath, png);
-                AssetDatabase.ImportAsset(IconsTexturePath);
-            }
-
-            var importer = (TextureImporter)AssetImporter.GetAtPath(IconsTexturePath);
-            if (importer.mipmapEnabled || !importer.alphaIsTransparency || importer.textureType != TextureImporterType.Default
-                || importer.wrapMode != TextureWrapMode.Clamp || importer.npotScale != TextureImporterNPOTScale.None)
-            {
-                importer.textureType = TextureImporterType.Default;
-                importer.mipmapEnabled = false;
-                importer.alphaIsTransparency = true;
-                importer.wrapMode = TextureWrapMode.Clamp;
-                importer.npotScale = TextureImporterNPOTScale.None;
-                importer.SaveAndReimport();
-            }
-
-            Texture2D sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(IconsTexturePath);
-            TMP_SpriteAsset asset = AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(IconsPath);
-            if (asset == null)
-            {
-                asset = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
-                asset.name = "GameIcons";
-                AssetDatabase.CreateAsset(asset, IconsPath);
-            }
-
-            // The version marks the tables as current before anything reads them (an empty one makes TMP "upgrade" them from
-            // the legacy sprite list, wiping them).
-            var serialized = new SerializedObject(asset);
-            serialized.FindProperty("m_Version").stringValue = "1.1.0";
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-            asset.spriteInfoList ??= new List<TMP_Sprite>();
-
-            if (asset.material == null)
-            {
-                var material = new Material(Shader.Find("TextMeshPro/Sprite")) { name = "GameIcons Material" };
-                AssetDatabase.AddObjectToAsset(material, asset);
-                asset.material = material;
-            }
-
-            asset.material.SetTexture(ShaderUtilities.ID_MainTex, sheet);
-            asset.spriteSheet = sheet;
-            asset.hashCode = TMP_TextUtilities.GetSimpleHashCode(asset.name);
-            asset.spriteGlyphTable.Clear();
-            asset.spriteCharacterTable.Clear();
-            for (int i = 0; i < names.Length; i++)
-            {
-                // The sprite asset has no face of its own: TMP scales the icon to the font's ascent; it sinks a little
-                // under the baseline so it sits centered on capitals.
-                var glyph = new TMP_SpriteGlyph((uint)i, new GlyphMetrics(IconCell, IconCell, 0f, IconCell * 0.84f, IconCell * 1.08f),
-                    new GlyphRect(i * IconCell, 0, IconCell, IconCell), 0.86f, 0);
-                asset.spriteGlyphTable.Add(glyph);
-                asset.spriteCharacterTable.Add(new TMP_SpriteCharacter(0xFFFE, asset, glyph) { name = names[i] });
-            }
-
-            asset.UpdateLookupTables();
-            EditorUtility.SetDirty(asset);
+            SdfFontFactory.BuildIconSheet(IconsTexturePath, IconsPath, new[] { UiIcons.StarName, UiIcons.CoinName }, IconCell,
+                (icon, point) => icon == 0 ? StarPixel(point) : CoinPixel(point));
         }
 
         private static readonly Color IconInk = new Color(0.231f, 0.184f, 0.29f, 1f);
@@ -329,17 +158,7 @@ namespace Claybreak.Editor
                 polygon[i] = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
             }
 
-            bool inside = false;
-            for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
-            {
-                if ((polygon[i].y > point.y) != (polygon[j].y > point.y)
-                    && point.x < (polygon[j].x - polygon[i].x) * (point.y - polygon[i].y) / (polygon[j].y - polygon[i].y) + polygon[i].x)
-                {
-                    inside = !inside;
-                }
-            }
-
-            return inside;
+            return SdfFontFactory.InPolygon(polygon, point);
         }
 
 

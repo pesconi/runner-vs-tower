@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using JungleDegree.StudioKit.UI;
 using NUnit.Framework;
-using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.TestTools;
@@ -24,9 +24,10 @@ namespace Claybreak.Tests
     public sealed class ScreenFitTests
     {
         private const string FolderArgument = "-screenFitCaptureDir";
-        private const int ScreenWidth = 1080;
-        private static readonly int[] Heights = { 1920, 2340, 2400, 2520 };
-        private static readonly string[] ShapeNames = { "16x9", "19.5x9", "20x9", "21x9" };
+        // K.v4d: the shapes, the button and text checks and the sheet are the kit's ScreenFit; this test knows the screens.
+        private const int ScreenWidth = ScreenFit.Width;
+        private static readonly int[] Heights = ScreenFit.Heights;
+        private static readonly string[] ShapeNames = ScreenFit.ShapeNames;
         private const int Gap = 12;
 
         private static readonly string[] Screens = { "home", "ajustes", "loja-upgrades", "loja-elites", "loja-skins", "loja-formas", "mundos",
@@ -61,8 +62,6 @@ namespace Claybreak.Tests
             canvas.planeDistance = 1f;
 
             var sheets = new Dictionary<string, Texture2D>();
-            int panelWidth = ScreenWidth / 2;
-            int tallest = Heights[Heights.Length - 1] / 2;
             var problems = new List<string>();
             try
             {
@@ -84,8 +83,8 @@ namespace Claybreak.Tests
                         yield return null;
                         Canvas.ForceUpdateCanvases();
                         yield return null;
-                        CheckButtons(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
-                        CheckTexts(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
+                        ScreenFit.CheckButtons(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
+                        ScreenFit.CheckTexts(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
                         if (Screens[s] == "home")
                         {
                             CheckBossCrown(flow, problems);
@@ -94,11 +93,11 @@ namespace Claybreak.Tests
                         {
                             if (!sheets.TryGetValue(Screens[s], out Texture2D sheet))
                             {
-                                sheet = Sheet(Heights.Length * panelWidth + (Heights.Length - 1) * Gap, tallest);
+                                sheet = ScreenFit.NewSheet(Gap);
                                 sheets.Add(Screens[s], sheet);
                             }
 
-                            Paste(target, sheet, shape * (panelWidth + Gap), panelWidth, height / 2);
+                            ScreenFit.Paste(target, sheet, shape, Gap);
                         }
                     }
 
@@ -191,70 +190,6 @@ namespace Claybreak.Tests
             target.GetComponent<Button>().onClick.Invoke();
         }
 
-        // Every active button inside the canvas; one under a scroll list also inside the list's left and right sides.
-        private static void CheckButtons(RectTransform canvasRect, string where, List<string> problems)
-        {
-            Rect screen = canvasRect.rect;
-            foreach (Button button in canvasRect.GetComponentsInChildren<Button>(false))
-            {
-                Rect box = Bounds(canvasRect, (RectTransform)button.transform);
-                ScrollRect list = button.GetComponentInParent<ScrollRect>();
-                if (list != null)
-                {
-                    Rect viewport = Bounds(canvasRect, list.viewport);
-                    if (box.xMin < viewport.xMin - 0.5f || box.xMax > viewport.xMax + 0.5f)
-                    {
-                        problems.Add($"{where}: {HierarchyPath(button.transform)} x {box.xMin:0}..{box.xMax:0} past the list {viewport.xMin:0}..{viewport.xMax:0}");
-                    }
-
-                    continue;
-                }
-
-                if (box.xMin < screen.xMin - 0.5f || box.xMax > screen.xMax + 0.5f || box.yMin < screen.yMin - 0.5f
-                    || box.yMax > screen.yMax + 0.5f)
-                {
-                    problems.Add($"{where}: {HierarchyPath(button.transform)} {box} outside the screen {screen}");
-                }
-            }
-        }
-
-        // Every active TMP label: each character drawn from its font (not the missing-glyph box); a button's label inside its face.
-        private static void CheckTexts(RectTransform canvasRect, string where, List<string> problems)
-        {
-            foreach (TMP_Text text in canvasRect.GetComponentsInChildren<TMP_Text>(false))
-            {
-                text.ForceMeshUpdate();
-                TMP_TextInfo info = text.textInfo;
-                for (int i = 0; i < info.characterCount; i++)
-                {
-                    TMP_CharacterInfo character = info.characterInfo[i];
-                    if (character.elementType != TMP_TextElementType.Character || char.IsWhiteSpace(character.character))
-                    {
-                        continue;
-                    }
-
-                    if (!text.font.characterLookupTable.ContainsKey(character.character))
-                    {
-                        problems.Add($"{where}: {HierarchyPath(text.transform)} cannot draw U+{(int)character.character:X4} in \"{text.text}\"");
-                        break;
-                    }
-                }
-
-                Button button = text.GetComponentInParent<Button>();
-                if (button == null || text.transform.parent != button.transform || info.characterCount == 0)
-                {
-                    continue;
-                }
-
-                Rect face = ((RectTransform)button.transform).rect;
-                Bounds drawn = text.textBounds;
-                if (drawn.size.x > face.width + 1f || drawn.size.y > face.height + 1f)
-                {
-                    problems.Add($"{where}: {HierarchyPath(text.transform)} \"{text.text}\" {drawn.size.x:0}x{drawn.size.y:0} past its button {face.width:0}x{face.height:0}");
-                }
-            }
-        }
-
         // The last level of the shown world is the boss: its meter mark is the crown, and the other used marks are dots.
         private static void CheckBossCrown(ClaybreakFlow flow, List<string> problems)
         {
@@ -269,68 +204,6 @@ namespace Claybreak.Tests
                     problems.Add($"home: level mark {i + 1} of {count} is {(sprite == null ? "empty" : sprite.name)}");
                 }
             }
-        }
-
-        private static Rect Bounds(RectTransform canvasRect, RectTransform rect)
-        {
-            var corners = new Vector3[4];
-            rect.GetWorldCorners(corners);
-            Vector2 min = Vector2.positiveInfinity;
-            Vector2 max = Vector2.negativeInfinity;
-            for (int i = 0; i < 4; i++)
-            {
-                Vector2 local = canvasRect.InverseTransformPoint(corners[i]);
-                min = Vector2.Min(min, local);
-                max = Vector2.Max(max, local);
-            }
-
-            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-        }
-
-        private static string HierarchyPath(Transform transform)
-        {
-            string path = transform.name;
-            for (Transform parent = transform.parent; parent != null; parent = parent.parent)
-            {
-                path = parent.name + "/" + path;
-            }
-
-            return path;
-        }
-
-        private static Texture2D Sheet(int width, int height)
-        {
-            var sheet = new Texture2D(width, height, TextureFormat.RGB24, false);
-            var fill = new Color32[width * height];
-            for (int i = 0; i < fill.Length; i++)
-            {
-                fill[i] = new Color32(255, 255, 255, 255);
-            }
-
-            sheet.SetPixels32(fill);
-            return sheet;
-        }
-
-        // The full shape read and halved into the sheet's column, bottom-aligned (the sheet is as tall as the tallest shape).
-        private static void Paste(RenderTexture target, Texture2D sheet, int x, int width, int height)
-        {
-            var full = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
-            RenderTexture previous = RenderTexture.active;
-            RenderTexture.active = target;
-            full.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
-            full.Apply();
-            RenderTexture.active = previous;
-            var half = new Color[width * height];
-            for (int y = 0; y < height; y++)
-            {
-                for (int column = 0; column < width; column++)
-                {
-                    half[y * width + column] = full.GetPixel(column * 2, y * 2);
-                }
-            }
-
-            sheet.SetPixels(x, 0, width, height, half);
-            UnityEngine.Object.Destroy(full);
         }
 
         internal static string Argument(string name)
