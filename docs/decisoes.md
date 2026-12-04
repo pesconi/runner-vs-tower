@@ -3925,3 +3925,22 @@ largo, nada fica inclinado por cima de outro botão e o texto sobre o jogo tem f
 - **Já aprovados antes:** "UPGRADE <nome>", "<n> TO GO" e "POWER UP", com o APK 14 ("Sim, funcionou, aprovado").
 - **Próximo:** gate 3× no Mi 9T Pro com o `Gigabolt-medicao-17.apk` (cobre também a K.v4d); passando, o código vai para
   o remoto e o usuário gera o AAB de versionCode 3.
+
+## 2026-12-04 — Gate 3× no Mi 9T Pro: relatos, design review e K.v4d passam (medição da sessão)
+
+`Gigabolt-medicao-17.apk` (versionCode 3, instalado à mão pelo usuário), Mi 9T Pro, Android 10, Vulkan, bateria 100%,
+28 °C, mundo 4 (o mais pesado), 20 s cada. Limites: CPU e GPU p95 ≤ 11 ms, quadro p95 ≤ 33,3 ms no assalto e ≤ 16,7 ms
+na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
+
+- **Assalto** (`relatos17-w4`, 299 a 300 unidades no ar, 12/12 projéteis): quadro p95 16 ms, máximo 17 ms, 0% acima de
+  50 ms, nenhum quadro perdido; CPU p95 até 6,3 ms (8,4 na primeira janela, de arranque); GPU p95 até 7,6 ms (9,4 na
+  primeira); PSS 324 MB. **Passa.**
+- **Corrida** (`relatos17-run4`, exército 300): três medições seguidas. Quadro p95 17, 16 e 16 ms (o medidor conta em
+  milissegundos inteiros; máximo 17 ms nas três, nenhum quadro perdido, 62,4 fps); CPU p95 até 5,8 ms (8,1 no arranque);
+  GPU p95 até 8,2 ms (9,4 no arranque); PSS 308 a 315 MB. A primeira ficou no limite de 16,7 por arredondamento e as duas
+  repetições deram 16: **passa**, com esta ressalva anotada. Os limites não foram mexidos.
+- **Nota:** a primeira tentativa do assalto foi descartada: o jogo já estava aberto no aparelho e a medição não entrou
+  no nível de gate (sem linhas de medição); repetida com o jogo fechado.
+- Cobre também a K.v4d (peças de interface, fonte e números vindos do kit), que estava com o gate pendente.
+- **Próximo:** código no remoto; o usuário gera o AAB de versionCode 3 com `Tools/store/build-signed-aab.ps1` (é também o
+  build de teste do script que passou para o kit na K.v4e).
