@@ -59,6 +59,7 @@ namespace Claybreak
         [SerializeField] private Button policyButton;
         [SerializeField] private TMP_Text settingsNote;
         [SerializeField] private Button settingsBack;
+        [SerializeField] private TMP_Text settingsBackLabel;
 
         [Header("Shop")]
         [SerializeField] private GameObject shop;
@@ -142,6 +143,7 @@ namespace Claybreak
         private ShopTab tab;
         private Progression shownProgression;
         private string privacyPolicyUrl;
+        private bool soundWasMuted, musicWasMuted, vibrationWasOn;
 
         public event Action PlayPressed;
         public event Action ShopPressed;
@@ -193,7 +195,7 @@ namespace Claybreak
             && result != null && resultTitle != null && stars != null && stars.Length == 3 && resultDetail != null
             && resultReward != null && resultUnlock != null && primaryButton != null && primaryLabel != null
             && homeButton != null && dailyButton != null && dailyLabel != null && privacyButton != null
-            && settingsButton != null && settings != null && policyButton != null && settingsNote != null && settingsBack != null
+            && settingsButton != null && settings != null && policyButton != null && settingsNote != null && settingsBack != null && settingsBackLabel != null
             && resultAdButton != null && resultAdLabel != null && resultUpgradeButton != null && resultUpgradeLabel != null
             && powerUpButton != null && continueOffer != null && continueText != null
             && continueAdButton != null && continueAdLabel != null && continueDecline != null;
@@ -387,6 +389,9 @@ namespace Claybreak
             HideAll();
             settings.SetActive(true);
             settingsNote.text = string.Empty;
+            soundWasMuted = GameAudio.SoundMuted;
+            musicWasMuted = GameAudio.MusicMuted;
+            vibrationWasOn = GameHaptics.Enabled;
             RefreshSwitches();
         }
 
@@ -799,6 +804,20 @@ namespace Claybreak
             soundLabel.text = GameAudio.SoundMuted ? "SOUND OFF" : "SOUND ON";
             musicLabel.text = GameAudio.MusicMuted ? "MUSIC OFF" : "MUSIC ON";
             vibrationLabel.text = GameHaptics.Enabled ? "VIBRATION ON" : "VIBRATION OFF";
+            settingsBackLabel.text = SettingsExitLabel(SettingsChanged);
         }
+
+        /// <summary>
+        /// The settings page's way out (a player, 2026-12-04: "se não fizer alterações é back e se fizer é ok"): OK once a
+        /// switch differs from how the page was opened, BACK otherwise. The switches apply at once either way.
+        /// </summary>
+        public static string SettingsExitLabel(bool changed) => changed ? "OK" : "BACK";
+
+        /// <summary>True while a switch differs from how the settings page was opened.</summary>
+        public bool SettingsChanged => GameAudio.SoundMuted != soundWasMuted || GameAudio.MusicMuted != musicWasMuted
+            || GameHaptics.Enabled != vibrationWasOn;
+
+        /// <summary>The label of the settings page's way out, as shown.</summary>
+        public string SettingsExitShown => settingsBackLabel.text;
     }
 }

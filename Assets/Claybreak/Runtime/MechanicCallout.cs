@@ -7,14 +7,15 @@ namespace Claybreak
     /// <summary>
     /// The notice of a new challenge (2026-12-03, user: "eu nem sabia que tinha escudo os chefes"): the game holds still for
     /// a moment, a card pops in with the mechanic's icon, its name and what to do, and an arrow bobs over the thing itself.
-    /// A tap after <see cref="SkipAfter"/> or <see cref="HoldSeconds"/> lets the game go on; several notices play one after
-    /// the other. The flow decides what is new (<see cref="MechanicNews"/>, once per save) and when; everything here is
+    /// It stays until the player taps (2026-12-04, a player: "o tempo dos hints, some muito rápido... não consegui entender
+    /// nenhum"; the user: the notice stays until the player closes it): after <see cref="SkipAfter"/> the card says
+    /// <see cref="TapLine"/> and a tap lets the game go on; several notices play one after the other. The flow decides what is new (<see cref="MechanicNews"/>, once per save) and when; everything here is
     /// preallocated and runs on unscaled time, since the game's own clock stands still while a card is up.
     /// </summary>
     public sealed class MechanicCallout : MonoBehaviour
     {
-        public const float HoldSeconds = 2.4f;
         public const float SkipAfter = 0.5f;
+        public const string TapLine = "TAP TO CONTINUE";
         public const float PopSeconds = 0.22f;
         public const int Capacity = 6;
         private const string NewTag = "NEW!";
@@ -26,6 +27,8 @@ namespace Claybreak
         [SerializeField] private TMP_Text kicker;
         [SerializeField] private TMP_Text title;
         [SerializeField] private TMP_Text tip;
+        [Tooltip("\"TAP TO CONTINUE\", under the card; on once the card can be closed.")]
+        [SerializeField] private TMP_Text prompt;
         [Tooltip("The arrow that points at the thing in the world; a child of the same full-screen rect as the card.")]
         [SerializeField] private RectTransform pointer;
         [Tooltip("One icon per Mechanic, in the enum's order (Tools/art/avisos_icones.py).")]
@@ -56,9 +59,10 @@ namespace Claybreak
 
         public string Validate()
         {
-            if (card == null || icon == null || kicker == null || title == null || tip == null || pointer == null || bossIcon == null || view == null)
+            if (card == null || icon == null || kicker == null || title == null || tip == null || prompt == null || pointer == null
+                || bossIcon == null || view == null)
             {
-                return "MechanicCallout needs its card, icon, three texts, pointer, boss icon and camera.";
+                return "MechanicCallout needs its card, icon, three texts, the tap prompt, pointer, boss icon and camera.";
             }
 
             if (icons == null || icons.Length != MechanicNews.Count)
@@ -152,12 +156,26 @@ namespace Claybreak
 
             shownFor += Time.unscaledDeltaTime;
             Pose(queue[head]);
-            if (shownFor >= HoldSeconds || (shownFor >= SkipAfter && PointerInput.WasPressedThisFrame))
+            if (CanClose && PointerInput.WasPressedThisFrame)
             {
-                head = (head + 1) % Capacity;
-                count--;
-                Hide();
+                Close();
             }
+        }
+
+        /// <summary>True once the card on screen has been up long enough to be read as a card, not closed by a stray tap.</summary>
+        public bool CanClose => showing && shownFor >= SkipAfter;
+
+        /// <summary>Closes the card on screen (the player's tap); the next notice, if any, follows.</summary>
+        public void Close()
+        {
+            if (!showing)
+            {
+                return;
+            }
+
+            head = (head + 1) % Capacity;
+            count--;
+            Hide();
         }
 
         private void Begin(Notice notice)
@@ -169,6 +187,7 @@ namespace Claybreak
             kicker.text = notice.Tag;
             title.text = notice.Title;
             tip.text = notice.Tip;
+            prompt.gameObject.SetActive(false);
             card.gameObject.SetActive(true);
             pointer.gameObject.SetActive(notice.Pointed);
             ClaybreakSfx.Play(ClaybreakSfx.Cue.NumberPop);
@@ -179,6 +198,13 @@ namespace Claybreak
             float u = Mathf.Clamp01(shownFor / PopSeconds);
             float pop = PopScale(u);
             card.localScale = new Vector3(pop, pop, 1f);
+            if (prompt.gameObject.activeSelf != CanClose)
+            {
+                prompt.gameObject.SetActive(CanClose);
+            }
+
+            float beat = 1f + 0.05f * Mathf.Sin((shownFor - SkipAfter) * 2f * Mathf.PI * 1.4f);
+            prompt.rectTransform.localScale = new Vector3(beat, beat, 1f);
             if (!notice.Pointed)
             {
                 return;

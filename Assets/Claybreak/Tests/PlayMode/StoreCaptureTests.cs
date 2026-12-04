@@ -201,8 +201,9 @@ namespace Claybreak.Tests
 
             save.coins = 640 + 1730 * world;
             save.levelsWon = world * 10 + level;
-            // The notices of a new challenge are a first-time thing and stop the game: not in a store frame.
+            // The notices of a new challenge and the hand of the first run are first-time things: not in a store frame.
             save.seenMechanics = MechanicNews.All;
+            save.gesturesLearned = GestureRules.All;
             flow.Screens.ShowHome(progress);
             UiOnCamera(flow.Crowd.CameraRig.GetComponent<Camera>());
             yield return null;

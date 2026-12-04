@@ -603,6 +603,7 @@ namespace Claybreak
             Save.dailyLastDay = Mathf.Max(0, Save.dailyLastDay);
             Save.dailyClaims = Mathf.Clamp(Save.dailyClaims, 0, MaximumCount);
             Save.seenMechanics &= MechanicNews.All;
+            Save.gesturesLearned &= GestureRules.All;
 
             var worlds = new WorldSave[catalog.Worlds.Count];
             for (int w = 0; w < worlds.Length; w++)

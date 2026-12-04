@@ -82,6 +82,9 @@ namespace Claybreak
         // 2026-12-03 (additive, so it stays version 7: a save without it reads 0, every notice is still to be shown once).
         [Tooltip("The mechanics whose notice was shown, one bit per Mechanic.")]
         public int seenMechanics;
+        // 2026-12-04 (additive, so it stays version 7: a save without it reads 0, the hand shows each gesture once more).
+        [Tooltip("The gestures the player has done under the tutorial's hand, one bit per Gesture.")]
+        public int gesturesLearned;
 
         public SaveData Clone()
         {

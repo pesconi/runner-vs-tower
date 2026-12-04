@@ -3872,3 +3872,23 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   que o certificado mostrado no fim é o da chave de upload (se algo falhar, o script antigo está no commit anterior).
 - **Sem gate e sem AAB novo:** só ferramentas e código de Editor mudaram; o jogo instalado é o mesmo. O gate 3× da K.v4d
   continua pendente (ver a entrada anterior).
+
+## 2026-12-04 — Relatos dos primeiros jogadores da versão publicada (usuário, trazidos pelo maestro)
+
+Relatos da esposa do usuário e de um amigo, com a 1.0 da loja. O que mudou no jogo (versionCode 3, ainda sem AAB):
+
+- **Baú 3/3 que "não abria":** não havia falha de regra (o baú abria sozinho meio segundo depois, sem nada para tocar, e
+  as moedas entravam). Passou a esperar o toque: o baú treme, a linha diz "TAP TO OPEN!", o toque abre com som; sem toque,
+  abre sozinho em 4 s. As moedas continuam a entrar no fim do nível, com ou sem toque. Testes: `PlayerReportTests`.
+- **Avisos de mecânica:** ficam na tela, com o jogo parado, até o jogador tocar ("TAP TO CONTINUE"; o toque só vale
+  depois de meio segundo, para não fechar por engano).
+- **Tutorial do primeiro nível:** uma mão animada mostra arrastar na corrida ("DRAG") e segurar no assalto ("HOLD"), até
+  o jogador fazer cada gesto uma vez; fica guardado no save (`gesturesLearned`, campo novo, save continua na versão 7).
+- **Settings:** o botão de saída diz "OK" quando alguma chave mudou e "BACK" quando nada mudou.
+- **Contorno dos números:** metade da largura nos portões (0,4 → 0,2) e no número que salta (0,18 → 0,09); o contador e
+  as linhas do HUD ficam em 0,15 (eram 0,22), porque estão sobre a pista clara. Sem contorno nenhum, o número branco some
+  nos painéis claros e as linhas do HUD somem na pista: fica só como opção na folha.
+- **Textos novos, por aprovar:** "TAP TO OPEN!", "TAP TO CONTINUE", "DRAG", "HOLD", "OK".
+- **Testes:** cena, estilo, validador, isolamento, EditMode 884/0, PlayMode 41/0 (os demais só rodam a pedido).
+- **Publicação:** nada vai para a loja antes de o usuário aprovar a folha antes/depois. Gate 3× no Mi 9T Pro pendente,
+  com o `Gigabolt-medicao-16.apk` (cobre também a K.v4d).

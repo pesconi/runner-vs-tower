@@ -313,6 +313,7 @@ namespace Claybreak.Editor
             SetRef(flow, "cannon", cannon);
             SetRef(flow, "hud", hud);
             SetRef(flow, "callouts", CreateCallout((RectTransform)hud.transform, pill, camera));
+            SetRef(flow, "tutor", CreateGestureTutor((RectTransform)hud.transform));
             SetRef(flow, "screens", screens);
             SetRef(flow, "firingLine", firingLine);
             SetRef(flow, "laneMarker", laneMarker);
@@ -1026,7 +1027,7 @@ namespace Claybreak.Editor
         // marks the thing in the world; both off until the flow announces one.
         private static MechanicCallout CreateCallout(RectTransform hud, Sprite pill, Camera camera)
         {
-            Image card = Card("Callout", hud, pill, new Vector2(0.5f, 0f), new Vector2(0f, 560f), new Vector2(920f, 270f));
+            Image card = Card("Callout", hud, pill, new Vector2(0.5f, 0f), new Vector2(0f, 640f), new Vector2(920f, 270f));
             RectTransform rect = card.rectTransform;
             Image icon = Img("Icon", rect, StickerSprite(CalloutIconFolder + "/Boss.png"), new Vector2(0f, 0.5f), new Vector2(160f, 0f),
                 new Vector2(240f, 240f), Color.white);
@@ -1034,6 +1035,11 @@ namespace Claybreak.Editor
             TMP_Text kicker = Caption("Kicker", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 84f), new Vector2(600f, 54f), 42, UiColors.Coral, true);
             TMP_Text title = Caption("Title", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 16f), new Vector2(600f, 90f), 68, UiColors.Ink, true);
             TMP_Text tip = Caption("Tip", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, -66f), new Vector2(600f, 60f), 42, UiColors.Ink, true);
+            // Under the card, on the world: white with the ink outline, like the HUD's lines.
+            TextMeshProUGUI prompt = HudLabel("Prompt", rect, new Vector2(0.5f, 0f), new Vector2(0f, -28f), 46, TextAlignmentOptions.Center);
+            prompt.rectTransform.pivot = new Vector2(0.5f, 1f);
+            prompt.rectTransform.sizeDelta = new Vector2(900f, 80f);
+            prompt.text = MechanicCallout.TapLine;
             Image pointer = Img("CalloutPointer", hud, StickerSprite(CalloutIconFolder + "/Pointer.png"), new Vector2(0.5f, 0.5f), Vector2.zero,
                 new Vector2(170f, 170f), Color.white);
             pointer.rectTransform.pivot = new Vector2(0.5f, 0f);
@@ -1050,6 +1056,7 @@ namespace Claybreak.Editor
             SetRef(callout, "kicker", kicker);
             SetRef(callout, "title", title);
             SetRef(callout, "tip", tip);
+            SetRef(callout, "prompt", prompt);
             SetRef(callout, "pointer", pointer.rectTransform);
             SetArray(callout, "icons", icons);
             SetRef(callout, "bossIcon", StickerSprite(CalloutIconFolder + "/Boss.png"));
@@ -1057,6 +1064,34 @@ namespace Claybreak.Editor
             card.gameObject.SetActive(false);
             pointer.gameObject.SetActive(false);
             return callout;
+        }
+
+        // The first level's tutorial: the hand that shows the gesture and its one word, over the bottom of the screen
+        // (above the hint line); off until the flow shows a gesture the save has not learned.
+        private static GestureTutor CreateGestureTutor(RectTransform hud)
+        {
+            var rootObject = new GameObject("GestureTutor", typeof(RectTransform));
+            var root = rootObject.GetComponent<RectTransform>();
+            root.SetParent(hud, false);
+            root.anchorMin = root.anchorMax = new Vector2(0.5f, 0f);
+            root.pivot = new Vector2(0.5f, 0f);
+            root.anchoredPosition = new Vector2(0f, 400f);
+            root.sizeDelta = new Vector2(900f, 420f);
+            Image ring = Img("Ring", root, StickerSprite(CalloutIconFolder + "/Ring.png"), new Vector2(0.5f, 0f), new Vector2(-18f, 268f),
+                new Vector2(170f, 170f), Color.white);
+            Image hand = Img("Hand", root, StickerSprite(CalloutIconFolder + "/Hand.png"), new Vector2(0.5f, 0f), new Vector2(0f, 150f),
+                new Vector2(300f, 300f), Color.white);
+            TextMeshProUGUI word = HudLabel("Word", root, new Vector2(0.5f, 1f), new Vector2(0f, 0f), 84, TextAlignmentOptions.Center);
+            word.rectTransform.sizeDelta = new Vector2(900f, 110f);
+            word.text = GestureTutor.DragWord;
+
+            GestureTutor tutor = hud.gameObject.AddComponent<GestureTutor>();
+            SetRef(tutor, "root", root);
+            SetRef(tutor, "hand", hand.rectTransform);
+            SetRef(tutor, "ring", ring);
+            SetRef(tutor, "word", word);
+            rootObject.SetActive(false);
+            return tutor;
         }
 
         // RT-6t.9: four preallocated labels (the prototype's floatText: 38% from the top, 40 px Baloo 2 ExtraBold,
@@ -1313,6 +1348,7 @@ namespace Claybreak.Editor
             SetRef(screens, "policyButton", policy);
             SetRef(screens, "settingsNote", settingsNote);
             SetRef(screens, "settingsBack", settingsBack);
+            SetRef(screens, "settingsBackLabel", settingsBack.GetComponentInChildren<TMP_Text>(true));
             SetRef(screens, "homeCoins", homeCoins);
             SetRef(screens, "worldText", world);
             SetRef(screens, "starsText", worldStars);
@@ -1566,6 +1602,11 @@ namespace Claybreak.Editor
             RectTransform rect = capsule.rectTransform;
             rect.pivot = new Vector2(0.5f, 0.5f);
             var badge = capsule.gameObject.AddComponent<ChestBadge>();
+            // The whole meter takes the tap that opens a full chest (no tint: it is not a menu button).
+            var tapArea = capsule.gameObject.AddComponent<Button>();
+            tapArea.transition = Selectable.Transition.None;
+            tapArea.targetGraphic = capsule;
+            capsule.raycastTarget = true;
             float icon = size.y * 1.8f;
 
             var chestObject = new GameObject("Box", typeof(RectTransform));
@@ -1578,6 +1619,7 @@ namespace Claybreak.Editor
             Image closed = Img("Closed", chest, StickerSprite(ChestClosedPath), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(icon, icon), Color.white);
             Image open = Img("Open", chest, StickerSprite(ChestOpenPath), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(icon, icon), Color.white);
             open.gameObject.SetActive(false);
+            closed.raycastTarget = open.raycastTarget = true; // the chest stands out of the capsule: a tap on it counts
 
             float left = icon * 0.9f, right = size.y * 0.95f, barHeight = withLine ? 44f : 36f;
             float barY = withLine ? -size.y * 0.2f : 0f;
@@ -1606,6 +1648,7 @@ namespace Claybreak.Editor
             }
 
             SetRef(badge, "chest", chest);
+            SetRef(badge, "tapArea", tapArea);
             SetRef(badge, "closedFace", closed.gameObject);
             SetRef(badge, "openFace", open.gameObject);
             SetRef(badge, "fill", fillRect);

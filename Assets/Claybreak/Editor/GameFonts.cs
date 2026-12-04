@@ -72,10 +72,11 @@ namespace Claybreak.Editor
 
             // RT-6v3.3: darker and thicker outlines (review: the white number alone is 1.8:1 on a light pink panel), so the gate numbers stay legible over every world's track after the
             // post (measured fill against outline in the style capture, at least 3:1).
-            WritePreset(GateGoodPath, sdf, Color.white, GoodOutline, 0.4f);
-            WritePreset(GateBadPath, sdf, Color.white, BadOutline, 0.4f);
-            WritePreset(FloatPath, sdf, Color.white, Color.white, 0.18f);
-            WritePreset(CounterPath, sdf, Color.white, CounterOutline, 0.22f);
+            // Players' report (version 1.0): the outline of the numbers read as too heavy; the number presets carry half of it (the HUD's counter a little more, its lines sit on the pale track).
+            WritePreset(GateGoodPath, sdf, Color.white, GoodOutline, 0.2f);
+            WritePreset(GateBadPath, sdf, Color.white, BadOutline, 0.2f);
+            WritePreset(FloatPath, sdf, Color.white, Color.white, 0.09f);
+            WritePreset(CounterPath, sdf, Color.white, CounterOutline, 0.15f);
             WritePreset(UiPath, sdf, Color.white, CounterOutline, 0.2f);
             WritePreset(InkPath, sdf, Color.white, CounterOutline, 0f);
             BuildIcons();

@@ -90,15 +90,17 @@ namespace Claybreak.Tests
             callout.AnnounceBoss(BossRules.Title, BossRules.Rule(BossRule.ShieldReturns), muzzle);
             for (int i = 0; i < 3; i++)
             {
-                float until = Time.realtimeSinceStartup + (i == 0 ? 0.5f : MechanicCallout.HoldSeconds);
+                float until = Time.realtimeSinceStartup + MechanicCallout.SkipAfter + 0.2f;
                 while (Time.realtimeSinceStartup < until)
                 {
                     yield return null;
                 }
 
-                Assert.IsTrue(callout.Showing, "one notice after the other");
+                Assert.IsTrue(callout.Showing && callout.CanClose, "one notice after the other, each until the tap");
                 yield return shot.Take();
                 sheet.Put(panel++, 0, shot.Panel);
+                callout.Close();
+                yield return null;
             }
 
             callout.Clear();

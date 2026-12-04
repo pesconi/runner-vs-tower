@@ -1,3 +1,4 @@
+using JungleDegree.StudioKit.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +11,9 @@ namespace Claybreak
     /// para abrir o baú deve ser revista, uma progress bar, destaque pra isso, não precisa estar junto no modal"): it
     /// stands above the result card, where the bar fills with the win and the chest bursts open when it is full, and on
     /// the home screen, where it shows how far the next chest is and stirs when one win is left.
+    /// 2026-12-04 (a player: "os baús ficaram 3/3 mas eu não consegui abrir"): a full chest no longer opens by itself in
+    /// half a second. It shakes and says <see cref="TapLine"/>; the player's tap opens it (so does <see cref="AutoOpenSeconds"/>
+    /// of waiting, and what it gives is already in the save either way).
     /// Unscaled time (the result may sit under a paused game). Nothing is created while playing; texts are set on show.
     /// </summary>
     public sealed class ChestBadge : MonoBehaviour
@@ -23,6 +27,15 @@ namespace Claybreak
         /// <summary>How much the chest grows at the top of its opening hop, and how far it hops (px).</summary>
         public const float OpenPop = 0.22f, OpenHop = 26f;
 
+        /// <summary>A full chest nobody tapped opens by itself after this long.</summary>
+        public const float AutoOpenSeconds = 4f;
+
+        /// <summary>What the line says while a full chest waits for the tap.</summary>
+        public const string TapLine = "TAP TO OPEN!";
+
+        /// <summary>A full chest waiting: it tilts this many degrees, this many times per second.</summary>
+        public const float ShakeDegrees = 7f, ShakeRate = 3.2f;
+
         /// <summary>One win left: the chest swells this much, this many times per second.</summary>
         public const float StirSwell = 0.07f, StirRate = 1.6f;
 
@@ -33,17 +46,23 @@ namespace Claybreak
         [SerializeField] private Image fillImage;
         [SerializeField] private TMP_Text value;
         [SerializeField] private TMP_Text label;
+        [Tooltip("The whole meter as a button: a tap opens a full chest.")]
+        [SerializeField] private Button tapArea;
         [SerializeField] private Color fillColor = new Color(1f, 0.77f, 0.16f);
         [SerializeField] private Color fullColor = new Color(0.31f, 0.86f, 0.55f);
 
-        private float shownAt = -1f;
+        private float shownAt = -1f, fullAt = -1f, openedAt = -1f;
         private float from, to;
         private int wins;
         private bool opens, stirs, counted;
+        private string gift;
         private Vector2 rest;
 
         /// <summary>True while the last chest shown is open.</summary>
         public bool Open { get; private set; }
+
+        /// <summary>True while a full chest waits for the player's tap.</summary>
+        public bool Waiting => opens && fullAt >= 0f && openedAt < 0f;
 
         /// <summary>Share of the bar that is full right now (0..1).</summary>
         public float Fill => fill.anchorMax.x;
@@ -51,13 +70,28 @@ namespace Claybreak
         public string Validate()
         {
             return chest == null || closedFace == null || openFace == null || fill == null || fillImage == null || value == null
-                ? "ChestBadge needs the chest with its closed and open faces, the bar's fill and the value."
+                || tapArea == null
+                ? "ChestBadge needs the chest with its closed and open faces, the bar's fill, the value and the tap area."
                 : null;
         }
 
         private void Awake()
         {
             rest = chest.anchoredPosition;
+            tapArea.onClick.AddListener(OpenNow);
+        }
+
+        /// <summary>Opens a full chest that waits (the player's tap; the wait's end).</summary>
+        public void OpenNow()
+        {
+            if (!Waiting)
+            {
+                return;
+            }
+
+            openedAt = Time.unscaledTime;
+            SetLine(gift);
+            GameAudio.Play(GameSound.AdReward);
         }
 
         /// <summary>
@@ -73,17 +107,14 @@ namespace Claybreak
             opens = outcome.Opened;
             stirs = false;
             Open = false;
-            SetLine(line);
+            gift = line;
             // What the chest gave is read when it opens, not while the bar still fills.
-            if (label != null && opens)
-            {
-                label.gameObject.SetActive(false);
-            }
-
+            SetLine(opens ? null : line);
             value.text = ValueLine(Mathf.Max(wins - 1, 0));
             counted = false;
+            fullAt = openedAt = -1f;
             shownAt = Time.unscaledTime;
-            Pose(0f);
+            Pose();
         }
 
         /// <summary>At rest (the home screen): <paramref name="progress"/> wins of the chest's count, closed.</summary>
@@ -98,15 +129,15 @@ namespace Claybreak
             SetLine(null);
             value.text = ValueLine(wins);
             counted = true;
-            shownAt = -1f;
-            Pose(1f);
+            shownAt = fullAt = openedAt = -1f;
+            Rest();
         }
 
         public void Hide()
         {
             gameObject.SetActive(false);
             Open = false;
-            shownAt = -1f;
+            shownAt = fullAt = openedAt = -1f;
         }
 
         /// <summary>The bar's value: wins of the chest's count.</summary>
@@ -138,12 +169,12 @@ namespace Claybreak
         {
             if (shownAt >= 0f)
             {
-                float t = (Time.unscaledTime - shownAt) / (FillSeconds + (opens ? OpenSeconds : 0f));
-                Pose(Mathf.Clamp01(t));
-                if (t >= 1f)
+                if (Waiting && Time.unscaledTime - fullAt >= AutoOpenSeconds)
                 {
-                    shownAt = -1f;
+                    OpenNow();
                 }
+
+                Pose();
             }
             else if (stirs)
             {
@@ -161,38 +192,58 @@ namespace Claybreak
             }
         }
 
-        // t from 0 to 1 through the whole show: the bar fills, then (when the win opened the chest) it opens.
-        private void Pose(float t)
+        // The home screen's meter: the bar where it is, the chest closed and still.
+        private void Rest()
         {
-            float span = FillSeconds + (opens ? OpenSeconds : 0f);
-            float filling = Mathf.Clamp01(t * span / FillSeconds);
-            float opening = opens ? Mathf.Clamp01((t * span - FillSeconds) / OpenSeconds) : 0f;
-            float share = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, filling));
-            fill.anchorMax = new Vector2(share, 1f);
+            fill.anchorMax = new Vector2(to, 1f);
+            fillImage.color = fillColor;
+            Face(false);
+            chest.anchoredPosition = rest;
+            chest.localRotation = Quaternion.identity;
+            chest.localScale = Vector3.one;
+        }
+
+        // After a win: the bar fills; a chest that is full then waits for the tap (shaking) and opens with a hop.
+        private void Pose()
+        {
+            float now = Time.unscaledTime;
+            float filling = Mathf.Clamp01((now - shownAt) / FillSeconds);
+            fill.anchorMax = new Vector2(Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, filling)), 1f);
             bool full = filling >= 1f;
             if (full && !counted)
             {
                 counted = true;
                 value.text = ValueLine(wins);
+                if (opens)
+                {
+                    fullAt = now;
+                    SetLine(TapLine);
+                }
             }
 
             fillImage.color = full && wins >= ChestRules.WinsPerChest ? fullColor : fillColor;
-            bool open = opens && opening > 0f;
+            float opening = openedAt >= 0f ? Mathf.Clamp01((now - openedAt) / OpenSeconds) : 0f;
+            Face(openedAt >= 0f);
+            float hop = Mathf.Sin(Mathf.PI * opening);
+            chest.anchoredPosition = rest + new Vector2(0f, hop * OpenHop);
+            float pop = 1f + OpenPop * hop;
+            chest.localScale = new Vector3(pop, pop, 1f);
+            float tilt = Waiting ? ShakeDegrees * Mathf.Sin((now - fullAt) * ShakeRate * 2f * Mathf.PI) : 0f;
+            chest.localRotation = Quaternion.Euler(0f, 0f, tilt);
+            if (full && (!opens || opening >= 1f))
+            {
+                shownAt = -1f;
+            }
+        }
+
+        private void Face(bool open)
+        {
             if (open != Open || closedFace.activeSelf == open)
             {
                 Open = open;
                 closedFace.SetActive(!open);
                 openFace.SetActive(open);
-                if (label != null && opens)
-                {
-                    label.gameObject.SetActive(open);
-                }
             }
-
-            float hop = Mathf.Sin(Mathf.PI * opening);
-            chest.anchoredPosition = rest + new Vector2(0f, hop * OpenHop);
-            float pop = 1f + OpenPop * hop;
-            chest.localScale = new Vector3(pop, pop, 1f);
         }
     }
 }

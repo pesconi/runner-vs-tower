@@ -63,7 +63,9 @@ namespace Claybreak.Tests
             yield return new WaitForSecondsRealtime(ChestBadge.FillSeconds * 0.55f);
             yield return shot.Take();
             sheet.Put(2, 0, shot.Panel);
-            yield return new WaitForSecondsRealtime(ChestBadge.FillSeconds + ChestBadge.OpenSeconds);
+            yield return new WaitForSecondsRealtime(ChestBadge.FillSeconds);
+            Object.FindFirstObjectByType<ChestBadge>().OpenNow();
+            yield return new WaitForSecondsRealtime(ChestBadge.OpenSeconds + 0.2f);
             yield return shot.Take();
             sheet.Put(3, 0, shot.Panel);
 

@@ -4,8 +4,8 @@ with the ink line of the stickers.
 
     python Tools/art/avisos_icones.py [folder]      # default: Assets/Claybreak/Content/Style/Callouts
 
-Writes <Name>.png (256 px, transparent) for every name in ICONS; the names are the game's Mechanic enum plus Boss
-and Pointer (the arrow over the thing in the world).
+Writes <Name>.png (256 px, transparent) for every name in ICONS; the names are the game's Mechanic enum plus Boss,
+Pointer (the arrow over the thing in the world) and the tutorial's Hand and Ring (GestureTutor).
 Own drawings by code; nothing here is AI generated.
 """
 import math
@@ -253,10 +253,27 @@ def pointer(i):
     i.poly([(420, 150), (500, 150), (500, 540), (420, 540)], light(GOLD, 0.5), edge=False)
 
 
+def hand(i):
+    """The tutorial's hand (2026-12-04): a glove pointing up, the finger tip at the top middle of the picture."""
+    i.box(250, 520, 400, 780, CREAM, radius=70)                 # thumb
+    i.box(340, 470, 720, 900, CREAM, radius=120)                # palm
+    for x in (530, 610, 690):                                   # the three folded fingers
+        i.box(x - 55, 420, x + 55, 620, CREAM, radius=52)
+    i.box(385, 110, 515, 640, CREAM, radius=65)                 # the pointing finger
+    i.box(372, 540, 700, 640, CREAM, radius=40, edge=False)     # the palm over the fingers' roots
+    i.line([(470, 650), (690, 650)], width=LINE // 3)
+    i.box(350, 860, 710, 950, BLUE, radius=40)                  # the cuff
+
+
+def ring(i):
+    """The press under the hand's finger: a ring that the game grows and fades."""
+    i.draw.ellipse((152, 152, 872, 872), outline=CREAM + (255,), width=70)
+
+
 ICONS = {
     "Cannon": cannon, "Wall": wall, "Sweeper": sweeper, "Shield": shield, "SwingingLog": swinging_log, "Saw": saw,
     "Hammer": hammer, "Hole": hole, "Roller": roller, "GoldGates": gold_gates, "Turbo": turbo, "MysteryGates": mystery_gates,
-    "Wind": wind, "Boss": boss, "Pointer": pointer,
+    "Wind": wind, "Boss": boss, "Pointer": pointer, "Hand": hand, "Ring": ring,
 }
 
 

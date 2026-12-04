@@ -98,6 +98,35 @@ namespace Claybreak.Tests
         }
 
         [Test]
+        public void AGestureIsLearnedByDoingItAndTheSaveKeepsOnlyKnownGestures()
+        {
+            Assert.IsFalse(GestureRules.DragDone(50f, 1080f), "a twitch counted as a drag");
+            Assert.IsTrue(GestureRules.DragDone(GestureRules.DragShare * 1080f + 1f, 1080f));
+            Assert.IsFalse(GestureRules.DragDone(500f, 0f));
+            Assert.IsFalse(GestureRules.HoldDone(0.2f), "a tap counted as a hold");
+            Assert.IsTrue(GestureRules.HoldDone(GestureRules.HoldSeconds));
+            Assert.IsFalse(GestureRules.Learned(GestureRules.Bit(Gesture.Drag), Gesture.Hold));
+            Assert.IsTrue(GestureRules.Learned(GestureRules.All, Gesture.Hold));
+            Assert.AreEqual(0f, GestureTutor.PressAmount(0f), 1e-4f);
+            Assert.AreEqual(1f, GestureTutor.PressAmount(GestureTutor.PressDown + 0.5f * GestureTutor.PressStay), 1e-4f, "the finger does not stay down");
+
+            var save = new SaveData { gesturesLearned = -1 };
+            var progression = new Progression(Catalog, save);
+            Assert.AreEqual(GestureRules.All, progression.Save.gesturesLearned);
+            var problems = new List<string>();
+            Assert.IsTrue(SaveValidator.Validate(progression.Save, Catalog, problems), string.Join("; ", problems));
+            progression.Save.gesturesLearned = 1 << 9;
+            Assert.IsFalse(SaveValidator.Validate(progression.Save, Catalog, problems));
+        }
+
+        [Test]
+        public void TheSettingsWayOutIsOkOnlyAfterAChange()
+        {
+            Assert.AreEqual("BACK", ClaybreakScreens.SettingsExitLabel(false));
+            Assert.AreEqual("OK", ClaybreakScreens.SettingsExitLabel(true));
+        }
+
+        [Test]
         public void TheSaveKeepsOnlyKnownBits()
         {
             var save = new SaveData { seenMechanics = -1 };

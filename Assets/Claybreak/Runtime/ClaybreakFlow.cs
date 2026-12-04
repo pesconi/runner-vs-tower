@@ -96,6 +96,8 @@ namespace Claybreak
         [SerializeField] private ClaybreakScreens screens;
         [Tooltip("The notice of a challenge the player has never met (once per save).")]
         [SerializeField] private MechanicCallout callouts;
+        [Tooltip("The first level's tutorial: the hand that shows a gesture the save has not learned.")]
+        [SerializeField] private GestureTutor tutor;
         [SerializeField] private Transform firingLine;
         [SerializeField] private Transform laneMarker;
         [SerializeField] private GameAudio gameAudio;
@@ -160,6 +162,12 @@ namespace Claybreak
         private RunLoadout runLoadout = RunLoadout.None;
         private int armyAtLine;
         private float holdTime;
+        private float dragged, dragFrom;
+        private bool dragging, teaching;
+        private Gesture teachingGesture;
+
+        /// <summary>The gesture the tutorial's hand is teaching right now, if any (tests).</summary>
+        public bool Teaching(Gesture gesture) => teaching && teachingGesture == gesture;
         private float stateTime;
         private float levelTime;
 #if DEVELOPMENT_BUILD || RELEASE_MEASUREMENT
@@ -347,7 +355,8 @@ namespace Claybreak
                 return false;
             }
 
-            error = face.Validate() ?? showcase.Validate() ?? (callouts == null ? "ClaybreakFlow needs the mechanic callout." : callouts.Validate());
+            error = face.Validate() ?? showcase.Validate() ?? (callouts == null ? "ClaybreakFlow needs the mechanic callout." : callouts.Validate())
+                ?? (tutor == null ? "ClaybreakFlow needs the gesture tutor." : tutor.Validate());
             if (error != null)
             {
                 return false;
@@ -1190,6 +1199,7 @@ namespace Claybreak
                 levelTime += Time.deltaTime;
             }
 
+            PoseTutor();
             switch (state)
             {
                 case FlowState.Menu:
@@ -1203,10 +1213,13 @@ namespace Claybreak
 
                     break;
                 case FlowState.Run:
-                    if (stateTime > 2.5f && progression.LevelIndex == 0)
+                    // The hint line stays while the hand still teaches the drag; otherwise it goes after a moment.
+                    if (stateTime > 2.5f && progression.LevelIndex == 0 && !teaching)
                     {
                         hud.SetHint(null);
                     }
+
+                    WatchDrag();
 
                     if (story)
                     {
@@ -1325,6 +1338,71 @@ namespace Claybreak
             LogDeviceGateSample();
         }
 
+        // The tutorial's hand: shown for a gesture this save has never done (never on the gate or in the lab).
+        private void Teach(Gesture gesture)
+        {
+            if (!deviceGate && !obstacleLabMode && !GestureRules.Learned(progression.Save.gesturesLearned, gesture))
+            {
+                teaching = true;
+                teachingGesture = gesture;
+            }
+        }
+
+        // The hand steps aside while a notice card is up (they share the bottom of the screen) and comes back after it.
+        private void PoseTutor()
+        {
+            bool show = teaching && !callouts.Showing;
+            if (show == tutor.Showing)
+            {
+                return;
+            }
+
+            if (show)
+            {
+                tutor.Show(teachingGesture);
+            }
+            else
+            {
+                tutor.Hide();
+            }
+        }
+
+        private void Learn(Gesture gesture)
+        {
+            teaching = false;
+            tutor.Hide();
+            progression.Save.gesturesLearned |= GestureRules.Bit(gesture);
+            WriteSave();
+        }
+
+        // The drag counts once the held finger has travelled far enough sideways.
+        private void WatchDrag()
+        {
+            if (!teaching || teachingGesture != Gesture.Drag)
+            {
+                return;
+            }
+
+            if (!PointerInput.TryGetHeld(out Vector2 pointer, out bool _))
+            {
+                dragging = false;
+                return;
+            }
+
+            if (dragging)
+            {
+                dragged += Mathf.Abs(pointer.x - dragFrom);
+            }
+
+            dragging = true;
+            dragFrom = pointer.x;
+            if (GestureRules.DragDone(dragged, Screen.width))
+            {
+                Learn(Gesture.Drag);
+                hud.SetHint(null);
+            }
+        }
+
         private void UpdateAssault()
         {
             int lane = field.GetNearestLane(crowd.Position.x);
@@ -1337,6 +1415,11 @@ namespace Claybreak
                 if (holdTime > 1.5f)
                 {
                     hud.SetHint(null);
+                }
+
+                if (teaching && PointerInput.IsHeld && GestureRules.HoldDone(holdTime))
+                {
+                    Learn(Gesture.Hold);
                 }
 
                 launchCredit += activeLevel.LaunchRate * runLoadout.LaunchRateMultiplier * Time.deltaTime;
@@ -1541,6 +1624,11 @@ namespace Claybreak
                 callouts.Clear();
             }
 
+            tutor.Hide();
+            teaching = false;
+            dragged = 0f;
+            dragging = false;
+
             stateTime = 0f;
             switch (next)
             {
@@ -1550,6 +1638,7 @@ namespace Claybreak
                     break;
                 case FlowState.Run:
                     hud.SetHint(progression.LevelIndex == 0 && !deviceGate ? RunHint : null);
+                    Teach(Gesture.Drag);
                     face.ResetFace();
                     break;
                 case FlowState.Assault:
@@ -1808,6 +1897,7 @@ namespace Claybreak
             field.Running = true;
             cannon.Armed = activeLevel.CannonEnabled;
             hud.SetHint(deviceGate ? null : AssaultHint);
+            Teach(Gesture.Hold);
             if (!deviceGate && !obstacleLabMode && !AnnounceAssault() && progression.WorldProgress.loop == 0)
             {
                 // D41.5c: with no notice to show (a new tower, or a level played again), the plain line.

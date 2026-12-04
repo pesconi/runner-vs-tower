@@ -27,6 +27,7 @@ namespace Claybreak
                 && save.levelsLost <= Progression.MaximumCount, "win or loss count out of range.", problems);
             Check(save.rescued >= 0 && save.rescued <= Progression.MaximumRescued, $"rescued {save.rescued} out of range.", problems);
             Check((save.seenMechanics & ~MechanicNews.All) == 0, $"seen mechanics {save.seenMechanics} has unknown bits.", problems);
+            Check((save.gesturesLearned & ~GestureRules.All) == 0, $"gestures learned {save.gesturesLearned} has unknown bits.", problems);
             Check(save.firstDay >= 0 && save.dailyLastDay >= 0 && save.dailyClaims >= 0 && save.dailyClaims <= Progression.MaximumCount,
                 "first day or daily reward fields out of range.", problems);
 
