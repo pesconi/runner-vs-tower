@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using JungleDegree.StudioKit.Core;
+using JungleDegree.StudioKit.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -14,11 +14,13 @@ namespace Claybreak.Editor
     /// one clip per kit role, one kit extra sound per game cue (<see cref="ClaybreakSfx.Cue"/>), the two
     /// music loops and the vibration table (reviewed in RT-8: feedback on the big moments, never on the
     /// per-unit events that come in 300-unit bursts).
+    /// The import settings and the folder check are the kit's (<see cref="AudioClipImport"/>, K.v4e).
     /// </summary>
     public static class ClaybreakAudio
     {
         public const string Folder = ClaybreakSceneBuilder.Root + "/Audio";
         public const string LicensesPath = "docs/audio-licenses.md";
+        public const string Generator = "Tools/audio/clay_siege_audio.py";
         public const int VoiceLimit = 10;
         public const float MusicVolume = 0.35f;
 
@@ -182,81 +184,12 @@ namespace Claybreak.Editor
         /// </summary>
         public static bool TryValidateLicensed(out string error)
         {
-            string licenses = File.Exists(LicensesPath) ? File.ReadAllText(LicensesPath) : null;
-            if (licenses == null)
-            {
-                error = LicensesPath + " is missing";
-                return false;
-            }
-
-            var expected = new HashSet<string>();
-            foreach (string name in ClipNames())
-            {
-                expected.Add(name);
-                string path = $"{Folder}/{name}.wav";
-                var importer = AssetImporter.GetAtPath(path) as AudioImporter;
-                if (importer == null)
-                {
-                    error = $"{path} is missing (run Tools/audio/clay_siege_audio.py)";
-                    return false;
-                }
-
-                bool music = IsMusic(name);
-                AudioImporterSampleSettings settings = importer.defaultSampleSettings;
-                if (!importer.forceToMono || settings.compressionFormat != AudioCompressionFormat.Vorbis
-                    || settings.loadType != (music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad))
-                {
-                    error = $"{path} does not have the release import settings (rebuild the scene)";
-                    return false;
-                }
-
-                if (!licenses.Contains($"`{name}.wav`"))
-                {
-                    error = $"{name}.wav is not listed in {LicensesPath}";
-                    return false;
-                }
-            }
-
-            foreach (string file in Directory.GetFiles(Folder))
-            {
-                string extension = Path.GetExtension(file).ToLowerInvariant();
-                if (extension != ".meta" && !expected.Contains(Path.GetFileNameWithoutExtension(file)))
-                {
-                    error = $"{file} is not used by the game (remove it or add it to the theme and the licenses)";
-                    return false;
-                }
-            }
-
-            error = null;
-            return true;
+            return AudioClipImport.TryValidate(Folder, ClipNames(), IsMusic, LicensesPath, "run " + Generator, out error);
         }
 
         private static AudioClip Load(string name, bool music)
         {
-            string path = $"{Folder}/{name}.wav";
-            var importer = AssetImporter.GetAtPath(path) as AudioImporter;
-            if (importer == null)
-            {
-                throw new InvalidOperationException($"{path} is missing: run python Tools/audio/clay_siege_audio.py");
-            }
-
-            AudioImporterSampleSettings settings = importer.defaultSampleSettings;
-            AudioClipLoadType loadType = music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
-            float quality = music ? 0.45f : 0.7f;
-            if (settings.loadType != loadType || settings.compressionFormat != AudioCompressionFormat.Vorbis
-                || !Mathf.Approximately(settings.quality, quality) || !importer.forceToMono || importer.loadInBackground != music)
-            {
-                settings.loadType = loadType;
-                settings.compressionFormat = AudioCompressionFormat.Vorbis;
-                settings.quality = quality;
-                settings.preloadAudioData = true;
-                importer.defaultSampleSettings = settings;
-                importer.forceToMono = true;
-                importer.loadInBackground = music;
-                importer.SaveAndReimport();
-            }
-
-            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            return AudioClipImport.Load($"{Folder}/{name}.wav", music, "run python " + Generator);
         }
     }
 }

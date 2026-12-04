@@ -3854,3 +3854,21 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
   na pasta Download dele. Passo do usuário: instalar esse APK e deixar a tela ligada; depois
   `RT2_SERIAL=1a4c333f RT2_SKIP_INSTALL=1 Tools/rt2-gate.sh kv4d-w4 60 20 /c/temp/rt4/Gigabolt-medicao-15.apk 4`. Nenhum AAB sai
   deste código antes desse gate.
+
+## 2026-12-04 — K.v4e do kit: a síntese de som e as ferramentas de loja saíram do jogo (técnica da sessão)
+
+- **O que mudou aqui:** `Tools/audio/clay_siege_audio.py` e `gigabolt_mech_audio.py` importam os blocos, as peças e a
+  música em padrões do kit 0.27.0 (`Tools~/audio/synth.py`) e ficam com os sons e as cinco músicas do jogo;
+  `audio_metrics.py` usa o `sound_metrics.py` do kit e fica com as pastas, os textos e a lista de eventos;
+  `ClaybreakAudio` usa o `AudioClipImport` do kit e fica com a lista de clipes, os volumes e a vibração. Em
+  `Tools/store`, os cinco scripts chamam os do kit (`Tools~/store`) e ficam com os dados do jogo; `kit_store.py` é o
+  arquivo novo que acha a pasta do kit. Os comandos são os mesmos de antes.
+- **Prova de que nada muda:** gerados antes e depois e comparados byte a byte: os 29 WAV (iguais aos commitados), a
+  tabela de medidas e a página de escuta, a saída da conferência da ficha, a página da política, a conferência de 16 KB
+  do `Gigabolt-15.apk` e os gráficos da loja (nenhum arquivo aparece alterado). Cena refeita com os mesmos 2310 objetos, iguais um a um; cena, validador, isolamento, EditMode 882/0, PlayMode 36/0.
+- **Script do AAB (`Tools/store/build-signed-aab.ps1`):** o comando do usuário é o mesmo; a lógica passou para o kit
+  (`signed-aab.ps1`), linha a linha, com os valores do jogo passados por parâmetro. Conferido só por leitura, análise de
+  sintaxe e pelos erros que param antes de pedir senha. **Falta o build de teste do usuário**: no próximo AAB, conferir
+  que o certificado mostrado no fim é o da chave de upload (se algo falhar, o script antigo está no commit anterior).
+- **Sem gate e sem AAB novo:** só ferramentas e código de Editor mudaram; o jogo instalado é o mesmo. O gate 3× da K.v4d
+  continua pendente (ver a entrada anterior).

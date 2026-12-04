@@ -14,6 +14,9 @@ estiver nesta lista ou se houver arquivo de áudio sem uso na pasta.
   conjunto "robô de metal" em 2026-12-03 (D50 = D, aprovados pelo usuário na página de escuta), no lugar do conjunto
   "brinquedo de corda" da RT-6v3.9, que saiu do jogo e do repositório.
   Métricas (pico, volume aproximado, duração) e página de escuta: `python Tools/audio/audio_metrics.py [--page]`.
+  Desde 2026-12-04 (K.v4e do kit) os blocos de síntese, as peças eletrônicas e a música em padrões vêm do kit do
+  estúdio (`studiokit`, `Tools~/audio/synth.py`), também obra da Jungle Degree; os sons e as músicas continuam
+  escritos nos dois scripts acima e os arquivos gravados são os mesmos, byte a byte.
 - **Licença:** obra da Jungle Degree, todos os direitos do estúdio. Nenhuma atribuição a terceiros é
   devida. Os créditos do jogo (tela de ajustes) dizem "MUSIC AND SOUND: JUNGLE DEGREE".
 - **Formato no repositório:** WAV mono 44,1 kHz 16 bits em `Assets/Claybreak/Content/Audio/`; no
