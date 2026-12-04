@@ -38,6 +38,12 @@ New-Item -ItemType Directory -Force $OutDir | Out-Null
 $aab = Join-Path $OutDir "Gigabolt-$version-$code.aab"
 $log = Join-Path $OutDir "Gigabolt-$version-$code.log"
 
+# The build always rewrites these four files (render settings, resolver list, keystore name): the ones that have no
+# change of yours now are put back as committed at the end, so the build leaves the repository as it found it.
+$buildTouched = @("Assets/Settings/Mobile_RPAsset.asset", "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+    "ProjectSettings/AndroidResolverDependencies.xml", "ProjectSettings/ProjectSettings.asset")
+$cleanBefore = @($buildTouched | Where-Object { -not (git -C $project status --porcelain -- $_) })
+
 $env:CLAYBREAK_KEYSTORE = $keystoreFull
 $env:CLAYBREAK_KEY_ALIAS = $Alias
 $env:CLAYBREAK_KEYSTORE_PASS = Read-Secret "Keystore password"
@@ -91,8 +97,12 @@ Write-Host "AAB: $aab ($([math]::Round((Get-Item $aab).Length / 1MB, 1)) MB)"
 Write-Host "Signed by (upload key):"
 & $keytool -printcert -jarfile $aab | Select-String "Owner:|SHA1:|SHA256:"
 Write-Host "If the owner says 'Android Debug', the upload key was NOT used: do not upload this file."
-# The build touches a few settings files (line endings, keystore name restored): list them, change nothing.
-Push-Location $project
-Write-Host "Files the build touched (the next AI session reverts them; nothing about the key is in them):"
-git status --short
-Pop-Location
+# Put back the files the build rewrote, only those that were unchanged before it (a change of yours is never discarded).
+foreach ($path in $cleanBefore) {
+    if (git -C $project status --porcelain -- $path) { git -C $project checkout -- $path }
+}
+$left = git -C $project status --short -- $buildTouched
+if ($left) {
+    Write-Host "These files had changes before the build and were left as they are:"
+    $left
+}
