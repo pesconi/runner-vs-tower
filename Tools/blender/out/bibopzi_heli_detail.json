@@ -2,7 +2,7 @@
   "format": "jungledegree.simple-mesh/1",
   "name": "BibopziHeliDetail",
   "level": "detail",
-  "generator": {"scripts":["bibopzi.py","simple_mesh.py"],"sourceSha256":"ed77c4a1c77187858ff2621e067f7fd8820ce23ad3b704344f1e16d3f65a27ac","blender":"5.3.0"},
+  "generator": {"scripts":["bibopzi.py","simple_mesh.py"],"sourceSha256":"ab4e8ab7bf365bd0afd0b5de17fb3a4192f999cb36f48b427bc415e8d76b7f06","blender":"5.3.0"},
   "frame": "unity: meters, +Y up, +Z front, +X the character's right; clockwise front faces",
   "colorSpace": "linear",
   "palette": [{"name":"body","srgb":"#FFFFFF","linear":[1.0,1.0,1.0],"tint":true,"accent":false},{"name":"cream","srgb":"#FFF1DC","linear":[1.0,0.879622,0.715694],"tint":false,"accent":false},{"name":"orange","srgb":"#FF8A3D","linear":[1.0,0.254152,0.046665],"tint":false,"accent":true},{"name":"eyes","srgb":"#2B2233","linear":[0.024158,0.015996,0.033105],"tint":false,"accent":false},{"name":"white","srgb":"#FBF7F0","linear":[0.964686,0.930111,0.871367],"tint":false,"accent":false},{"name":"brow","srgb":"#1D2B3A","linear":[0.012286,0.024158,0.042311],"tint":false,"accent":false},{"name":"steel","srgb":"#C8CED6","linear":[0.57758,0.617207,0.672443],"tint":false,"accent":false},{"name":"key","srgb":"#2E3E55","linear":[0.027321,0.048172,0.090842],"tint":false,"accent":false},{"name":"firered","srgb":"#D8392C","linear":[0.686685,0.040915,0.025187],"tint":false,"accent":false},{"name":"gold","srgb":"#FFD23F","linear":[1.0,0.64448,0.049707],"tint":false,"accent":false}],

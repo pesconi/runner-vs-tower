@@ -3808,3 +3808,15 @@ alinhamento, mantenha a dificuldade e ajuste o obstaculo."
 - **Documentos ajustados:** `politica-de-privacidade.md`, `store/site/gigabolt/privacy/index.html` (gerado),
   `store/declaracoes.md` (países e linha do Firebase), `store/passo-a-passo-console.md` (passo 9 e países),
   `store/requisitos-play.md`. Sem mudança de código.
+
+## 2026-12-04 — K.v4b do kit: a fábrica de modelos saiu do jogo (técnica da sessão; Fase B liberada pelo usuário)
+
+- **Contexto:** o Gigabolt está na loja; o usuário liberou a Fase B do K.v4 do studiokit com aceite por qualidade
+  (decisão T54 de lá). A primeira fatia leva para o kit o que serve a qualquer jogo.
+- **O que mudou aqui:** `SimpleMeshData` (Editor), `Tools/blender/simple_mesh.py` e `preview.py` foram para o kit 0.23.0
+  (`JungleDegree.StudioKit.Editor.SimpleMeshData`, `Tools~/blender`). Ficam no jogo o `bibopzi.py` (importa o exportador
+  do kit pela pasta ao lado ou por `STUDIOKIT_BLENDER`), o `run.sh` (chama o do kit) e as constantes
+  `UnitShapeAssets.ScriptsFolder`/`OutputFolder`. O validador confere o hash com `Problems(UnitShapeAssets.ScriptsFolder)`.
+- **Prova de que nada muda na tela:** os 12 JSON regravados pelo Blender 5.3 só diferem no campo do hash; geometria,
+  paleta e marcas iguais byte a byte. Sem folha antes × depois, sem gate 3× (nenhum desenho novo) e sem AAB: a mudança
+  é só de ferramentas de Editor e entra no próximo AAB que houver.

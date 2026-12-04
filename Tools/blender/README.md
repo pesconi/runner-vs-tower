@@ -3,15 +3,20 @@
 Blender **5.3 fixo** (`C:\Program Files\Blender Foundation\Blender 5.3`), sem interface (`blender -b`). Os scripts gravam
 **dados simples** versionados em `out/` (JSON: posições, normais, UV, UV2, índice de paleta por vértice com a cor em espaço
 linear, índices), já no referencial do Unity. Nada de FBX. O jogo **não precisa do Blender**: o gerador de Editor
-(`Claybreak.Editor.SimpleMeshData` + `UnitShapeAssets`, rodado pelo passo `scene`) grava os `.asset` a partir do JSON, e o
+(`SimpleMeshData` do kit + `UnitShapeAssets` do jogo, rodado pelo passo `scene`) grava os `.asset` a partir do JSON, e o
 validador confere que o JSON é a saída dos scripts atuais (hash SHA-256 dos scripts, fim de linha normalizado).
+
+Desde a K.v4b do kit (2026-12-04) a **fábrica de modelos é do kit**: o exportador `simple_mesh.py`, a prévia `preview.py` e
+o `run.sh` genérico estão em `../studiokit/com.jungledegree.studiokit/Tools~/blender` (repositórios lado a lado; a variável
+`STUDIOKIT_BLENDER` aponta outro lugar). Aqui ficam só os modelos deste jogo. Mudar o exportador do kit muda o hash: rodar
+`Tools/blender/run.sh` de novo e commitar os JSON.
 
 | Arquivo | O que é |
 |---|---|
 | `bibopzi.py` | O Bibopzi (D3 "Feijão" + D36) em três níveis: `detail` (3–5 mil tri, líder), `crowd` (800–1.200, as 300 unidades), `reserve` (450–550, reserva do gate); e os acessórios (D39 = B) `chef`, `heli`, `fire` nos mesmos três níveis (`out/bibopzi_<acessório>_<nível>.json`), que substituem a mola |
-| `simple_mesh.py` | Exportador compartilhado (formato `jungledegree.simple-mesh/1`), reflexão Blender → Unity e enrolamento invertido |
-| `preview.py` | Prévia rápida (Workbench) de frente, 3/4, costas e câmera da corrida |
-| `run.sh` | Roda o Blender, confere que duas rodadas dão os mesmos bytes; `--preview <png>` faz a prévia (a base em `<png>`, cada acessório em `<png>_<acessório>.png`); `preview.py -- --views=34,run ...` escolhe as vistas |
+| kit: `simple_mesh.py` | Exportador compartilhado (formato `jungledegree.simple-mesh/1`), reflexão Blender → Unity e enrolamento invertido |
+| kit: `preview.py` | Prévia rápida (Workbench) de frente, 3/4, costas e câmera da corrida |
+| `run.sh` | Chama o `run.sh` do kit: roda o Blender, confere que duas rodadas dão os mesmos bytes; `--preview <png>` faz a prévia (a base em `<png>`, cada acessório em `<png>_<acessório>.png`); `preview.py -- --views=34,run ...` escolhe as vistas |
 
 Fluxo ao mudar um modelo: editar o script → `Tools/blender/run.sh --preview /c/temp/prev.png` → olhar a prévia →
 `Tools/rt4-check.sh <out> "scene validate editmode"` → commitar scripts **e** `out/*.json` juntos (o validador recusa um sem o

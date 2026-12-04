@@ -1,4 +1,5 @@
 using System;
+using JungleDegree.StudioKit.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -91,7 +92,11 @@ namespace Claybreak.Editor
             public Vector2Int Budget => UnitShapeAssets.Budget(Level);
         }
 
-        private const string BibopziData = SimpleMeshData.OutputFolder + "/bibopzi_";
+        /// <summary>This game's Blender model scripts and their output, relative to the project root (the exporter is the kit's).</summary>
+        public const string ScriptsFolder = "Tools/blender";
+        public const string OutputFolder = ScriptsFolder + "/out";
+
+        private const string BibopziData = OutputFolder + "/bibopzi_";
 
         /// <summary>Lab order: shape × eyes (the first is the provisional default while D25 is open).</summary>
         public static readonly Entry[] All =

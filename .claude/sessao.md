@@ -240,6 +240,8 @@
   prévia; depois `scene` grava os `.asset`. Commitar scripts e JSON juntos (o validador confere o hash dos scripts). O bmesh
   não é determinístico na ordem das faces nem no `recalc_face_normals`: canonizar e orientar à mão. Níveis: `Bibopzi`
   (multidão, asset de sempre), `BibopziDetail` (líder, `CrowdShapeOption.leaderMesh`), `BibopziReserve` (reserva do gate).
+  **Desde a K.v4b do kit (2026-12-04):** exportador, prévia e `run.sh` genérico são do kit (`Tools~/blender`, lado a lado ou
+  `STUDIOKIT_BLENDER`); `SimpleMeshData` é `JungleDegree.StudioKit.Editor`; aqui ficam `bibopzi.py` e o `run.sh` do jogo.
   Capturas dos três níveis com o vinil do jogo: `-testFilter Claybreak.Tests.BibopziCaptureTests -bibopziCaptureDir <pasta>`
   com GPU (`bibopzi-niveis-perto.png`).
 - 2026-11-26 (RT-6v3.4b): o rosto do Bibopzi é o atlas `Content/Style/BibopziFaces.png`, desenhado por

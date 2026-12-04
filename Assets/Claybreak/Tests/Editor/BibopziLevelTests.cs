@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Claybreak.Editor;
+using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Toon;
 using NUnit.Framework;
 using UnityEngine;
@@ -33,7 +34,7 @@ namespace Claybreak.Tests
         [TestCase("reserve")]
         public void TheDataIsTheScriptsCurrentOutput(string level)
         {
-            CollectionAssert.IsEmpty(Data(level).Problems());
+            CollectionAssert.IsEmpty(Data(level).Problems(UnitShapeAssets.ScriptsFolder));
         }
 
         [TestCase("detail")]
@@ -301,7 +302,7 @@ namespace Claybreak.Tests
 
         private static SimpleMeshData Data(string level)
         {
-            return SimpleMeshData.Read($"{SimpleMeshData.OutputFolder}/bibopzi_{level}.json");
+            return SimpleMeshData.Read($"{UnitShapeAssets.OutputFolder}/bibopzi_{level}.json");
         }
 
         private Mesh Keep(Mesh mesh)

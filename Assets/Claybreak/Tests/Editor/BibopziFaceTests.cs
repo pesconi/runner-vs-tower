@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Claybreak.Editor;
+using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Swarm;
 using JungleDegree.StudioKit.Toon;
 using NUnit.Framework;

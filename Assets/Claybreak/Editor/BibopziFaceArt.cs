@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Toon;
 using UnityEditor;
 using UnityEngine;

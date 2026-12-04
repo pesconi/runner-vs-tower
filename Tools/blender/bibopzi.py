@@ -45,7 +45,11 @@ import bpy
 from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The exporter is the kit's (model factory, K.v4b): the repositories sit side by side; STUDIOKIT_BLENDER overrides.
+KIT = os.environ.get("STUDIOKIT_BLENDER") or os.path.normpath(
+    os.path.join(HERE, "..", "..", "..", "studiokit", "com.jungledegree.studiokit", "Tools~", "blender"))
 sys.path.insert(0, HERE)
+sys.path.insert(0, KIT)
 import simple_mesh  # noqa: E402
 
 BLENDER = "5.3"
@@ -746,7 +750,7 @@ def normal_override(part, p):
 def main():
     if not bpy.app.version_string.startswith(BLENDER):
         raise SystemExit(f"Blender {BLENDER} is pinned; this is {bpy.app.version_string}")
-    scripts = [os.path.join(HERE, "bibopzi.py"), os.path.join(HERE, "simple_mesh.py")]
+    scripts = [os.path.join(HERE, "bibopzi.py"), os.path.join(KIT, "simple_mesh.py")]
     _, pivot = key_frame()
     meta = {"headTop": round(HEAD_TOP, 5), "springTop": round(SPRING_TOP + BALL_RADIUS * 1.7, 5),
             "keyPivot": [round(c, 5) for c in pivot], "keyAxis": [0.0, 0.0, 1.0], "faceBox": list(FACE_BOX)}

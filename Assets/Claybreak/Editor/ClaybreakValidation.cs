@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using JungleDegree.StudioKit.Crowd;
+using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Swarm;
 using JungleDegree.StudioKit.Toon;
 using UnityEditor;
@@ -826,7 +827,7 @@ namespace Claybreak.Editor
                         continue;
                     }
 
-                    foreach (string problem in data.Problems())
+                    foreach (string problem in data.Problems(UnitShapeAssets.ScriptsFolder))
                     {
                         failures.Add($"{entry.DataPath}: {problem}");
                     }
