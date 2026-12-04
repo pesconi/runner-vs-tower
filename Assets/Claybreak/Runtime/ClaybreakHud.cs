@@ -20,6 +20,7 @@ namespace Claybreak
         [SerializeField] private TMP_Text specialText;
         [SerializeField] private TMP_Text coinsText;
         [SerializeField] private TMP_Text hintText;
+        [SerializeField] private GameObject hintPlate;
         [SerializeField] private TMP_Text bannerText;
         [SerializeField] private FloatingNumbers floatingNumbers;
         [Tooltip("The big word of the victory show (the giant's pose).")]
@@ -42,7 +43,7 @@ namespace Claybreak
         private float titleAge;
 
         public bool HasParts => root != null && levelText != null && armyText != null && specialText != null
-            && coinsText != null && hintText != null
+            && coinsText != null && hintText != null && hintPlate != null
             && bannerText != null && floatingNumbers != null && floatingNumbers.HasParts
             && titleText != null && counters != null && counters.Length > 0 && System.Array.TrueForAll(counters, c => c != null);
 
@@ -115,7 +116,7 @@ namespace Claybreak
 
         public void SetHint(string hint)
         {
-            hintText.gameObject.SetActive(!string.IsNullOrEmpty(hint));
+            hintPlate.SetActive(!string.IsNullOrEmpty(hint));
             hintText.text = hint;
         }
 

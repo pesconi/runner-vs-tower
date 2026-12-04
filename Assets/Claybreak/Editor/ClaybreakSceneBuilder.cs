@@ -64,8 +64,8 @@ namespace Claybreak.Editor
         public const float RowStep = 250f;
         /// <summary>The canvas scaler's match (0 = width): RT-6t.16, no side is cut from 16:9 to 21:9.</summary>
         public const float CanvasMatch = 0f;
-        /// <summary>The home level meter's share of the safe width at most (RT-6t.16, plan 3.4).</summary>
-        public const float LevelMeterShare = 0.6f;
+        /// <summary>The top of the home level meter, from the top of the safe area: the kit's gap under the world card.</summary>
+        private const float HomeStackTop = -570f - 95f - ScreenFit.Gap;
 
         private const string GeneratedFolder = Root + "/Generated";
         private const string PillTexturePath = GeneratedFolder + "/ClayPill.png";
@@ -981,12 +981,14 @@ namespace Claybreak.Editor
             root.gameObject.AddComponent<SafeAreaFitter>();
             // 2026-12-03 (user: the old labels were too big and melted into the scenery): every HUD text is TextMeshPro in the
             // v3 style now - Baloo 2, white (or tinted) with the ink outline - and a size smaller.
-            TextMeshProUGUI level = HudLabel("Level", root, new Vector2(0.5f, 1f), new Vector2(0f, -150f), 46, TextAlignmentOptions.Center);
+            TextMeshProUGUI level = HudLabel("Level", root, new Vector2(0.5f, 1f), new Vector2(0f, -90f), 46, TextAlignmentOptions.Center); // its middle on the row (y -150)
             // RT-6t.9: the army counter is TextMeshPro with an outline and pops on change; it scales from its middle-left.
-            TextMeshProUGUI army = UiLabel("Army", root, new Vector2(0f, 1f), new Vector2(60f, -270f), 66f, GameFonts.CounterPath);
+            // Design review (players: the pieces looked scattered): one top row - the army on the left margin, the level in
+            // the middle, the coins on the right margin - and the elites under the army.
+            TextMeshProUGUI army = UiLabel("Army", root, new Vector2(0f, 1f), new Vector2(ScreenFit.SideMargin, -150f), 66f, GameFonts.CounterPath);
             army.alignment = TextAlignmentOptions.Left;
             army.rectTransform.pivot = new Vector2(0f, 0.5f);
-            TextMeshProUGUI specials = HudLabel("Specials", root, new Vector2(0f, 1f), new Vector2(60f, -315f), 40, TextAlignmentOptions.TopLeft);
+            TextMeshProUGUI specials = HudLabel("Specials", root, new Vector2(0f, 1f), new Vector2(ScreenFit.SideMargin, -195f), 40, TextAlignmentOptions.TopLeft);
             specials.color = new Color(1f, 0.55f, 0.45f);
             Image coin = Img("CoinIcon", root, pill, new Vector2(1f, 1f), new Vector2(-215f, -150f), new Vector2(46f, 46f), Gold);
             coin.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -994,7 +996,11 @@ namespace Claybreak.Editor
             coins.rectTransform.sizeDelta = new Vector2(170f, 90f);
             coins.rectTransform.pivot = new Vector2(1f, 0.5f);
 
-            TextMeshProUGUI hint = HudLabel("Hint", root, new Vector2(0.5f, 0f), new Vector2(0f, 260f), 48, TextAlignmentOptions.Center);
+            // The hint is read over a pale track: it stands on the kit's ink plate (shown and hidden with it).
+            Image hintPlate = Kit().Plate("HintPlate", root, new Vector2(0.5f, 0f), new Vector2(0f, 260f), new Vector2(0f, 88f), 0.55f);
+            UiBuilder.Column(hintPlate.rectTransform);
+            TextMeshProUGUI hint = HudLabel("Hint", hintPlate.transform, new Vector2(0.5f, 0.5f), Vector2.zero, 46, TextAlignmentOptions.Center);
+            hintPlate.gameObject.SetActive(false);
             TextMeshProUGUI banner = HudLabel("Banner", root, new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), 60, TextAlignmentOptions.Center);
             banner.color = Gold;
             banner.gameObject.SetActive(false);
@@ -1014,6 +1020,7 @@ namespace Claybreak.Editor
             SetRef(hud, "specialText", specials);
             SetRef(hud, "coinsText", coins);
             SetRef(hud, "hintText", hint);
+            SetRef(hud, "hintPlate", hintPlate.gameObject);
             SetRef(hud, "bannerText", banner);
             SetRef(hud, "floatingNumbers", floating);
             SetRef(hud, "titleText", title);
@@ -1027,18 +1034,17 @@ namespace Claybreak.Editor
         // marks the thing in the world; both off until the flow announces one.
         private static MechanicCallout CreateCallout(RectTransform hud, Sprite pill, Camera camera)
         {
-            Image card = Card("Callout", hud, pill, new Vector2(0.5f, 0f), new Vector2(0f, 640f), new Vector2(920f, 270f));
+            Image card = Card("Callout", hud, pill, new Vector2(0.5f, 0f), new Vector2(0f, 670f), new Vector2(0f, 330f));
+            UiBuilder.Column(card.rectTransform);
             RectTransform rect = card.rectTransform;
-            Image icon = Img("Icon", rect, StickerSprite(CalloutIconFolder + "/Boss.png"), new Vector2(0f, 0.5f), new Vector2(160f, 0f),
+            Image icon = Img("Icon", rect, StickerSprite(CalloutIconFolder + "/Boss.png"), new Vector2(0f, 0.5f), new Vector2(170f, 26f),
                 new Vector2(240f, 240f), Color.white);
             icon.preserveAspect = true;
-            TMP_Text kicker = Caption("Kicker", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 84f), new Vector2(600f, 54f), 42, UiColors.Coral, true);
-            TMP_Text title = Caption("Title", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 16f), new Vector2(600f, 90f), 68, UiColors.Ink, true);
-            TMP_Text tip = Caption("Tip", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, -66f), new Vector2(600f, 60f), 42, UiColors.Ink, true);
-            // Under the card, on the world: white with the ink outline, like the HUD's lines.
-            TextMeshProUGUI prompt = HudLabel("Prompt", rect, new Vector2(0.5f, 0f), new Vector2(0f, -28f), 46, TextAlignmentOptions.Center);
-            prompt.rectTransform.pivot = new Vector2(0.5f, 1f);
-            prompt.rectTransform.sizeDelta = new Vector2(900f, 80f);
+            TMP_Text kicker = Caption("Kicker", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 112f), new Vector2(600f, 54f), 42, UiColors.Coral, true);
+            TMP_Text title = Caption("Title", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, 44f), new Vector2(600f, 90f), 68, UiColors.Ink, true);
+            TMP_Text tip = Caption("Tip", rect, new Vector2(0.5f, 0.5f), new Vector2(130f, -38f), new Vector2(600f, 60f), 42, UiColors.Ink, true);
+            // In the card's foot, in ink (design review: white under the card was lost on the pale track).
+            TMP_Text prompt = Caption("Prompt", rect, new Vector2(0.5f, 0f), new Vector2(0f, 52f), new Vector2(820f, 56f), 38, UiColors.Coral, true);
             prompt.text = MechanicCallout.TapLine;
             Image pointer = Img("CalloutPointer", hud, StickerSprite(CalloutIconFolder + "/Pointer.png"), new Vector2(0.5f, 0.5f), Vector2.zero,
                 new Vector2(170f, 170f), Color.white);
@@ -1084,6 +1090,7 @@ namespace Claybreak.Editor
             TextMeshProUGUI word = HudLabel("Word", root, new Vector2(0.5f, 1f), new Vector2(0f, 0f), 84, TextAlignmentOptions.Center);
             word.rectTransform.sizeDelta = new Vector2(900f, 110f);
             word.text = GestureTutor.DragWord;
+            word.color = UiColors.Primary; // the headings' orange with the ink outline: read on the pale track
 
             GestureTutor tutor = hud.gameObject.AddComponent<GestureTutor>();
             SetRef(tutor, "root", root);
@@ -1163,8 +1170,8 @@ namespace Claybreak.Editor
             // meter; from the bottom (thumb reach): SHOP and WORLDS side by side, the big PLAY, and a small seal over it (the
             // daily gift when due). The elites line moved to the shop; the shape picker left for the shop's SHAPES tab (RT-6t.20).
             RectTransform home = MenuPage("Home", screensRect, 0.28f, out RectTransform homePage);
-            (Button settingsButton, TMP_Text _) = PillButton("SettingsButton", home, pill, new Vector2(0f, 1f), new Vector2(170f, -110f),
-                new Vector2(290f, 104f), UiColors.Lilac, "SETTINGS", 42);
+            (Button settingsButton, TMP_Text _) = PillButton("SettingsButton", home, pill, new Vector2(0f, 1f),
+                new Vector2(ScreenFit.SideMargin + 145f, -110f), new Vector2(290f, 104f), UiColors.Lilac, "SETTINGS", 42);
             TMP_Text homeCoins = Coins(home, pill);
             // The game's name (D29), with the call to action under it: a stampede storming the tower (RT-6t.21 kept it).
             TMP_Text title = Caption("Title", home, new Vector2(0.5f, 1f), new Vector2(0f, -300f), new Vector2(1000f, 180f), 150,
@@ -1173,28 +1180,32 @@ namespace Claybreak.Editor
             TMP_Text tagline = Caption("Tagline", home, new Vector2(0.5f, 1f), new Vector2(0f, -410f), new Vector2(900f, 70f), 44,
                 Color.white, false);
             tagline.text = StoryTexts.Tagline; // D44 = A: a draft until the user approves the texts (StoryTexts)
+            // Design review: the world card, the level meter and the chest are one stack on the screen's column (same left
+            // and right edges, the kit's gap between them); so are PLAY and the SHOP / WORLDS pair under it.
             Image worldCard = Card("WorldCard", home, pill, new Vector2(0.5f, 1f), new Vector2(0f, -570f), new Vector2(820f, 190f));
+            UiBuilder.Column(worldCard.rectTransform);
             TMP_Text world = Caption("World", worldCard.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -55f), new Vector2(760f, 70f),
                 46, UiColors.Ink, true);
             TMP_Text worldStars = Caption("Stars", worldCard.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 55f), new Vector2(760f, 70f),
                 48, UiColors.Ink, true);
             (UnityEngine.Object[] dots, TMP_Text levelMeterText) = LevelMeter(home, pill);
-            ChestBadge homeChest = ChestMeter(home, pill, new Vector2(0.5f, 1f), new Vector2(0f, -700f - 130f - 24f - 50f), new Vector2(560f, 100f), false);
+            ChestBadge homeChest = ChestMeter(home, pill, new Vector2(0.5f, 1f), new Vector2(0f, HomeStackTop - 130f - ScreenFit.Gap - 50f),
+                new Vector2(560f, 100f), false);
+            UiBuilder.Column((RectTransform)homeChest.transform);
 
             (Button play, TMP_Text playLabel) = PillButton("Play", home, pill, new Vector2(0.5f, 0f), new Vector2(0f, 420f),
                 new Vector2(700f, 210f), UiColors.Primary, "PLAY", 100);
-            (Button shop, TMP_Text _) = PillButton("ShopButton", home, pill, new Vector2(0.5f, 0f), new Vector2(-235f, 210f),
+            UiBuilder.Column((RectTransform)play.transform);
+            (Button shop, TMP_Text _) = PillButton("ShopButton", home, pill, new Vector2(0.5f, 0f), new Vector2(-235f, 221f),
                 new Vector2(430f, 140f), UiColors.Mint, "SHOP", 60);
-            StretchAcross(shop, 0.06f, 0.49f);
             Image badge = Img("Badge", shop.transform, pill, new Vector2(1f, 1f), new Vector2(-26f, -18f), new Vector2(54f, 54f), UiColors.Pink);
             ClayUi.AddSlab(badge, 4f);
-            (Button worldsButton, TMP_Text _) = PillButton("WorldsButton", home, pill, new Vector2(0.5f, 0f), new Vector2(235f, 210f),
+            (Button worldsButton, TMP_Text _) = PillButton("WorldsButton", home, pill, new Vector2(0.5f, 0f), new Vector2(235f, 221f),
                 new Vector2(430f, 140f), UiColors.Sky, "WORLDS", 60);
-            StretchAcross(worldsButton, 0.51f, 0.94f);
-            (Button daily, TMP_Text dailyLabel) = PillButton("DailyGift", home, pill, new Vector2(0.5f, 0f), new Vector2(250f, 605f),
-                new Vector2(360f, 100f), UiColors.Gold, "GIFT", 42, true);
-            // A seal, not a full button: tilted a little over PLAY's corner.
-            daily.transform.localRotation = Quaternion.Euler(0f, 0f, -5f);
+            UiBuilder.ColumnHalves(shop, worldsButton);
+            // The daily gift: over PLAY, on the column's right edge (it was tilted over PLAY's corner).
+            (Button daily, TMP_Text dailyLabel) = PillButton("DailyGift", home, pill, new Vector2(1f, 0f),
+                new Vector2(-ScreenFit.SideMargin - 180f, 525f + ScreenFit.Gap + 50f), new Vector2(360f, 100f), UiColors.Gold, "GIFT", 42, true);
             // Scene default shows the usual case (the flow sets it when the home screen opens): a gift due on a first launch.
             dailyLabel.text = ClaybreakScreens.DailyLine(MonetizationContent.DailyRewards[0]);
 
@@ -1202,23 +1213,28 @@ namespace Claybreak.Editor
             // options (only where UMP requires them) and the credits of the game's own audio and font, on one light card.
             RectTransform settingsRoot = MenuPage("Settings", screensRect, 0.5f, out RectTransform settingsPage);
             Heading(settingsRoot, "SETTINGS");
-            Card("Card", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -690f), new Vector2(820f, 820f));
-            (Button sound, TMP_Text soundLabel) = PillButton("Sound", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -400f),
-                new Vector2(640f, 120f), UiColors.Sky, "SOUND ON", 52);
-            (Button music, TMP_Text musicLabel) = PillButton("Music", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -550f),
-                new Vector2(640f, 120f), UiColors.Sky, "MUSIC ON", 52);
+            // Design review: the card is as tall as what it holds (it grows by one button where the privacy options show:
+            // ClaybreakScreens.PrivacyOptionsStep), the switches stand the kit's gap apart and the credits are read in ink
+            // in the card's foot (they were white on the track).
+            Image settingsCard = Card("Card", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -280f), new Vector2(0f, 740f));
+            UiBuilder.Column(settingsCard.rectTransform);
+            settingsCard.rectTransform.pivot = new Vector2(0.5f, 1f);
+            (Button sound, TMP_Text soundLabel) = PillButton("Sound", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -380f),
+                new Vector2(720f, 120f), UiColors.Sky, "SOUND ON", 52);
+            (Button music, TMP_Text musicLabel) = PillButton("Music", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -524f),
+                new Vector2(720f, 120f), UiColors.Sky, "MUSIC ON", 52);
             (Button vibration, TMP_Text vibrationLabel) = PillButton("Vibration", settingsRoot, pill, new Vector2(0.5f, 1f),
-                new Vector2(0f, -700f), new Vector2(640f, 120f), UiColors.Sky, "VIBRATION ON", 52);
-            (Button policy, TMP_Text _) = PillButton("PrivacyPolicy", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -860f),
-                new Vector2(640f, 104f), UiColors.Lilac, "PRIVACY POLICY", 42);
-            (Button privacy, TMP_Text _) = PillButton("PrivacyOptions", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -990f),
-                new Vector2(640f, 104f), UiColors.Lilac, "PRIVACY OPTIONS", 42);
+                new Vector2(0f, -668f), new Vector2(720f, 120f), UiColors.Sky, "VIBRATION ON", 52);
+            (Button policy, TMP_Text _) = PillButton("PrivacyPolicy", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -812f),
+                new Vector2(720f, 104f), UiColors.Lilac, "PRIVACY POLICY", 42);
+            (Button privacy, TMP_Text _) = PillButton("PrivacyOptions", settingsRoot, pill, new Vector2(0.5f, 1f),
+                new Vector2(0f, -812f - ClaybreakScreens.PrivacyOptionsStep), new Vector2(720f, 104f), UiColors.Lilac, "PRIVACY OPTIONS", 42);
             privacy.gameObject.SetActive(false);
             TMP_Text settingsNote = Caption("Note", settingsRoot, new Vector2(0.5f, 0f), new Vector2(0f, 420f), new Vector2(940f, 110f), 36,
                 Color.white, false);
             settingsNote.textWrappingMode = TextWrappingModes.Normal;
-            TMP_Text credits = Caption("Credits", settingsRoot, new Vector2(0.5f, 0f), new Vector2(0f, 280f), new Vector2(960f, 110f), 30,
-                UiColors.WithAlpha(Color.white, 0.85f), false);
+            TMP_Text credits = Caption("Credits", settingsRoot, new Vector2(0.5f, 1f), new Vector2(0f, -938f), new Vector2(880f, 100f), 30,
+                UiColors.WithAlpha(UiColors.Ink, 0.78f), true);
             credits.textWrappingMode = TextWrappingModes.Normal;
             credits.text = ProjectConfiguration.GameName.ToUpperInvariant() + "  ·  JUNGLE DEGREE\nMUSIC AND SOUND: JUNGLE DEGREE  ·  FONT: BALOO 2 (SIL OFL 1.1)";
             Button settingsBack = BackButton(settingsRoot, pill);
@@ -1235,7 +1251,7 @@ namespace Claybreak.Editor
                 (Button tab, TMP_Text _) = PillButton("Tab" + tabNames[i], shopRoot, pill, new Vector2(0.5f, 1f),
                     new Vector2(0f, -300f), new Vector2(240f, 110f), UiColors.Lilac, tabNames[i], 40);
                 // RT-6t.16: equal parts of the safe width (4% margins since RT-6t.20, 1.5% gaps), never a fixed width past the screen.
-                const float margin = 0.04f;
+                const float margin = ScreenFit.SideMargin / ScreenFit.Width;
                 const float gap = 0.015f;
                 float part = (1f - 2f * margin - (tabNames.Length - 1) * gap) / tabNames.Length;
                 float left = margin + i * (part + gap);
@@ -1244,9 +1260,11 @@ namespace Claybreak.Editor
             }
 
             Image loadoutCard = Card("LoadoutCard", shopRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -418f), new Vector2(900f, 80f));
+            UiBuilder.Column(loadoutCard.rectTransform);
             // D40.3: the fitting room card (PAINTS and HATS tabs), from under the tabs to the list's top there.
             Image fittingCard = Card("FittingCard", shopRoot, pill, new Vector2(0.5f, 1f),
                 new Vector2(0f, (-380f + ClaybreakScreens.FittingListTop + 20f) * 0.5f), new Vector2(900f, -380f - ClaybreakScreens.FittingListTop - 20f));
+            UiBuilder.Column(fittingCard.rectTransform);
             var fittingImage = new GameObject("Leader", typeof(RectTransform), typeof(RawImage));
             fittingImage.transform.SetParent(fittingCard.transform, false);
             RectTransform fittingRect = fittingImage.GetComponent<RectTransform>();
@@ -1286,7 +1304,8 @@ namespace Claybreak.Editor
 
             // Result: veil, one light card, one big button (NEXT / AGAIN) and a small HOME; the rewarded offer under the card.
             RectTransform result = MenuPage("Result", screensRect, 0.5f, out RectTransform resultPage);
-            Image card = Card("Card", result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f), new Vector2(900f, 1250f));
+            Image card = Card("Card", result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f), new Vector2(0f, 1270f));
+            UiBuilder.Column(card.rectTransform);
             RectTransform cardRect = card.rectTransform;
             TMP_Text resultTitle = Caption("Title", cardRect, new Vector2(0.5f, 1f), new Vector2(0f, -130f), new Vector2(820f, 140f), 100,
                 UiColors.Coral, false);
@@ -1306,25 +1325,27 @@ namespace Claybreak.Editor
                 UiColors.Coral, true);
             resultUnlock.textWrappingMode = TextWrappingModes.Normal;
             // Above the card, not in it: the chest's progress is the first thing read after a win.
-            ChestBadge chestBadge = ChestMeter(result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f + 625f + 120f), new Vector2(820f, 150f), true);
+            ChestBadge chestBadge = ChestMeter(result, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f + 635f + 120f), new Vector2(820f, 150f), true);
+            UiBuilder.Column((RectTransform)chestBadge.transform);
             chestBadge.gameObject.SetActive(false);
-            (Button primary, TMP_Text primaryLabel) = PillButton("Primary", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 240f),
-                new Vector2(600f, 170f), UiColors.Primary, "NEXT", 84);
+            (Button primary, TMP_Text primaryLabel) = PillButton("Primary", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 250f),
+                new Vector2(780f, 170f), UiColors.Primary, "NEXT", 84);
             (Button homeButton, TMP_Text _) = PillButton("Home", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 82f),
                 new Vector2(340f, 96f), UiColors.Cream, "HOME", 44, true);
             // User, 2026-12-03 (A + B): the card offers the cheapest upgrade (two lines: track and cost, then the effect), and
             // after a lost level POWER UP stands beside HOME (ClaybreakScreens places the two).
-            (Button resultUpgrade, TMP_Text resultUpgradeLabel) = PillButton("Upgrade", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 432f),
+            (Button resultUpgrade, TMP_Text resultUpgradeLabel) = PillButton("Upgrade", cardRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 445f),
                 new Vector2(780f, 140f), UiColors.Mint, "UPGRADE", 46, true);
             resultUpgradeLabel.lineSpacing = -20f;
             (Button powerUp, TMP_Text _) = PillButton("PowerUp", cardRect, pill, new Vector2(0.5f, 0f),
                 new Vector2(ClaybreakScreens.HomeBesidePowerUp, 82f), new Vector2(340f, 96f), UiColors.Coral, "POWER UP", 44);
-            (Button resultAd, TMP_Text resultAdLabel) = PillButton("RewardedOffer", result, pill, new Vector2(0.5f, 0f), new Vector2(0f, 290f),
-                new Vector2(760f, 130f), UiColors.Mint, "WATCH AD", 52);
+            (Button resultAd, TMP_Text resultAdLabel) = PillButton("RewardedOffer", result, pill, new Vector2(0.5f, 0f), new Vector2(0f, 275f),
+                new Vector2(780f, 130f), UiColors.Mint, "WATCH AD", 52);
 
             // Continue offer: one light card, what the ad gives, and NO THANKS as clear as the offer (GDD 7.1).
             RectTransform continueRoot = MenuPage("Continue", screensRect, 0.5f, out RectTransform continuePage);
-            Image continueCard = Card("Card", continueRoot, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(900f, 760f));
+            Image continueCard = Card("Card", continueRoot, pill, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(0f, 760f));
+            UiBuilder.Column(continueCard.rectTransform);
             RectTransform continueRect = continueCard.rectTransform;
             TMP_Text continueTitle = Caption("Title", continueRect, new Vector2(0.5f, 1f), new Vector2(0f, -120f), new Vector2(820f, 130f), 90,
                 UiColors.Coral, false);
@@ -1332,7 +1353,7 @@ namespace Claybreak.Editor
             TMP_Text continueText = Caption("Offer", continueRect, new Vector2(0.5f, 1f), new Vector2(0f, -290f), new Vector2(820f, 160f), 48,
                 UiColors.Ink, true);
             continueText.textWrappingMode = TextWrappingModes.Normal;
-            (Button continueAd, TMP_Text continueAdLabel) = PillButton("WatchAd", continueRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 240f),
+            (Button continueAd, TMP_Text continueAdLabel) = PillButton("WatchAd", continueRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 255f),
                 new Vector2(640f, 150f), UiColors.Mint, "WATCH AD", 60);
             (Button continueDecline, TMP_Text _) = PillButton("NoThanks", continueRect, pill, new Vector2(0.5f, 0f), new Vector2(0f, 90f),
                 new Vector2(480f, 110f), UiColors.Cream, "NO THANKS", 48, true);
@@ -1348,6 +1369,8 @@ namespace Claybreak.Editor
             SetRef(screens, "policyButton", policy);
             SetRef(screens, "settingsNote", settingsNote);
             SetRef(screens, "settingsBack", settingsBack);
+            SetRef(screens, "settingsCard", settingsCard.rectTransform);
+            SetRef(screens, "settingsCredits", credits.rectTransform);
             SetRef(screens, "settingsBackLabel", settingsBack.GetComponentInChildren<TMP_Text>(true));
             SetRef(screens, "homeCoins", homeCoins);
             SetRef(screens, "worldText", world);
@@ -1422,8 +1445,8 @@ namespace Claybreak.Editor
         // The coins capsule, top right: a light pill with the coin icon and the amount.
         private static TMP_Text Coins(RectTransform screen, Sprite pill)
         {
-            TMP_Text coins = Kit().ResourceCapsule("CoinsCapsule", "Coins", screen, new Vector2(1f, 1f), new Vector2(-170f, -110f),
-                new Vector2(280f, 96f), 46);
+            TMP_Text coins = Kit().ResourceCapsule("CoinsCapsule", "Coins", screen, new Vector2(1f, 1f),
+                new Vector2(-ScreenFit.SideMargin - 140f, -110f), new Vector2(280f, 104f), 46);
             coins.text = UiIcons.Coins(0);
             return coins;
         }
@@ -1456,8 +1479,9 @@ namespace Claybreak.Editor
             float bottom, int rows)
         {
             RectTransform viewport = Stretch(name, screen);
-            viewport.offsetMin = new Vector2(60f, bottom);
-            viewport.offsetMax = new Vector2(-60f, top);
+            // The rows are 5 narrower than the list on each side (their slab and line inside the mask): they end on the column.
+            viewport.offsetMin = new Vector2(ScreenFit.SideMargin - 5f, bottom);
+            viewport.offsetMax = new Vector2(-ScreenFit.SideMargin + 5f, top);
             Image hit = viewport.gameObject.AddComponent<Image>();
             hit.color = new Color(0f, 0f, 0f, 0.001f);
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -1557,21 +1581,18 @@ namespace Claybreak.Editor
             UiBuilder.StretchAcross(button, left, right);
         }
 
-        // RT-6t.16 (plan 3.4): the home level meter, a compact capsule at most LevelMeterShare of the safe width, centered,
+        // RT-6t.16 (plan 3.4): the home level meter, a capsule on the screen's column (design review: as wide as the world card),
         // with "LEVEL x/n" over a row of small dots (RT-6t.17: light, ink text, the boss level a crown). The dots sit on
         // anchors spread over the row (ClaybreakScreens spaces them by the world's level count), never a fixed step.
         private static (UnityEngine.Object[], TMP_Text) LevelMeter(RectTransform home, Sprite pill)
         {
             const float height = 130f;
-            const float top = -700f;
+            const float top = HomeStackTop;
             Image capsule = Card("LevelMeter", home, pill, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, height));
             RectTransform rect = capsule.rectTransform;
-            float side = (1f - LevelMeterShare) * 0.5f;
-            rect.anchorMin = new Vector2(side, 1f);
-            rect.anchorMax = new Vector2(1f - side, 1f);
+            UiBuilder.Column(rect);
             rect.pivot = new Vector2(0.5f, 1f);
             rect.anchoredPosition = new Vector2(0f, top);
-            rect.sizeDelta = new Vector2(0f, height);
             TMP_Text label = Caption("Label", rect, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero, 36, UiColors.Ink, true);
             Span(label.rectTransform, 40f, -40f, -10f, 50f);
             label.text = ClaybreakScreens.LevelMeterLine(0, LevelDots);

@@ -3892,3 +3892,27 @@ Relatos da esposa do usuário e de um amigo, com a 1.0 da loja. O que mudou no j
 - **Testes:** cena, estilo, validador, isolamento, EditMode 884/0, PlayMode 41/0 (os demais só rodam a pedido).
 - **Publicação:** nada vai para a loja antes de o usuário aprovar a folha antes/depois. Gate 3× no Mi 9T Pro pendente,
   com o `Gigabolt-medicao-16.apk` (cobre também a K.v4d).
+
+## 2026-12-04 — Design review das telas (usuário: "a IA faz"; relato: "parece mal espalhados os botões, as barras levels")
+
+Revisão feita pela sessão sobre as capturas de todas as telas nos formatos do Mi 9T Pro (19,5:9) e do OPPO (20:9). A
+régua: nos jogos de topo do gênero as peças de uma tela partilham uma margem e uma largura, o botão principal é o mais
+largo, nada fica inclinado por cima de outro botão e o texto sobre o jogo tem fundo próprio. O que mudou:
+
+- **Início:** cartão do mundo, barra de níveis e baú numa coluna só (tinham três larguras); PLAY com a largura do par
+  SHOP / WORLDS; GIFT reto, na margem direita, por cima do PLAY (estava inclinado sobre o canto dele); SETTINGS e moedas
+  na mesma margem e altura.
+- **HUD:** ARMY, LEVEL e moedas numa linha (três alturas antes), ELITES por baixo de ARMY; a dica assenta numa pílula de
+  tinta translúcida (branca sobre a pista clara, quase não se lia).
+- **Aviso e tutorial:** "TAP TO CONTINUE" dentro do cartão, em coral; "DRAG" e "HOLD" no laranja dos títulos.
+- **Ajustes:** cartão do tamanho do conteúdo (cresce um botão onde as opções de privacidade aparecem), créditos dentro
+  do cartão em tinta (eram brancos sobre a pista).
+- **Loja e mundos:** abas, faixa do exército, provador e lista com a mesma margem (eram quatro).
+- **Resultado e continuar:** baú e cartão com a mesma largura; NEXT / AGAIN com a largura do UPGRADE; mais respiro
+  entre os botões empilhados.
+- **Como fica preso:** a grade é do kit 0.28.0 (`ScreenFit.SideMargin` 60, `Gap` 24, `UiBuilder.Column`, `Plate`) e o
+  teste de encaixe chama `ScreenFit.CheckGrid` nos quatro formatos (decisão T60 do kit).
+- **Fora desta entrega:** o vazio no topo do cartão de derrota (sem estrelas) e a segunda linha partida das linhas de
+  mundo trancado ("Locked: beat the WORLD 1 boss and ★ 10") pedem mudança de texto ou de conteúdo: ficam para o usuário.
+- **Testes:** cena, estilo, validador, isolamento, EditMode 886/0, PlayMode 41/0. **Nada publicado:** a folha antes ×
+  depois por tela foi ao maestro; o `Gigabolt-16.apk` e o de medição são de antes desta revisão (itens dos relatos).

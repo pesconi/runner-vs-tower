@@ -85,6 +85,7 @@ namespace Claybreak.Tests
                         yield return null;
                         ScreenFit.CheckButtons(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
                         ScreenFit.CheckTexts(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
+                        ScreenFit.CheckGrid(canvasRect, $"{ShapeNames[shape]} {Screens[s]}", problems);
                         if (Screens[s] == "home")
                         {
                             CheckBossCrown(flow, problems);
@@ -139,6 +140,8 @@ namespace Claybreak.Tests
                     screens.ShowHome(progress);
                     break;
                 case "ajustes":
+                    // The fullest card: with the privacy options (shown where consent is asked).
+                    screens.SetPrivacyVisible(true);
                     screens.ShowSettings();
                     break;
                 case "loja-upgrades":
@@ -179,6 +182,7 @@ namespace Claybreak.Tests
                     flow.Hud.SetArmy(300);
                     flow.Hud.SetSpecials(12, true);
                     flow.Hud.SetCoins(12345);
+                    flow.Hud.SetHint("DRAG TO PICK A GATE");
                     break;
             }
         }

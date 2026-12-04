@@ -60,6 +60,8 @@ namespace Claybreak
         [SerializeField] private TMP_Text settingsNote;
         [SerializeField] private Button settingsBack;
         [SerializeField] private TMP_Text settingsBackLabel;
+        [SerializeField] private RectTransform settingsCard;
+        [SerializeField] private RectTransform settingsCredits;
 
         [Header("Shop")]
         [SerializeField] private GameObject shop;
@@ -133,6 +135,8 @@ namespace Claybreak
 
         /// <summary>How far from the card's middle HOME and POWER UP stand when both show.</summary>
         public const float HomeBesidePowerUp = 195f;
+        /// <summary>The settings card with the privacy options: that button's height and the gap over it.</summary>
+        public const float PrivacyOptionsStep = 128f;
 
         /// <summary>Top of the shop list under the loadout card (canvas units from the top of the safe area).</summary>
         public const float ShopListTop = -480f;
@@ -195,7 +199,7 @@ namespace Claybreak
             && result != null && resultTitle != null && stars != null && stars.Length == 3 && resultDetail != null
             && resultReward != null && resultUnlock != null && primaryButton != null && primaryLabel != null
             && homeButton != null && dailyButton != null && dailyLabel != null && privacyButton != null
-            && settingsButton != null && settings != null && policyButton != null && settingsNote != null && settingsBack != null && settingsBackLabel != null
+            && settingsButton != null && settings != null && policyButton != null && settingsNote != null && settingsBack != null && settingsBackLabel != null && settingsCard != null && settingsCredits != null
             && resultAdButton != null && resultAdLabel != null && resultUpgradeButton != null && resultUpgradeLabel != null
             && powerUpButton != null && continueOffer != null && continueText != null
             && continueAdButton != null && continueAdLabel != null && continueDecline != null;
@@ -419,6 +423,14 @@ namespace Claybreak
         /// <summary>The privacy options entry point (settings page), shown only where UMP requires it.</summary>
         public void SetPrivacyVisible(bool visible)
         {
+            if (visible != privacyButton.gameObject.activeSelf)
+            {
+                // The card holds one button more: it grows downward and its credits go down with it.
+                float step = visible ? PrivacyOptionsStep : -PrivacyOptionsStep;
+                settingsCard.sizeDelta += new Vector2(0f, step);
+                settingsCredits.anchoredPosition -= new Vector2(0f, step);
+            }
+
             privacyButton.gameObject.SetActive(visible);
         }
 
