@@ -3916,3 +3916,12 @@ largo, nada fica inclinado por cima de outro botão e o texto sobre o jogo tem f
   mundo trancado ("Locked: beat the WORLD 1 boss and ★ 10") pedem mudança de texto ou de conteúdo: ficam para o usuário.
 - **Testes:** cena, estilo, validador, isolamento, EditMode 886/0, PlayMode 41/0. **Nada publicado:** a folha antes ×
   depois por tela foi ao maestro; o `Gigabolt-16.apk` e o de medição são de antes desta revisão (itens dos relatos).
+
+## 2026-12-04 — Relatos dos jogadores e design review aprovados (usuário, trazida pelo maestro)
+
+- **Decisão do usuário:** "Aprovo tudo". Cobre as cinco folhas antes × depois (relatos, contorno dos números e as três do
+  design review), com o **contorno fino** nos números, o design review das telas e os textos novos "TAP TO OPEN!",
+  "TAP TO CONTINUE", "DRAG", "HOLD" e "OK".
+- **Já aprovados antes:** "UPGRADE <nome>", "<n> TO GO" e "POWER UP", com o APK 14 ("Sim, funcionou, aprovado").
+- **Próximo:** gate 3× no Mi 9T Pro com o `Gigabolt-medicao-17.apk` (cobre também a K.v4d); passando, o código vai para
+  o remoto e o usuário gera o AAB de versionCode 3.
