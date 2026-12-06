@@ -13,6 +13,8 @@ usuário, seguindo [`passo-a-passo-console.md`](passo-a-passo-console.md).
 | Declarações (Segurança dos dados, IARC, público, anúncios, acesso, ID de publicidade) | [`declaracoes.md`](declaracoes.md) | — | respostas com evidência do código |
 | Política de privacidade | [`../politica-de-privacidade.md`](../politica-de-privacidade.md) + [`site/gigabolt/privacy/index.html`](site/gigabolt/privacy/index.html) | URL pública https | texto completo, sem campo por preencher; **falta publicar no endereço novo** (passo 1; em 2026-12-03 o endereço dava 404) |
 | Regras vigentes da Play (fontes e datas) | [`requisitos-play.md`](requisitos-play.md) | — | pesquisa de 2026-11-24 |
+| Plano de crescimento orgânico (ASO, traduções, avaliações, vídeos, comunidades, métricas) e fichas F0–F9 | [`crescimento-organico.md`](crescimento-organico.md) | — | 2026-12-06, por decidir |
+| Traduções da ficha (pt-BR, es-419, id, pt-PT, fr-FR, de-DE) | [`ficha/`](ficha/) | os mesmos | **rascunhos**, não aprovados nem enviados; passam no `check_listing.py` |
 | Passo a passo do Console | [`passo-a-passo-console.md`](passo-a-passo-console.md) | — | para o usuário |
 
 ## Capturas (ordem da loja)
