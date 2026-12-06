@@ -12,6 +12,7 @@
         "JungleDegree.StudioCast.Editor",
         "JungleDegree.StudioKit.Editor",
         "JungleDegree.StudioKit.Toon",
+        "JungleDegree.StudioCast",
         "JungleDegree.StudioKit.Swarm",
         "Claybreak.Lab",
         "Unity.RenderPipelines.Core.Runtime",

@@ -981,7 +981,7 @@ namespace Claybreak.Editor
             for (int i = 0; i < catalog.Shapes.Count; i++)
             {
                 CrowdShapeOption shape = catalog.Shapes[i];
-                if (i >= StickerArt.Hats.Length || AssetDatabase.GetAssetPath(shape.mesh) != StickerArt.MeshPath(i))
+                if (i >= StickerArt.HatCount || AssetDatabase.GetAssetPath(shape.mesh) != StickerArt.MeshPath(i))
                 {
                     failures.Add($"crowd shape '{shape.id}' must wear its sticker quad ({StickerArt.Folder})");
                 }

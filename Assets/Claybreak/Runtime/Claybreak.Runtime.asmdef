@@ -9,6 +9,7 @@
         "JungleDegree.StudioKit.Analytics",
         "JungleDegree.StudioKit.Swarm",
         "JungleDegree.StudioKit.Toon",
+        "JungleDegree.StudioCast",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "Unity.TextMeshPro",

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JungleDegree.StudioCast;
 using JungleDegree.StudioCast.Editor;
 using JungleDegree.StudioKit.Swarm;
 using UnityEditor;
@@ -800,43 +801,50 @@ namespace Claybreak.Editor
             return catalog;
         }
 
-        /// <summary>A paid crowd skin (a paint, D39): stable save id, shop title, sRGB body and parts colors and price in coins.</summary>
+        /// <summary>
+        /// A paid crowd skin (a paint, D39): stable save id, shop title, the studio cast package's paint recipe it wears (since
+        /// the studiokit's K.v4f, <see cref="BibopziPaints"/>: sRGB body and parts colors) and price in coins.
+        /// </summary>
         public readonly struct SkinDefinition
         {
-            public SkinDefinition(string id, string title, string hex, string partsHex, int price)
+            public SkinDefinition(string id, string title, string paint, int price)
             {
                 Id = id;
                 Title = title;
-                Hex = hex;
-                PartsHex = partsHex;
+                Paint = paint;
                 Price = price;
             }
 
             public string Id { get; }
             public string Title { get; }
-            public string Hex { get; }
+
+            /// <summary>The package's paint id.</summary>
+            public string Paint { get; }
+
+            public string Hex => BibopziPaints.Of(Paint).BodyHex;
 
             /// <summary>The parts' color (spring or accessory, hands, feet, gear: the crowd material's accent).</summary>
-            public string PartsHex { get; }
+            public string PartsHex => BibopziPaints.Of(Paint).PartsHex;
             public int Price { get; }
         }
 
         /// <summary>
         /// The 6 paid paints (D39 = B, 2026-11-29; before, the 8 one-color skins of D26 A, retired with their coins given back by
         /// <see cref="SaveMigration.RetireOldLooks"/>): the Bibopzi's body in one vinyl color and its parts (spring or
-        /// accessory, hands, feet, gear) in a second; the belly stays cream. Colors of the D39 concept renders
-        /// (Tools/art/bibopzi_skin_concepts.py), prices of the first six old skins. Each body color stays apart (CIE76 delta E
+        /// accessory, hands, feet, gear) in a second; the belly stays cream. Colors of the D39 concept renders, now the studio
+        /// cast package's paint recipes (its Tools~/art/bibopzi_skin_concepts.py and <see cref="BibopziPaints"/>; mint chip is
+        /// lighter than the concept #7fdcc0: delta E 25 from the good gate), prices of the first six old skins. Each body color stays apart (CIE76 delta E
         /// of 20 or more) from every palette's track, stripe and ground, from both gate colors and from the other paints; the
         /// validator warns if a change breaks that.
         /// </summary>
         public static readonly SkinDefinition[] Skins =
         {
-            new SkinDefinition("mint-chip", "MINT CHIP", "#8fe3d6", "#6b4232", 150), // lighter than the concept #7fdcc0: delta E 25 from the good gate
-            new SkinDefinition("blueprint", "BLUEPRINT", "#4c78f0", "#ffd23f", 300),
-            new SkinDefinition("grape", "GRAPE", "#9c6bff", "#ffd23f", 500),
-            new SkinDefinition("sorbet", "SORBET", "#ffb48a", "#2fb3c4", 800),
-            new SkinDefinition("banana", "BANANA", "#ffd84a", "#3f8cff", 1200),
-            new SkinDefinition("bubble-pop", "BUBBLE POP", "#c49bff", "#7fe3b8", 1600),
+            new SkinDefinition("mint-chip", "MINT CHIP", "mint-chip", 150),
+            new SkinDefinition("blueprint", "BLUEPRINT", "blueprint", 300),
+            new SkinDefinition("grape", "GRAPE", "grape", 500),
+            new SkinDefinition("sorbet", "SORBET", "sorbet", 800),
+            new SkinDefinition("banana", "BANANA", "banana", 1200),
+            new SkinDefinition("bubble-pop", "BUBBLE POP", "bubble-pop", 1600),
         };
 
         /// <summary>
@@ -892,37 +900,28 @@ namespace Claybreak.Editor
         /// User, 2026-12-02 ("ele continua pulando muito, robô é algo pesado e não saltitante"): no hop at all, a heavy stride -
         /// the feet never leave the ground (height 0), the body sinks at each footfall (0.93 at the contact, back to full height
         /// between steps, plus 5% of impact that is gone in a fifth of the step) and nothing stretches; a slower cadence
-        /// (5.8 rad/s, ~1.85 steps a second) and a little more lean into the run.
+        /// (5.8 rad/s, ~1.85 steps a second) and a little more lean into the run. Since the studiokit's K.v4f the numbers are
+        /// the studio cast package's (<see cref="BibopziMotion.Stride"/>).
         /// </summary>
-        private static SwarmMotionSettings BibopziHop => Hop(BibopziCadence, BibopziStepHeight, 0.93f, 0.07f, 0.08f, BibopziLandSquash, BibopziRiseStretch);
+        private static SwarmMotionSettings BibopziHop => BibopziMotion.Stride;
 
         /// <summary>
         /// A Bibopzi's cadence at <see cref="RunCrowd.StrideSpeed"/> (radians a second; 2π is two steps): about 2.7 steps a
         /// second. User, 2026-12-03 ("parece que ele está deslizando ao invés de correndo"): at 5.8 the ground went by much
         /// faster than the feet; the run paces it to each level's speed, and the frames got a longer stride.
         /// </summary>
-        public const float BibopziCadence = 8.5f;
+        public const float BibopziCadence = BibopziMotion.Cadence;
 
         /// <summary>How high a Bibopzi leaves the ground at each step (meters): never (the heavy stride).</summary>
-        public const float BibopziStepHeight = 0f;
+        public const float BibopziStepHeight = BibopziMotion.StepHeight;
 
         /// <summary>
         /// RT-6v3.4b (D36, "estica e achata no pulo"): the Bibopzi squashes a little more at each landing and stretches a
         /// little more while rising, the volume kept (<see cref="SwarmMotion.ScaleY"/>). D41.1: 12% → 4% and 10% → 3%.
         /// </summary>
-        public const float BibopziLandSquash = 0.05f;
+        public const float BibopziLandSquash = BibopziMotion.LandSquash;
 
-        public const float BibopziRiseStretch = 0f;
-
-        private static SwarmMotionSettings Hop(float frequency, float height, float squashBase, float squashAmount, float lean,
-            float landSquash = 0f, float riseStretch = 0f)
-        {
-            return new SwarmMotionSettings
-            {
-                Frequency = frequency, HopHeight = height, SquashBase = squashBase, SquashAmount = squashAmount, ForwardLean = lean,
-                LandSquash = landSquash, RiseStretch = riseStretch
-            };
-        }
+        public const float BibopziRiseStretch = BibopziMotion.RiseStretch;
 
         private static Color Hex(string hex)
         {

@@ -1,4 +1,5 @@
 using System.IO;
+using JungleDegree.StudioCast;
 using UnityEditor;
 using UnityEngine;
 
@@ -77,7 +78,7 @@ namespace Claybreak.Editor
 
         /// <summary>The two layers without the parts one (the accent parts stay in the detail layer in their own color).</summary>
         public static void Render(Mesh mesh, int size, out Color32[] body, out Color32[] detail, Color32[] faceAtlas = null,
-            int atlasWidth = 0, int atlasHeight = 0, FaceExpression face = FaceExpression.Neutral)
+            int atlasWidth = 0, int atlasHeight = 0, BibopziFace face = BibopziFace.Neutral)
         {
             Render(mesh, size, out body, out detail, out _, faceAtlas, atlasWidth, atlasHeight, face, false);
         }
@@ -89,7 +90,7 @@ namespace Claybreak.Editor
         /// other part and the outline in its own color.
         /// </summary>
         public static void Render(Mesh mesh, int size, out Color32[] body, out Color32[] detail, out Color32[] parts,
-            Color32[] faceAtlas = null, int atlasWidth = 0, int atlasHeight = 0, FaceExpression face = FaceExpression.Neutral,
+            Color32[] faceAtlas = null, int atlasWidth = 0, int atlasHeight = 0, BibopziFace face = BibopziFace.Neutral,
             bool splitParts = true)
         {
             var accent = new System.Collections.Generic.List<Vector2>();
@@ -229,7 +230,7 @@ namespace Claybreak.Editor
         // The face atlas at a sample of triangle f: its UV and mask interpolated there, the cell's pixel (nearest), the mask
         // times the cell's alpha as alpha. Same mapping as the kit's shader (ToonVertexMotion.FaceUV, inset of BibopziFaceArt).
         private static Color32 Face(Vector3[] points, int[] triangles, int f, float x, float y, System.Collections.Generic.List<Vector2> uv,
-            System.Collections.Generic.List<Vector4> marks, Color32[] atlas, int width, int height, FaceExpression face)
+            System.Collections.Generic.List<Vector4> marks, Color32[] atlas, int width, int height, BibopziFace face)
         {
             int ia = triangles[f * 3];
             int ib = triangles[f * 3 + 1];
@@ -255,7 +256,7 @@ namespace Claybreak.Editor
 
             Vector2 local = w0 * uv[ia] + w1 * uv[ib] + w2 * uv[ic];
             Unity.Mathematics.float2 atlasUv = JungleDegree.StudioKit.Toon.ToonVertexMotion.FaceUV(local, (int)face,
-                FaceRules.AtlasColumns, FaceRules.AtlasRows, BibopziFaceArt.Inset);
+                BibopziFaces.Columns, BibopziFaces.Rows, BibopziFaces.Inset);
             int px = Mathf.Clamp(Mathf.FloorToInt(atlasUv.x * width), 0, width - 1);
             int py = Mathf.Clamp(Mathf.FloorToInt(atlasUv.y * height), 0, height - 1);
             Color32 texel = atlas[py * width + px];

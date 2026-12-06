@@ -1,4 +1,5 @@
 using System;
+using JungleDegree.StudioCast;
 using JungleDegree.StudioCast.Editor;
 using JungleDegree.StudioKit.Editor;
 using UnityEditor;
@@ -12,8 +13,9 @@ namespace Claybreak.Editor
     /// Bibopzi comes in three levels written by Blender as simple data (<see cref="SimpleMeshData"/>; since the studiokit's K.v4f
     /// the scripts and the data are the studio cast package's, <see cref="BibopziModel"/>):
     /// <see cref="ShapeLevel.Crowd"/> (the 300 units, asset "Bibopzi", same GUID as the RT-6t.22 recipe it replaces),
-    /// <see cref="ShapeLevel.Detail"/> (the leader) and <see cref="ShapeLevel.Reserve"/> (the gate's fallback).
-    /// Deterministic and idempotent (assets keep their GUIDs). Runs inside <see cref="ToonLabBuilder.Build"/> (so inside the
+    /// <see cref="ShapeLevel.Detail"/> (the leader) and <see cref="ShapeLevel.Reserve"/> (the gate's fallback); since the
+    /// K.v4f session 2 the package's cast writes those meshes (<see cref="BibopziCast"/>, <see cref="ModelOrder"/>), the
+    /// recipes are still written here. Deterministic and idempotent (assets keep their GUIDs). Runs inside <see cref="ToonLabBuilder.Build"/> (so inside the
     /// scene builder too). The validator checks every entry (<see cref="ClaybreakValidation"/>).
     /// </summary>
     public static class UnitShapeAssets
@@ -61,7 +63,7 @@ namespace Claybreak.Editor
             /// <paramref name="scripts"/>); always with eyes, painted by
             /// the face atlas on its masked front (RT-6v3.4b), not geometry.
             /// </summary>
-            public Entry(string id, ShapeLevel level, string data, string scripts, Color32? frontMarker)
+            public Entry(string id, BibopziHats.Hat hat, ShapeLevel level, string data, string scripts, Color32? frontMarker)
             {
                 ScriptsFolder = scripts;
                 Id = id;
@@ -70,12 +72,7 @@ namespace Claybreak.Editor
                 Level = level;
                 DataPath = data;
                 FrontMarker = frontMarker;
-                Build = () =>
-                {
-                    Mesh mesh = SimpleMeshData.Read(data).ToMesh();
-                    mesh.name = id;
-                    return mesh;
-                };
+                Build = () => BibopziCast.ModelMesh(hat, LevelName(level), id);
             }
 
             /// <summary>Asset name (also the mesh name).</summary>
@@ -99,12 +96,23 @@ namespace Claybreak.Editor
             public Vector2Int Budget => UnitShapeAssets.Budget(Level);
         }
 
-        /// <summary>The Bibopzi model data of a variant (the studio cast package's) at a shape level.</summary>
-        private static Entry Bibopzi(string id, string variant, ShapeLevel level)
+        /// <summary>The package's level name of a Blender shape level (<see cref="BibopziModel.Levels"/>).</summary>
+        public static string LevelName(ShapeLevel level) => level.ToString().ToLowerInvariant();
+
+        /// <summary>The Bibopzi model of a hat (the studio cast package's) at a shape level; its asset name is the cast's.</summary>
+        private static Entry Bibopzi(string variant, ShapeLevel level)
         {
-            string data = BibopziModel.DataPath(variant, level.ToString().ToLowerInvariant());
-            return new Entry(id, level, data, BibopziModel.ScriptsFolder, UnitShapeRecipes.BibopziOrange);
+            BibopziHats.Hat hat = BibopziHats.All[BibopziHats.IndexOf(variant)];
+            string data = BibopziModel.DataPath(variant, LevelName(level));
+            return new Entry(BibopziCast.ModelName(hat, LevelName(level)), hat, level, data, BibopziModel.ScriptsFolder, UnitShapeRecipes.BibopziOrange);
         }
+
+        /// <summary>What this game orders from the cast for its 3D shapes: every hat in the three levels, in <see cref="Folder"/>.</summary>
+        public static CastOrder ModelOrder => new CastOrder
+        {
+            ModelFolder = Folder,
+            ModelLevels = new[] { LevelName(ShapeLevel.Crowd), LevelName(ShapeLevel.Detail), LevelName(ShapeLevel.Reserve) },
+        };
 
         /// <summary>Lab order: shape × eyes (the first is the provisional default while D25 is open).</summary>
         public static readonly Entry[] All =
@@ -122,20 +130,20 @@ namespace Claybreak.Editor
             new Entry("PinguimNoEyes", false, () => UnitShapeRecipes.Pinguim(false), UnitShapeRecipes.Orange),
             // 2026-11-25: Bibopzi, the default shape (user's decision); its feet stick out at the front. RT-6v3.4a: from Blender,
             // three levels (the eyeless variant of the RT-6t.22 recipe is gone: D25 A settled on eyes, the reserve is a level).
-            Bibopzi("Bibopzi", "base", ShapeLevel.Crowd),
-            Bibopzi("BibopziDetail", "base", ShapeLevel.Detail),
-            Bibopzi("BibopziReserve", "base", ShapeLevel.Reserve),
+            Bibopzi("base", ShapeLevel.Crowd),
+            Bibopzi("base", ShapeLevel.Detail),
+            Bibopzi("base", ShapeLevel.Reserve),
             // D39 = B (2026-11-29): the shop's accessories, the same Bibopzi with a piece in place of the spring, in the same
             // three levels (the variants of the studio cast package's bibopzi.py).
-            Bibopzi("BibopziChef", "chef", ShapeLevel.Crowd),
-            Bibopzi("BibopziChefDetail", "chef", ShapeLevel.Detail),
-            Bibopzi("BibopziChefReserve", "chef", ShapeLevel.Reserve),
-            Bibopzi("BibopziHeli", "heli", ShapeLevel.Crowd),
-            Bibopzi("BibopziHeliDetail", "heli", ShapeLevel.Detail),
-            Bibopzi("BibopziHeliReserve", "heli", ShapeLevel.Reserve),
-            Bibopzi("BibopziFire", "fire", ShapeLevel.Crowd),
-            Bibopzi("BibopziFireDetail", "fire", ShapeLevel.Detail),
-            Bibopzi("BibopziFireReserve", "fire", ShapeLevel.Reserve),
+            Bibopzi("chef", ShapeLevel.Crowd),
+            Bibopzi("chef", ShapeLevel.Detail),
+            Bibopzi("chef", ShapeLevel.Reserve),
+            Bibopzi("heli", ShapeLevel.Crowd),
+            Bibopzi("heli", ShapeLevel.Detail),
+            Bibopzi("heli", ShapeLevel.Reserve),
+            Bibopzi("fire", ShapeLevel.Crowd),
+            Bibopzi("fire", ShapeLevel.Detail),
+            Bibopzi("fire", ShapeLevel.Reserve),
         };
 
         /// <summary>The generated entry called <paramref name="id"/> (an unknown id is a programming error).</summary>
@@ -156,9 +164,14 @@ namespace Claybreak.Editor
             EnsureFolder(Folder);
             foreach (Entry entry in All)
             {
-                Save(WithMarks(entry.Build()), entry.Path);
+                if (entry.DataPath == null)
+                {
+                    Save(WithMarks(entry.Build()), entry.Path);
+                }
             }
 
+            // The Bibopzi's levels come from the studio cast package's cast (the same names and folder, so the same GUIDs).
+            BibopziCast.Build(ModelOrder);
             AssetDatabase.SaveAssets();
         }
 

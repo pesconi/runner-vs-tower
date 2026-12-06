@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JungleDegree.StudioCast;
 using JungleDegree.StudioKit.Core;
 using JungleDegree.StudioKit.Toon;
 using UnityEditor;
@@ -463,16 +464,16 @@ namespace Claybreak.Editor
             {
                 rules = new[]
                 {
-                    new FaceRule(FaceEvent.Run, FaceExpression.Neutral, 0f, 0, 0f),
-                    new FaceRule(FaceEvent.Blink, FaceExpression.Blink, 0.13f, 1, 0f),
-                    new FaceRule(FaceEvent.GoodGate, FaceExpression.Happy, 0.9f, 2, 0.55f),
-                    new FaceRule(FaceEvent.BadGate, FaceExpression.Scared, 0.8f, 3, 1f),
-                    new FaceRule(FaceEvent.ObstacleHit, FaceExpression.Scared, 0.6f, 3, 1f),
-                    new FaceRule(FaceEvent.Assault, FaceExpression.Effort, 0f, 1, 0.25f),
-                    new FaceRule(FaceEvent.Launch, FaceExpression.Ouch, 0f, 0, 1f),
-                    new FaceRule(FaceEvent.Thrown, FaceExpression.Ouch, 0f, 0, 1f),
-                    new FaceRule(FaceEvent.Victory, FaceExpression.Victory, 0f, 5, 1f),
-                    new FaceRule(FaceEvent.Defeat, FaceExpression.Defeat, 0f, 5, 0f),
+                    new FaceRule(FaceEvent.Run, BibopziFace.Neutral, 0f, 0, 0f),
+                    new FaceRule(FaceEvent.Blink, BibopziFace.Blink, 0.13f, 1, 0f),
+                    new FaceRule(FaceEvent.GoodGate, BibopziFace.Happy, 0.9f, 2, 0.55f),
+                    new FaceRule(FaceEvent.BadGate, BibopziFace.Scared, 0.8f, 3, 1f),
+                    new FaceRule(FaceEvent.ObstacleHit, BibopziFace.Scared, 0.6f, 3, 1f),
+                    new FaceRule(FaceEvent.Assault, BibopziFace.Effort, 0f, 1, 0.25f),
+                    new FaceRule(FaceEvent.Launch, BibopziFace.Ouch, 0f, 0, 1f),
+                    new FaceRule(FaceEvent.Thrown, BibopziFace.Ouch, 0f, 0, 1f),
+                    new FaceRule(FaceEvent.Victory, BibopziFace.Victory, 0f, 5, 1f),
+                    new FaceRule(FaceEvent.Defeat, BibopziFace.Defeat, 0f, 5, 0f),
                 },
                 blinkEvery = 3.4f,
             };

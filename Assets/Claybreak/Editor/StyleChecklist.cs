@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using JungleDegree.StudioCast;
 using JungleDegree.StudioKit.Toon;
 using UnityEditor;
 using UnityEngine;
@@ -126,7 +127,7 @@ namespace Claybreak.Editor
             }
 
             text.Append("\n## Rosto do Bibopzi (evento → expressão, RT-6v3.4b)\n\n");
-            text.Append($"Atlas de {FaceRules.Cells} células; base = fica até outra base; reação aparece sobre base e reação de prioridade menor ou igual; piscar a cada {Number(guide.Faces.blinkEvery)} s no rosto de corrida.\n\n");
+            text.Append($"Atlas de {BibopziFaces.Cells} células; base = fica até outra base; reação aparece sobre base e reação de prioridade menor ou igual; piscar a cada {Number(guide.Faces.blinkEvery)} s no rosto de corrida.\n\n");
             text.Append("| Evento | Expressão | Duração | Prioridade | Mãos abertas |\n|---|---|---|---|---|\n");
             foreach (FaceRule rule in guide.Faces.rules)
             {

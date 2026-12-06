@@ -1,5 +1,6 @@
 using System.Collections;
 using System.IO;
+using JungleDegree.StudioCast;
 using JungleDegree.StudioKit.Toon;
 using NUnit.Framework;
 using UnityEngine;
@@ -74,14 +75,14 @@ namespace Claybreak.Tests
             cameraObject.transform.LookAt(center);
             string[] levels = { "BibopziDetail", "Bibopzi" };
             using (var shot = new ShapeSkinCaptureTests.Shot(close, FaceSize, FaceSize))
-            using (var sheet = new ShapeSkinCaptureTests.Sheet(FaceRules.Cells, levels.Length + 1, FaceSize, FaceSize))
+            using (var sheet = new ShapeSkinCaptureTests.Sheet(BibopziFaces.Cells, levels.Length + 1, FaceSize, FaceSize))
             {
                 for (int row = 0; row < levels.Length; row++)
                 {
                     filter.sharedMesh = UnityEditor.AssetDatabase.LoadAssetAtPath<Mesh>($"{UnitsFolder}/{levels[row]}.asset");
-                    for (int cell = 0; cell < FaceRules.Cells; cell++)
+                    for (int cell = 0; cell < BibopziFaces.Cells; cell++)
                     {
-                        material.SetVector(ToonShaderIds.VinylMotion, Pose(guide, (FaceExpression)cell));
+                        material.SetVector(ToonShaderIds.VinylMotion, Pose(guide, (BibopziFace)cell));
                         yield return shot.Take();
                         sheet.Put(cell, row, shot.Panel);
                     }
@@ -92,9 +93,9 @@ namespace Claybreak.Tests
                 cameraObject.transform.LookAt(center + new Vector3(0f, 0.08f, 0f));
                 using (var tiny = new ShapeSkinCaptureTests.Shot(close, TinySize, TinySize))
                 {
-                    for (int cell = 0; cell < FaceRules.Cells; cell++)
+                    for (int cell = 0; cell < BibopziFaces.Cells; cell++)
                     {
-                        material.SetVector(ToonShaderIds.VinylMotion, Pose(guide, (FaceExpression)cell));
+                        material.SetVector(ToonShaderIds.VinylMotion, Pose(guide, (BibopziFace)cell));
                         yield return tiny.Take();
                         Texture2D big = Enlarge(tiny.Panel, FaceSize);
                         sheet.Put(cell, levels.Length, big);
@@ -152,7 +153,7 @@ namespace Claybreak.Tests
                     Debug.Log($"[FaceCapture] {(moments[i]?.ToString() ?? "rest")}: cell {flow.Crowd.Swarm.Expression.Cell} hands {flow.Crowd.Swarm.Expression.HandsOpen:0.##}");
                 }
 
-                Assert.AreEqual((int)FaceExpression.Victory, flow.Crowd.Swarm.Expression.Cell, "the crowd ends on its victory face");
+                Assert.AreEqual((int)BibopziFace.Victory, flow.Crowd.Swarm.Expression.Cell, "the crowd ends on its victory face");
                 sheet.Save(Path.Combine(folder, "bibopzi-sequencia.png"));
             }
 
@@ -192,7 +193,7 @@ namespace Claybreak.Tests
         }
 
         // The face cell, the hop at its top (still: no spring bend) and the hands of the guide's rule that shows it.
-        private static Vector4 Pose(StyleGuide guide, FaceExpression expression)
+        private static Vector4 Pose(StyleGuide guide, BibopziFace expression)
         {
             float hands = 0f;
             foreach (FaceRule rule in guide.Faces.rules)

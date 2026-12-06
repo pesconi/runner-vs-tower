@@ -108,7 +108,7 @@ namespace Claybreak.Tests
             face /= faceCount;
             Assert.AreEqual(0f, face.x, 2e-3f, "the face is centered");
             Assert.Greater(face.z, 0.05f, "on the front");
-            CollectionAssert.AreEqual(BibopziFaceArt.FaceBox, data.Landmarks.faceBox, "the atlas is drawn for the mesh's face box");
+            CollectionAssert.AreEqual(BibopziFaceAtlas.FaceBox, data.Landmarks.faceBox, "the atlas is drawn for the mesh's face box");
             Vector3 belly = CentroidWhere(v, c, UnitShapeRecipes.Cream, (p, i) => true);
             Assert.Greater(belly.z, 0.1f);
             Assert.Less(belly.y, 0.3f, "the belly is below the face (the eyes are at 0.47 m)");

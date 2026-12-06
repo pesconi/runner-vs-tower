@@ -1,26 +1,10 @@
 using System;
+using JungleDegree.StudioCast;
 using JungleDegree.StudioKit.Swarm;
 using UnityEngine;
 
 namespace Claybreak
 {
-    /// <summary>
-    /// The cells of the Bibopzi's face atlas (RT-6v3.4b, <c>docs/direcao-visual-v3.md</c> 3.2), in atlas order: 4 columns,
-    /// row 0 at the top. Drawn by <c>Tools/art/bibopzi_faces.py</c> (same order).
-    /// </summary>
-    public enum FaceExpression
-    {
-        Neutral,
-        Happy,
-        Scared,
-        Effort,
-        Victory,
-        Defeat,
-        Blink,
-        /// <summary>"ui!": launched in the assault, thrown out by a gate or an obstacle.</summary>
-        Ouch
-    }
-
     /// <summary>What happens to the crowd that its face answers to (the keys of the guide's table).</summary>
     public enum FaceEvent
     {
@@ -48,7 +32,7 @@ namespace Claybreak
     public struct FaceRule
     {
         public FaceEvent trigger;
-        public FaceExpression expression;
+        public BibopziFace expression;
         [Tooltip("Seconds it shows; 0 = a base face, held until another base.")]
         [Min(0f)] public float seconds;
         [Tooltip("A reaction shows over a base of lower or equal priority, and over a running reaction of lower or equal priority.")]
@@ -56,7 +40,7 @@ namespace Claybreak
         [Tooltip("How open the hands are (the kit's animated layout: 0 at rest, 1 wide open).")]
         [Range(0f, 1f)] public float handsOpen;
 
-        public FaceRule(FaceEvent trigger, FaceExpression expression, float seconds, int priority, float handsOpen)
+        public FaceRule(FaceEvent trigger, BibopziFace expression, float seconds, int priority, float handsOpen)
         {
             this.trigger = trigger;
             this.expression = expression;
@@ -68,14 +52,11 @@ namespace Claybreak
         public bool IsBase => seconds <= 0f;
     }
 
-    /// <summary>The event → expression table of the style guide (data, RT-6v3.4b) and the blink rhythm.</summary>
+    /// <summary>The event → expression table of the style guide (data, RT-6v3.4b) and the blink rhythm; the expressions are the
+    /// cells of the studio cast package's face atlas (<see cref="BibopziFace"/>, since the studiokit's K.v4f).</summary>
     [Serializable]
     public sealed class FaceRules
     {
-        public const int Cells = 8;
-        public const int AtlasColumns = 4;
-        public const int AtlasRows = 2;
-
         public FaceRule[] rules = Array.Empty<FaceRule>();
         [Tooltip("Seconds between two blinks of the resting face (0 = never).")]
         [Min(0f)] public float blinkEvery = 3.4f;
@@ -97,7 +78,7 @@ namespace Claybreak
         public string Validate()
         {
             var seen = new bool[Enum.GetValues(typeof(FaceEvent)).Length];
-            var shown = new bool[Cells];
+            var shown = new bool[BibopziFaces.Cells];
             foreach (FaceRule rule in rules)
             {
                 int e = (int)rule.trigger;
@@ -107,7 +88,7 @@ namespace Claybreak
                 }
 
                 seen[e] = true;
-                if ((int)rule.expression < 0 || (int)rule.expression >= Cells)
+                if ((int)rule.expression < 0 || (int)rule.expression >= BibopziFaces.Cells)
                 {
                     return $"{rule.trigger}: expression {(int)rule.expression} is not an atlas cell";
                 }
@@ -132,7 +113,7 @@ namespace Claybreak
             {
                 if (!shown[c])
                 {
-                    return $"the atlas cell {(FaceExpression)c} is never shown";
+                    return $"the atlas cell {(BibopziFace)c} is never shown";
                 }
             }
 
