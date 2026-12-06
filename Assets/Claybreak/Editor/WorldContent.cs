@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JungleDegree.StudioCast.Editor;
 using JungleDegree.StudioKit.Swarm;
 using UnityEditor;
 using UnityEngine;
@@ -785,7 +786,7 @@ namespace Claybreak.Editor
                     leaderOutline = sticker,
                     figureBody = ShapeFigures.LoadBody(shape.Id), figureDetail = ShapeFigures.LoadDetail(shape.Id),
                     figureParts = ShapeFigures.LoadParts(shape.Id),
-                    partsOwnColor = StickerArt.Accent
+                    partsOwnColor = BibopziStickers.Accent
                 });
             }
             var entries = new WorldEntry[worlds.Length];
@@ -869,7 +870,7 @@ namespace Claybreak.Editor
         /// The crowd shapes of the shop's HATS tab (D39 = B, 2026-11-29: the Bibopzi's accessories; before, the animal shapes of
         /// D31 A / D32 A, retired with their coins given back by <see cref="SaveMigration.RetireOldLooks"/>). The first is the
         /// default since 2026-11-25, Bibopzi, free and owned by everyone; the others are the same robot with a piece in place of
-        /// the spring, in the same three levels (Tools/blender/bibopzi.py), at the first three old shape prices. All bounce like
+        /// the spring, in the same three levels (the studio cast package's bibopzi.py), at the first three old shape prices. All bounce like
         /// the Bibopzi.
         /// </summary>
         public static readonly ShapeDefinition[] Shapes =

@@ -245,6 +245,13 @@
   **Desde a K.v4c (2026-12-04):** o empacotador de figurinhas é do kit (`Tools~/art/sticker_atlas.py`, `STUDIOKIT_ART`) e
   o layout, a importação e os quads são do `StickerSheet` do kit; os quadros do Bibopzi usados no atlas atual estão em
   `C:\temp\fig` (reproduzem o atlas byte a byte); as fotos das máquinas refazem-se com `sucata_maquinas.py` (ruído de 1 a 2 níveis).
+  **Desde a K.v4f sessão 1 (2026-12-06):** o modelo do Bibopzi (`bibopzi.py`, `run.sh`, `out/*.json`), as fotos
+  (`bibopzi_figurinhas.py`, `bibopzi_conceitos.py`) e as folhas de figurinha (`BibopziStickers*.png/.json`, mesmos GUIDs) moram
+  no pacote de conteúdo `com.jungledegree.studiocast` do studiokit (`file:` ao lado do kit; `Tools~/blender/run.sh`,
+  `Tools~/art/bibopzi_atlas.py <fotos>`); o jogo lê por `BibopziModel`/`BibopziStickers` (`JungleDegree.StudioCast.Editor`) e
+  guarda só as malhas, os quads, os materiais e as figuras da loja (`Tools/art/bibopzi_shop_figures.py <fotos>`). Os scripts
+  das máquinas, do rei e do baú importam o `bibopzi_conceitos` do pacote (`STUDIOCAST_BLENDER`). Rostos, pinturas e chapéus
+  como catálogo continuam no jogo até a sessão 2 da K.v4f.
   Capturas dos três níveis com o vinil do jogo: `-testFilter Claybreak.Tests.BibopziCaptureTests -bibopziCaptureDir <pasta>`
   com GPU (`bibopzi-niveis-perto.png`).
 - 2026-11-26 (RT-6v3.4b): o rosto do Bibopzi é o atlas `Content/Style/BibopziFaces.png`, desenhado por

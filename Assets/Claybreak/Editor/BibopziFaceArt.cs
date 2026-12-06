@@ -32,7 +32,7 @@ namespace Claybreak.Editor
         /// <summary>The script's empty band (share of a cell).</summary>
         public const float DrawnMargin = 0.08f;
 
-        /// <summary>The face projection of the mesh (x min, y min, x max, y max; Tools/blender/bibopzi.py FACE_BOX).</summary>
+        /// <summary>The face projection of the mesh (x min, y min, x max, y max; the studio cast package's Tools~/blender/bibopzi.py FACE_BOX).</summary>
         public static readonly float[] FaceBox = { -0.2f, -0.02f, 0.2f, 0.68f };
 
         /// <summary>

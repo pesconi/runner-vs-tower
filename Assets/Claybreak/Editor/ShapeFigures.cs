@@ -35,7 +35,7 @@ namespace Claybreak.Editor
         /// <summary>Writes (when changed) and imports the two figure sprites of every catalog shape.</summary>
         public static void Build()
         {
-            // D42.2: the three layers of each shape are cut from the sticker's own photograph (Tools/art/bibopzi_atlas.py
+            // D42.2: the three layers of each shape are cut from the sticker's own photograph (Tools/art/bibopzi_shop_figures.py
             // writes them here); the software render below stays for the tests and for a shape that is still a mesh.
             EnsureFolder();
             foreach (WorldContent.ShapeDefinition shape in WorldContent.Shapes)
@@ -44,7 +44,7 @@ namespace Claybreak.Editor
                 {
                     if (!File.Exists(path))
                     {
-                        throw new System.InvalidOperationException($"missing {path} (python -X utf8 {StickerArt.AtlasScript} <frames>)");
+                        throw new System.InvalidOperationException($"missing {path} (python -X utf8 {StickerArt.FiguresScript} <frames>)");
                     }
 
                     AssetDatabase.ImportAsset(path);

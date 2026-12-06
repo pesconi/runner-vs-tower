@@ -18,6 +18,9 @@ import sys
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# The shared toon helpers are the studio cast package's (studiokit K.v4f): side by side; STUDIOCAST_BLENDER overrides.
+sys.path.insert(0, os.environ.get("STUDIOCAST_BLENDER") or os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "studiokit", "com.jungledegree.studiocast", "Tools~", "blender")))
 import bibopzi_conceitos as K  # noqa: E402
 import rei_sucata as R  # noqa: E402
 

@@ -1,10 +1,10 @@
 """Concept renders of the Bibopzi skin family (universo-bibopzi, 2026-11-29): paints, accessories and sibling bodies.
 
-Blender script (the pinned 5.3, no UI). It loads the detailed Bibopzi of the game (Tools/blender/out/bibopzi_detail.json, the
-leader's mesh), paints its vertex colors per concept, puts the painted face of the game's atlas on the front
+Blender script (the pinned 5.3, no UI). It loads the detailed Bibopzi (the studio cast package's Tools~/blender/out/bibopzi_detail.json,
+the leader's mesh), paints its vertex colors per concept, puts the painted face of the game's atlas on the front
 (Assets/Claybreak/Content/Style/BibopziFaces.png, cell 0, the same UV0 and face mask as the game) and adds the accessory of the
 concept from simple primitives. EEVEE with a glossy vinyl material, 3/4 view, one PNG per concept. These are CONCEPTS for the
-user's decision (docs/decisoes.md), not game assets: the chosen ones are modelled in Tools/blender/bibopzi.py afterwards.
+user's decision (docs/decisoes.md), not game assets: the chosen ones are modelled in the package's bibopzi.py afterwards.
 
 Run (Git Bash, repository root):
   "/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P Tools/art/bibopzi_skin_concepts.py -- <out folder>
@@ -20,7 +20,9 @@ import bpy
 from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-DETAIL = os.path.join(ROOT, "Tools", "blender", "out", "bibopzi_detail.json")
+# The studio cast package (studiokit K.v4f): the repositories sit side by side; STUDIOCAST overrides.
+CAST = os.environ.get("STUDIOCAST") or os.path.join(ROOT, "..", "studiokit", "com.jungledegree.studiocast")
+DETAIL = os.path.join(CAST, "Tools~", "blender", "out", "bibopzi_detail.json")
 ATLAS = os.path.join(ROOT, "Assets", "Claybreak", "Content", "Style", "BibopziFaces.png")
 COLUMNS, ROWS, INSET = 4, 2, 0.06  # BibopziFaceArt: FaceRules.AtlasColumns/Rows and Inset
 

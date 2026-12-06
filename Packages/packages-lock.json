@@ -10,6 +10,14 @@
       },
       "url": "https://package.openupm.com"
     },
+    "com.jungledegree.studiocast": {
+      "version": "file:../../studiokit/com.jungledegree.studiocast",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.jungledegree.studiokit": "0.30.0"
+      }
+    },
     "com.jungledegree.studiokit": {
       "version": "file:../../studiokit/com.jungledegree.studiokit",
       "depth": 0,

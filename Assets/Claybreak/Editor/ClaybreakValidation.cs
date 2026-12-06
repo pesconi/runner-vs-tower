@@ -813,7 +813,7 @@ namespace Claybreak.Editor
                 }
 
                 // RT-6v3.4a: a shape written by Blender is checked from its data (no Blender needed): the data is the
-                // scripts' current output, and the asset is that data (rebuild the scene after running Tools/blender/run.sh).
+                // scripts' current output, and the asset is that data (rebuild the scene after running the studio cast package's Tools~/blender/run.sh).
                 if (entry.DataPath != null)
                 {
                     SimpleMeshData data;
@@ -827,7 +827,7 @@ namespace Claybreak.Editor
                         continue;
                     }
 
-                    foreach (string problem in data.Problems(UnitShapeAssets.ScriptsFolder))
+                    foreach (string problem in data.Problems(entry.ScriptsFolder))
                     {
                         failures.Add($"{entry.DataPath}: {problem}");
                     }

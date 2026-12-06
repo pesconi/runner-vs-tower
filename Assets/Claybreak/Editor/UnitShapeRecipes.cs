@@ -169,14 +169,14 @@ namespace Claybreak.Editor
         }
 
         // ---------- Bibopzi (2026-11-25, the studio's character in the "Feijão" direction, the default shape) ----------
-        // RT-6v3.4a: its meshes come from Blender in three levels (Tools/blender/bibopzi.py, simple data read by SimpleMeshData;
+        // RT-6v3.4a: its meshes come from Blender in three levels (the studio cast package's bibopzi.py, simple data read by SimpleMeshData;
         // the RT-6t.22 recipe that lived here is gone). These are the colors and the head height the game and the tests share
         // with the script (same values there).
 
         /// <summary>Bibopzi's fixed orange (gear, spring, hands, feet, key): #FF8A3D of the character sheet.</summary>
         public static readonly Color32 BibopziOrange = new Color32(0xff, 0x8a, 0x3d, 0);
 
-        /// <summary>RT-6v3.4b: the wind-up key's dark steel (Tools/blender/bibopzi.py "key"), apart from the orange parts and the pink.</summary>
+        /// <summary>RT-6v3.4b: the wind-up key's dark steel (the studio cast package's bibopzi.py "key"), apart from the orange parts and the pink.</summary>
         public static readonly Color32 BibopziKey = new Color32(0x2e, 0x3e, 0x55, 0);
         /// <summary>Bibopzi's cream belly: #FFF1DC, never the skin.</summary>
         public static readonly Color32 Cream = new Color32(0xff, 0xf1, 0xdc, 0);

@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.jungledegree.studiocast": "file:../../studiokit/com.jungledegree.studiocast",
     "com.jungledegree.studiokit": "file:../../studiokit/com.jungledegree.studiokit",
     "com.unity.burst": "2.0.0",
     "com.unity.collections": "6.6.0",

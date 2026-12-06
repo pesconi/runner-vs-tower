@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Claybreak.Editor;
+using JungleDegree.StudioCast.Editor;
 using JungleDegree.StudioKit.Editor;
 using JungleDegree.StudioKit.Toon;
 using NUnit.Framework;
@@ -8,7 +9,7 @@ using UnityEngine;
 namespace Claybreak.Tests
 {
     /// <summary>
-    /// RT-6v3.4a: the three Bibopzi levels written by Blender (Tools/blender/bibopzi.py) and read from their simple data, so
+    /// RT-6v3.4a: the three Bibopzi levels written by Blender (the studio cast package's bibopzi.py, K.v4f of the studiokit) and read from their simple data, so
     /// none of this needs Blender installed. Landmarks on every level (direcao-visual-v3.md 3.1 and D36: spring topknot,
     /// gear on HIS right temple, cream belly, loose hands, the painted face, wind-up key on the back), the UV2 marks the kit's
     /// animated layout reads, axis, scale, winding and the budgets of the style guide.
@@ -34,7 +35,7 @@ namespace Claybreak.Tests
         [TestCase("reserve")]
         public void TheDataIsTheScriptsCurrentOutput(string level)
         {
-            CollectionAssert.IsEmpty(Data(level).Problems(UnitShapeAssets.ScriptsFolder));
+            CollectionAssert.IsEmpty(Data(level).Problems(BibopziModel.ScriptsFolder));
         }
 
         [TestCase("detail")]
@@ -302,7 +303,7 @@ namespace Claybreak.Tests
 
         private static SimpleMeshData Data(string level)
         {
-            return SimpleMeshData.Read($"{UnitShapeAssets.OutputFolder}/bibopzi_{level}.json");
+            return SimpleMeshData.Read(BibopziModel.DataPath("base", level));
         }
 
         private Mesh Keep(Mesh mesh)
