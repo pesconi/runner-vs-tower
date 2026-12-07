@@ -219,6 +219,27 @@ gravam quadros. Proposta: um **modo trailer** no Editor.
 
 **Custo:** 2 sessões (bot + gravação; cortes + vídeo da loja). Nenhum código no build do jogo (só Editor): sem gate 3×.
 
+**Estado (2026-12-07, F6 feita no jogo):**
+- O modo trailer existe:
+  - o bot e os takes estão em `Assets/Claybreak/Tests/PlayMode/TrailerTakes.cs`;
+  - a gravação é feita pelo Unity Recorder 5.1.8, só no Editor e com o Editor em janela, porque o Recorder não grava em
+    batchmode;
+  - os cortes estão em `Tools/video/make_videos.py`, com o lote em `Tools/video/lote01.py`;
+  - o passo a passo está em `Tools/video/README.md`.
+- O primeiro lote está fora do repositório, em `C:\temp\gigabolt-videos\`:
+  - 8 vídeos 9:16 de 16 a 26 s, cada um com o seu `.txt` (título, legenda, descrição e hashtags);
+  - o vídeo da loja `loja-30s.mp4`, em 16:9 com 29,4 s.
+- O usuário revê os vídeos antes de qualquer post.
+- Ajuda de dano nos takes de chefe:
+  - nos takes W2-L10, W4-L10 e W3-L8, cada golpe real na máquina conta 3, 10 e 2 vezes, respetivamente;
+  - motivo: um vídeo curto não mostra as tentativas nem os power-ups que um jogador gasta num chefe;
+  - o resto é jogo real: os portões, as unidades, os golpes, a máquina a cair, o gigante e o baú;
+  - o fator fica registado no JSON de cada take.
+- Fica para depois:
+  - mover a parte genérica (gravar e cortar) para o studiokit, como entrega do kit;
+  - os lotes seguintes (semanas 4 a 8);
+  - o agendamento pelo youtubeGen.
+
 ### 4.2 Que momentos mostrar
 
 Os vídeos do gênero que funcionam seguem um padrão: **pergunta nos 2 primeiros segundos, desfecho satisfatório no fim**.
