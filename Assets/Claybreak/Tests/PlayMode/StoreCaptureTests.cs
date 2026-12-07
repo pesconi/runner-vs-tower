@@ -56,6 +56,8 @@ namespace Claybreak.Tests
 #if UNITY_EDITOR
             ClaybreakFlow.EditorUsesFreshSave = false;
 #endif
+            // A notice card left open pauses the game: never carry that into the next test.
+            Time.timeScale = 1f;
         }
 
         /// <summary>World and level (1-based) of each played level: a mid level, a later one, and a boss.</summary>
@@ -70,6 +72,8 @@ namespace Claybreak.Tests
             yield return LoadMidGame(world, level, loaded => flow = loaded);
             Camera view = flow.Crowd.CameraRig.GetComponent<Camera>();
             string name = $"w{world + 1}-l{level + 1}";
+            // Boss levels always open the boss card (it pauses the game until a tap), even with every notice seen.
+            var callout = Object.FindFirstObjectByType<MechanicCallout>(FindObjectsInactive.Include);
 
             Press("/Ui/Screens/Home/Safe/Play");
             // Batchmode has no focused game view: let the simulated finger reach the game anyway (restored after).
@@ -89,6 +93,11 @@ namespace Claybreak.Tests
                 FlowState state = flow.State;
                 bool assault = state == FlowState.Assault;
                 Hold(assault);
+                if (callout != null && callout.Showing && callout.CanClose)
+                {
+                    callout.Close();   // the player's tap, as soon as the card can be closed
+                }
+
                 if (state == FlowState.Run)
                 {
                     Steer(flow);
@@ -125,11 +134,11 @@ namespace Claybreak.Tests
             // A win plays the victory show (the survivors build the giant, its blow, the pose) before the result card.
             for (int v = 0; flow.State == FlowState.Won && v < VictoryShots; v++)
             {
-                yield return new WaitForSeconds(VictoryEvery);
+                yield return new WaitForSecondsRealtime(VictoryEvery);
                 yield return TakeOnce(view, PhoneWidth, PhoneHeight, Path.Combine(folder, $"{name}-v{v:00}-victory.png"));
             }
 
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSecondsRealtime(1.2f);
             yield return TakeOnce(view, PhoneWidth, PhoneHeight, Path.Combine(folder, $"{name}-zz-result.png"));
             Debug.Log($"[StoreCapture] {name} shots={shots} state={flow.State} outcome won={flow.LastOutcome.Won} "
                 + $"stars={flow.LastOutcome.Stars} coins={flow.LastOutcome.Coins}");

@@ -1,6 +1,6 @@
-# Ficha da loja — Gigabolt — Português de Portugal (pt-PT) — RASCUNHO
+# Ficha da loja — Gigabolt — Português de Portugal (pt-PT)
 
-Rascunho de 2026-12-06 (plano de crescimento, `../crescimento-organico.md`). **Não aprovado e não enviado.** Tradução
+Texto de 2026-12-06 (plano de crescimento, `../crescimento-organico.md`). **Aprovado pelo usuário em 2026-12-06 (F2 = A, F3 = A); ainda não enviado.** Tradução
 da ficha en-US aprovada em 2026-12-03, com uma linha a dizer que o jogo está em inglês (D10). Mercado pequeno, mas é a
 casa do estúdio: é a ficha que a imprensa e a comunidade portuguesa vão abrir.
 
@@ -19,12 +19,12 @@ Multiplica o teu exército de robôs nos portões, monta um gigante e vence o Re
 ## Descrição completa
 
 ```text
-Lidera até 300 robôs Bibopzi, monta um gigante e deita abaixo as máquinas do Rei Sucata.
+Uma corrida de multidão de robôs: passa pelos portões de números, faz crescer o exército até 300, monta um gigante e deita abaixo as máquinas do Rei Sucata.
 
 O Rei Sucata esvaziou a fábrica de robôs e fechou a equipa dentro das máquinas dele. Um Bibopzi fugiu. Corre, junta um exército e trá-los de volta.
 
 ESCOLHE O PORTÃO CERTO
-Cada portão muda o teu exército: soma, multiplica ou tira robôs. Lê os números depressa, arrasta para a esquerda ou para a direita e escolhe o caminho que torna o exército maior.
+Cada portão de números muda o teu exército: soma, multiplica ou tira robôs. Lê os números depressa, arrasta para a esquerda ou para a direita e escolhe o caminho que torna o exército maior.
 
 FOGE DAS ARMADILHAS
 Troncos com espinhos a balançar, serras a deslizar, martelos a bater, buracos abertos e rolos de espinhos cortam a multidão. Tira os robôs do caminho ou vê o número a descer.

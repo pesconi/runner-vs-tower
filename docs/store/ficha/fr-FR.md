@@ -1,6 +1,6 @@
-# Ficha da loja — Gigabolt — Francês (fr-FR) — RASCUNHO
+# Ficha da loja — Gigabolt — Francês (fr-FR)
 
-Rascunho de 2026-12-06 (plano de crescimento, `../crescimento-organico.md`). **Não aprovado e não enviado.** Tradução
+Texto de 2026-12-06 (plano de crescimento, `../crescimento-organico.md`). **Aprovado pelo usuário em 2026-12-06 (F2 = A, F3 = A); ainda não enviado.** Tradução
 da ficha en-US aprovada em 2026-12-03, com uma linha a dizer que o jogo está em inglês (D10). Serve também para fr-CA.
 
 ## Nom de l'application
@@ -18,12 +18,12 @@ Multipliez votre armée de robots aux portes, formez un géant et battez le Roi.
 ## Description complète
 
 ```text
-Menez jusqu'à 300 robots Bibopzi, formez un géant et abattez les machines du Roi Ferraille.
+Un jeu de course de foule de robots : passez les portes à calcul, faites grandir votre armée jusqu'à 300, formez un géant et abattez les machines du Roi Ferraille.
 
 Le Roi Ferraille a vidé l'usine de robots et enfermé l'équipe dans ses machines. Un Bibopzi s'est échappé. Courez, rassemblez une armée et ramenez-les.
 
 CHOISISSEZ LA BONNE PORTE
-Chaque porte change votre armée : elle ajoute, multiplie ou retire des robots. Lisez vite les chiffres, glissez à gauche ou à droite et prenez le chemin qui fait grandir votre armée.
+Chaque porte à calcul change votre armée : elle ajoute, multiplie ou retire des robots. Lisez vite les chiffres, glissez à gauche ou à droite et prenez le chemin qui fait grandir votre armée.
 
 ÉVITEZ LES PIÈGES
 Troncs à pointes qui se balancent, scies qui glissent, marteaux qui frappent, trous béants et rouleaux à pointes traversent la foule. Écartez vos robots ou regardez le compteur baisser.

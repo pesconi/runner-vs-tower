@@ -19,26 +19,32 @@ usuário, seguindo [`passo-a-passo-console.md`](passo-a-passo-console.md).
 
 ## Capturas (ordem da loja)
 
-1. `01-robot-army` — mundo 1: o líder e o exército de Bibopzis na largada.
-2. `02-pick-the-gate` — mundo 3: ×2 ou −30, a escolha de perto.
-3. `03-army-of-300` — mundo 4, fase do chefe: o exército no teto de 300.
-4. `04-dodge-the-traps` — mundo 3: tronco de espinhos a cortar a multidão.
-5. `05-storm-the-boss` — mundo 4: o exército lançado contra a máquina do Rei Sucata e as defesas.
-6. `06-build-the-giant` — mundo 2, vitória: os sobreviventes encaixam-se.
-7. `07-the-giant` — o robô gigante em pose sobre a máquina caída.
-8. `08-chest` — cartão de vitória com o baú aberto.
+Ordem nova de 2026-12-06 (plano de crescimento, F4 aprovada; passo a passo em `passo-a-passo-crescimento.md`):
 
-Todas são quadros desenhados pelo próprio jogo, de fases reais jogadas a partir do botão PLAY, sem retoque nem texto
-por cima (o destaque também é só o quadro do jogo). Conferidas em 2026-12-03: nada cortado, nenhum nome antigo,
-nenhuma marca de terceiros. A captura grava o save com os avisos de "novo desafio" já vistos, para os cartões não
-entrarem nos quadros. Folha de contato para ver no celular: `Download/Gigabolt-loja-folha.jpg`.
+1. `01-army-of-300` — "GROW AN ARMY OF 300": mundo 4, o exército no teto de 300.
+2. `02-pick-the-gate` — "PICK THE RIGHT GATE": mundo 3, ×2 ou −30 de perto.
+3. `03-storm-the-machine` — "STORM THE KING'S MACHINE": o exército contra a máquina do Rei Sucata.
+4. `04-build-the-giant` — "BUILD THE GIANT": vitória no mundo 2, o robô gigante.
+5. `05-dodge-the-traps` — "DODGE THE TRAPS": tronco de espinhos a cortar a multidão.
+6. `06-chest` — "OPEN CHESTS, PAINT YOUR ARMY": cartão de vitória com o baú aberto.
+7. `07-lead-the-army` — "LEAD THE BIBOPZI": o líder e o exército na largada.
+
+Todas são quadros desenhados pelo próprio jogo, de fases reais jogadas a partir do botão PLAY. A única coisa por cima
+é a legenda: placa cor de tinta do estúdio (`UiRoleColors.Ink`) com a fonte do jogo (Baloo 2 ExtraBold) e uma palavra
+em amarelo (`Reward`), feita por `Tools/store/make_store_v2.py`. Sem IA externa. A captura grava o save com os avisos de
+"novo desafio" já vistos, para os cartões não entrarem nos quadros.
+
+Ícones para a experiência de gráficos do Console (F4, passo 6): `icone-b-512.png` (o exército no portão ×2) e
+`icone-c-512.png` (o gigante), recortes de quadros do jogo. O ícone atual (`icone-512.png`, também o do celular) e o
+destaque não mudam.
 
 ## Como refazer
 
 ```text
 Unity -batchmode -buildTarget Android -projectPath <projeto> -runTests -testPlatform PlayMode \
   -testFilter Claybreak.Tests.StoreCaptureTests -storeCaptureDir C:/temp/store/cap      (com GPU: sem -nographics)
-python -X utf8 Tools/store/make_store_art.py C:/temp/store/cap      (capturas, destaque, ícone da loja e do celular)
+python -X utf8 Tools/store/make_store_art.py C:/temp/store/cap      (destaque, ícone da loja e do celular)
+python -X utf8 Tools/store/make_store_v2.py C:/temp/store/cap       (capturas com legenda na ordem nova, ícones B e C)
 python -X utf8 Tools/store/check_listing.py                          (limites e palavras da ficha)
 python -X utf8 Tools/store/make_privacy_html.py [--check]            (página da política)
 python Tools/store/check_16kb.py <apk ou aab>                         (bibliotecas prontas para páginas de 16 KB)

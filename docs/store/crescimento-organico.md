@@ -4,6 +4,20 @@ Escrito em 2026-12-06 a partir da ficha publicada (lida na Play em 2026-12-06, e
 `declaracoes.md`, `docs/decisoes.md` e do código. **Nada aqui foi enviado ao Play Console, ao AdMob nem a rede
 nenhuma.** Contas, envios e posts são do usuário; a IA prepara textos, imagens e vídeos no repositório.
 
+## Situação (atualizada em 2026-12-06)
+
+O usuário aprovou a recomendação de todas as fichas, F0 a F9 (`docs/decisoes.md`, 2026-12-06).
+
+| Ficha | Situação |
+|---|---|
+| F0 Segurança dos dados, F1 nome de programador, F2 traduções | **Passos do usuário no Console**: [`passo-a-passo-crescimento.md`](passo-a-passo-crescimento.md), passos 1, 2 e 5 |
+| F3 texto en-US, F4 capturas e ícones | **Feito no repositório** (`ficha/en-US.md`, `graficos/capturas/`, `graficos/icone-b-512.png`, `graficos/icone-c-512.png`, gerados por `Tools/store/make_store_v2.py` a partir de uma captura nova do jogo); envio e experiência: passos 3, 4 e 6 do usuário |
+| F5 pedido de avaliação | Aprovado; ainda não começa |
+| F6 vídeos | Aprovado; espera a avaliação do projeto youtubeGen |
+| F7 comunidades e imprensa | Aprovado |
+| F8 promoção cruzada | Aprovado; quando o 2.º jogo tiver pré-registo |
+| F9 estudo do intersticial | Aprovado; ainda não começa |
+
 Ponto de partida: 17 instalações, ~0,70 € de receita (~0,04 € por instalação), só anúncios premiados (o intersticial
 está desligado pela D6), sem compras no app, sem orçamento de publicidade.
 

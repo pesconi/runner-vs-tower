@@ -1,6 +1,6 @@
-# Ficha da loja — Gigabolt — Alemão (de-DE) — RASCUNHO
+# Ficha da loja — Gigabolt — Alemão (de-DE)
 
-Rascunho de 2026-12-06 (plano de crescimento, `../crescimento-organico.md`). **Não aprovado e não enviado.** Tradução
+Texto de 2026-12-06 (plano de crescimento, `../crescimento-organico.md`). **Aprovado pelo usuário em 2026-12-06 (F2 = A, F3 = A); ainda não enviado.** Tradução
 da ficha en-US aprovada em 2026-12-03, com uma linha a dizer que o jogo está em inglês (D10).
 
 ## App-Name
@@ -18,12 +18,12 @@ Vervielfache deine Roboter-Armee an Toren, baue einen Riesen, besiege den König
 ## Vollständige Beschreibung
 
 ```text
-Führe bis zu 300 Bibopzi-Roboter an, baue einen Riesen und zerlege die Maschinen des Schrottkönigs.
+Ein Roboter-Crowd-Runner: Lauf durch die Rechentore, lass deine Armee auf 300 wachsen, baue einen Riesen und zerlege die Maschinen des Schrottkönigs.
 
 Der Schrottkönig hat die Roboterfabrik geleert und die Crew in seinen Maschinen eingesperrt. Ein Bibopzi ist entkommen. Lauf los, sammle eine Armee und hol sie zurück.
 
 WÄHLE DAS RICHTIGE TOR
-Jedes Tor verändert deine Armee: Es fügt Roboter hinzu, vervielfacht sie oder nimmt welche weg. Lies die Zahlen schnell, wische nach links oder rechts und nimm den Weg, der deine Armee größer macht.
+Jedes Rechentor verändert deine Armee: Es fügt Roboter hinzu, vervielfacht sie oder nimmt welche weg. Lies die Zahlen schnell, wische nach links oder rechts und nimm den Weg, der deine Armee größer macht.
 
 WEICH DEN FALLEN AUS
 Schwingende Stachelstämme, gleitende Sägen, schlagende Hämmer, offene Gruben und rollende Stachelwalzen schneiden durch die Menge. Lenk deine Roboter aus dem Weg oder sieh zu, wie die Zahl sinkt.

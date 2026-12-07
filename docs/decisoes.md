@@ -3944,3 +3944,24 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
 - Cobre também a K.v4d (peças de interface, fonte e números vindos do kit), que estava com o gate pendente.
 - **Próximo:** código no remoto; o usuário gera o AAB de versionCode 3 com `Tools/store/build-signed-aab.ps1` (é também o
   build de teste do script que passou para o kit na K.v4e).
+
+## 2026-12-06 — Plano de crescimento orgânico: fichas F0 a F9 aprovadas (usuário, trazida pelo maestro)
+
+- **Decisão do usuário:** aprovou a recomendação de todas as fichas de `store/crescimento-organico.md` (F0 a F9).
+- **F0 = A:** corrigir no Console a Segurança dos dados (a página pública dizia "não recolhe nem partilha"; as respostas
+  certas estão em `store/declaracoes.md`). Passo do usuário.
+- **F1 = A:** nome de programador "Jungle Degree" no Console. Passo do usuário.
+- **F2 = A (revê a D10):** fichas traduzidas antes do jogo traduzido, cada uma com a linha "os textos do jogo estão em
+  inglês". Ordem: pt-BR, espanhol (es-419, o mesmo texto em es-ES e es-US) e indonésio já; pt-PT, francês e alemão na
+  semana seguinte. Passo do usuário (colar no Console).
+- **F3 = A:** descrição curta "Multiply your robot army at math gates, build a giant and smash the Scrap King.", primeira
+  linha "A robot crowd runner…" e "STORM THE MACHINES" reposto. A variante "Crowd runner with math gates…" fica para a
+  experiência localizada.
+- **F4 = A:** capturas com legenda e nova ordem (300 robôs em 1.º); ícones B (exército + ×2) e C (gigante) para uma
+  experiência de gráficos de 8–12 semanas, a 50%.
+- **F5 = A:** pedido de avaliação (2 sessões + AAB do usuário). **Ainda não começa.**
+- **F6 = A:** modo trailer, vídeo da loja e 3 vídeos por semana. **Espera** a avaliação do projeto youtubeGen pelo maestro.
+- **F7 = A:** um post de lançamento por comunidade (um por dia), post-mortem em r/gamedev, #screenshotsaturday, e-mail único
+  a 5–8 veículos com kit de imprensa.
+- **F8 = A:** promoção cruzada no studiokit quando o 2.º jogo tiver página de pré-registo.
+- **F9 = A:** estudo à parte sobre a D6 (intersticial). **Ainda não começa**; nada muda sem nova decisão.

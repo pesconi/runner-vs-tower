@@ -12,18 +12,18 @@ Gigabolt: Robot Army Run
 ## Short description
 
 ```text
-Grow a robot army through number gates, build a giant and smash the Scrap King.
+Multiply your robot army at math gates, build a giant and smash the Scrap King.
 ```
 
 ## Full description
 
 ```text
-Lead up to 300 Bibopzi robots, build a giant and bring the Scrap King's machines down.
+A robot crowd runner: pass the math gates, grow your army to 300, build a giant and bring the Scrap King's machines down.
 
 The Scrap King emptied the robot factory and locked the crew inside his machines. One Bibopzi got away. Run, gather an army and get them back.
 
 PICK THE RIGHT GATE
-Every gate changes your army: add, multiply, or lose robots. Read the numbers fast, drag left or right and choose the path that makes your army bigger.
+Every math gate changes your army: add, multiply, or lose robots. Read the numbers fast, drag left or right and choose the path that makes your army bigger.
 
 DODGE THE TRAPS
 Swinging spiked logs, sliding saws, slamming hammers, open pits and rolling spikes cut through the crowd. Steer your robots out of the way or watch the count drop.
@@ -50,6 +50,10 @@ Gigabolt contains ads. Privacy policy and data choices are in the game's Setting
 ```
 
 ## Notes for the reviewer (not for the store)
+
+- **2026-12-06 (F3 = A, growth plan `../crescimento-organico.md`):** short description and first line now use the
+  genre's search terms ("math gates", "crowd runner"); "Every math gate" in PICK THE RIGHT GATE. The live listing still
+  said "STORM THE TOWER": pasting this full text fixes it. Approved by the user with the plan (`docs/decisoes.md`).
 
 - **Status (2026-12-03, store preparation):** short and full description rewritten for today's game (Bibopzi robots,
   the Scrap King, the giant, paints, hats, chest). Title changed to "Gigabolt: Robot Army Run" by the user on 2026-12-03. **Approved by the user on 2026-12-03**
