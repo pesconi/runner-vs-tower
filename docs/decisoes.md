@@ -3965,3 +3965,12 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
   a 5–8 veículos com kit de imprensa.
 - **F8 = A:** promoção cruzada no studiokit quando o 2.º jogo tiver página de pré-registo.
 - **F9 = A:** estudo à parte sobre a D6 (intersticial). **Ainda não começa**; nada muda sem nova decisão.
+
+## 2026-12-07 — F0 feita: Segurança dos dados corrigida e enviada para revisão (usuário)
+
+- **Passo do usuário (passo 1 de `store/passo-a-passo-crescimento.md`):** preencheu a Segurança dos dados no Console como
+  em `store/declaracoes.md` — recolhe e partilha: sim; cifrado em trânsito: sim; sem criação de conta e sem login com
+  contas de fora; exclusão de dados: sim, URL `https://jungledegree.com/gigabolt/privacy/`; tipos: localização aproximada,
+  interações com o app, diagnóstico, dispositivo ou outros IDs (recolhidos e partilhados, não efémeros, obrigatórios). Enviada
+  para revisão em 2026-12-07.
+- **Falta:** depois de aprovada, conferir que a página pública já não diz "No data collected".
