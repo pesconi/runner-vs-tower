@@ -602,6 +602,8 @@ namespace Claybreak
             Save.firstDay = Mathf.Max(0, Save.firstDay);
             Save.dailyLastDay = Mathf.Max(0, Save.dailyLastDay);
             Save.dailyClaims = Mathf.Clamp(Save.dailyClaims, 0, MaximumCount);
+            Save.reviewAsks = Mathf.Clamp(Save.reviewAsks, 0, ClaybreakReview.Policy.MaximumAsks);
+            Save.reviewLastDay = Mathf.Max(0, Save.reviewLastDay);
             Save.seenMechanics &= MechanicNews.All;
             Save.gesturesLearned &= GestureRules.All;
 

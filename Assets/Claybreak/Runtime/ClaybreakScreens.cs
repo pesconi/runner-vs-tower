@@ -57,6 +57,8 @@ namespace Claybreak
         [SerializeField] private Button settingsButton;
         [SerializeField] private GameObject settings;
         [SerializeField] private Button policyButton;
+        [Tooltip("Growth plan F5: RATE opens the game's page on Google Play.")]
+        [SerializeField] private Button rateButton;
         [SerializeField] private TMP_Text settingsNote;
         [SerializeField] private Button settingsBack;
         [SerializeField] private TMP_Text settingsBackLabel;
@@ -199,7 +201,7 @@ namespace Claybreak
             && result != null && resultTitle != null && stars != null && stars.Length == 3 && resultDetail != null
             && resultReward != null && resultUnlock != null && primaryButton != null && primaryLabel != null
             && homeButton != null && dailyButton != null && dailyLabel != null && privacyButton != null
-            && settingsButton != null && settings != null && policyButton != null && settingsNote != null && settingsBack != null && settingsBackLabel != null && settingsCard != null && settingsCredits != null
+            && settingsButton != null && settings != null && policyButton != null && rateButton != null && settingsNote != null && settingsBack != null && settingsBackLabel != null && settingsCard != null && settingsCredits != null
             && resultAdButton != null && resultAdLabel != null && resultUpgradeButton != null && resultUpgradeLabel != null
             && powerUpButton != null && continueOffer != null && continueText != null
             && continueAdButton != null && continueAdLabel != null && continueDecline != null;
@@ -229,6 +231,7 @@ namespace Claybreak
             });
             settingsBack.onClick.AddListener(Back);
             policyButton.onClick.AddListener(OpenPrivacyPolicy);
+            rateButton.onClick.AddListener(OpenStorePage);
             resultAdButton.onClick.AddListener(() => Raise(ResultAdPressed));
             // The upgrade's own sound is the flow's (a coin when it is bought).
             resultUpgradeButton.onClick.AddListener(() => ResultUpgradePressed?.Invoke());
@@ -387,7 +390,7 @@ namespace Claybreak
 
         // ---------- settings (RT-8) ----------
 
-        /// <summary>The settings page: sound, music and vibration switches, privacy policy and privacy options.</summary>
+        /// <summary>The settings page: sound, music and vibration switches, RATE, privacy policy and privacy options.</summary>
         public void ShowSettings()
         {
             HideAll();
@@ -418,6 +421,14 @@ namespace Claybreak
             }
 
             Application.OpenURL(privacyPolicyUrl);
+        }
+
+        // Growth plan F5: the game's page on Google Play (the Play Store app opens it on a phone). No reward and no question
+        // before it: the player chooses to go.
+        private void OpenStorePage()
+        {
+            GameAudio.Play(GameSound.ButtonClick);
+            Application.OpenURL(ClaybreakReview.StorePage(Application.identifier));
         }
 
         /// <summary>The privacy options entry point (settings page), shown only where UMP requires it.</summary>

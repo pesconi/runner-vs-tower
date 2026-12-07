@@ -352,6 +352,7 @@ namespace Claybreak.Tests
                 Assert.AreEqual(!vibration, GameHaptics.Enabled, "VIBRATION did not switch");
                 // RT-9a: the link carries the published https page (pressing it would open a browser here).
                 Assert.IsNotNull(GameObject.Find("/Ui/Screens/Settings/Safe/PrivacyPolicy"), "the policy link is missing");
+                Assert.IsNotNull(GameObject.Find("/Ui/Screens/Settings/Safe/Rate"), "RATE is missing (growth plan F5)");
                 Assert.IsTrue(ClaybreakMonetization.IsHttpsPage(flow.Screens.PrivacyPolicyUrl),
                     "the policy link has no https page: " + flow.Screens.PrivacyPolicyUrl);
                 Press("/Ui/Screens/Settings/Safe/Back");

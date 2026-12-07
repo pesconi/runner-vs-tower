@@ -13,7 +13,8 @@ namespace Claybreak.Tests
     /// version 4 (RT-6t.6b: older saves get the shape they were drawn with; an unknown shape falls back to the default) and
     /// the shapes bought in the shop of version 5 (RT-6t.20, D31 A: a version-4 save owns the free Bolinha and the shape it
     /// wore when that was on offer then, so a Pintinho player keeps it without paying; nothing else comes for free). Since
-    /// version 7 (D39 = B) the old skins and shapes are retired: each one owned comes back as its price in coins.
+    /// version 7 (D39 = B) the old skins and shapes are retired: each one owned comes back as its price in coins. Version 8
+    /// (growth plan F5) counts the in-app review requests, from zero for every older save.
     /// </summary>
     public sealed class SaveMigrationTests
     {
@@ -222,7 +223,7 @@ namespace Claybreak.Tests
             Assert.IsFalse(Fixture("v3-four-worlds.json").Contains("\"shape\""));
             Progression progression = Load("v3-four-worlds.json", out int version);
             Assert.AreEqual(3, version);
-            Assert.AreEqual(7, SaveData.CurrentVersion);
+            Assert.AreEqual(8, SaveData.CurrentVersion);
             Assert.AreEqual(SaveData.CurrentVersion, progression.Save.version);
             Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
             Assert.AreEqual(0, progression.ShapeIndex, "Bibopzi is the catalog default");
@@ -310,6 +311,61 @@ namespace Claybreak.Tests
             Assert.AreEqual(5, progression.Save.coins);
             Assert.AreEqual("clay", progression.Save.skin);
             Assert.AreEqual(SaveMigration.DefaultShape, progression.Save.shape);
+        }
+
+        // Version 8 (growth plan F5): a version-7 save from a phone keeps everything and starts the review count at zero; the
+        // boss of world 1 already beaten means the request is earned at the next NEXT after a win.
+        [Test]
+        public void VersionSevenMigratesToEightWithoutAReviewAsked()
+        {
+            Progression progression = Load("v7-world1-cleared.json", out int version);
+            Assert.AreEqual(7, version);
+            SaveData save = progression.Save;
+            Assert.AreEqual(8, SaveData.CurrentVersion);
+            Assert.AreEqual(SaveData.CurrentVersion, save.version);
+            Assert.AreEqual(0, save.reviewAsks);
+            Assert.AreEqual(0, save.reviewLastDay);
+            Assert.AreEqual(2480, save.coins);
+            Assert.AreEqual(13, save.levelsWon);
+            Assert.AreEqual(4, save.levelsLost);
+            Assert.AreEqual(1, save.worlds[0].loop);
+            Assert.AreEqual(4, save.chestsOpened);
+            Assert.AreEqual(260, save.rescued);
+            Assert.AreEqual(63, save.seenMechanics);
+            Assert.AreEqual(3, save.gesturesLearned);
+            Assert.AreEqual(20428, save.dailyLastDay);
+            Assert.AreEqual(SaveMigration.DefaultShape, save.shape);
+            Assert.IsTrue(ClaybreakReview.IsDue(save, 20430), "the boss of world 1 beaten earns the first request");
+        }
+
+        // Version 7 never had the review fields: a hand edit that put them there is ignored (the count starts at zero).
+        [Test]
+        public void AHandEditedVersionSevenReviewCountIsIgnored()
+        {
+            Progression progression = Load("v7-hand-edited-review.json", out int version);
+            Assert.AreEqual(7, version);
+            Assert.AreEqual(0, progression.Save.reviewAsks);
+            Assert.AreEqual(0, progression.Save.reviewLastDay);
+            Assert.AreEqual(90, progression.Save.coins);
+            Assert.AreEqual(4, progression.Save.worlds[0].nextLevel);
+            Assert.IsFalse(ClaybreakReview.IsDue(progression.Save, 20430), "4 wins and world 1 not cleared: not earned yet");
+        }
+
+        // Version 8 keeps the count it wrote, through a write and a read; a count past the policy is cut to it.
+        [Test]
+        public void VersionEightKeepsTheReviewCount()
+        {
+            var progression = new Progression(content.Catalog, new SaveData { reviewAsks = 2, reviewLastDay = 20431 });
+            string written = SaveStore.Serialize(progression.Save);
+            Assert.IsTrue(SaveStore.TryDeserialize(written, out SaveData read, out int version));
+            Assert.AreEqual(SaveData.CurrentVersion, version);
+            Assert.AreEqual(2, read.reviewAsks);
+            Assert.AreEqual(20431, read.reviewLastDay);
+
+            Assert.IsTrue(SaveStore.TryDeserialize("{\"version\":8,\"reviewAsks\":99,\"reviewLastDay\":-4}", out SaveData crafted));
+            var normalized = new Progression(content.Catalog, crafted);
+            Assert.AreEqual(ClaybreakReview.Policy.MaximumAsks, normalized.Save.reviewAsks);
+            Assert.AreEqual(0, normalized.Save.reviewLastDay);
         }
 
         // Versions 1 to 3 never had a shape: a crafted one is replaced (save review, RT-6t.20) and never paid back.

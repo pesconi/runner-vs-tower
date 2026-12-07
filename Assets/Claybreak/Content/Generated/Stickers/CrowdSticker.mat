@@ -42,6 +42,7 @@ Material:
     m_Colors:
     - _AccentColor: {r: 1, g: 0.76862746, b: 0.15686275, a: 1}
     - _Cell: {r: 0.9323437, g: 1.17, b: 0.1362, a: 0.0888}
+    - _Cells: {r: 12, g: 30, b: 0, a: 0}
     - _Grid: {r: 10.039216, g: 8, b: 8, a: 8}
     - _TintColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

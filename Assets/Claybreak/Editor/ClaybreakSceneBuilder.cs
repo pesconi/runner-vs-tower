@@ -1209,14 +1209,15 @@ namespace Claybreak.Editor
             // Scene default shows the usual case (the flow sets it when the home screen opens): a gift due on a first launch.
             dailyLabel.text = ClaybreakScreens.DailyLine(MonetizationContent.DailyRewards[0]);
 
-            // Settings (RT-8): the kit's sound, music and vibration switches, the privacy policy link, the privacy
-            // options (only where UMP requires them) and the credits of the game's own audio and font, on one light card.
+            // Settings (RT-8): the kit's sound, music and vibration switches, RATE (growth plan F5: the game's page on Google
+            // Play), the privacy policy link, the privacy options (only where UMP requires them) and the credits of the game's
+            // own audio and font, on one light card.
             RectTransform settingsRoot = MenuPage("Settings", screensRect, 0.5f, out RectTransform settingsPage);
             Heading(settingsRoot, "SETTINGS");
             // Design review: the card is as tall as what it holds (it grows by one button where the privacy options show:
             // ClaybreakScreens.PrivacyOptionsStep), the switches stand the kit's gap apart and the credits are read in ink
             // in the card's foot (they were white on the track).
-            Image settingsCard = Card("Card", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -280f), new Vector2(0f, 740f));
+            Image settingsCard = Card("Card", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -280f), new Vector2(0f, 740f + ClaybreakScreens.PrivacyOptionsStep));
             UiBuilder.Column(settingsCard.rectTransform);
             settingsCard.rectTransform.pivot = new Vector2(0.5f, 1f);
             (Button sound, TMP_Text soundLabel) = PillButton("Sound", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -380f),
@@ -1225,15 +1226,18 @@ namespace Claybreak.Editor
                 new Vector2(720f, 120f), UiColors.Sky, "MUSIC ON", 52);
             (Button vibration, TMP_Text vibrationLabel) = PillButton("Vibration", settingsRoot, pill, new Vector2(0.5f, 1f),
                 new Vector2(0f, -668f), new Vector2(720f, 120f), UiColors.Sky, "VIBRATION ON", 52);
-            (Button policy, TMP_Text _) = PillButton("PrivacyPolicy", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -812f),
+            (Button rate, TMP_Text _) = PillButton("Rate", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, -812f),
+                new Vector2(720f, 104f), UiColors.Gold, "RATE", 42);
+            const float policyY = -812f - ClaybreakScreens.PrivacyOptionsStep;
+            (Button policy, TMP_Text _) = PillButton("PrivacyPolicy", settingsRoot, pill, new Vector2(0.5f, 1f), new Vector2(0f, policyY),
                 new Vector2(720f, 104f), UiColors.Lilac, "PRIVACY POLICY", 42);
             (Button privacy, TMP_Text _) = PillButton("PrivacyOptions", settingsRoot, pill, new Vector2(0.5f, 1f),
-                new Vector2(0f, -812f - ClaybreakScreens.PrivacyOptionsStep), new Vector2(720f, 104f), UiColors.Lilac, "PRIVACY OPTIONS", 42);
+                new Vector2(0f, policyY - ClaybreakScreens.PrivacyOptionsStep), new Vector2(720f, 104f), UiColors.Lilac, "PRIVACY OPTIONS", 42);
             privacy.gameObject.SetActive(false);
             TMP_Text settingsNote = Caption("Note", settingsRoot, new Vector2(0.5f, 0f), new Vector2(0f, 420f), new Vector2(940f, 110f), 36,
                 Color.white, false);
             settingsNote.textWrappingMode = TextWrappingModes.Normal;
-            TMP_Text credits = Caption("Credits", settingsRoot, new Vector2(0.5f, 1f), new Vector2(0f, -938f), new Vector2(880f, 100f), 30,
+            TMP_Text credits = Caption("Credits", settingsRoot, new Vector2(0.5f, 1f), new Vector2(0f, -938f - ClaybreakScreens.PrivacyOptionsStep), new Vector2(880f, 100f), 30,
                 UiColors.WithAlpha(UiColors.Ink, 0.78f), true);
             credits.textWrappingMode = TextWrappingModes.Normal;
             credits.text = ProjectConfiguration.GameName.ToUpperInvariant() + "  ·  JUNGLE DEGREE\nMUSIC AND SOUND: JUNGLE DEGREE  ·  FONT: BALOO 2 (SIL OFL 1.1)";
@@ -1367,6 +1371,7 @@ namespace Claybreak.Editor
             SetRef(screens, "settingsButton", settingsButton);
             SetRef(screens, "settings", settingsPage.gameObject);
             SetRef(screens, "policyButton", policy);
+            SetRef(screens, "rateButton", rate);
             SetRef(screens, "settingsNote", settingsNote);
             SetRef(screens, "settingsBack", settingsBack);
             SetRef(screens, "settingsCard", settingsCard.rectTransform);

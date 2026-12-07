@@ -55,14 +55,28 @@ namespace Claybreak.Tests
             }
         }
 
+        private sealed class FakeReview : IReviewPrompt
+        {
+            public int Requested;
+
+            public void Request(Action finished)
+            {
+                Requested++;
+                finished();
+            }
+        }
+
         private FakeAds ads;
+        private FakeReview review;
 
         [SetUp]
         public void SetUp()
         {
             ads = new FakeAds();
+            review = new FakeReview();
 #if UNITY_EDITOR
             ClaybreakFlow.EditorAds = ads;
+            ClaybreakFlow.EditorReview = review;
 #endif
         }
 
@@ -71,6 +85,7 @@ namespace Claybreak.Tests
         {
 #if UNITY_EDITOR
             ClaybreakFlow.EditorAds = null;
+            ClaybreakFlow.EditorReview = null;
             ClaybreakFlow.EditorStartsWithoutTap = false;
             ClaybreakFlow.EditorUsesFreshSave = false;
 #endif
@@ -141,6 +156,39 @@ namespace Claybreak.Tests
             Press("/Ui/Screens/Result/Safe/Card/Primary");
             Assert.AreEqual(FlowState.Run, flow.State);
             Assert.AreEqual(0, ads.InterstitialAsked, "an interstitial right after a chosen rewarded ad");
+        }
+
+        // Growth plan F5: NEXT after the 7th win requests the review card once (counted in the save, in place of the
+        // interstitial) and the next level starts when the flow calls back (the frequency rules: ReviewRulesTests).
+        [UnityTest]
+        public IEnumerator NextAfterTheSeventhWinRequestsTheReviewOnce()
+        {
+            yield return ReachAssault();
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            flow.Progress.Save.levelsWon = ClaybreakReview.FirstAfterWins - 1;
+            flow.Tower.Hit(flow.Tower.Health);
+            Assert.AreEqual(FlowState.Won, flow.State);
+            yield return WaitForResult(flow);
+            Assert.AreEqual(0, review.Requested, "the request came before NEXT");
+            Press("/Ui/Screens/Result/Safe/Card/Primary");
+            Assert.AreEqual(1, review.Requested);
+            Assert.AreEqual(1, flow.Progress.Save.reviewAsks);
+            Assert.AreEqual(DailyReward.Today(), flow.Progress.Save.reviewLastDay);
+            Assert.AreEqual(FlowState.Run, flow.State, "the next level did not start after the review flow");
+            Assert.AreEqual(0, ads.InterstitialAsked, "an interstitial on the same tap as the review request");
+        }
+
+        [UnityTest]
+        public IEnumerator NextBeforeTheReviewIsEarnedNeverRequestsIt()
+        {
+            yield return ReachAssault();
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            flow.Tower.Hit(flow.Tower.Health);
+            yield return WaitForResult(flow);
+            Press("/Ui/Screens/Result/Safe/Card/Primary");
+            Assert.AreEqual(0, review.Requested, "the first win asked for a review");
+            Assert.AreEqual(0, flow.Progress.Save.reviewAsks);
+            Assert.AreEqual(FlowState.Run, flow.State);
         }
 
         // User, 2026-12-03 (A): the result card offers the cheapest upgrade and buys it on one tap.

@@ -33,7 +33,8 @@ namespace Claybreak
 
     /// <summary>
     /// The player's progress, versioned JSON (RT-5; version 4 since RT-6t.6b, 5 since RT-6t.20, 6 since Bibopzi became the
-    /// default crowd shape on 2026-11-25, 7 since the shop sells only the Bibopzi's paints and accessories, D39 = B). Content is referenced by stable ids from
+    /// default crowd shape on 2026-11-25, 7 since the shop sells only the Bibopzi's paints and accessories, D39 = B, 8 since the in-app review request of the growth plan
+    /// F5, 2026-12-07). Content is referenced by stable ids from
     /// <see cref="ClaybreakCatalog"/>, so adding worlds, upgrades, units or skins never breaks a save, and a
     /// removed id is dropped when the save is normalized. Preferences (sound, music, vibration) are not here:
     /// they stay in the kit's own PlayerPrefs keys, so a broken save never resets them and vice versa.
@@ -42,7 +43,7 @@ namespace Claybreak
     [Serializable]
     public sealed class SaveData
     {
-        public const int CurrentVersion = 7;
+        public const int CurrentVersion = 8;
 
         public int version = CurrentVersion;
         public int coins;
@@ -85,6 +86,12 @@ namespace Claybreak
         // 2026-12-04 (additive, so it stays version 7: a save without it reads 0, the hand shows each gesture once more).
         [Tooltip("The gestures the player has done under the tutorial's hand, one bit per Gesture.")]
         public int gesturesLearned;
+        // Version 8 (growth plan F5, 2026-12-07): the in-app review request (ClaybreakReview). An older save reads 0 for both
+        // (never asked), which is right: the first request comes at the next NEXT after a win once it is earned.
+        [Tooltip("In-app review requests made so far (at most ClaybreakReview.Policy.MaximumAsks).")]
+        public int reviewAsks;
+        [Tooltip("Local day number of the last in-app review request; 0 = never.")]
+        public int reviewLastDay;
 
         public SaveData Clone()
         {
@@ -294,6 +301,19 @@ namespace Claybreak
         }
 
         /// <summary>
+        /// Versions 1 to 7 to 8 (growth plan F5, 2026-12-07): the in-app review request is counted in the save. No older save
+        /// ever asked, so the count starts at zero (a hand-edited count is never trusted); everything else stays.
+        /// </summary>
+        public static void AddReviewCount(SaveData save)
+        {
+            if (save != null)
+            {
+                save.reviewAsks = 0;
+                save.reviewLastDay = 0;
+            }
+        }
+
+        /// <summary>
         /// Versions 1 to 4 to 5 (RT-6t.20, D31 A): shapes are bought in the shop. An older save owns the free Bolinha and the
         /// shape it wore (a player who picked the Pintinho keeps it without paying); a worn shape that was not on offer then
         /// is not owned (the save falls back to the default when it is normalized).
@@ -443,6 +463,7 @@ namespace Claybreak
                         break;
                     case 5:
                     case 6:
+                    case 7:
                     case SaveData.CurrentVersion:
                         parsed = JsonUtility.FromJson<SaveData>(json);
                         break;
@@ -465,6 +486,12 @@ namespace Claybreak
                 if (probe.version < 7)
                 {
                     SaveMigration.RetireOldLooks(parsed);
+                }
+
+                // Every version before 8 never asked for a review (growth plan F5): whatever a hand edit put there is replaced.
+                if (probe.version < 8)
+                {
+                    SaveMigration.AddReviewCount(parsed);
                 }
 
                 fromVersion = probe.version;
@@ -531,6 +558,8 @@ namespace Claybreak
             save.firstDay = Mathf.Max(0, save.firstDay);
             save.dailyLastDay = Mathf.Max(0, save.dailyLastDay);
             save.dailyClaims = Mathf.Max(0, save.dailyClaims);
+            save.reviewAsks = Mathf.Max(0, save.reviewAsks);
+            save.reviewLastDay = Mathf.Max(0, save.reviewLastDay);
             save.world ??= string.Empty;
             save.skin ??= string.Empty;
             save.shape ??= string.Empty;

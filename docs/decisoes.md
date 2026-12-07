@@ -4046,6 +4046,17 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
 - **Segurança dos dados:** o jogo não envia nada à API além do pedido; o cartão e a avaliação são do Google Play.
   `declaracoes.md` não foi mudado; não confirmado na ficha da biblioteca no Google Play SDK Index (rever antes do envio).
 - **versionCode 4** (o 3 é o que está em produção).
+- **Provas (2026-12-07):** cena reconstruída (botão `Settings/Safe/Rate`), validador do jogo PASS, isolamento do kit PASS;
+  EditMode 917 testes, 906 passam, 9 ignorados, 2 falham — os 2 `StickerStandardTests` do kit, que já falhavam sem GPU
+  (`-nographics`) na corrida da F6, sem relação com esta mudança; PlayMode 82, 43 passam, 39 ignorados (capturas que pedem
+  GPU), 0 falhas, com os 2 testes novos (NEXT depois da 7.ª vitória pede uma vez e conta no save, sem intersticial; antes
+  disso nunca pede). APKs de jogo e de medição gerados: `versionCode='4'`, classes `ReviewManagerFactory` e
+  `FakeReviewManager` no dex, nenhuma permissão nova. OPPO não estava ligado (nada instalado); o APK de medição ficou em
+  `Download/Gigabolt-f5-medicao-4.apk` no Mi 9T Pro, por instalar.
+- **Gate 3× não corrido:** o caminho de jogo não muda. O pedido só acontece no toque de NEXT no ecrã de resultado (o nível
+  de gate nunca mostra resultado), e por quadro só se soma uma verificação de um booleano (`WaitForReview`).
+- **Cena:** a reconstrução também regravou `_Cells` em 3 materiais de autocolante (propriedade do shader do kit 0.31.0,
+  saída normal do builder).
 - **Para o kit (não feito aqui; outra sessão escreve no studiokit):** `Assets/Claybreak/Runtime/ReviewPrompt.cs` vai
   inteiro (já não nomeia jogo nem tema): `ReviewPolicy`, `ReviewRules` (regras de frequência), `IReviewPrompt` e
   `PlayInAppReview` (ponte JNI com o modo fake), num assembly novo do kit (ex.: `JungleDegree.StudioKit.Review`, ao lado

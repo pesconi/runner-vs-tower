@@ -76,6 +76,7 @@ namespace Claybreak.Editor
                 "privacy: a production build needs the public privacy policy link (MonetizationContent.PrivacyPolicyUrl)", failures);
             CheckPackages(failures);
             CheckFirebaseModule(failures);
+            CheckPlayReviewModule(failures);
             CheckDocuments(failures);
             CheckScene(monetization, failures);
             return failures;
@@ -86,7 +87,7 @@ namespace Claybreak.Editor
             if (failures.Count == 0)
             {
                 Debug.Log("PASS Claybreak monetization validation: decisions D4/D5/D6/D21/D35, no real AdMob ID in the repository, scene wiring, packages, "
-                    + "minimal Firebase module and privacy documents.");
+                    + "minimal Firebase module, In-App Review module and privacy documents.");
             }
             else
             {
@@ -170,6 +171,42 @@ namespace Claybreak.Editor
                     Check(!File.ReadAllText(file).Contains("BILLING"), $"android: {file} asks for the billing permission (D6)", failures);
                 }
             }
+        }
+
+        /// <summary>Growth plan F5: the module of Google Play's In-App Review API.</summary>
+        public const string PlayReviewModulePath = "Assets/Plugins/Android/PlayReview.androidlib";
+        public const string PlayReviewDependency = "implementation 'com.google.android.play:review:2.0.2'";
+
+        // Growth plan F5: the In-App Review API comes only from the native module (one pinned Google library, no permission);
+        // never from the Unity plug-in packages, whose second dependency manager would clash with the AdMob one.
+        private static void CheckPlayReviewModule(List<string> failures)
+        {
+            string gradlePath = PlayReviewModulePath + "/build.gradle";
+            string manifestPath = PlayReviewModulePath + "/AndroidManifest.xml";
+            if (!File.Exists(gradlePath) || !File.Exists(manifestPath))
+            {
+                failures.Add("review: missing " + PlayReviewModulePath + " (build.gradle and AndroidManifest.xml)");
+                return;
+            }
+
+            var dependencies = new List<string>();
+            foreach (string line in File.ReadAllLines(gradlePath))
+            {
+                string trimmed = line.Trim();
+                if (trimmed.StartsWith("implementation") || trimmed.StartsWith("api") || trimmed.StartsWith("runtimeOnly"))
+                {
+                    dependencies.Add(trimmed);
+                }
+            }
+
+            Check(dependencies.Count == 1 && dependencies[0] == PlayReviewDependency,
+                "review: the module must depend only on " + PlayReviewDependency, failures);
+            Check(!File.ReadAllText(manifestPath).Contains("uses-permission"), "review: the module asks for no permission", failures);
+            string template = File.Exists(MainGradleTemplatePath) ? File.ReadAllText(MainGradleTemplatePath) : string.Empty;
+            Check(!template.Contains("com.google.android.play:"), "review: no Play library outside the module (mainTemplate.gradle)", failures);
+            string manifest = File.Exists(ManifestPath) ? File.ReadAllText(ManifestPath) : string.Empty;
+            Check(!manifest.Contains("\"com.google.play.") && !manifest.Contains("\"com.google.external-dependency-manager"),
+                "review: the Unity Play plug-ins bring a second dependency manager; use the native module", failures);
         }
 
         private static void CheckFirebaseModule(List<string> failures)

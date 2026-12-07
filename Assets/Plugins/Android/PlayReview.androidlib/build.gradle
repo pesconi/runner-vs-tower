@@ -1,0 +1,22 @@
+apply plugin: 'com.android.library'
+
+// Growth plan F5: Google Play's In-App Review API, the native library from Google's Maven repository (pinned version).
+// The Unity plug-in of the same API (com.google.play.review) was not used: it brings a second External Dependency
+// Manager (com.google.external-dependency-manager) that clashes with the one the AdMob package already uses, the same
+// reason the Firebase SDK is native (T-RT8b-1). The game calls it through JNI (Claybreak.PlayInAppReview).
+dependencies {
+    implementation 'com.google.android.play:review:2.0.2'
+}
+
+android {
+    namespace "com.jungledegree.playreview"
+    compileSdk 36
+    defaultConfig {
+        minSdk 26
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+        }
+    }
+}

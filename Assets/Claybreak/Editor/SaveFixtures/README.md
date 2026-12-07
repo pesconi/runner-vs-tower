@@ -1,4 +1,4 @@
-# Save fixtures (RT-5, RT-6, RT-6t.6b, RT-6t.20, RT-6t.22, D39)
+# Save fixtures (RT-5, RT-6, RT-6t.6b, RT-6t.20, RT-6t.22, D39, F5)
 
 Real-format saves the save validator (`ClaybreakValidation`) and the tests (`SaveMigrationTests`) read.
 
@@ -21,6 +21,10 @@ Real-format saves the save validator (`ClaybreakValidation`) and the tests (`Sav
   `bunny`, `froggy`, `penguin`) owned is paid back at its old price, once, and dropped; a worn one becomes the free default
   (`v6-ball-picked`, `v6-retired-looks`: 1310 coins + 150 + 500 + 300 + 1000 = 3260, wears the world color and Bibopzi). The
   older fixtures go through the same step.
+- `v7-*.json`: the D39 format with the later additive fields (chests, rescued, notices, gestures). Since version 8 (growth plan
+  F5, 2026-12-07) the in-app review request is counted (`reviewAsks`, `reviewLastDay`): every older save starts at 0 (never
+  asked) and keeps everything else (`v7-world1-cleared`: the boss of world 1 beaten, so the request is earned);
+  `v7-hand-edited-review` carries review fields version 7 never had: they are ignored (0).
 - `damaged-*.json`: must be refused (fresh save, no crash).
 
-Never edit a `v1-*` to `v6-*` file to make a test pass: it stands for a save already on a phone.
+Never edit a `v1-*` to `v7-*` file to make a test pass: it stands for a save already on a phone.

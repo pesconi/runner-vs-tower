@@ -211,7 +211,15 @@ namespace Claybreak
 
         /// <summary>Editor only (PlayMode tests): stands in for the scene's ads (the SDK has no ads in the Editor).</summary>
         public static IAdGateway EditorAds { get; set; }
+
+        /// <summary>Editor only (PlayMode tests): stands in for the in-app review bridge (it does nothing in the Editor).</summary>
+        public static IReviewPrompt EditorReview { get; set; }
 #endif
+
+        // Growth plan F5: the in-app review request, asked when NEXT is tapped after a win (ClaybreakReview).
+        private IReviewPrompt reviewPrompt;
+        private bool reviewWaiting;
+        private float reviewWait;
 
         public FlowState State => state;
         public AssaultField Field => field;
@@ -435,6 +443,10 @@ namespace Claybreak
             adGateway = ads;
 #if UNITY_EDITOR
             adGateway = EditorAds ?? adGateway;
+#endif
+            reviewPrompt = ClaybreakReview.Create();
+#if UNITY_EDITOR
+            reviewPrompt = EditorReview ?? reviewPrompt;
 #endif
             adGateway.Changed += OnAdsChanged;
             error = null;
@@ -952,8 +964,20 @@ namespace Claybreak
 
             // After a win the progress already points at the next level; after a loss, the same one. Between two
             // levels after a win the interstitial may show (off by configuration, D6; never right after a
-            // rewarded ad the player chose to watch on this result).
-            if (!lastOutcome.Won || resultBonusTaken)
+            // rewarded ad the player chose to watch on this result). The review request (growth plan F5) takes that place
+            // when it is due: never both on one tap.
+            if (!lastOutcome.Won)
+            {
+                StartLevel(progression.CurrentLevel);
+                return;
+            }
+
+            if (TryRequestReview())
+            {
+                return;
+            }
+
+            if (resultBonusTaken)
             {
                 StartLevel(progression.CurrentLevel);
                 return;
@@ -967,6 +991,60 @@ namespace Claybreak
                 gameAudio.SetExternalPause(false);
                 StartLevel(progression.CurrentLevel);
             });
+        }
+
+        // Growth plan F5: Google Play's review card on NEXT after a win, when ClaybreakReview says it is due. The request is
+        // counted in the save before the card is asked for; the next level starts when the flow calls back (the card shows
+        // only for a Play Store install, so most calls come back at once) or after ClaybreakReview.CallbackTimeout.
+        private bool TryRequestReview()
+        {
+            int today = DailyReward.Today();
+            if (deviceGate || obstacleLabMode || reviewWaiting || !ClaybreakReview.IsDue(progression.Save, today))
+            {
+                return false;
+            }
+
+            ClaybreakReview.Record(progression.Save, today);
+            WriteSave();
+            leavingResult = true;
+            reviewWaiting = true;
+            reviewWait = 0f;
+            screens.SetResultAd(null);
+            gameAudio.SetExternalPause(true);
+            Debug.Log($"[Claybreak] Review requested ({progression.Save.reviewAsks} of {ClaybreakReview.Policy.MaximumAsks}).", this);
+            reviewPrompt.Request(FinishReview);
+            return true;
+        }
+
+        private void FinishReview()
+        {
+            if (!reviewWaiting)
+            {
+                return;
+            }
+
+            reviewWaiting = false;
+            gameAudio.SetExternalPause(false);
+            if (OnResult)
+            {
+                StartLevel(progression.CurrentLevel);
+            }
+        }
+
+        // Seconds in front only (a frame after the card is closed counts at most a tenth), so the card is never cut short.
+        private void WaitForReview()
+        {
+            if (!reviewWaiting)
+            {
+                return;
+            }
+
+            reviewWait += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (reviewWait >= ClaybreakReview.CallbackTimeout)
+            {
+                Debug.LogWarning("[Claybreak] The review flow did not call back; going on.", this);
+                FinishReview();
+            }
         }
 
         // ---------- level ----------
@@ -1194,6 +1272,7 @@ namespace Claybreak
             }
 
             stateTime += Time.deltaTime;
+            WaitForReview();
             if ((state == FlowState.Run && !intro) || state == FlowState.Assault)
             {
                 levelTime += Time.deltaTime;

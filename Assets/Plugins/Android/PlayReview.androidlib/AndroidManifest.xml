@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Growth plan F5: Google Play's In-App Review API (build.gradle). No permission and no setting of its own. -->
+</manifest>
