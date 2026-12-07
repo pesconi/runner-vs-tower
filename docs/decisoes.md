@@ -4016,3 +4016,49 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
 - **Decisão do usuário:** viu a folha `store/graficos/icones-comparacao.png` e aprovou **D** (o herói a dar um soco, fundo
   laranja) e **E** (o herói à frente do exército, fundo roxo) como as duas variantes da experiência de ícones (passo 6 de
   `store/passo-a-passo-crescimento.md`). F fica de reserva. O ícone dentro do jogo só muda se uma variante ganhar.
+
+## 2026-12-07 — F5: pedido de avaliação no jogo (sessão da F5; técnicas decididas pela sessão)
+
+- **O que entrou:** ao tocar **NEXT depois de uma vitória**, o jogo pede o cartão oficial de avaliação do Google Play
+  (Play In-App Review API). A primeira vez quando o chefe do mundo 1 já foi vencido ou na **7.ª vitória**, o que vier
+  primeiro (na prática a 7.ª vitória: o chefe é o 10.º nível); depois **no máximo 1 vez a cada 30 dias e 3 vezes no
+  total**. Sem prémio por avaliar e sem pergunta antes do cartão. Nesse toque o intersticial não é chamado (desligado
+  pela D6, de qualquer forma): nunca os dois no mesmo toque. Botão **RATE** nas Settings (dourado, por cima de PRIVACY
+  POLICY), que abre `https://play.google.com/store/apps/details?id=<pacote>` (no celular abre a Play Store).
+- **Save versão 8** (era 7): `reviewAsks` e `reviewLastDay` (dia local, como o presente diário). Migração 7 → 8 começa
+  a contagem em zero e ignora campos de avaliação que uma edição à mão tenha posto num save 7. Fixtures novas
+  `v7-world1-cleared.json` e `v7-hand-edited-review.json`. Atenção: um APK antigo (save 7) instalado por cima de um save 8
+  não o lê (começa do zero e guarda o original em `Claybreak.Save.backup.unreadable`); pela Play não há volta de versão.
+- **A contagem é gravada antes de pedir o cartão** (um crash nunca faz pedir duas vezes). O próximo nível começa quando a
+  API responde, ou ao fim de 8 s com o jogo à frente (`ClaybreakReview.CallbackTimeout`), para nunca prender o jogador.
+- **Decisão técnica — biblioteca nativa em vez do plug-in Unity:** o pacote Unity da Google (`com.google.play.review`
+  1.8.4, que existe no OpenUPM) depende de `com.google.play.core`, que traz `com.google.external-dependency-manager`, um
+  segundo gestor de dependências que colide com o `com.unity.external-dependency-manager` que o AdMob já usa — a mesma
+  razão do Firebase nativo (T-RT8b-1). Entrou a biblioteca oficial do Google no Maven do Google,
+  `com.google.android.play:review:2.0.2` (a última; dependências `play-services-basement` 18.4.0, `play-services-tasks`
+  18.2.0, `core-common` 2.0.4; AAR de 178 KB), num módulo `Assets/Plugins/Android/PlayReview.androidlib` (sem permissões,
+  sem mexer no `mainTemplate.gradle`). O jogo chama-a por JNI (`PlayInAppReview`). O validador de monetização confere a
+  dependência única e fixa, a ausência de permissões e que nenhum plug-in Unity da Play entra no manifesto de pacotes.
+- **Fora do Android** (Editor incluído) o pedido não faz nada e devolve logo. **No Android**, o cartão só aparece num app
+  instalado pela Play Store e dentro da quota do Google; num APK instalado à mão a API conclui sem mostrar nada (não é
+  erro). Builds de medição/desenvolvimento aceitam `--ez fakeReview true` para usar o `FakeReviewManager` da biblioteca
+  (prova a ponte JNI num celular sem instalação da loja; também não mostra cartão).
+- **Segurança dos dados:** o jogo não envia nada à API além do pedido; o cartão e a avaliação são do Google Play.
+  `declaracoes.md` não foi mudado; não confirmado na ficha da biblioteca no Google Play SDK Index (rever antes do envio).
+- **versionCode 4** (o 3 é o que está em produção).
+- **Para o kit (não feito aqui; outra sessão escreve no studiokit):** `Assets/Claybreak/Runtime/ReviewPrompt.cs` vai
+  inteiro (já não nomeia jogo nem tema): `ReviewPolicy`, `ReviewRules` (regras de frequência), `IReviewPrompt` e
+  `PlayInAppReview` (ponte JNI com o modo fake), num assembly novo do kit (ex.: `JungleDegree.StudioKit.Review`, ao lado
+  do Ads/Analytics), com os testes genéricos de `ReviewRulesTests`. O módulo `PlayReview.androidlib` e a regra do
+  validador ficam no jogo (como o Firebase: o kit não traz SDKs). Fica no jogo: `ClaybreakReview` (marco "chefe do mundo
+  1 ou 7.ª vitória", política 3×/30 dias, onde a contagem vive no save, o extra `fakeReview`), a chamada no NEXT do
+  `ClaybreakFlow` e o botão RATE. O tempo-limite de 8 s pode ir para o kit como ajudante genérico se um 2.º jogo o usar.
+
+## 2026-12-07 — F9: intersticial leve ligado (opção B; reabre a D6) (usuário)
+
+- **Decisão do usuário:** opção **B** de `estudo-intersticial.md`: intersticial só depois de vitória, ao tocar NEXT, a
+  partir da fase 4 do jogo, no máximo 1 a cada 3 fases e com mínimo de 90 s, nunca a seguir a um premiado nem ao pedido de
+  avaliação (F5). Substitui a D6 (que o deixava desligado).
+- **Ordem:** entra no mesmo AAB da F5, antes do teste pago no Google Ads (50–100 €).
+- **Regra de recuo:** desligar se o D1 cair mais de 5 pontos ou houver queixas de jogadores.
+- **Passo do usuário:** criar a unidade intersticial no AdMob; o ID fica no ficheiro privado, fora do repositório.
