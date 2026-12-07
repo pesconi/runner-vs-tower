@@ -23,6 +23,17 @@ $project = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $kit = Join-Path $project "..\studiokit\com.jungledegree.studiokit\Tools~\store\signed-aab.ps1"
 if (-not (Test-Path $kit -PathType Leaf)) { throw "The kit's script was not found: $kit (the studiokit repository must sit beside this one)." }
 
+# Growth plan F9 = B: the interstitial is on, so the store bundle needs its AdMob unit in the private IDs file (outside
+# the repository). Checked here first, so a missing unit stops before the passwords and the build; the build checks
+# the IDs fully again (ClaybreakAdMob.Load).
+$ids = $env:CLAYBREAK_ADMOB_IDS
+if (-not $ids) { $ids = Join-Path $project "..\_privado\runner-vs-tower\admob-ids.json" }
+if (-not (Test-Path $ids -PathType Leaf)) { throw "The AdMob IDs file was not found: $ids (docs/store/passo-a-passo-console.md, step 4)." }
+$idsJson = Get-Content -Raw $ids | ConvertFrom-Json
+if (-not $idsJson.interstitialAdUnitId) {
+    throw "The interstitial is on (growth plan F9 = B), but $ids has no interstitialAdUnitId. Create the interstitial unit in AdMob and add its ID to that file (docs/store/passo-a-passo-crescimento.md)."
+}
+
 # The build always rewrites these four files (render settings, resolver list, keystore name): the ones that have no
 # change of yours now are put back as committed at the end, so the build leaves the repository as it found it.
 $buildTouched = @("Assets/Settings/Mobile_RPAsset.asset", "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",

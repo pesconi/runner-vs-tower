@@ -12,9 +12,9 @@ evidência; o que depende do texto atual do formulário ou da documentação do 
 |---|---|
 | SDKs de rede: Google Mobile Ads (AdMob) com UMP, e Firebase Analytics (D21 = A, RT-8b) | `Packages/manifest.json` (dependência do kit `com.google.ads.mobile` 11.6.0); `Assets/Plugins/Android/FirebaseAnalytics.androidlib` (`firebase-analytics` 24.0.0); `MonetizationValidation` recusa billing, outros SDKs de analytics e outros produtos Firebase |
 | Anúncios só depois do consentimento UMP | kit `MobileAdsGate` (`CanRequestAds` antes de `MobileAds.Initialize` e de qualquer `Load`) |
-| Premiado opcional (dobrar moedas, continuar uma vez); intersticial pronto e **desligado** | `ClaybreakFlow`, `MonetizationContent.InterstitialOn = false` |
+| Premiado opcional (dobrar moedas, continuar uma vez); intersticial **ligado** (F9 = B, 2026-12-07, limites em `ClaybreakInterstitial`) | `ClaybreakFlow`, `MonetizationContent.InterstitialOn = true` |
 | Unidades de anúncio: só as de **teste** do Google até a RT-9 | `Assets/Claybreak/Content/Data/AdUnits.asset` vazio; `MonetizationValidation.ProductionUnitsAllowed = false` |
-| Analytics mínimo: 4 eventos sem ID (`game_session`, `level_start`, `level_end`, `rewarded_ad`) + eventos automáticos do Firebase (`first_open`, `session_start`, `user_engagement`, `app_update`, `os_update`, `app_clear_data`, `app_remove`) com o ID da instância do app e a origem da instalação; o SDK do AdMob pode registrar eventos de anúncio **[conferir no DebugView]** | kit `PlayerMetrics`, `FirebaseAnalyticsSink`; `ClaybreakMetrics` |
+| Analytics mínimo: 5 eventos sem ID (`game_session`, `level_start`, `level_end`, `rewarded_ad` do kit; `interstitial_ad` do jogo, F9 = B) + eventos automáticos do Firebase (`first_open`, `session_start`, `user_engagement`, `app_update`, `os_update`, `app_clear_data`, `app_remove`) com o ID da instância do app e a origem da instalação; o SDK do AdMob pode registrar eventos de anúncio **[conferir no DebugView]** | kit `PlayerMetrics`, `FirebaseAnalyticsSink`; `ClaybreakMetrics` |
 | Analytics só com consentimento explícito, em todos os países (empresa portuguesa: RGPD para todos): pelo "sim" na janela do UMP, que desde 2026-12-04 pergunta em todos os países (mensagem do AdMob "Em todo o lado", T-MUNDO); sem esse "sim" (recusa, ou janela que não perguntou) o jogo **não mede**; coleta desligada até o primeiro consentimento (a escolha fica guardada); retirar apaga os dados de análise da instalação | manifesto do módulo (`firebase_analytics_collection_enabled=false`); kit `MeasurementConsent` (TCF propósito 1, 8 ou 9, Google; senão só o consentimento próprio do jogo, hoje inexistente); `resetAnalyticsData` |
 | Firebase sem ID de publicidade, sem ID do Android, sem sinais de anúncio | manifesto do módulo (`google_analytics_adid_collection_enabled=false`, `..._ssaid_...=false`, sinais de anúncio negados) |
 | Save só local (PlayerPrefs): progresso, moedas, compras com moedas, skins, primeiro dia, presente diário | `SaveData.cs`; nunca enviado |
@@ -58,8 +58,9 @@ prevenção de fraude; manter a permissão `AD_ID`.
 
 - **A RT-9 puser os IDs reais do AdMob:** as respostas acima continuam valendo (o SDK é o mesmo); trocar
   `ProductionUnitsAllowed` e o app ID juntos (o validador exige que a unidade pertença ao app ID).
-- **O intersticial for ligado (decisão do usuário, D6):** nada novo no formulário (mesmo SDK, mesmos dados);
-  revisar a frase de anúncios da política.
+- **O intersticial foi ligado (F9 = B, 2026-12-07):** nada novo no formulário (mesmo SDK, mesmos dados; o evento
+  `interstitial_ad` é mais uma "interação no app", já declarada). A frase de anúncios da política ("O jogo mostra
+  anúncios do Google AdMob"; o premiado continua opcional) continua certa.
 - **A D21 escolheu o Firebase Analytics (RT-8b, feito):** "Atividade no app" e "ID da instância do app" passaram
   a "Coletado" para análise; o ID de publicidade continua só do AdMob. Se um dia o Firebase for ligado a anúncios
   (vincular ao AdMob, sinais do Google, ID de publicidade), este documento e a política mudam antes.

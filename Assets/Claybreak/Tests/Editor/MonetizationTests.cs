@@ -135,14 +135,16 @@ namespace Claybreak.Tests
             }
         }
 
-        // The shipped asset keeps the decisions: interstitial off (D6), no real ad unit in the repository (D35: game builds read them from outside).
+        // The shipped asset keeps the decisions: interstitial on with F9 = B's session limits, no real ad unit in the repository (D35: game builds read them from outside).
         [Test]
         public void ShippedMonetizationKeepsTheDecisions()
         {
             var shipped = AssetDatabase.LoadAssetAtPath<ClaybreakMonetization>("Assets/Claybreak/Content/Data/Monetization.asset");
             Assert.IsNotNull(shipped, "rebuild the scene (Claybreak > Build Scene)");
             Assert.IsTrue(shipped.TryValidate(out string error), error);
-            Assert.IsFalse(shipped.InterstitialOn, "D6: the interstitial ships off");
+            Assert.IsTrue(shipped.InterstitialOn, "F9 = B (2026-12-07, replaces D6): the interstitial ships on");
+            Assert.GreaterOrEqual(shipped.InterstitialPacing.SecondsBeforeFirst, ClaybreakInterstitial.MinimumSeconds);
+            Assert.GreaterOrEqual(shipped.InterstitialPacing.SecondsBetween, ClaybreakInterstitial.MinimumSeconds);
             Assert.IsTrue(shipped.DoubleCoins && shipped.ContinueOnce);
             Assert.AreEqual(string.Empty, shipped.AdUnits.AndroidRewardedUnitId);
             Assert.AreEqual(string.Empty, shipped.AdUnits.AndroidInterstitialUnitId);

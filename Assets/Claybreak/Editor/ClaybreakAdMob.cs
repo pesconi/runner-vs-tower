@@ -15,7 +15,9 @@ namespace Claybreak.Editor
     /// Google's test ads. The monetization validator refuses any real ID left in the committed assets.
     /// <para>Where the file is read from: the environment variable <see cref="EnvironmentVariable"/>, or
     /// <see cref="DefaultPath"/> (<c>..\_privado\runner-vs-tower\admob-ids.json</c> beside the repositories).
-    /// The interstitial has no unit here: it stays off (D6).</para>
+    /// Growth plan F9 = B (2026-12-07): with the interstitial on, the file also needs <c>interstitialAdUnitId</c>, and a game
+    /// build without it stops with a message saying so; until the user creates that unit, test and measurement builds use
+    /// Google's test interstitial (the committed unit is empty).</para>
     /// </summary>
     public static class ClaybreakAdMob
     {
@@ -33,19 +35,52 @@ namespace Claybreak.Editor
         {
             public string androidAppId;
             public string rewardedAdUnitId;
+            public string interstitialAdUnitId;
         }
 
-        /// <summary>The two IDs of one game build.</summary>
+        /// <summary>The IDs of one game build (the interstitial unit is empty when the interstitial is off).</summary>
         public readonly struct Ids
         {
             public readonly string AppId;
             public readonly string RewardedUnitId;
+            public readonly string InterstitialUnitId;
 
-            public Ids(string appId, string rewardedUnitId)
+            public Ids(string appId, string rewardedUnitId, string interstitialUnitId = "")
             {
                 AppId = appId;
                 RewardedUnitId = rewardedUnitId;
+                InterstitialUnitId = interstitialUnitId ?? string.Empty;
             }
+        }
+
+        /// <summary>
+        /// Null when <paramref name="interstitialUnitId"/> is a production unit of the same account as <paramref name="appId"/>
+        /// (not Google's test unit); otherwise what is wrong, without repeating the values.
+        /// </summary>
+        public static string InterstitialProblem(string appId, string interstitialUnitId)
+        {
+            if (string.IsNullOrEmpty(interstitialUnitId))
+            {
+                return "interstitialAdUnitId is missing: the interstitial is on (growth plan F9 = B); create the interstitial unit in "
+                    + "AdMob and add its ID to the file (docs/store/passo-a-passo-crescimento.md)";
+            }
+
+            if (!AdUnitSettings.IsWellFormedUnitId(interstitialUnitId))
+            {
+                return "interstitialAdUnitId is not an AdMob ad unit ID (ca-app-pub-<16 digits>/<10 digits>)";
+            }
+
+            if (AdUnitSettings.IsGoogleTestUnit(interstitialUnitId))
+            {
+                return "interstitialAdUnitId is Google's test unit, not the studio's";
+            }
+
+            if (string.IsNullOrEmpty(appId) || appId.Split('~')[0] != interstitialUnitId.Split('/')[0])
+            {
+                return "androidAppId and interstitialAdUnitId belong to different AdMob accounts";
+            }
+
+            return null;
         }
 
         /// <summary>The file this build reads (environment variable first, then the default place).</summary>
@@ -89,6 +124,15 @@ namespace Claybreak.Editor
         /// <summary>Reads and checks the IDs file, or throws saying what to do.</summary>
         public static Ids Load(string path)
         {
+            return Load(path, MonetizationContent.InterstitialOn);
+        }
+
+        /// <summary>
+        /// Reads and checks the IDs file, or throws saying what to do; <paramref name="needsInterstitial"/> makes the
+        /// interstitial unit required (the interstitial is on).
+        /// </summary>
+        public static Ids Load(string path, bool needsInterstitial)
+        {
             if (!File.Exists(path))
             {
                 throw new InvalidOperationException("[ClaybreakAdMob] The game build needs the AdMob IDs in " + path + " (D35: outside the "
@@ -118,7 +162,17 @@ namespace Claybreak.Editor
                 throw new InvalidOperationException("[ClaybreakAdMob] " + path + ": " + problem + ".");
             }
 
-            return new Ids(appId, unit);
+            string interstitial = needsInterstitial ? file?.interstitialAdUnitId?.Trim() : string.Empty;
+            if (needsInterstitial)
+            {
+                string interstitialProblem = InterstitialProblem(appId, interstitial);
+                if (interstitialProblem != null)
+                {
+                    throw new InvalidOperationException("[ClaybreakAdMob] The store build stops: " + path + ": " + interstitialProblem + ".");
+                }
+            }
+
+            return new Ids(appId, unit, interstitial);
         }
 
         /// <summary>
@@ -129,13 +183,15 @@ namespace Claybreak.Editor
         {
             private const string AppIdField = "adMobAndroidAppId";
             private const string RewardedField = "androidRewardedUnitId";
+            private const string InterstitialField = "androidInterstitialUnitId";
 
             public Scope(Ids ids)
             {
                 // The committed values are fixed (Google's sample app, no unit), so the restore never depends on what was
                 // there before: a build killed half way cannot turn real IDs into "the previous values".
                 if (Read(AdsSettingsPath, AppIdField) != ProjectConfiguration.SampleAdMobAppId
-                    || Read(MonetizationContent.AdUnitsPath, RewardedField).Length != 0)
+                    || Read(MonetizationContent.AdUnitsPath, RewardedField).Length != 0
+                    || Read(MonetizationContent.AdUnitsPath, InterstitialField).Length != 0)
                 {
                     throw new InvalidOperationException("[ClaybreakAdMob] " + AdsSettingsPath + " or " + MonetizationContent.AdUnitsPath
                         + " does not hold the committed values (an earlier build stopped half way?): restore them with git first (D35).");
@@ -145,6 +201,7 @@ namespace Claybreak.Editor
                 {
                     Write(AdsSettingsPath, AppIdField, ids.AppId);
                     Write(MonetizationContent.AdUnitsPath, RewardedField, ids.RewardedUnitId);
+                    Write(MonetizationContent.AdUnitsPath, InterstitialField, ids.InterstitialUnitId);
                     AssetDatabase.SaveAssets();
                 }
                 catch
@@ -153,7 +210,8 @@ namespace Claybreak.Editor
                     throw;
                 }
 
-                Debug.Log("[ClaybreakAdMob] Production AdMob app and rewarded unit applied for this build (from outside the repository).");
+                Debug.Log("[ClaybreakAdMob] Production AdMob app, rewarded unit" + (ids.InterstitialUnitId.Length > 0 ? " and interstitial unit" : string.Empty)
+                    + " applied for this build (from outside the repository).");
             }
 
             // The assets are loaded again by path: the build unloads objects (the plug-in's settings among them), so a
@@ -172,7 +230,14 @@ namespace Claybreak.Editor
                     }
                     finally
                     {
-                        AssetDatabase.SaveAssets();
+                        try
+                        {
+                            Write(MonetizationContent.AdUnitsPath, InterstitialField, string.Empty);
+                        }
+                        finally
+                        {
+                            AssetDatabase.SaveAssets();
+                        }
                     }
                 }
 

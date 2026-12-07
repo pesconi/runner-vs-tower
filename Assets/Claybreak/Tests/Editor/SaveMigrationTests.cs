@@ -325,6 +325,8 @@ namespace Claybreak.Tests
             Assert.AreEqual(SaveData.CurrentVersion, save.version);
             Assert.AreEqual(0, save.reviewAsks);
             Assert.AreEqual(0, save.reviewLastDay);
+            Assert.AreEqual(0, save.interstitialLevels, "F9 = B: an updated player meets the first interstitial 3 levels later");
+            Assert.AreEqual(0L, save.interstitialLastShown);
             Assert.AreEqual(2480, save.coins);
             Assert.AreEqual(13, save.levelsWon);
             Assert.AreEqual(4, save.levelsLost);
@@ -349,6 +351,31 @@ namespace Claybreak.Tests
             Assert.AreEqual(90, progression.Save.coins);
             Assert.AreEqual(4, progression.Save.worlds[0].nextLevel);
             Assert.IsFalse(ClaybreakReview.IsDue(progression.Save, 20430), "4 wins and world 1 not cleared: not earned yet");
+        }
+
+        // Version 7 never had the interstitial fields (F9 = B): a hand edit that put them there is ignored.
+        [Test]
+        public void AHandEditedVersionSevenInterstitialCountIsIgnored()
+        {
+            Assert.IsTrue(SaveStore.TryDeserialize("{\"version\":7,\"levelsWon\":20,\"interstitialLevels\":50,\"interstitialLastShown\":1796000000}",
+                out SaveData read, out int version));
+            Assert.AreEqual(7, version);
+            Assert.AreEqual(0, read.interstitialLevels);
+            Assert.AreEqual(0L, read.interstitialLastShown);
+            Assert.AreEqual(20, read.levelsWon);
+        }
+
+        // Version 8 keeps the interstitial count and clock it wrote; negative values are made safe.
+        [Test]
+        public void VersionEightKeepsTheInterstitialCount()
+        {
+            var progression = new Progression(content.Catalog, new SaveData { interstitialLevels = 2, interstitialLastShown = 1796000000L });
+            Assert.IsTrue(SaveStore.TryDeserialize(SaveStore.Serialize(progression.Save), out SaveData read));
+            Assert.AreEqual(2, read.interstitialLevels);
+            Assert.AreEqual(1796000000L, read.interstitialLastShown);
+            Assert.IsTrue(SaveStore.TryDeserialize("{\"version\":8,\"interstitialLevels\":-3,\"interstitialLastShown\":-9}", out SaveData crafted));
+            Assert.AreEqual(0, crafted.interstitialLevels);
+            Assert.AreEqual(0L, crafted.interstitialLastShown);
         }
 
         // Version 8 keeps the count it wrote, through a write and a read; a count past the policy is cut to it.

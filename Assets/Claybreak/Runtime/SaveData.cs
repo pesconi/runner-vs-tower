@@ -34,7 +34,7 @@ namespace Claybreak
     /// <summary>
     /// The player's progress, versioned JSON (RT-5; version 4 since RT-6t.6b, 5 since RT-6t.20, 6 since Bibopzi became the
     /// default crowd shape on 2026-11-25, 7 since the shop sells only the Bibopzi's paints and accessories, D39 = B, 8 since the in-app review request of the growth plan
-    /// F5, 2026-12-07). Content is referenced by stable ids from
+    /// F5 and the interstitial limits of F9 = B, 2026-12-07). Content is referenced by stable ids from
     /// <see cref="ClaybreakCatalog"/>, so adding worlds, upgrades, units or skins never breaks a save, and a
     /// removed id is dropped when the save is normalized. Preferences (sound, music, vibration) are not here:
     /// they stay in the kit's own PlayerPrefs keys, so a broken save never resets them and vice versa.
@@ -92,6 +92,12 @@ namespace Claybreak
         public int reviewAsks;
         [Tooltip("Local day number of the last in-app review request; 0 = never.")]
         public int reviewLastDay;
+        // Version 8 too (growth plan F9 = B, 2026-12-07, same AAB as F5): the interstitial limits that outlive a session
+        // (ClaybreakInterstitial). An older save reads 0 for both: no level counted yet, never shown.
+        [Tooltip("Levels finished (won or lost) since the last interstitial.")]
+        public int interstitialLevels;
+        [Tooltip("UTC Unix seconds of the last interstitial shown; 0 = never.")]
+        public long interstitialLastShown;
 
         public SaveData Clone()
         {
@@ -314,6 +320,20 @@ namespace Claybreak
         }
 
         /// <summary>
+        /// Versions 1 to 7 to 8 (growth plan F9 = B, 2026-12-07): the interstitial limits are counted in the save. No older
+        /// save ever showed one, and its levels count from zero (so a player who updates meets the first one 3 levels
+        /// later, never on the first NEXT); a hand-edited count is never trusted.
+        /// </summary>
+        public static void AddInterstitialCount(SaveData save)
+        {
+            if (save != null)
+            {
+                save.interstitialLevels = 0;
+                save.interstitialLastShown = 0;
+            }
+        }
+
+        /// <summary>
         /// Versions 1 to 4 to 5 (RT-6t.20, D31 A): shapes are bought in the shop. An older save owns the free Bolinha and the
         /// shape it wore (a player who picked the Pintinho keeps it without paying); a worn shape that was not on offer then
         /// is not owned (the save falls back to the default when it is normalized).
@@ -492,6 +512,7 @@ namespace Claybreak
                 if (probe.version < 8)
                 {
                     SaveMigration.AddReviewCount(parsed);
+                    SaveMigration.AddInterstitialCount(parsed);
                 }
 
                 fromVersion = probe.version;
@@ -560,6 +581,8 @@ namespace Claybreak
             save.dailyClaims = Mathf.Max(0, save.dailyClaims);
             save.reviewAsks = Mathf.Max(0, save.reviewAsks);
             save.reviewLastDay = Mathf.Max(0, save.reviewLastDay);
+            save.interstitialLevels = Mathf.Max(0, save.interstitialLevels);
+            save.interstitialLastShown = Math.Max(0L, save.interstitialLastShown);
             save.world ??= string.Empty;
             save.skin ??= string.Empty;
             save.shape ??= string.Empty;

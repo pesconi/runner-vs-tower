@@ -39,10 +39,12 @@ namespace Claybreak.Tests
                 LevelsFinished++;
             }
 
-            public void ShowInterstitialIfDue(Action done)
+            public InterstitialOutcome InterstitialResult = InterstitialOutcome.Shown;
+
+            public void ShowInterstitialIfDue(Action<InterstitialOutcome> done)
             {
                 InterstitialAsked++;
-                done();
+                done(InterstitialResult);
             }
 
             public void ShowPrivacyOptions()
@@ -166,6 +168,7 @@ namespace Claybreak.Tests
             yield return ReachAssault();
             var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
             flow.Progress.Save.levelsWon = ClaybreakReview.FirstAfterWins - 1;
+            flow.Progress.Save.interstitialLevels = 10; // the interstitial would be due too: the review takes the tap
             flow.Tower.Hit(flow.Tower.Health);
             Assert.AreEqual(FlowState.Won, flow.State);
             yield return WaitForResult(flow);
@@ -176,6 +179,39 @@ namespace Claybreak.Tests
             Assert.AreEqual(DailyReward.Today(), flow.Progress.Save.reviewLastDay);
             Assert.AreEqual(FlowState.Run, flow.State, "the next level did not start after the review flow");
             Assert.AreEqual(0, ads.InterstitialAsked, "an interstitial on the same tap as the review request");
+        }
+
+        // Growth plan F9 = B: NEXT after the 4th win of the game asks for the interstitial (the saved limits allow it) and,
+        // once it was shown, the save starts the count again; before the 4th win it is never asked for.
+        [UnityTest]
+        public IEnumerator NextAfterTheFourthWinShowsTheInterstitialAndCountsItInTheSave()
+        {
+            yield return ReachAssault();
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            flow.Progress.Save.levelsWon = ClaybreakInterstitial.FromLevel - 1;
+            flow.Progress.Save.interstitialLevels = ClaybreakInterstitial.EveryLevels;
+            flow.Tower.Hit(flow.Tower.Health);
+            yield return WaitForResult(flow);
+            Press("/Ui/Screens/Result/Safe/Card/Primary");
+            Assert.AreEqual(1, ads.InterstitialAsked);
+            Assert.AreEqual(0, review.Requested);
+            Assert.AreEqual(0, flow.Progress.Save.interstitialLevels, "the shown interstitial did not restart the count");
+            Assert.Greater(flow.Progress.Save.interstitialLastShown, 0L);
+            Assert.AreEqual(FlowState.Run, flow.State);
+        }
+
+        [UnityTest]
+        public IEnumerator NextBeforeTheFourthWinNeverAsksForTheInterstitial()
+        {
+            yield return ReachAssault();
+            var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            flow.Progress.Save.levelsWon = ClaybreakInterstitial.FromLevel - 2;
+            flow.Progress.Save.interstitialLevels = 10;
+            flow.Tower.Hit(flow.Tower.Health);
+            yield return WaitForResult(flow);
+            Press("/Ui/Screens/Result/Safe/Card/Primary");
+            Assert.AreEqual(0, ads.InterstitialAsked, "an interstitial before level 4 of the game");
+            Assert.AreEqual(FlowState.Run, flow.State);
         }
 
         [UnityTest]
@@ -249,16 +285,23 @@ namespace Claybreak.Tests
             Assert.AreEqual(ShopTab.Upgrades, flow.Screens.Tab);
         }
 
+        // F9 = B: when the saved limits allow it, NEXT after a win asks for the interstitial; with no ad loaded the next level
+        // starts at once and nothing is counted as shown.
         [UnityTest]
         public IEnumerator NextAfterAWinAsksForTheInterstitial()
         {
             ads.Ready = false;
+            ads.InterstitialResult = InterstitialOutcome.NotLoaded;
             yield return ReachAssault();
             var flow = Object.FindFirstObjectByType<ClaybreakFlow>();
+            flow.Progress.Save.levelsWon = ClaybreakInterstitial.FromLevel;
+            flow.Progress.Save.interstitialLevels = ClaybreakInterstitial.EveryLevels;
             flow.Tower.Hit(flow.Tower.Health);
             yield return WaitForResult(flow);
             Press("/Ui/Screens/Result/Safe/Card/Primary");
             Assert.AreEqual(1, ads.InterstitialAsked);
+            Assert.AreEqual(0L, flow.Progress.Save.interstitialLastShown, "an interstitial that did not show was counted");
+            Assert.AreEqual(ClaybreakInterstitial.EveryLevels + 1, flow.Progress.Save.interstitialLevels);
             Assert.AreEqual(FlowState.Run, flow.State, "the next level did not start after the interstitial call");
         }
 

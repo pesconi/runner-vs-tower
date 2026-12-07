@@ -12,11 +12,11 @@ O usuário aprovou a recomendação de todas as fichas, F0 a F9 (`docs/decisoes.
 |---|---|
 | F0 Segurança dos dados, F1 nome de programador, F2 traduções | **Passos do usuário no Console**: [`passo-a-passo-crescimento.md`](passo-a-passo-crescimento.md), passos 1, 2 e 5 |
 | F3 texto en-US, F4 capturas e ícones | **Feito no repositório** (`ficha/en-US.md`, `graficos/capturas/`, gerados por `Tools/store/make_store_v2.py` a partir de uma captura nova do jogo; ícones de capa `graficos/icone-d-512.png`, `icone-e-512.png`, `icone-f-512.png`, de 2026-12-07, no lugar de B e C); envio e experiência: passos 3, 4 e 6 do usuário |
-| F5 pedido de avaliação | **Feito no jogo** em 2026-12-07 (versionCode 4, `docs/decisoes.md`); falta o AAB e o envio do usuário. A parte genérica vai para o kit numa entrega própria |
+| F5 pedido de avaliação | **Feito no jogo** em 2026-12-07 (versionCode 4, `docs/decisoes.md`); falta o AAB e o envio do usuário (passo 7 de `passo-a-passo-crescimento.md`). A parte genérica vai para o kit numa entrega própria |
 | F6 vídeos | Aprovado; espera a avaliação do projeto youtubeGen |
 | F7 comunidades e imprensa | Aprovado |
 | F8 promoção cruzada | Aprovado; quando o 2.º jogo tiver pré-registo |
-| F9 estudo do intersticial | Aprovado; ainda não começa |
+| F9 estudo do intersticial | Estudo feito (`docs/estudo-intersticial.md`); **opção B escolhida e feita no jogo** em 2026-12-07, no mesmo AAB da F5 (versionCode 4); falta a unidade no AdMob, o AAB e o envio do usuário ([`passo-a-passo-crescimento.md`](passo-a-passo-crescimento.md), passo 7) |
 
 Ponto de partida: 17 instalações, ~0,70 € de receita (~0,04 € por instalação), só anúncios premiados (o intersticial
 está desligado pela D6), sem compras no app, sem orçamento de publicidade.

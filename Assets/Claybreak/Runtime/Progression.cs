@@ -204,6 +204,7 @@ namespace Claybreak
             int stars = StarsFor(won, armyAtLine, armyLeft);
             int coins = catalog.Coins.For(won, reward, armyLeft, stars);
             AddCoins(coins);
+            Save.interstitialLevels = Mathf.Min(InterstitialRules.CountLevel(Save.interstitialLevels), MaximumCount);
             if (!won)
             {
                 Save.levelsLost = Mathf.Min(Save.levelsLost + 1, MaximumCount);
@@ -604,6 +605,8 @@ namespace Claybreak
             Save.dailyClaims = Mathf.Clamp(Save.dailyClaims, 0, MaximumCount);
             Save.reviewAsks = Mathf.Clamp(Save.reviewAsks, 0, ClaybreakReview.Policy.MaximumAsks);
             Save.reviewLastDay = Mathf.Max(0, Save.reviewLastDay);
+            Save.interstitialLevels = Mathf.Clamp(Save.interstitialLevels, 0, MaximumCount);
+            Save.interstitialLastShown = System.Math.Max(0L, Save.interstitialLastShown);
             Save.seenMechanics &= MechanicNews.All;
             Save.gesturesLearned &= GestureRules.All;
 

@@ -102,15 +102,37 @@ namespace Claybreak.Editor
                 failures.Add("monetization: " + error);
             }
 
-            Check(!monetization.InterstitialOn && !MonetizationContent.InterstitialOn,
-                "monetization: the interstitial must stay OFF (D6) until the user turns it on", failures);
+            // Growth plan F9 = B (2026-12-07, replaces D6): the interstitial is on with the light limits the user chose.
+            Check(monetization.InterstitialOn == MonetizationContent.InterstitialOn,
+                "monetization: the asset's interstitial switch differs from MonetizationContent (rebuild the scene)", failures);
+            Check(ClaybreakInterstitial.FromLevel >= 4 && ClaybreakInterstitial.EveryLevels >= 3 && ClaybreakInterstitial.MinimumSeconds >= 90
+                && ClaybreakInterstitial.Policy.WinsBeforeFirst == ClaybreakInterstitial.FromLevel
+                && ClaybreakInterstitial.Policy.LevelsBetween == ClaybreakInterstitial.EveryLevels
+                && ClaybreakInterstitial.Policy.SecondsBetween == ClaybreakInterstitial.MinimumSeconds,
+                "monetization: F9 = B limits the interstitial to level 4 of the game on, at most 1 in 3 levels, at least 90 s apart", failures);
             Check(monetization.DoubleCoins && monetization.ContinueOnce,
                 "monetization: the two rewarded uses of GDD 7.2 (double coins, continue once) are expected on", failures);
-            Check(monetization.InterstitialPacing != null && monetization.InterstitialPacing.LevelsBeforeFirst >= 2
-                && monetization.InterstitialPacing.SecondsBeforeFirst >= 60f,
-                "monetization: no interstitial in the first minute nor after the first level (GDD 7.1)", failures);
-            Check(PlayerMetrics.Events.Count == 4,
-                "metrics: only session start, level start/end and the rewarded ad are measured (D4)", failures);
+            Check(monetization.InterstitialPacing != null && monetization.InterstitialPacing.SecondsBeforeFirst >= ClaybreakInterstitial.MinimumSeconds
+                && monetization.InterstitialPacing.SecondsBetween >= ClaybreakInterstitial.MinimumSeconds,
+                "monetization: no interstitial in the first 90 s of a session nor within 90 s of the last (F9 = B)", failures);
+            Check(PlayerMetrics.Events.Count == 4 && ClaybreakMetrics.InterstitialAdEvent == "interstitial_ad",
+                "metrics: only session start, level start/end, the rewarded ad (kit) and the interstitial (game, F9 = B) are measured (D4)", failures);
+            CheckInterstitialPlacement(failures);
+        }
+
+        // F9 = B: the interstitial is asked for in one place only (NEXT after a win, ClaybreakFlow.OnPrimary), after the saved
+        // limits and after the review request (F5) had their turn on that tap.
+        private static void CheckInterstitialPlacement(List<string> failures)
+        {
+            const string flowPath = "Assets/Claybreak/Runtime/ClaybreakFlow.cs";
+            string flow = File.Exists(flowPath) ? File.ReadAllText(flowPath) : string.Empty;
+            int calls = flow.Split(new[] { "ShowInterstitialIfDue(" }, System.StringSplitOptions.None).Length - 1;
+            int review = flow.IndexOf("if (TryRequestReview())", System.StringComparison.Ordinal);
+            int limits = flow.IndexOf("ClaybreakInterstitial.IsDue(", System.StringComparison.Ordinal);
+            int call = flow.IndexOf("ShowInterstitialIfDue(", System.StringComparison.Ordinal);
+            Check(calls == 1 && review >= 0 && limits > review && call > limits,
+                "monetization: the interstitial is asked for once, on NEXT after a win, after the review request and the saved limits (F9 = B)",
+                failures);
         }
 
         private static void CheckUnits(AdUnitSettings units, List<string> failures)
@@ -134,7 +156,26 @@ namespace Claybreak.Editor
             {
                 try
                 {
-                    ClaybreakAdMob.Load(privateIds);
+                    // The app and rewarded IDs must always be right. The interstitial unit (F9 = B) is the user's pending step
+                    // until they create it in AdMob: a warning here, while the store build itself stops without it.
+                    ClaybreakAdMob.Ids ids = ClaybreakAdMob.Load(privateIds, false);
+                    try
+                    {
+                        ClaybreakAdMob.Load(privateIds);
+                    }
+                    catch (System.InvalidOperationException interstitial)
+                    {
+                        if (interstitial.Message.Contains("interstitialAdUnitId is missing"))
+                        {
+                            Debug.LogWarning("ads (user step pending, the store AAB will not build until it is done): " + interstitial.Message);
+                        }
+                        else
+                        {
+                            failures.Add("ads: " + interstitial.Message);
+                        }
+                    }
+
+                    Check(ids.AppId.Length > 0, "ads: the private AdMob IDs have no app ID", failures);
                 }
                 catch (System.Exception exception) when (exception is System.InvalidOperationException || exception is IOException
                     || exception is System.UnauthorizedAccessException)

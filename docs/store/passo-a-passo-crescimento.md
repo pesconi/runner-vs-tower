@@ -1,4 +1,4 @@
-# Passo a passo do Console — plano de crescimento (F0 a F4)
+# Passo a passo do Console — plano de crescimento (F0 a F5, F9)
 
 Para o usuário. Decisões aprovadas em 2026-12-06 (`docs/decisoes.md`, plano em
 [`crescimento-organico.md`](crescimento-organico.md)). **As sessões não enviam nada**: cada passo abaixo é feito por si
@@ -95,6 +95,31 @@ Não começar enquanto houver alterações da ficha em revisão: mudar a ficha d
 6. Ler o resultado: só aplicar uma variante se o Console disser que é **melhor** com confiança. Empate ou "precisa de
    mais dados" = fica o ícone atual. Se aplicar uma variante, avise o maestro: o ícone do celular (dentro do jogo) tem de
    mudar também, e isso pede um AAB novo.
+
+---
+
+## 7. Intersticial (F9 = B) e pedido de avaliação (F5): unidade no AdMob e AAB de versionCode 4 — ~20 min
+
+O jogo novo (versionCode 4) pede avaliação no NEXT depois da 7.ª vitória e mostra um intersticial leve (a partir da fase
+4, no máximo 1 a cada 3 fases, mínimo 90 s). O AAB **não sai** sem a unidade do intersticial: o script para logo no
+início com a mensagem "has no interstitialAdUnitId".
+
+1. Entre em https://admob.google.com com a conta **business** da empresa e abra o app **Gigabolt**.
+2. **Unidades de anúncio > Adicionar > Intersticial**. Nome: `Gigabolt interstitial`. Tipos de anúncio: deixe o que vier
+   (imagem e vídeo). Opcional, como travão sem build: **Limite de frequência** de 1 impressão a cada 3 minutos por
+   utilizador.
+3. Copie o **ID da unidade** (`ca-app-pub-.../...`, tem `/`; é público, não é senha).
+4. Abra `C:\projects\games\_privado\runner-vs-tower\admob-ids.json` no Bloco de Notas e acrescente, depois da linha do
+   `rewardedAdUnitId` (com vírgula no fim dessa linha):
+   `"interstitialAdUnitId": "ca-app-pub-.../..."` com o ID copiado. Guarde. Nunca cole o ID num arquivo do projeto nem
+   numa conversa.
+5. Feche o Unity deste projeto e gere o AAB no PowerShell, como da última vez:
+   `powershell -ExecutionPolicy Bypass -File Tools\store\build-signed-aab.ps1 -Keystore <a sua chave de upload>`.
+   Sai `C:\temp\rt9b\Gigabolt-0.1.0-4.aab`.
+6. No Play Console: **Teste e lançamento > Produção > Criar nova versão**, envie o AAB, notas da versão (en-US) por
+   exemplo "Bug fixes and small improvements.", e envie para revisão.
+7. O cartão de avaliação só aparece em quem instalou pela Play; não aparece em APK de teste. Os intersticiais da
+   unidade nova podem levar algumas horas a ter anúncios. **Não toque** nos seus próprios anúncios.
 
 ---
 

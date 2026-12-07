@@ -23,7 +23,7 @@ namespace Claybreak
         [Tooltip("A continue is offered only when at least this many units reached the firing line.")]
         [SerializeField, Min(1)] private int continueMinimumArmy = 10;
 
-        [Header("Interstitial (D6: ready but off for the first soft-launch cohort)")]
+        [Header("Interstitial (F9 = B: on, light; the saved limits are ClaybreakInterstitial's)")]
         [SerializeField] private bool interstitialOn;
         [SerializeField] private InterstitialPacing interstitialPacing = new InterstitialPacing();
 

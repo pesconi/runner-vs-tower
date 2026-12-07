@@ -15,14 +15,16 @@ namespace Claybreak.Editor
         public const string MonetizationPath = WorldContent.DataFolder + "/Monetization.asset";
 
         /// <summary>
-        /// The interstitial switch (D6: ready but OFF for the first soft-launch cohort, until a clean retention
-        /// reading). Turning it on is a user decision; the validator fails while it is on before that decision.
+        /// The interstitial switch: ON since the user's decision F9 = B of 2026-12-07 (docs/decisoes.md; it replaced D6,
+        /// which kept it off). The game's limits that outlive a session are in ClaybreakInterstitial; turning it off again
+        /// (the fallback rule of that decision) is this switch.
         /// </summary>
-        public const bool InterstitialOn = false;
+        public const bool InterstitialOn = true;
 
-        // Interstitial limits [P]: after 3 levels and 3 minutes of session, then every 3 levels and 3 minutes
-        // (D6: the final values come with the real eCPM; the switch above keeps them unused until then).
-        public static InterstitialPacing Pacing => new InterstitialPacing(3, 3, 180f, 180f);
+        // The kit's session pacing under F9 = B: nothing in the first 90 s of a session and 90 s between two. The level
+        // counts stay at 1 here because the game counts levels in the save (ClaybreakInterstitial: from level 4 of the
+        // game, every 3 levels), which a per-session count could not do.
+        public static InterstitialPacing Pacing => new InterstitialPacing(1, 1, ClaybreakInterstitial.MinimumSeconds, ClaybreakInterstitial.MinimumSeconds);
 
         // Daily cycle [P] (D5): about a level of coins at first, up to three on day 7 of the cycle, so the gift helps
         // without replacing play. 2026-12-03: cut with the rest of the coin income (docs/rt6-economia.md).

@@ -4073,3 +4073,45 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
 - **Ordem:** entra no mesmo AAB da F5, antes do teste pago no Google Ads (50–100 €).
 - **Regra de recuo:** desligar se o D1 cair mais de 5 pontos ou houver queixas de jogadores.
 - **Passo do usuário:** criar a unidade intersticial no AdMob; o ID fica no ficheiro privado, fora do repositório.
+
+## 2026-12-07 — F9 = B no jogo: intersticial leve ligado, no mesmo AAB da F5 (sessão da F5; técnicas decididas pela sessão)
+
+- **O que entrou:** `MonetizationContent.InterstitialOn = true`. O intersticial só pode aparecer no NEXT depois de uma
+  vitória, nunca a seguir a um premiado escolhido nesse resultado e nunca no NEXT que pede a avaliação (F5: o pedido tem a
+  vez primeiro; o validador confere essa ordem no código).
+- **Limites guardados no save** (`ClaybreakInterstitial`, regras puras em `InterstitialRules`):
+  - **A partir da fase 4 do jogo:** a primeira oportunidade é o NEXT depois da **4.ª vitória** do jogo
+    (`levelsWon >= 4`, contado no save, não por sessão). Leitura conservadora de "a partir da fase 4" (protege o D1).
+  - **No máximo 1 a cada 3 fases:** `interstitialLevels` conta as fases terminadas (vitórias e derrotas) desde o último;
+    precisa de 3.
+  - **Mínimo de 90 s:** `interstitialLastShown` (segundos UTC); a distância conta nos dois sentidos (relógio mudado não
+    antecipa nem trava).
+  - O `InterstitialPacing` do kit (por sessão) fica por cima com 90 s no início de cada sessão e 90 s entre dois
+    (contagens de fases a 1, porque quem conta fases é o save).
+- **Save:** continua na **versão 8** (a da F5, ainda não publicada) com os dois campos novos; a migração 7 → 8 começa-os
+  em zero, por isso quem atualiza vê o primeiro intersticial 3 fases depois, nunca logo no primeiro NEXT.
+- **Evento `interstitial_ad`** com `outcome` = `shown` / `not_loaded` / `not_due`, uma vez por NEXT depois de vitória que
+  chega à vez do intersticial (não no NEXT do pedido de avaliação nem depois de um premiado). É do jogo
+  (`ClaybreakMetrics.InterstitialAd`), não da lista fechada do kit (o kit não foi mexido): vai pelo mesmo sink e só com
+  a mesma regra de consentimento (`PlayerMetrics.CollectionAllowed`). `not_due` cobre também a pausa de sessão do kit
+  (anúncio carregado mas cedo de mais).
+- **Validador:** a guarda da D6 ("intersticial desligado") foi trocada por: interruptor igual ao do asset; limites da
+  opção B (fase 4, 1 em 3, 90 s); pausa de sessão do kit de 90 s ou mais; uma só chamada ao intersticial, no NEXT, depois
+  do pedido de avaliação e dos limites do save; os 4 eventos do kit mais o `interstitial_ad` do jogo.
+- **ID da unidade:** o asset continua com a unidade vazia, por isso Editor, testes, APKs de jogo e de medição usam o
+  intersticial de teste do Google. O AAB da loja lê `interstitialAdUnitId` do `admob-ids.json` privado (mesma conta do
+  app, não de teste). **Sem ele o AAB não sai**: `Tools/store/build-signed-aab.ps1` para logo no início, antes das senhas,
+  com a mensagem "has no interstitialAdUnitId", e `ClaybreakAdMob.Load` volta a recusar dentro do build. Hoje o ficheiro
+  privado ainda não tem o campo (confirmado só pelo nome da chave, sem ler valores).
+- **Documentos:** `declaracoes.md`, `data-safety.md` e a tabela técnica de `politica-de-privacidade.md` dizem agora
+  "intersticial ligado" e 5 eventos. Nada muda no formulário de Segurança dos dados nem no texto publicado da política
+  ("O jogo mostra anúncios do Google AdMob" já cobre). Passo do usuário: `store/passo-a-passo-crescimento.md`, passo 7.
+- **Gate 3× não corrido:** nada muda na renderização nem no caminho de jogo; o intersticial só abre no ecrã de resultado
+  (o nível de gate nunca o chama). Teste com anúncio real de teste no celular: fica para quando o OPPO estiver ligado.
+- **Para o kit (não feito aqui; outra sessão escreve no studiokit):** `InterstitialRules.cs` vai inteiro
+  (`InterstitialPolicy`, `InterstitialOutcome`, `InterstitialRules`), ao lado do `InterstitialPacing`, com os testes
+  genéricos de `InterstitialRulesTests`; o `interstitial_ad` entra na lista fechada de `PlayerMetrics` (método
+  `InterstitialAd(outcome)`, 5.º evento, e o validador do kit/Wild Pack passa a contar 5) e o `ClaybreakMetrics` deixa de
+  o mandar por conta própria; `InterstitialAdService.ShowIfDue` pode devolver o `InterstitialOutcome` (hoje o jogo deduz
+  "não carregado" de `IsLoaded`). Fica no jogo: `ClaybreakInterstitial` (números da opção B e onde vivem no save), a
+  chamada no `ClaybreakFlow`, o campo `interstitialAdUnitId` do `ClaybreakAdMob` e a verificação do script do AAB.

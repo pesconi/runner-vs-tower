@@ -17,11 +17,11 @@ MonoBehaviour:
   continueOnce: 1
   continueArmyShare: 0.5
   continueMinimumArmy: 10
-  interstitialOn: 0
+  interstitialOn: 1
   interstitialPacing:
-    levelsBeforeFirst: 3
-    levelsBetween: 3
-    secondsBeforeFirst: 180
-    secondsBetween: 180
+    levelsBeforeFirst: 1
+    levelsBetween: 1
+    secondsBeforeFirst: 90
+    secondsBetween: 90
   dailyRewards: 140000001e00000028000000320000003c0000005000000078000000i
   privacyPolicyUrl: https://jungledegree.com/gigabolt/privacy/

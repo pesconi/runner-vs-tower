@@ -963,7 +963,7 @@ namespace Claybreak
             }
 
             // After a win the progress already points at the next level; after a loss, the same one. Between two
-            // levels after a win the interstitial may show (off by configuration, D6; never right after a
+            // levels after a win the interstitial may show (growth plan F9 = B: ClaybreakInterstitial; never right after a
             // rewarded ad the player chose to watch on this result). The review request (growth plan F5) takes that place
             // when it is due: never both on one tap.
             if (!lastOutcome.Won)
@@ -983,11 +983,26 @@ namespace Claybreak
                 return;
             }
 
+            long now = InterstitialRules.NowUtc();
+            if (deviceGate || !ClaybreakInterstitial.IsDue(progression.Save, now))
+            {
+                ClaybreakMetrics.InterstitialAd(InterstitialOutcome.NotDue);
+                StartLevel(progression.CurrentLevel);
+                return;
+            }
+
             leavingResult = true;
             screens.SetResultAd(null);
             gameAudio.SetExternalPause(true);
-            adGateway.ShowInterstitialIfDue(() =>
+            adGateway.ShowInterstitialIfDue(outcome =>
             {
+                ClaybreakMetrics.InterstitialAd(outcome);
+                if (outcome == InterstitialOutcome.Shown)
+                {
+                    ClaybreakInterstitial.RecordShown(progression.Save, InterstitialRules.NowUtc());
+                    WriteSave();
+                }
+
                 gameAudio.SetExternalPause(false);
                 StartLevel(progression.CurrentLevel);
             });

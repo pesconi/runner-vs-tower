@@ -22,8 +22,11 @@ namespace Claybreak
         /// <summary>A level was finished (interstitial pacing).</summary>
         void LevelFinished();
 
-        /// <summary>Shows the interstitial when it is on and due; <paramref name="done"/> is always called.</summary>
-        void ShowInterstitialIfDue(Action done);
+        /// <summary>
+        /// Shows the interstitial when it is on, loaded and due by the session's pacing; <paramref name="done"/> is always
+        /// called, with what happened (the game's saved limits are checked before, by the flow).
+        /// </summary>
+        void ShowInterstitialIfDue(Action<InterstitialOutcome> done);
 
         void ShowPrivacyOptions();
     }
@@ -78,9 +81,11 @@ namespace Claybreak
             interstitial.RecordLevel();
         }
 
-        public void ShowInterstitialIfDue(Action done)
+        public void ShowInterstitialIfDue(Action<InterstitialOutcome> done)
         {
-            interstitial.ShowIfDue(_ => done?.Invoke());
+            bool loaded = interstitial.IsLoaded;
+            interstitial.ShowIfDue(shown => done?.Invoke(shown ? InterstitialOutcome.Shown
+                : loaded ? InterstitialOutcome.NotDue : InterstitialOutcome.NotLoaded));
         }
 
         public void ShowPrivacyOptions()

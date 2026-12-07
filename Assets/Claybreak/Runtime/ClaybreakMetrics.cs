@@ -20,6 +20,32 @@ namespace Claybreak
         public const string ContinuePlacement = "continue";
 
         /// <summary>
+        /// Growth plan F9 = B: the interstitial chance on NEXT after a win, with outcome shown / not_loaded / not_due. The
+        /// game's own event until the kit's closed list (PlayerMetrics.Events) takes it; it goes through the same sink and
+        /// the same consent rule as the kit's events.
+        /// </summary>
+        public const string InterstitialAdEvent = "interstitial_ad";
+
+        /// <summary>Sends <see cref="InterstitialAdEvent"/> when measurement is allowed (never otherwise).</summary>
+        public static void InterstitialAd(InterstitialOutcome outcome)
+        {
+            if (!PlayerMetrics.CollectionAllowed || PlayerMetrics.Sink == null)
+            {
+                return;
+            }
+
+            try
+            {
+                PlayerMetrics.Sink.Send(InterstitialAdEvent, new[] { new MetricParameter("outcome", InterstitialRules.Name(outcome)) });
+            }
+            catch (System.Exception exception)
+            {
+                // Measurement must never break the game.
+                UnityEngine.Debug.LogWarning($"Metrics sink failed on {InterstitialAdEvent}: {exception.Message}");
+            }
+        }
+
+        /// <summary>
         /// The game's own explicit consent where the UMP form does not ask (outside the EEA and the UK). The game does
         /// not ask yet (ficha D23), so it is never given and nothing is measured there.
         /// </summary>
