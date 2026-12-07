@@ -75,15 +75,22 @@ Não começar enquanto houver alterações da ficha em revisão: mudar a ficha d
 
 1. Aumentar utilizadores > Presença na loja > **Experiências da ficha da loja** > **Criar experiência**.
 2. Preencher:
-   - Nome: `Icon B C 2026-12`
+   - Nome: `Icon D E 2026-12`
    - Ficha da loja: **Ficha da loja predefinida**
    - Tipo: **Gráficos predefinidos** (default graphics)
    - Métrica alvo: **Instaladores retidos** (retained first-time installers)
    - Número de variantes: **2**
    - Público da experiência: **50%** (metade vê a atual, a outra metade divide-se pelas variantes)
    - Nível de confiança e efeito mínimo: deixar os valores sugeridos.
-3. Variante A: atributo **Ícone da app** → carregar `docs/store/graficos/icone-b-512.png` (exército no portão ×2).
-4. Variante B: atributo **Ícone da app** → carregar `docs/store/graficos/icone-c-512.png` (o gigante).
+3. Variante A: atributo **Ícone da app** → carregar `docs/store/graficos/icone-d-512.png` (ícone de capa: o rosto do
+   Bibopzi capitão a dar um soco, raios dourados).
+4. Variante B: atributo **Ícone da app** → carregar `docs/store/graficos/icone-e-512.png` (ícone de capa: o capitão a
+   correr à frente do exército rosa).
+   - Os ícones de capa D, E e F (2026-12-07) substituem B e C, que eram capturas do jogo e não liam bem em 48 px. A folha
+     [`graficos/icones-comparacao.png`](graficos/icones-comparacao.png) compara todos em 512, 96 e 48 px. O F (o gigante)
+     fica de reserva para uma segunda experiência.
+   - Se o Console perguntar pela **Declaração de recursos de IA**, escolha **Não rotular recursos**: os ícones saem do
+     modelo 3D do estúdio e de scripts próprios, sem IA generativa.
 5. **Iniciar experiência.** Deixar correr 8 a 12 semanas.
 6. Ler o resultado: só aplicar uma variante se o Console disser que é **melhor** com confiança. Empate ou "precisa de
    mais dados" = fica o ícone atual. Se aplicar uma variante, avise o maestro: o ícone do celular (dentro do jogo) tem de

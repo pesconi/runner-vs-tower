@@ -34,9 +34,13 @@ Todas são quadros desenhados pelo próprio jogo, de fases reais jogadas a parti
 em amarelo (`Reward`), feita por `Tools/store/make_store_v2.py`. Sem IA externa. A captura grava o save com os avisos de
 "novo desafio" já vistos, para os cartões não entrarem nos quadros.
 
-Ícones para a experiência de gráficos do Console (F4, passo 6): `icone-b-512.png` (o exército no portão ×2) e
-`icone-c-512.png` (o gigante), recortes de quadros do jogo. O ícone atual (`icone-512.png`, também o do celular) e o
-destaque não mudam.
+Ícones para a experiência de gráficos do Console (F4, passo 6): desde 2026-12-07, os **ícones de capa**
+`icone-d-512.png` (o rosto do capitão a dar um soco), `icone-e-512.png` (o capitão à frente do exército) e
+`icone-f-512.png` (o gigante, de reserva); a experiência usa D e E. São renders do Bibopzi do jogo no Blender, com
+contorno grosso, luz de recorte e fundo com raios, sem texto nem IA. A folha `icones-comparacao.png` compara-os com os
+anteriores em 512, 96 e 48 px. Os primeiros, `icone-b-512.png` (o exército no portão ×2) e `icone-c-512.png` (o
+gigante), recortes de quadros do jogo, ficam só como histórico. O ícone atual (`icone-512.png`, também o do celular) e
+o destaque não mudam.
 
 ## Como refazer
 
@@ -45,6 +49,8 @@ Unity -batchmode -buildTarget Android -projectPath <projeto> -runTests -testPlat
   -testFilter Claybreak.Tests.StoreCaptureTests -storeCaptureDir C:/temp/store/cap      (com GPU: sem -nographics)
 python -X utf8 Tools/store/make_store_art.py C:/temp/store/cap      (destaque, ícone da loja e do celular)
 python -X utf8 Tools/store/make_store_v2.py C:/temp/store/cap       (capturas com legenda na ordem nova, ícones B e C)
+timeout 900 "<Blender 5.3>/blender.exe" -b --factory-startup -P Tools/blender/icone_capa.py -- C:/temp/store/capa
+python -X utf8 Tools/art/icone_capa.py C:/temp/store/capa            (ícones de capa D, E, F e a folha de leitura)
 python -X utf8 Tools/store/check_listing.py                          (limites e palavras da ficha)
 python -X utf8 Tools/store/make_privacy_html.py [--check]            (página da política)
 python Tools/store/check_16kb.py <apk ou aab>                         (bibliotecas prontas para páginas de 16 KB)

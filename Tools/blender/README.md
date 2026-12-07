@@ -12,5 +12,6 @@ dados por `BibopziModel` e as folhas por `BibopziStickers`, e grava as próprias
 | `sucata_maquinas.py` | Fotos das máquinas do rei (empacotadas por `Tools/art/rei_atlas.py`) |
 | `rei_sucata.py` | Fotos do rei de sucata |
 | `bau_sucata.py` | Fotos do baú (empacotadas por `Tools/art/bau_sprites.py`) |
+| `icone_capa.py` | Renders de capa do Bibopzi para os ícones da loja D, E, F (compostos por `Tools/art/icone_capa.py`) |
 
-Os três importam o `bibopzi_conceitos` do pacote (repositórios lado a lado; `STUDIOCAST_BLENDER` aponta outro lugar).
+Os quatro importam o `bibopzi_conceitos` do pacote (repositórios lado a lado; `STUDIOCAST_BLENDER` aponta outro lugar).

@@ -11,7 +11,7 @@ O usuário aprovou a recomendação de todas as fichas, F0 a F9 (`docs/decisoes.
 | Ficha | Situação |
 |---|---|
 | F0 Segurança dos dados, F1 nome de programador, F2 traduções | **Passos do usuário no Console**: [`passo-a-passo-crescimento.md`](passo-a-passo-crescimento.md), passos 1, 2 e 5 |
-| F3 texto en-US, F4 capturas e ícones | **Feito no repositório** (`ficha/en-US.md`, `graficos/capturas/`, `graficos/icone-b-512.png`, `graficos/icone-c-512.png`, gerados por `Tools/store/make_store_v2.py` a partir de uma captura nova do jogo); envio e experiência: passos 3, 4 e 6 do usuário |
+| F3 texto en-US, F4 capturas e ícones | **Feito no repositório** (`ficha/en-US.md`, `graficos/capturas/`, gerados por `Tools/store/make_store_v2.py` a partir de uma captura nova do jogo; ícones de capa `graficos/icone-d-512.png`, `icone-e-512.png`, `icone-f-512.png`, de 2026-12-07, no lugar de B e C); envio e experiência: passos 3, 4 e 6 do usuário |
 | F5 pedido de avaliação | Aprovado; ainda não começa |
 | F6 vídeos | Aprovado; espera a avaliação do projeto youtubeGen |
 | F7 comunidades e imprensa | Aprovado |
@@ -99,11 +99,27 @@ Legendas são permitidas pela Play desde que não prometam o que o jogo não tem
 capturas podem ter a legenda traduzida (as fichas traduzidas aceitam capturas próprias): fica para depois da 1.ª
 experiência.
 
-**Ícone** — duas variantes novas, tiradas de quadros do próprio jogo (captura de teste em PlayMode, como o ícone
+**Ícone** — primeiro, duas variantes tiradas de quadros do próprio jogo (captura de teste em PlayMode, como o ícone
 atual; sem desenho externo):
 
 - **B — "Exército + ×2":** o líder à frente de uma multidão densa a atravessar um portão verde "×2".
 - **C — "Gigante":** o robô gigante em pose ("GIGA!") sobre a máquina caída.
+
+**Substituídas em 2026-12-07 por ícones de capa** (pedido do usuário: "mais acabamento"). B e C eram capturas: moles,
+com pouco contraste, sem contorno; o B vira uma mancha em 48 px. Os novos são renders do mesmo Bibopzi do jogo (o robô
+atleta do pacote do elenco do estúdio), com contorno grosso, luz de recorte e fundo em degradê com raios. Saem de
+`Tools/blender/icone_capa.py` (render) e `Tools/art/icone_capa.py` (fundo, contorno, 512 px e folha), sem texto, selos
+nem IA:
+
+- **D — "Soco":** o rosto do capitão (o líder, pintura ardósia com faixa dourada) a dar um soco, raios dourados.
+  A melhor leitura em 48 px.
+- **E — "À frente do exército":** o capitão a correr à frente do exército rosa, fundo dourado a roxo. Diz "exército",
+  como pedia a auditoria acima.
+- **F — "O gigante":** o gigante laranja e azul (a pintura do exército), de baixo, sobre pinheiros pequenos e céu azul.
+  Fica de reserva.
+
+A experiência usa **D e E** (o Console compara até 2 variantes com a atual). Folha de leitura em 512, 96 e 48 px, em
+fundo claro e escuro: [`graficos/icones-comparacao.png`](graficos/icones-comparacao.png).
 
 ### 1.3 Experiências de página no Play Console
 
@@ -381,7 +397,7 @@ as sessões não entram nas contas dele.
 
 | Entrega | Sessões | Depende de |
 |---|---|---|
-| Ficha en-US nova + legendas e nova ordem das capturas + ícones B e C | 1 | F3, F4 |
+| Ficha en-US nova + legendas e nova ordem das capturas + ícones B e C (depois ícones de capa D, E, F) | 1 + 1 | F3, F4 |
 | Pedido de avaliação (kit + jogo) | 2 | F5 |
 | Modo trailer + clipes + vídeo da loja | 2 | F6 |
 | Kit de imprensa no site | 0,5 | F7 |

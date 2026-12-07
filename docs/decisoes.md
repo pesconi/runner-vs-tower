@@ -3974,3 +3974,39 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
   interações com o app, diagnóstico, dispositivo ou outros IDs (recolhidos e partilhados, não efémeros, obrigatórios). Enviada
   para revisão em 2026-12-07.
 - **Falta:** depois de aprovada, conferir que a página pública já não diz "No data collected".
+
+## 2026-12-07 — F4: ícones de capa D, E, F no lugar de B e C (usuário pediu; avanço aprovado em 2026-12-07)
+
+- **Pedido do usuário:** ao ver os ícones B e C, perguntou se dava para ter um ícone com mais acabamento. Aprovou a
+  recomendação (ícone de capa renderizado a partir do modelo do Bibopzi, mais polido que o jogo mas fiel a ele) e o
+  avanço em 2026-12-07.
+- **Feito:** `docs/store/graficos/icone-d-512.png`, `icone-e-512.png`, `icone-f-512.png` (512x512, PNG de 32 bits,
+  opaco) e a folha de leitura `icones-comparacao.png` (A, B, C, D, E, F em 512, 96 e 48 px, cantos arredondados como no
+  Play, fundo claro e escuro, linha da busca).
+  - **D — "Soco":** o rosto do capitão (pintura ardósia `CrowdLeader.CaptainSlate`, faixa e mola douradas) a dar um
+    soco, raios dourados.
+  - **E — "À frente do exército":** o capitão a correr à frente do exército rosa (magenta da vitrine), fundo dourado a roxo.
+  - **F — "O gigante":** o gigante na pintura laranja e azul da captura 04, na pose "GIGA!" do jogo, visto de baixo,
+    sobre pinheiros pequenos do mundo de neve.
+- **Como:** `Tools/blender/icone_capa.py` (Blender 5.3, sempre com `timeout`) põe o mesmo Bibopzi do pacote do elenco
+  (`bibopzi_figurinhas.bibopzi`, D45 = B) em poses novas (soco; os braços abertos pedem `arm_side`), com contorno 1,5×
+  mais grosso e luz de recorte nos materiais toon; `Tools/art/icone_capa.py` desenha o fundo (degradê radial e raios), o
+  contorno exterior de autocolante, o exército e os pinheiros, reduz de 1024 para 512 e monta a folha. Sem texto, selos
+  nem IA generativa; nada que o jogo não tenha. O conteúdo principal fica no círculo de 80 % (a máscara do Play corta os
+  cantos).
+- **Leitura em 48 px:** D é a mais forte (o rosto ocupa o ícone, contraste escuro sobre dourado); F lê bem (laranja
+  sobre azul); E é a mais carregada, mas o líder continua a ler-se e é a única que diz "exército". B vira uma mancha;
+  A e C leem, mas moles e sem contorno.
+- **Recomendação (técnica, desta sessão):** a experiência do passo 6 usa **D e E** (o Console compara até 2 variantes
+  com a atual): o melhor ícone de personagem contra a hipótese da auditoria (multidão vende o género). F fica de reserva
+  para uma segunda experiência. `passo-a-passo-crescimento.md` passo 6 e `crescimento-organico.md` atualizados.
+- **Declaração de recursos de IA no Console:** "Não rotular recursos" é a resposta certa para estes ícones (nenhuma IA
+  generativa no processo).
+- **Não muda:** o ícone do celular (launcher) e `icone-512.png`. Só mudam se uma variante ganhar, num AAB futuro. Nada
+  foi enviado ao Console.
+- **Para o kit (não feito aqui; outra sessão escreve no studiokit):** a parte genérica pode ir para o
+  `com.jungledegree.studiocast` como "render de cartaz": de `Tools/blender/icone_capa.py`, `thicken_outline`, `add_rim`,
+  `poster_scene`, `pose_root`, `poster_render` e o `_limbs` com `arm_side` (melhor como parâmetro opcional do próprio
+  `limbs` do `bibopzi_conceitos`); de `Tools/art/icone_capa.py`, `radial`, `rays`, `sticker`, `fit`, `tint`,
+  `mask_rounded`, `pine` (este talvez fique no jogo) e `sheet` (folha de leitura de ícones). Fica no jogo: as tintas, as
+  poses e câmaras (`VARIANTS`) e a composição de cada ícone.
