@@ -4010,3 +4010,9 @@ na corrida, menos de 5% dos quadros acima de 50 ms, PSS ≤ 450 MB.
   `limbs` do `bibopzi_conceitos`); de `Tools/art/icone_capa.py`, `radial`, `rays`, `sticker`, `fit`, `tint`,
   `mask_rounded`, `pine` (este talvez fique no jogo) e `sheet` (folha de leitura de ícones). Fica no jogo: as tintas, as
   poses e câmaras (`VARIANTS`) e a composição de cada ícone.
+
+## 2026-12-07 — Experiência de ícones com D e E (usuário)
+
+- **Decisão do usuário:** viu a folha `store/graficos/icones-comparacao.png` e aprovou **D** (o herói a dar um soco, fundo
+  laranja) e **E** (o herói à frente do exército, fundo roxo) como as duas variantes da experiência de ícones (passo 6 de
+  `store/passo-a-passo-crescimento.md`). F fica de reserva. O ícone dentro do jogo só muda se uma variante ganhar.
