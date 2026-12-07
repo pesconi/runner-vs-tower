@@ -15,7 +15,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.jungledegree.studiokit": "0.30.0"
+        "com.jungledegree.studiokit": "0.31.0"
       }
     },
     "com.jungledegree.studiokit": {
